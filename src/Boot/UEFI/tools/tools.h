@@ -9,10 +9,12 @@
 // #include "kernel/libcrt/math/math.h"
 #include "Boot/UEFI/drivers/crypto/blake2/ref/blake2.h"
 
-#define KernelBinarySpace	(0x80000010ULL)
+#define KernelBinarySpace		(0x80000010ULL)
+#define UnknownNonPhysicalSpace	(0x80000020ULL)
 
 #ifdef _DEBUG
-#define DEBUGPRINT		Print
+#define DEBUGPRINT(STR, ...)		Print(STR, __VA_ARGS__);	\
+	{CHAR16 *__99Tmp0 = AllocatePool(EFI_PAGE_SIZE);	UnicodeSPrint(__99Tmp0, EFI_PAGE_SIZE, STR, __VA_ARGS__);	__e9print(__99Tmp0, StrLen(__99Tmp0));	FreePool(__99Tmp0);}
 #else
 // Make sure the Define consumes the data.
 #define DEBUGPRINT(...)
@@ -27,13 +29,22 @@
 
 #define FUNCAPI __attribute__((ms_abi))
 
+#ifdef SAFEOP
+	#undef SAFEOP
+#endif
 #define SAFEOP(A, B, CompAOp, CompA, CompBOp, CompB, Comp, OP, Alt) (((A) CompAOp (CompA)) Comp ((B) CompBOp (CompB)) ? ((A) OP (B)) : (Alt))
+#ifdef __safediv
+	#undef __safediv
+#endif
 #define __safediv(A, B) SAFEOP((A), (B), ||, TRUE, !=, 0, &&, /, 1)
 
 #define GUIDPRINT16 L"%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x"
 #define GUIDPRINT "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x"
 void prGUID(EFI_GUID guid);
 
+#ifdef ARRSIZE
+	#undef ARRSIZE
+#endif
 #define ARRSIZE(ARR) (sizeof(ARR) / sizeof(ARR[0]))
 
 #define cword_t CHAR16
@@ -190,3 +201,6 @@ void floattoa(double number, INT32 precision,
 	char *output_integral, UINT64 output_integral_size,
 	char *output_fraction, UINT64 output_fraction_size
 );
+
+bool __sysvabi __e9print(CHAR16 *str, uint64_t n);
+extern bool __sysvabi __e9printc(CHAR16 c);

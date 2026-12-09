@@ -58,10 +58,12 @@ $ovmfvars = Join-Path $firmwarefolder 'OVMF_VARS.fd'
 # $ovmfshell = Join-Path $firmwarefolder 'SHELL.efi'
 # $gdbRemote = '1234'
 
+# -device ahci,id=ahci \
+#   -device ide-hd,drive=disk,bus=ahci.0
 $args_qemu = @(
 	'-vga', 'std', 
-	'-cpu', 'Skylake-Client,pmu=off', 
-	'-m', '4096',
+	'-cpu', 'Skylake-Client-v4,+pdpe1gb,pmu=off', 
+	'-m', '4G', 
 	'-d', 'int,cpu_reset', '-no-reboot', '-no-shutdown', 
 	'-accel', "$(if($IsLinux){'kvm'}elseif($IsMacOS){'hvf'}elseif($IsWindows){'whpx'}else{'tcg'})",
 	'-machine', 'q35', '-smp', '2', 
@@ -69,46 +71,53 @@ $args_qemu = @(
 	'-serial', 'stdio',
 	'-L', $firmwarefolder,
 	'-drive', "if=pflash,format=raw,readonly=on,file=$($ovmfcode)",
-	'-drive', "unit=0,file=$($Image),format=raw,if=none,id=maindrive", 
+	'-drive', "file=$($Image),format=raw,if=none,id=maindrive", 
 	'-debugcon', "file:$($debuggerlog)", '-global', 'isa-debugcon.iobase=0xe9', 
-	'-device', 'virtio-blk-pci,drive=maindrive',
+
+	'-device', 'ahci,id=ahci_', '-device', 'ide-hd,drive=maindrive,bus=ahci_.0', 
+	# '-device', 'virtio-blk-pci,drive=maindrive',
 	'-device', $(if($IsLinux){'virtio-gpu-pci,hostmem=256M,blob=true'}else{'virtio-gpu-pci'}), 
+	'-device', 'pcie-root-port,id=rp1,slot=1,chassis=1', 
+	# '-device', 'virtio-net-pci,bus=rp1', 
+
 	'-usb', '-usbdevice', 'keyboard', '-usbdevice', 'mouse',
 	'-display', 'sdl,gl=on'
 )
 if($enablevars){$args_qemu += '-drive', "if=pflash,format=raw,file=$($ovmfvars)"}
 # if($imagetype -eq 'debug'){$args_qemu += '-s', '-S'}
 $BOCHSFILE = "
-cpu: model=corei7_skylake_x, ips=50000000, count=2, reset_on_triple_fault=1, ignore_bad_msrs=1
+cpu: model=corei7_skylake_x, ips=50000000, count=2, reset_on_triple_fault=1, ignore_bad_msrs=1, quantum=1
 boot: disk
-megs: 4096
+memory: guest=4096, host=1024
 config_interface: win32config
-display_library: sdl
+display_library: sdl2
 
 magic_break: enabled=1
+fw_cfg: enabled=1
 
 sound: driver=default
 speaker: enabled=1, mode=sound
-e1000: enabled=1
-pci: enabled=1, chipset=i440fx, slot1=pcivga, slot2=e1000
-vga: extension=vbe, update_freq=10, realtime=1, vbe_memsize=32
+pci: enabled=1, chipset=i440fx, slot1=pcivga, slot2=
+vga: extension=vbe, update_freq=10, realtime=1, vbe_memsize=32, ddc=builtin
 mouse: enabled=1
 keyboard: type=mf, serial_delay=150, paste_delay=100000
+clock: sync=slowdown, time0=local
 
 magic_break: enabled=1
 port_e9_hack: enabled=1, all_rings=1
 
 debugger: $($debuggerlog)
 log: $($BOCHSLOG)
-iodebug: all_rings=1
+panic: action=ask
 error: action=report
-info: action=ignore
-debug: action=ignore
+warn: action=report
+info: action=report
+debug: action=ignore, cmos=report, hdimage=report, harddrv=report
 
-romimage: file=$($ovmfcode)
+romimage: file=$($ovmfcode), address=0x00000000
 vgaromimage: file=$(Join-Path $bochsbinariesfolder 'VGABIOS-lgpl-latest.bin')
 ata0: enabled=1, ioaddr1=0x1F0, ioaddr2=0x3F0, irq=14
-ata0-master: type=disk, path=`"$($Image)`", mode=flat, status=inserted, translation=lba
+ata0-master: type=disk, path=`"$($Image)`", mode=flat, translation=lba, biosdetect=auto
 "
 
 # $gdbCommandFile = Join-Path $Build 'gdb-command.log'
@@ -377,5 +386,5 @@ if($run){
 	Copy-Item -Path (Get-ChildItem -Path (Get-Location) -Name -Filter "bx_enh_dbg.ini") -Destination (Join-Path $Build "\bx_enh_dbg.ini")
 	Log-Write -Msg "$($BOCHS) -f $($BOCHSRC) -q -dbg_gui -dbglog $($debuggerlog)`n`n `"$((Get-Content $BOCHSRC) -join "`n")`"" -color Blue
 	& $BOCHS '-f' $BOCHSRC '-q' '-dbg_gui' '-dbglog' $($debuggerlog)
-	Copy-Item -Path (Join-Path $Build "\bx_enh_dbg.ini") -Destination (Get-ChildItem -Path (Get-Location) -Name -Filter "bx_enh_dbg.ini")
+	# Copy-Item -Path (Join-Path $Build "\bx_enh_dbg.ini") -Destination (Get-ChildItem -Path (Get-Location) -Name -Filter "bx_enh_dbg.ini")
 }

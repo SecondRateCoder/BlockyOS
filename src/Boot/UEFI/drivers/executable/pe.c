@@ -158,22 +158,17 @@ ExpandedPeExecutable *ExpandPeExecutableFormat(socket_t *sck){
 	PeResourceRootDirectory *rsrcRoot = (PeResourceRootDirectory *)rsrcBlock;
 	PeResourceDirectoryEntry *rsrcEntries = rsrcBlock + sizeof(PeResourceRootDirectory);
 	
-
 	// .reloc Info
 	void *relocblock = ReadSectionPe(sck, header, PeRelocDataSection);
-	PeImageSectionHeader *relocHeader = relocblock? FindSectionPe(header, PeRelocDataSection): NULL;
-	UINT32 nRelocationBlocks = 0, byteOffset = 0, *nPerBlock = NULL;
-	if(relocblock){nPerBlock = __calloc(sizeof(UINT32), 5);}
-	PeBaseRelocationBlock *relocations = (PeBaseRelocationBlock *)(relocblock + byteOffset);
+	UINT32 nRelocationBlocks = 0, byteOffset = 0;
+	PeBaseRelocationBlock *relocations = (PeBaseRelocationBlock *)relocblock;
 	if(relocblock){
-		while((relocations->BlockSize != 0) && (relocations->PageRVA != 0)){
-			if((nRelocationBlocks % 5) == 0){nPerBlock = __realloc(nPerBlock, sizeof(UINT32) * nRelocationBlocks, sizeof(UINT32) * (nRelocationBlocks + 5));}
-			nPerBlock[nRelocationBlocks] = ((relocations->BlockSize - sizeof(PeBaseRelocationBlock)) / sizeof(PeRelocationEntry));
-			byteOffset += relocations->BlockSize;			nRelocationBlocks++;
+		while(relocations->BlockSize && relocations->PageRVA){
+			byteOffset += relocations->BlockSize;		nRelocationBlocks++;
 			relocations = (PeBaseRelocationBlock *)(relocblock + byteOffset);
 		}
 		nRelocationBlocks++;
-	}
+	}else{DEBUGPRINT(L"\nBinary has no Reloc Section", 0);}
 
 	*out = (ExpandedPeExecutable){
 		.Raw = header, .sck = sck, 
@@ -194,11 +189,8 @@ ExpandedPeExecutable *ExpandPeExecutableFormat(socket_t *sck){
 				.nImports = nImports,
 				.nEntries = nEntries,
 				.perImport = {.lookups.ImportLookups64 = ImportLookups64}
-			}, .reloc = {
-				.data = relocblock,
-				.nRelocationBlocks = nRelocationBlocks,
-				.nRelocationEntriesPerBlock = nPerBlock
-			}, .rsrc = {
+			}, .reloc = {.data.Raw = relocblock, .nRelocationBlocks = nRelocationBlocks}, 
+			.rsrc = {
 				.Raw = rsrcBlock, 
 				.RootDirectory = rsrcRoot, 
 				.REntries = {.ResourceEntries = rsrcEntries}
@@ -216,7 +208,7 @@ ExpandedPeExecutable *ExpandPeExecutableFormat(socket_t *sck){
 		char *nextBuf = __realloc(outStr, currentLen, currentLen + nameLen + 2);\
 		if(nextBuf){															\
 			outStr = nextBuf;													\
-			__memcpy(outStr + currentLen, name, nameLen);						\
+			__memcpy((void *)(outStr + currentLen), (void *)name, nameLen);		\
 			currentLen += nameLen;												\
 			outStr[currentLen++] = ' ';											\
 			outStr[currentLen] = '\0';											\
@@ -376,7 +368,7 @@ void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, UINT32 DataMax){
 		(UINT64)EXE->Fmt.Header->mSizeOfOptionalHeader, CharacteristicsString);
 	if(EXE->Fmt.Opt.Pe32->mMagic == Pe32){
 		char *DllCharacteristicsString = PeDllCharacteristicsToString((UINT64)EXE->Fmt.Opt.Pe32->mDllCharacteristics), 
-			*SubsystemString = PeSubsystemToString((UINT64)EXE->Fmt.Opt.Pe32->mSubsystem);
+			*SubsystemString = (char *)PeSubsystemToString((UINT64)EXE->Fmt.Opt.Pe32->mSubsystem);
 		Print(L"\n\tOptional(32-bit): {"
 			"\n    .Magic\t%a"
 			"\n    .LinkerVersion\t[%llu:%llu]"
@@ -418,7 +410,7 @@ void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, UINT32 DataMax){
 			(UINT64)EXE->Fmt.Opt.Pe32->mLoaderFlags,(UINT64)EXE->Fmt.Opt.Pe32->mNumberOfRvaAndSizes);
 	}else if(EXE->Fmt.Opt.Pe32->mMagic == Pe32Plus){
 		char *DllCharacteristicsString = PeDllCharacteristicsToString((UINT64)EXE->Fmt.Opt.Pe32Plus->mDllCharacteristics), 
-			*SubsystemString = PeSubsystemToString((UINT64)EXE->Fmt.Opt.Pe32Plus->mSubsystem);
+			*SubsystemString = (char *)PeSubsystemToString((UINT64)EXE->Fmt.Opt.Pe32Plus->mSubsystem);
 		Print(L"\n\tOptional(32-bit): {"
 			"\n    .Magic\t%a"
 			"\n    .LinkerVersion\t[%llu:%llu]"

@@ -16,8 +16,8 @@
 		"EXECUTABLE": [
 			{
 				"OUTPUT": "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/CoreBootstrap.dll", 
-				"CARGS": "-fPIC -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -mcmodel=small -fno-stack-protector -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/src/kernel/MultiCoreBootstrap -nostdinc -fno-unwind-tables -fno-asynchronous-unwind-tables", 
-				"LARGS": "--image-base 0x0 --section-alignment 4096 --file-alignment 4096 -shared -Bsymbolic -flinker-output=dyn --out-implib C:/GitHub/BlockyOS/Build/Build-nodate/root-part/CoreBootstrap.dll.a", 
+				"CARGS": "-O0 -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -fno-stack-protector -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/src/kernel/MultiCoreBootstrap -nostdinc -fno-unwind-tables -fno-asynchronous-unwind-tables", 
+				"LARGS": "--enable-reloc-section --image-base 0x0 --section-alignment 4096 --file-alignment 4096 -shared -Bsymbolic -flinker-output=dyn --out-implib C:/GitHub/BlockyOS/Build/Build-nodate/root-part/CoreBootstrap.dll.a", 
 				"FILES": [
 					"C:/GitHub/BlockyOS/src/kernel/MultiCoreBootstrap/CoreBootstrap.asm", 
 					"C:/GitHub/BlockyOS/src/kernel/MultiCoreBootstrap/CoreBootstrap.c", 

@@ -3,16 +3,20 @@
 #include "kernel/libcrt/math/int.h"
 #include "kernel/libcrt/def.h"
 #include "kernel/libcrt/memory/memory.h"
+#include "kernel/libcrt/hardware/IDT/IDT.h"
 #include "TSS.h"
 
 #define GDTTableDefaultLength  ((UINT16_MAX + 1) / sizeof(GDTDescriptor))
+#define GDTDataSegment			(0x10)
+#define GDTCodeSegment			(0x08)
+
 
 typedef struct{
 	uint16_t    Limit;
 	uint64_t    Base;
 }__packed GDTR64, LDTR64;
 
-enumdef(uint8_t, GDTDescriptorAccessBits){
+enumdef(uint8_t, GDTDescriptorAccessBits_e){
 	GDAPresent = (1 << 7), GDAPriviledgeHigh = (3 << 5), 
 	GDAPriviledgeMiddleHigh = (2 << 5), GDAPriviledgeMiddleLow = (1 << 5), 
 	GDAPriviledgeLow = (0 << 5), GDANonSystemType = (1 << 4), 
@@ -66,7 +70,9 @@ typedef volatile struct {
     uint64_t BaseHigh            : 8;  // Bits 56..63 : Base Address [31:24]
 }__packed GDTDescriptor;
 
-enumdef(uint8_t, GDSSFlags){
+#define GDTGetAddress(E)		(((uint64_t)(E).BaseHigh << 32) | ((uint64_t)(E).BaseMiddle << 24) | (uint64_t)(E).BaseLow)
+
+enumdef(uint8_t, GDSSFlags_e){
 	Granularity1Byte = 0x0, Granularity4KB = 0x1, 
 	_32BitSystemSegment = 0x4, _64BitSystemSegment = 0x8, 
 	_LongModeSystemSegment = _64BitSystemSegment
@@ -74,10 +80,8 @@ enumdef(uint8_t, GDSSFlags){
 
 //	Linear Addresses are the Inputs passed 
 
-enumdef(uint8_t, GDSSType64){TypeLDT = 0x2, TSS64BitAvailable = 0x9, TSS64BitBusy = 0xB};
-typedef volatile union{
-    uint128_t Raw;
-    struct{
+enumdef(uint8_t, GDSSType64_e){TypeLDT = 0x2, TSS64BitAvailable = 0x9, TSS64BitBusy = 0xB};
+typedef volatile struct{
         // --- Lower 64 Bits (Descriptor Low) ---
         uint64_t LimitLow			: 16; // Bits 0..15  : Limit [15:0]
         uint64_t BaseLow			: 24; // Bits 16..39 : Base [23:0]
@@ -94,18 +98,20 @@ typedef volatile union{
         uint64_t FAvailable			: 1;  // Bit 52      : AVL
         uint64_t Reserved1			: 2;  // Bits 53..54 : Reserved (Must be 0 for TSS)
         uint64_t FGranularity		: 1;  // Bit 55      : Granularity (0=Byte, 1=4KB)
+		uint64_t BaseMiddle			: 8;
 
         // --- Upper 64 Bits (Descriptor High) ---
-        uint64_t BaseHigh			: 40; // Bits 64..95 : Base [63:24]
+        uint64_t BaseHigh			: 32; // Bits 64..95 : Base [63:24]
         uint64_t Reserved2			: 32; // Bits 96..127: Reserved (Must be 0)
-    };
-} __packed GDTSystemSegmentDescriptor64;
+}__packed GDTSystemSegmentDescriptor64;
 
-LibAPI bool LoadGDTR(GDTR64 *Register);
+LibAPI bool LoadGDTR(GDTR64 *Register, const uint16_t LTR, const uint16_t CS, const uint16_t DS);
 LibAPI bool ReadGDTR(GDTR64 *Register);
-extern LibAPI bool __sysvabi _LoadGDTR(GDTR64 *Register);
+extern LibAPI bool __sysvabi _LoadGDTR(GDTR64 *Register, const uint16_t LTR, const uint16_t CS, const uint16_t DS);
 extern LibAPI bool __sysvabi _ReadGDTR(GDTR64 *Register);
 extern LibAPI bool __sysvabi _LoadLDTR(GDTR64 *Register);
 extern LibAPI bool __sysvabi _ReadLDTR(GDTR64 *Register);
+extern LibAPI uint16_t __sysvabi _ReadLTR();
+extern LibAPI void __sysvabi _LoadLTR(uint16_t Segment);
 LibAPI bool AllocateSystemDescriptor(void *PhysicalBase, uint32_t Limit, 
-	uint8_t Priviledge, GDSSType64 Type, GDSSFlags flags);
+	uint8_t Priviledge, GDSSType64_e Type, GDSSFlags_e flags);

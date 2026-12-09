@@ -5,10 +5,12 @@
 
 LibAPI GenericChecksum *ResolveGenericChecksum(void *ptr, uint64_t nbytes);
 
-LibAPI void *memcpy(void *__restrict dst, const void *__restrict src, uint64_t len);
-LibAPI errno_t memmove_s(void *__restrict a, uint64_t alen, void *__restrict b, uint64_t blen);
-LibAPI int memcmp(const void * __restrict a, const void * __restrict b, uint64_t len);
-LibAPI void *memset(void *buffer, int val, uint64_t len);
+LibAPI void *memcpy(void *__restrict dst, const void *__restrict src, size_t len);
+LibAPI errno_t memmove_s(void *__restrict a, size_t alen, const void *__restrict b, size_t blen);
+LibAPI int memcmp(const void *a, const void *b, size_t len);
+LibAPI void *memset(void *buffer, int val, size_t len);
+//	Repeat Random Bytes across a Buffer
+LibAPI __noinline void memsetr(void *dst, size_t len);
 
 LibAPI bool memcheckb(void *p, uint8_t b, uint64_t n);
 LibAPI bool memcheckw(void *p, uint16_t w, uint64_t n);

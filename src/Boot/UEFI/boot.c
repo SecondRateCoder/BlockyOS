@@ -14,13 +14,13 @@
 // }
 
 void libinit(EFI_HANDLE Image, EFI_SYSTEM_TABLE *Table){
-	DEBUGPRINT(L"\nIntitialising GNU-EFI");
+	DEBUGPRINT(L"\nIntitialising GNU-EFI", 0);
 	InitializeLib(Image, Table);
     if(!ST){ST = Table;}
     if(!BS){BS = Table->BootServices;}
     if(!RT){RT = Table->RuntimeServices;}
 	sysbase(Image);
-	DEBUGPRINT(L"\nPost GNU-EFI Init");
+	DEBUGPRINT(L"\nPost GNU-EFI Init", 0);
 }
 
 EFI_STATUS EFIAPI efi_main(EFI_HANDLE Image, EFI_SYSTEM_TABLE *Table){
@@ -41,8 +41,14 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE Image, EFI_SYSTEM_TABLE *Table){
 	socket_t *disk = diskrt.data;
 	
 	LoadedPeExecutable *KBOOT = LoadExecutable(disk, FALSE, 32, "SYSD/kboot.exe");
-	if(!KBOOT){DEBUGPRINT(L"\nError Loading Executable");		Exit(EFI_ABORTED, 0, NULL);}
+	if(!KBOOT){DEBUGPRINT(L"\nError Loading Executable", 0);		Exit(EFI_ABORTED, 0, NULL);}
 	socketfcall(disk, close, 0);
+
+	// EFI_GUID ACPI_GUID = ACPI_TABLE_GUID, ACPI_2_GUID = ACPI_20_TABLE_GUID;
+	// void *ACPI = NULL;
+	// if(EFI_ERROR(uefi_call_wrapper(gBS->LocateProtocol, 0, &ACPI_2_GUID, NULL, &ACPI))){Print(L"\nFailed to get ACPI 2.0");}
+	// if(!ACPI){if(EFI_ERROR(uefi_call_wrapper(gBS->LocateProtocol, 0, &ACPI_GUID, NULL, &ACPI))){Print(L"\nFailed to get APIC 1.0");}}
+	// Print(L"\nACPI: 0x%x", ACPI);
 	
 	// EFI_GUID gopGuid = EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID;
 	// UINTN SizeOfInfo;
@@ -60,12 +66,12 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE Image, EFI_SYSTEM_TABLE *Table){
 	// CloseGIF(GIF);
 
 	__bootinfo *bootout = gatherbootinfo(Image);
-	bootout->bootentry.This = KBOOT;
+	bootout->BootMisc.This = KBOOT;
 	// bochs_breakpoint();
 	
 
 	kernelmain KernelBoot = (kernelmain)KBOOT->EntryPoint;
 	KernelBoot(bootout);
-	DEBUGPRINT(L"\nFatal Error");
+	DEBUGPRINT(L"\nFatal Error", 0);
 	Exit(EFI_ABORTED, 0, NULL);
 }

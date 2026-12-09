@@ -9,7 +9,7 @@ $HDRPrefix = '#pragma once
 
 $MAX = 256
 $ERRS = @(8, 10, 11, 12, 13, 14, 17, 21, 29, 30)
-$PREFIX = 'bits 64
+$PREFIX = "bits 64
 extern InterruptCallbacks
 extern __bochs
 
@@ -30,7 +30,11 @@ isrCallback%1:
 	jmp common_isr_stub
 %endmacro
 
+section .data
+InterruptUnsetMsg:	db 0x20, 'Interrupt Callback is NULL', 0
+
 section .text
+extern LapicEOI, _DebugPrintf
 global common_isr_stub
 common_isr_stub:
 	;	Save all general-purpose registers
@@ -53,9 +57,9 @@ common_isr_stub:
 	push rax
 
 	;	Save vector number before aligning stack
-	mov rbx, [rsp + 120]    ; Vector number is above 15 registers (15 * 8 = 120)
+	mov rbx, [rsp + (16 * 8)]    ; Vector number is above 15 registers (15 * 8 = 120)
 
-	;	Pass InterruptStackFrame pointer as 1st parameter (RDI) in System V ABI
+	;	Pass InterruptStackFrame_t pointer as 1st parameter (RDI) in System V ABI
 	mov rdi, rsp
 
 	;	Align RSP to 16 bytes for System V ABI compliance
@@ -67,13 +71,21 @@ common_isr_stub:
 	;	Assuming each callback entry is 16 bytes and the function pointer is at offset 0:
 	lea rsi, [rel InterruptCallbacks]
 	mov rax, [rsi + (rbx * 8)]	;	Load the function pointer directly using base + index * scale
+
+	test rax, rax
+	jnz .call_
+	lea rcx, InterruptUnsetMsg
+	call _DebugPrintf
+	hlt
+.call_:
 	call rax					;	Call the function pointer
 
 	;	Restore unaligned stack frame pointer
 	mov rsp, rbp
 
 	;	Pop the CR2 Register.
-	pop r15
+	add rsp, 8
+	; call LapicEOI
 	;	Restore registers in reverse order
 	pop r15
 	pop r14
@@ -93,11 +105,9 @@ common_isr_stub:
 
 	;	Clean up Vector Number and Error Code (or Dummy Error Code)
 	add rsp, 16
-
 	;	Return from interrupt
 	iretq
-
-'
+"
 
 Set-Content -Path $OUT -Value $PREFIX
 Set-Content -Path $HDR -Value $HDRPrefix

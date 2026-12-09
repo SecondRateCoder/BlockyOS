@@ -43,7 +43,7 @@ UINT64 *__getfcode(char *s_){
 	blake2b_init(&hashstate, sizeof(UINT64) * 2);
     blake2b_update(&hashstate, s, __strlen(s));
 	blake2b_final(&hashstate, &hash, sizeof(UINT64) * 2);
-    hash[1] &= (UINT64_MAX ^ (0xFFFFULL << 48));
+    hash[1] &= (UINT64_MAX ^ (UINT16_MAX << 48));
     DEBUGPRINT(L"\nHash:\t[%llu:%llu]", hash[0], hash[1]);
     __free(s);
 	return hash;
@@ -200,7 +200,7 @@ GPTeNSTR *makeGPTeNSTR(char *str){
 
 BOOLEAN __pattmatch(const char *pattern, const char *str){
     // Preprocess pattern to handle escapes
-    UINT64 len = __strlen(pattern);
+    UINT64 len = __strlen((char *)pattern);
     char *proc = __calloc(1, len + 1);
     UINT64 i = 0, j = 0;
     while(pattern[i]){
@@ -408,6 +408,6 @@ double __strtod(const char *str, char **end){
         }else{break;}
         str++;
     }
-    *end = str;
+    *end = (char *)str;
     return result * sign;
 }

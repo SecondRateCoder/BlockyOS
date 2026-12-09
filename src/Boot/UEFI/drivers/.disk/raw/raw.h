@@ -10,7 +10,7 @@
 
 typedef UINT64 LBA;
 
-typedef struct miniGPT{
+typedef struct DiskGPT_t{
 	char sig[8];
 	UINT32 rev;
 	UINT32 hSize;
@@ -25,16 +25,16 @@ typedef struct miniGPT{
 	UINT32 nPartEntries;
 	UINT32 partEntrySize;
 	UINT32 partArrayChecksum;
-}__attribute__((packed)) miniGPT;
+}__packed DiskGPT_t;
 typedef struct partdim{LBA base, high;}partdim;
-typedef struct GPTentry{
+typedef struct DiskGPTPartitionD_t{
 	EFI_GUID GUID;
 	EFI_GUID uGUID;
 	LBA sLBA;
 	LBA eLBA;
 	UINT64 attr;
 	GPTeNSTR name;
-}__attribute__((packed)) GPTentry;
+}__packed DiskGPTPartitionD_t;
 
 typedef struct rawenv_t{
     /// @brief If true then the Interface is a Block IO Interface;

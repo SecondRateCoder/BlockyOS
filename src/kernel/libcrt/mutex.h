@@ -3,17 +3,23 @@
 #include "kernel/libcrt/math/int.h"
 
 #ifdef MATH_INT_H
-typedef uint8_t						*CommonMutex;
+typedef uint8_t						*CommonMutex_t;
 #else
-typedef unsigned char				*CommonMutex;
+typedef unsigned char				*CommonMutex_t;
 #endif
 #define InvalidMutex                NULL
-#define MutexDisableFlag			0x01
-#define MutexEnableFlag				0x00
-#define LockMutex(CM)				if(CM){*(CM) = MutexDisableFlag;}
-#define UnlockMutex(CM)				if(CM){*(CM) = MutexEnableFlag;}
-#define MutexPoll(Mtx)				if(Mtx){while(__check((volatile __typeof(*Mtx))(*Mtx), MutexDisableFlag)){;}}	LockMutex(Mtx);
-#define InitMutex(Mtx)				static uint8_t  RAW__##Mtx;     CommonMutex Mtx = &RAW__##Mtx;					LockMutex(Mtx);
-#define InitStaticMutex(Mtx)		CommonMutex Mtx = mcalloc(1, sizeof(uint8_t));									LockMutex(Mtx);
-#define FreeStaticMutex(Mtx)		MutexPoll(Mtx)																	mfree(Mtx);
-#define FreeMutex(Mtx)				MutexPoll(Mtx)
+#define MutexDisableFlag			((CommonMutex_t)0xA1ULL)
+#define MutexEnableFlag				((CommonMutex_t)0x00ULL)
+#define LockMutex(CM)				(CM) = MutexDisableFlag
+#define UnlockMutex(CM)				(CM) = MutexEnableFlag
+#define MutexPoll(Mtx)				while(Mtx == MutexDisableFlag){;}				LockMutex(Mtx)
+#define InitMutex(Mtx)				CommonMutex_t Mtx = MutexEnableFlag;				LockMutex(Mtx)
+#define InitStaticMutex(Mtx)		static __linkersection(.bss) CommonMutex_t Mtx
+#define FreeStaticMutex(Mtx)		MutexPoll(Mtx)
+#define FreeMutex(Mtx)				FreeStaticMutex(Mtx)
+
+#define ExecutionGate(Mtx)			uint64_t fl;	__asm__ volatile("pushfq; popq %0;" : "=r"(fl) : : "cc", "memory");	\
+										InitStaticMutex(Mtx);	MutexPoll(Mtx);	__cli();	LockMutex(Mtx)
+#define OpenExecutionGate(Mtx)		UnlockMutex(Mtx);	__asm__ volatile("pushq %0; popfq" : : "r"(fl) : "cc", "memory")
+#define GatedReturn(Mtx, ...)		OpenExecutionGate(Mtx);	return __VA_ARGS__
+#define GatedExecution(Mtx, ...)	ExecutionGate(Mtx);	{__VA_ARGS__}	OpenExecutionGate(Mtx)

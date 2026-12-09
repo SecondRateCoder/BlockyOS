@@ -23,7 +23,12 @@
 #	FSFRAT.OPEN -p "SYSD/dots.bmp" -a "BMP" -la "f"
 #	FSFRAT.WRITE -pp "C:/GitHub/BlockyOS/compile/dots.bmp" -ia "%BMP%" -p 0 -n 0
 
-SHELL.EXECUTE -p "C:\GitHub\BlockyOS\src\kernel\MultiCoreBootstrap\CoreBootstrap.bos"
+
+FSFRAT.MAKE -p "SYSD/" -n "tmp.txt" -la "fc"
+FSFRAT.OPEN -p "SYSD/tmp.txt" -a "TMPTXT" -la "f"
+FSFRAT.WRITE -pp "C:/GitHub/BlockyOS/compile/disk-config.json" -ia "%TMPTXT%" -p 0 -n 0
+
 SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/libcrt/libcrt.bos"
+SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/MultiCoreBootstrap/CoreBootstrap.bos"
 SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/services/services.bos"
 SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/kboot/kboot.bos"

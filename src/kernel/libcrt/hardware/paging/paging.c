@@ -1,11 +1,6 @@
 #include "paging.h"
-
-uint32_t GetMaxPhysicalAddressBits(void){
-	uint32_t eax, ebx, ecx, edx;
-	// CPUID leaf 0x80000008 returns physical/virtual address size limits
-	__cpuid(0x80000008, eax, ebx, ecx, edx);
-	return eax & UINT8_MAX; // Bits 0-7 contain MAXPHYADDR (M)
-}
+#include "kernel/libcrt/hardware/IDT/IDT.h"
+#include "kernel/libcrt/SimpleOutput/SimpleOutput.h"
 
 void *WalkPageTreeByPhysical(void *Physical, uint32_t *Level){
 	void *Virtual = MapVirtual(Physical);
@@ -22,12 +17,14 @@ void *WalkPageTreeByVirtual(void *Virtual, uint32_t *Level){
 }
 
 void InvalidatePages(void *Virtual, uint64_t Bytes){
-	Bytes = __roundup(Bytes, PAGE_SIZE) / PAGE_SIZE;
-	for(uint32_t cc = 0; cc < Bytes; cc++){InvalidatePage(Virtual + (cc * PAGE_SIZE));}
+	GatedExecution(Mtx, {
+		Bytes = __roundup(Bytes, PAGE_SIZE) / PAGE_SIZE;
+		for(uint32_t cc = 0; cc < Bytes; cc++){InvalidatePage(Virtual + (cc * PAGE_SIZE));}
+	});
 	return;
 }
 void InvalidatePage(void *Virtual){
-    __asm__ __volatile__ ("invlpg %0" : : "m" (*(char *)Virtual) : "memory");
+	GatedExecution(Mtx, {__asm__ __volatile__ ("invlpg %0" : : "m" (*(char *)Virtual) : "memory");});
 	return;
 }
 
@@ -38,13 +35,25 @@ void *WalkPageTree(uint32_t *Level, PageCoordinate Coordinate){
 	return WalkEmulatedPageTree(Coordinate, Root, Level);
 }
 
-bool _1GPageSupport(void){
-    uint32_t eax, ebx, ecx, edx;
-
-    // First confirm the extended leaf exists
-    __asm__ volatile("cpuid" : "=a"(eax), "=b"(ebx), "=c"(ecx), "=d"(edx) : "a"(0x80000000), "c"(0));
-    if(eax < 0x80000001){return false;}
-
-    __asm__ volatile("cpuid" : "=a"(eax), "=b"(ebx), "=c"(ecx), "=d"(edx) : "a"(0x80000001), "c"(0));
-    return (edx >> 26) & 1;
+void *MapPTVirtual(void *Physical){
+	bool L5 = false;
+	const uint64_t Max = TotalMemorySize();
+	PageCoordinate _PC = U64ToPageCoordinate(Max);
+	void *PT = GetPageTable(&L5, _StoredPageTableMode, NULL);
+	while(true){
+		uint32_t lv = L5? 5: 4;
+		void *page = WalkEmulatedPageTree(_PC, PT, &lv);
+		if(!page){return InvalidPointer;}else{
+			uint64_t phys = 0, pagsize = 0;
+			switch(lv){
+				case 3:	{pagsize = PAGE_SIZE3;	phys = ((PDPTEntry1GB *)page)->Present && ((PDPTEntry1GB *)page)->PageSize? ((PDPTEntry1GB *)page)->PhysicalAddress: InvalidPointer64;	break;}
+				case 2:	{pagsize = PAGE_SIZE2;	phys = ((PageDirectoryEntry2MB *)page)->Present && ((PageDirectoryEntry2MB *)page)->PageSize? ((PageDirectoryEntry2MB *)page)->PhysicalAddress: InvalidPointer64;	break;}
+				case 1:	{pagsize = PAGE_SIZE;	phys = ((PageTableEntry4KB *)page)->Present? ((PageTableEntry4KB *)page)->PhysicalAddress: UINT64_MAX;	break;}
+				default:{return InvalidPointer;}
+			}
+			if(phys != InvalidPointer64){if(phys == (uint64_t)Physical){return (void *)PageCoordinateToU64(_PC);}}
+			AddPageCoordinate(&_PC, pagsize);
+		}
+	}
+	return InvalidPointer;
 }

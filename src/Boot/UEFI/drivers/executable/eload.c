@@ -52,6 +52,41 @@ static bool ResolveExport(LoadedPeExecutable *Import, bool OrdinalImport, UINT64
 	*Address = (UINT64)Import->Base + exportRVA;
 	return true;
 }
+static bool ResolveReloc(LoadedPeExecutable *Binary){
+	uint8_t *Raw = (uint8_t *)Binary->This->Fmt.reloc.data.Raw;
+	if(!Raw){DEBUGPRINT(L"\nNo Relocations", 0); return false;}
+
+	const uint64_t PreferredBase = Binary->This->Fmt.Opt.Pe32->mMagic == Pe32? Binary->This->Fmt.Opt.Pe32->mImageBase: Binary->This->Fmt.Opt.Pe32Plus->mImageBase, 
+				Delta = (uint64_t)Binary->Base - PreferredBase, RelSectionSize = FindSectionPe(Binary->This->Raw, PeRelocDataSection)->mSizeOfRawData;
+	if(Delta == 0){return true;}
+
+	uint32_t Offset = 0, Ctr = 0;
+	while((Offset + sizeof(PeBaseRelocationBlock)) <= RelSectionSize){
+		Ctr++;
+		PeBaseRelocationBlock *RB = (PeBaseRelocationBlock *)(Raw + Offset);
+		if(Offset + RB->BlockSize > RelSectionSize){DEBUGPRINT(L"\nReloc Directory Overrun", 0);	return false;}	//	overruns directory
+		if(RB->BlockSize < sizeof(PeBaseRelocationBlock)){DEBUGPRINT(L"\nReloc Malformed", 0);		break;}	//	malformed/terminator
+		const uint32_t Count = (RB->BlockSize - sizeof(PeBaseRelocationBlock)) / sizeof(PeRelocationEntry);
+		PeRelocationEntry *E = (PeRelocationEntry *)(Raw + Offset + sizeof(PeBaseRelocationBlock));
+
+		for(uint32_t i = 0; i < Count; ++i){
+			uint8_t *Target = (uint8_t *)Binary->Base + RB->PageRVA + E[i].Offset;
+			switch(E[i].Type){
+				case PE_REL_ABSOLUTE:	{break;}
+				case PE_REL_HIGH:		{*(uint16_t *)Target += (uint16_t)(Delta >> 16);	break;}
+				case PE_REL_LOW:		{*(uint16_t *)Target += (uint16_t)Delta;			break;}
+				case PE_REL_HIGHLOW:	{*(uint32_t *)Target += (uint32_t)Delta;			break;}
+				case PE_REL_DIR64:		{*(uint64_t *)Target += Delta;						break;}
+				default:				{DEBUGPRINT(L"\nUnsupported reloc type", 0);		return false;}
+			}
+		}
+		Offset += RB->BlockSize;
+	}
+	DEBUGPRINT(L"\nProcessed %llu Relocations", (uint64_t)Ctr);
+	return true;
+}
+
+
 static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t InfoMax, socket_t *drive, LoadedPeExecutable *Root){
 	char *largs = "f";
 	socket_ret rt = socketfcall(drive, open, file, largs);
@@ -74,8 +109,8 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 		else{Root->Dependencies = __calloc(2, sizeof(LoadedPeExecutable *));}
 	}
 	char *fname = NULL;		{
-		for(UINT32 cc = __strlen(file); cc > 0; --cc){if((file[cc] == '\\') || (file[cc] == '/')){fname = (file + cc + 1);	break;}}
-		if(!fname){fname = file;}
+		for(UINT32 cc = __strlen((char *)file); cc > 0; --cc){if((file[cc] == '\\') || (file[cc] == '/')){fname = (char *)(file + cc + 1);	break;}}
+		if(!fname){fname = (char *)file;}
 	}
 	Root->NDependencies++;
 	Root->Dependencies[Root->NDependencies - 1] = __calloc(1, sizeof(LoadedPeExecutable));		
@@ -112,7 +147,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 				LoadedPeExecutable *Import = NULL;
 				if(!(Import = SearchBinary(Root, LibName))){
 					//	Load the Dependency, Generate the Path.
-					char *tmp = __strdup(file);
+					char *tmp = __strdup((char *)file);
 					if(tmp){
 						UINT64 tmplen = (UINT64)__strlen(tmp);
 						while(tmplen > 0 && tmp[tmplen - 1] != '\\' && tmp[tmplen - 1] != '/'){tmplen--;}
@@ -129,7 +164,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 					}
 				}
 				if(!Import){
-					DEBUGPRINT(L"\nFailed to open Import Library");
+					DEBUGPRINT(L"\nFailed to open Import Library", 0);
 					socketfcall(this, close, 0);		return NULL;
 				}
 
@@ -166,7 +201,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 								if(OrdinalImport){DEBUGPRINT(L"\nLoaded Import #%llu\t%p", ImportSym, (UINT64)Address);}
 											else{DEBUGPRINT(L"\nLoaded Import \"%a\"\t%p", ImportSym, (UINT64)Address);}
 								PrintLimit--;
-							}else if(PrintLimit){DEBUGPRINT(L"\nOmitting Additional Imports...");	PrintLimit = 0;}
+							}else if(PrintLimit){DEBUGPRINT(L"\nOmitting Additional Imports...", 0);	PrintLimit = 0;}
 						}
 						if(Exe->Fmt.Opt.Pe32->mMagic == Pe32){IAT32[ImportCounter] = (UINT32)Address;}else{IAT64[ImportCounter] = Address;}
 					}
@@ -188,6 +223,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 			Root->Dependencies[Root->NDependencies - 1]->NSections++;
 		}
 	}
+	ResolveReloc(Root->Dependencies[Root->NDependencies - 1]);
 	EFI_MEMORY_ATTRIBUTE_PROTOCOL *MemAttrProtocol = NULL;
 	EFI_GUID MemAttrGUID = {0xf4560cf6, 0x40ec, 0x4b4a, 0xa1, 0x92, 0xbf, 0x1d, 0x57, 0xd0, 0xb1, 0x89};
 	EFI_STATUS Status = uefi_call_wrapper(gBS->LocateProtocol, 0, &MemAttrGUID, NULL, (VOID **)&MemAttrProtocol);
@@ -205,7 +241,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 				}else if(Info){DEBUGPRINT(L"\nUpdated %a Memory Permissions", Exe->Fmt.SectionTable[cc].mName);}
 			}else if(Info){DEBUGPRINT(L"\nNo Memory Permissions to Update for %a", Exe->Fmt.SectionTable[cc].mName);}
 		}
-	}else{DEBUGPRINT(L"\nUnable to find MemorySetAttribute Protocol");}
+	}else{DEBUGPRINT(L"\nUnable to find MemorySetAttribute Protocol", 0);}
 	socketfcall(this, close, 0);
 	DEBUGPRINT(L"\nBinary [%a]:  [%p:%p]  %llu  %llu\n", (UINT64)Root->Dependencies[Root->NDependencies - 1]->Name, (UINT64)Root->Dependencies[Root->NDependencies - 1]->Base, 
 		(UINT64)Root->Dependencies[Root->NDependencies - 1]->EntryPoint, (UINT64)Root->Dependencies[Root->NDependencies - 1]->NDependencies, 

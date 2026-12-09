@@ -1,0 +1,246 @@
+<#
+.SYNOPSIS
+	Generic Font -> C FontGlyph bitmap / setup header generator.
+
+.DESCRIPTION
+	Renders each character of an installed system font into a 1-bit-per-pixel
+	bitmap and emits a C header containing:
+	  - the requested #include lines
+	  - a DEFINE_GLYPH macro (guarded, so several generated headers can coexist)
+	  - one FontGlyph constant per character
+	  - a lookup table named <Alias> and an Init<Alias>() function that fills it
+	  - <Alias>Length, the number of entries in the table
+
+	Bitmap layout: row-major, MSB first, ceil(Width / 8) bytes per row.
+
+.PARAMETER FontName
+	Name of an installed font family (e.g. "Consolas").
+
+.PARAMETER Alias
+	C identifier used for the lookup table, init function and glyph names.
+
+.PARAMETER DimensionLength
+	Glyph width and height in pixels (glyphs are square).
+
+.PARAMETER IncludeFiles
+	Files to #include at the top of the header. Plain names become "name";
+	names already wrapped in <> or "" are used as written.
+
+.PARAMETER OutputFile
+	Header file to write.
+
+.PARAMETER FontSize
+	Font size in pixels. 0 (default) means DimensionLength + 1.
+
+.PARAMETER FirstChar / LastChar
+	Inclusive character code range to render (0-255).
+
+.PARAMETER VerticalStride / HorizontalStride
+	Values passed through to DEFINE_GLYPH for V_STRIDE / H_STRIDE.
+
+.EXAMPLE
+	./kdefs.ps1 -FontName "Consolas" -Alias ASCII -DimensionLength 8 -IncludeFiles "kboot.h"
+
+.EXAMPLE
+	./kdefs.ps1 -FontName "Lucida Console" -Alias Console16 -DimensionLength 16 `
+		-IncludeFiles "kboot.h","<stdint.h>" -OutputFile src/kernel/kboot/console16.h
+#>
+[CmdletBinding()]
+param(
+	[string]$FontName = "Consolas",
+
+	[ValidatePattern('^[A-Za-z_][A-Za-z0-9_]*$')]
+	[string]$Alias = "ASCII",
+
+	[ValidateRange(1, 256)]
+	[uint32]$DimensionLength = 8,
+
+	[string[]]$IncludeFiles = @("kboot.h"),
+
+	[string]$OutputFile = (Join-Path (Get-Location) "src/kernel/kboot/kdefs.h"),
+
+	[float]$FontSize = 0,
+
+	[ValidateRange(0, 255)]
+	[int]$FirstChar = 0,
+
+	[ValidateRange(0, 255)]
+	[int]$LastChar = 126,
+
+	[uint32]$VerticalStride = 0,
+	[uint32]$HorizontalStride = 0
+)
+
+$ErrorActionPreference = "Stop"
+
+if ($FirstChar -gt $LastChar) {
+	throw "FirstChar ($FirstChar) must not be greater than LastChar ($LastChar)."
+}
+
+# Load the required .NET graphics assembly
+Add-Type -AssemblyName System.Drawing
+
+# Make sure the font really exists (GDI+ silently substitutes otherwise)
+$installedFonts = (New-Object System.Drawing.Text.InstalledFontCollection).Families.Name
+if ($FontName -notin $installedFonts) {
+	throw "Font '$FontName' is not installed on this system."
+}
+
+$Width = [int]$DimensionLength
+$Height = [int]$DimensionLength
+$BytesPerRow = [int][math]::Ceiling($Width / 8)
+if ($FontSize -le 0) { $FontSize = $DimensionLength + 1 }
+$TableSize = $LastChar + 1
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+# Readable C identifier fragments for non-alphanumeric characters
+$SpecialNames = @{
+	0 = 'null';      9 = 'tab';       10 = 'newline';  32 = 'space'
+	33 = 'exclaim';  34 = 'dquote';   35 = 'hash';     36 = 'dollar'
+	37 = 'percent';  38 = 'ampersand'; 39 = 'squote';  40 = 'lparen'
+	41 = 'rparen';   42 = 'asterisk'; 43 = 'plus';     44 = 'comma'
+	45 = 'minus';    46 = 'period';   47 = 'slash';    58 = 'colon'
+	59 = 'semicolon'; 60 = 'less';    61 = 'equals';   62 = 'greater'
+	63 = 'question'; 64 = 'at';       91 = 'lbracket'; 92 = 'backslash'
+	93 = 'rbracket'; 94 = 'caret';    95 = 'underscore'; 96 = 'backtick'
+	123 = 'lbrace';  124 = 'pipe';    125 = 'rbrace';  126 = 'tilde'
+}
+
+function Get-GlyphName([int]$Code) {
+	$char = [char]$Code
+	if ($char -match '^[a-zA-Z0-9]$') { return "glyph_${Alias}_$char" }
+	if ($SpecialNames.ContainsKey($Code)) { return "glyph_${Alias}_$($SpecialNames[$Code])" }
+	return "glyph_${Alias}_$Code"
+}
+
+# C character literal for a character code
+function Get-CCharLiteral([int]$Code) {
+	switch ($Code) {
+		0       { return "'\0'" }
+		9       { return "'\t'" }
+		10      { return "'\n'" }
+		39      { return "'\''" }
+		92      { return "'\\'" }
+		default {
+			if ($Code -ge 32 -and $Code -le 126) { return "'" + [char]$Code + "'" }
+			return ("'\x{0:x2}'" -f $Code)
+		}
+	}
+}
+
+# Printable ASCII uses a char literal as the table index, everything else a number
+function Get-CTableIndex([int]$Code) {
+	if ($Code -ge 32 -and $Code -le 126) { return (Get-CCharLiteral $Code) }
+	return "$Code"
+}
+
+# ---------------------------------------------------------------------------
+# C header and macro templates
+# ---------------------------------------------------------------------------
+
+$IncludeLines = foreach ($inc in $IncludeFiles) {
+	$inc = $inc.Trim()
+	if (-not $inc) { continue }
+	if ($inc -match '^(<.+>|".+")$') { "#include $inc" }
+	else { "#include `"$inc`"" }
+}
+$IncludeBlock = $IncludeLines -join "`n"
+
+$C_Header = @"
+// Generated by kdefs.ps1 - do not edit by hand.
+// Font: $FontName, ${Width}x${Height} px, characters $FirstChar-$LastChar
+
+#pragma once
+
+$IncludeBlock
+
+#ifdef DEFINE_GLYPH
+	#undef DEFINE_GLYPH
+#endif
+#define DEFINE_GLYPH(NAME, MATCHER, W, H, V_STRIDE, H_STRIDE, ...)	const FontGlyph NAME = {													\
+		.Matcher = MATCHER, .BitWidth = W, .BitHeight = H, .VerticalStride = V_STRIDE, .HorizontalStride = H_STRIDE, .Data = {__VA_ARGS__}}
+"@
+
+$C_Body = @()
+$C_Pointers = @("static FontGlyph* $Alias[$TableSize] = {")
+
+# ---------------------------------------------------------------------------
+# Drawing environment
+# ---------------------------------------------------------------------------
+
+$font = New-Object System.Drawing.Font($FontName, $FontSize, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+$brush = [System.Drawing.Brushes]::White
+$format = New-Object System.Drawing.StringFormat
+$format.Alignment = [System.Drawing.StringAlignment]::Center
+$format.LineAlignment = [System.Drawing.StringAlignment]::Center
+$rect = New-Object System.Drawing.RectangleF(0, 0, $Width, $Height)
+
+try {
+	for($code = $FirstChar; $code -le $LastChar; $code++){
+		# Skip control characters that have no sensible glyph (keep NUL, TAB, LF)
+		if($code -lt 32){continue}
+		# Skip DEL and the C1 control range
+		if($code -ge 127 -and $code -le 159){continue}
+
+		$varName = Get-GlyphName $code
+		$cLiteral = Get-CCharLiteral $code
+		$cIndex = Get-CTableIndex $code
+
+		# Control characters are emitted as blank glyphs
+		$drawText = if($code -eq 0){'\0'}elseif($code -eq 9){'\t'}elseif($code -eq 10){'\n'}elseif($code -lt 32){""}else{[string][char]$code}
+
+		# Create the bitmap and draw the character
+		$bmp = New-Object System.Drawing.Bitmap($Width, $Height)
+		$graphics = [System.Drawing.Graphics]::FromImage($bmp)
+		try{
+			$graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::None
+			$graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::SingleBitPerPixelGridFit
+			$graphics.Clear([System.Drawing.Color]::Black)
+			if($drawText){$graphics.DrawString($drawText, $font, $brush, $rect, $format)}
+			# Extract the pixels into hex bytes (1 bit per pixel, MSB first)
+			$hexBytes = New-Object System.Collections.Generic.List[string]
+			for($y = 0; $y -lt $Height; $y++){
+				for($b = 0; $b -lt $BytesPerRow; $b++){
+					$rowByte = 0
+					for($bit = 0; $bit -lt 8; $bit++){
+						$x = ($b * 8) + $bit
+						if($x -ge $Width){break}
+						if($bmp.GetPixel($x, $y).R -gt 127){$rowByte = $rowByte -bor (0x80 -shr $bit)}
+					}
+					$hexBytes.Add("0x$($rowByte.ToString('X2'))")
+				}
+			}
+		}
+		finally{
+			$graphics.Dispose()
+			$bmp.Dispose()
+		}
+
+		$hexData = $hexBytes -join ", "
+		$C_Body += "DEFINE_GLYPH($varName, $cLiteral, $Width, $Height, $VerticalStride, $HorizontalStride, $hexData);"
+		$C_Pointers += "`t[$cIndex] = (FontGlyph *)&$varName, "
+	}
+}finally{
+	$font.Dispose()
+	$format.Dispose()
+}
+$C_Pointers += @"
+};
+
+static const uint32_t ${Alias}Length = $TableSize;
+"@
+
+# Write everything to the output file
+
+$outDir = Split-Path -Parent $OutputFile
+if ($outDir -and -not (Test-Path $outDir)) {
+	New-Item -ItemType Directory -Path $outDir -Force | Out-Null
+}
+
+$FinalOutput = $C_Header + "`n`n" + ($C_Body -join "`n") + "`n`n" + ($C_Pointers -join "`n") + "`n"
+Set-Content -Path $OutputFile -Value $FinalOutput -Encoding ASCII
+
+Write-Host "Generated C font file at: $OutputFile" -ForegroundColor Green

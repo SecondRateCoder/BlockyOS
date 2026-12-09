@@ -2,9 +2,21 @@
 
 #include "src/Boot/UEFI/tools/tools.h"
 
+#ifdef flagcheck
+	#undef flagcheck
+#endif
 #define flagcheck(n, f)			(((n) & (f)) == (f))
+#ifdef flagset
+	#undef flagset
+#endif
 #define flagset(n, f)			((n) |= (f))
+#ifdef flaguset
+	#undef flaguset
+#endif
 #define flaguset(n, f)			((n) &= ~(f))
+#ifdef enumdef
+	#undef enumdef
+#endif
 #define enumdef(type, ...)     typedef type __VA_ARGS__;  enum
 
 enumdef(UINT16, PeOptionalHeaderType){Pe32Plus = 0x20b, Pe32 = 0x10b};

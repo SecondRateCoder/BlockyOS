@@ -49,8 +49,8 @@ int blake2xs_init_key( blake2xs_state *S, const UINT64 outlen, const void *key, 
 	store16( &S->P->xof_length, outlen );
 	S->P->node_depth    = 0;
 	S->P->inner_length  = 0;
-	__memset( S->P->salt,     0, sizeof( S->P->salt ) );
-	__memset( S->P->personal, 0, sizeof( S->P->personal ) );
+	__memset( (void *)S->P->salt,     0, sizeof( S->P->salt ) );
+	__memset( (void *)S->P->personal, 0, sizeof( S->P->personal ) );
 
 	if( blake2s_init_param( S->S, S->P ) < 0 ) {
 		return -1;
@@ -58,8 +58,8 @@ int blake2xs_init_key( blake2xs_state *S, const UINT64 outlen, const void *key, 
 
 	if (keylen > 0) {
 		UINT8 block[BLAKE2S_BLOCKBYTES];
-		__memset(block, 0, BLAKE2S_BLOCKBYTES);
-		__memcpy(block, key, keylen);
+		__memset((void *)block, 0, BLAKE2S_BLOCKBYTES);
+		__memcpy((void *)block, (void *)key, keylen);
 		blake2s_update(S->S, block, BLAKE2S_BLOCKBYTES);
 		secure_zero_memory(block, BLAKE2S_BLOCKBYTES);
 	}

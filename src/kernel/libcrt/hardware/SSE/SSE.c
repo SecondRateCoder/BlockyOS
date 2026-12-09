@@ -17,41 +17,48 @@ static bool ValidRegister(xmmRegister reg){
 }
 
 // 16 entries: prefix0 ... prefix15 (prefix must already be a single pasted token)
+// #define SSE_TABLE16(prefix, type, n, ...)	\
+// 	switch(n){	\
+// 		case 0:		return ((type)prefix##0)(__VA_ARGS__);	\
+// 		case 1:		return ((type)prefix##1)(__VA_ARGS__);	\
+// 		case 2:		return ((type)prefix##2)(__VA_ARGS__);	\
+// 		case 3:		return ((type)prefix##3)(__VA_ARGS__);	\
+// 		case 4:		return ((type)prefix##4)(__VA_ARGS__);	\
+// 		case 5:		return ((type)prefix##5)(__VA_ARGS__);	\
+// 		case 6:		return ((type)prefix##6)(__VA_ARGS__);	\
+// 		case 7:		return ((type)prefix##7)(__VA_ARGS__);	\
+// 		case 8:		return ((type)prefix##8)(__VA_ARGS__);	\
+// 		case 9:		return ((type)prefix##9)(__VA_ARGS__);	\
+// 		case 10:	return ((type)prefix##10)(__VA_ARGS__);	\
+// 		case 11:	return ((type)prefix##11)(__VA_ARGS__);	\
+// 		case 12:	return ((type)prefix##12)(__VA_ARGS__);	\
+// 		case 13:	return ((type)prefix##13)(__VA_ARGS__);	\
+// 		case 14:	return ((type)prefix##14)(__VA_ARGS__);	\
+// 		case 15:	return ((type)prefix##15)(__VA_ARGS__);	\
+// 		default:	return false;}
 #define SSE_TABLE16(prefix, type, n, ...)	\
-	switch(n){	\
-		case 0:		return ((type)prefix##0)(__VA_ARGS__);	\
-		case 1:		return ((type)prefix##1)(__VA_ARGS__);	\
-		case 2:		return ((type)prefix##2)(__VA_ARGS__);	\
-		case 3:		return ((type)prefix##3)(__VA_ARGS__);	\
-		case 4:		return ((type)prefix##4)(__VA_ARGS__);	\
-		case 5:		return ((type)prefix##5)(__VA_ARGS__);	\
-		case 6:		return ((type)prefix##6)(__VA_ARGS__);	\
-		case 7:		return ((type)prefix##7)(__VA_ARGS__);	\
-		case 8:		return ((type)prefix##8)(__VA_ARGS__);	\
-		case 9:		return ((type)prefix##9)(__VA_ARGS__);	\
-		case 10:	return ((type)prefix##10)(__VA_ARGS__);	\
-		case 11:	return ((type)prefix##11)(__VA_ARGS__);	\
-		case 12:	return ((type)prefix##12)(__VA_ARGS__);	\
-		case 13:	return ((type)prefix##13)(__VA_ARGS__);	\
-		case 14:	return ((type)prefix##14)(__VA_ARGS__);	\
-		case 15:	return ((type)prefix##15)(__VA_ARGS__);	\
-		default:	return false;}
+	static const type prefixTable[16] = {	\
+		prefix##0, prefix##1, prefix##2, prefix##3, 	\
+		prefix##4, prefix##5, prefix##6, prefix##7, 	\
+		prefix##8, prefix##9, prefix##10, prefix##11, 	\
+		prefix##12, prefix##13, prefix##14, prefix##15	\
+	};	((type)prefixTable[n])(__VA_ARGS__);
 
 #define SSE_IMPL_SUITE(TypePlural, Op, Direction, RegLetter)								\
 bool Op##TypePlural(xmmRegister reg, void *ptr){											\
-	if(!ValidRegister(reg)){return false;}	/*__bochs();*/									\
+	if(!ValidRegister(reg)){return false;}													\
 	SSE_TABLE16(Mov##TypePlural##Direction##RegLetter##mm, SIMDFuncPtr, reg.Register, ptr);	\
 }
 
 #define SSE_IMPL_OP(Op, TypeSingular, RegLetter)								\
 bool Op##TypeSingular##RegLetter(xmmRegister reg, void *ptr){					\
-	if(!ValidRegister(reg)){return false;}	/*__bochs();*/						\
+	if(!ValidRegister(reg)){return false;}										\
 	SSE_TABLE16(Op##TypeSingular##RegLetter, SIMDFuncPtr, reg.Register, ptr);	\
 }
 
 #define SSE_IMPL_VOID(Op, TypeSingular, RegLetter)							\
 bool Op##TypeSingular##RegLetter(xmmRegister reg){							\
-	if(!ValidRegister(reg)){return false;}	/*__bochs();*/					\
+	if(!ValidRegister(reg)){return false;}									\
 	SSE_TABLE16(Op##TypeSingular##RegLetter, SIMDVoidFuncPtr, reg.Register);\
 }
 
@@ -110,9 +117,8 @@ bool pushStore(uint32_t *N){
 	for(uint32_t cc = 0; cc < NSSEStores; ++cc){
 		if(Stores[cc].Enabled){continue;}
 		const char *err = StoreSSEState(Stores[cc].store, sizeof(Stores[cc].store));
-		// __bochs();
 		if(err){
-			DebugPrintf("\nSSE save error: %s", err);
+			{e9print("\nSSE save error", 16);	e9print(err, strlen(err));}
 			return false;		// store is NOT marked Enabled, so nothing leaks
 		}
 		for(size_t i = 0; i < registerBitmapLength; ++i){Stores[cc].registerBitmap[i] = 0U;}
@@ -120,7 +126,6 @@ bool pushStore(uint32_t *N){
 		Stores[cc].Enabled = true;
 		CurrentStore = cc;
 		*N = cc;
-		DebugPrintf("\nPushed Store %z", (uint64_t)cc);
 		return true;
 	}
 	return false;
@@ -131,9 +136,8 @@ bool popStore(uint32_t N){
 	if(N >= NSSEStores || !Stores[N].Enabled){return false;}
 	EnableSIMD();
 	const char *err = LoadSSEState(Stores[N].store, sizeof(Stores[N].store));
-	// __bochs();
 	if(err){
-		DebugPrintf("\nSSE restore error: %s", err);
+		{e9print("\nSSE save error", 16);	e9print(err, strlen(err));}
 		return false;			// keep the store so the caller can retry
 	}
 	Stores[N].Enabled = false;
@@ -141,7 +145,6 @@ bool popStore(uint32_t N){
 		uint16_t p = Stores[N].Parent;
 		CurrentStore = ((p < NSSEStores) && Stores[p].Enabled) ? p : SSENoStore;
 	}
-	DebugPrintf("\nPopped Store %z", (uint64_t)N);
 	return true;
 }
 
@@ -167,29 +170,31 @@ bool switchCurrentStore(uint32_t N, uint32_t *Previous){
 // ---------------------------------------------------------------------------
 // Register allocation (from the current store)
 // ---------------------------------------------------------------------------
-bool AllocateSSERegister(xmmRegister *out){
+bool AllocateSIMDRegister(xmmRegister *out){
 	if(!out || !SIMDSupported()){return false;}
-	EnableSIMD();
-	if(!(CurrentStore < NSSEStores && Stores[CurrentStore].Enabled)){
-		uint32_t base;
-		if(!pushStore(&base)){return false;}	// first use: create the base scope
-	}
-	SSEStore *s = &Stores[CurrentStore];
-	for(uint32_t reg = 0; reg < NXmmRegisters; ++reg){
-		uint8_t mask = (uint8_t)(1u << (reg % 8));
-		if(!(s->registerBitmap[reg / 8] & mask)){
-			s->registerBitmap[reg / 8] |= mask;
-			*out = (xmmRegister){ .store = (uint16_t)CurrentStore, .Register = (uint16_t)reg };
-			return true;
+	GatedExecution(Mtx, {
+		EnableSIMD();
+		if(!(CurrentStore < NSSEStores && Stores[CurrentStore].Enabled)){
+			uint32_t base;
+			if(!pushStore(&base)){GatedReturn(Mtx, false);}	// first use: create the base scope
 		}
-	}
+		SSEStore *s = &Stores[CurrentStore];
+		for(uint32_t reg = 0; reg < NXmmRegisters; ++reg){
+			uint8_t mask = (uint8_t)(1u << (reg % 8));
+			if(!(s->registerBitmap[reg / 8] & mask)){
+				s->registerBitmap[reg / 8] |= mask;
+				*out = (xmmRegister){ .store = (uint16_t)CurrentStore, .Register = (uint16_t)reg };
+				GatedReturn(Mtx, true);
+			}
+		}
+	});
 	return false;	// all 16 registers in use
 }
 
-bool FreeSSERegister(xmmRegister In){
+bool FreeSIMDRegister(xmmRegister In){
 	if(!SIMDSupported()){return false;}
 	if(In.store >= NSSEStores || In.Register >= NXmmRegisters || !Stores[In.store].Enabled){return false;}
-	uint8_t mask = (uint8_t)(1u << (In.Register % 8));
+	uint8_t mask = (uint8_t)(1U << (In.Register % 8));
 	uint8_t *byte = &Stores[In.store].registerBitmap[In.Register / 8];
 	if(!(*byte & mask)){return false;}		// not allocated (double free)
 	*byte &= (uint8_t)~mask;

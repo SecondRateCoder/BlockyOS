@@ -3,7 +3,7 @@ default rel
 
 section .text
 ;	https://wiki.osdev.org/Random_Number_Generator
-extern mt_rng
+extern mt_rng, mt_seed
 
 global GetTrueRandom64
 GetTrueRandom64:
@@ -23,6 +23,16 @@ mov ecx, 100   ; number of retries
 	loop .retry
 .fail:
 	;	We'll let that function return itself.
+	lea rax, HasSeeded
+	mov rax, [rax]
+	test rax, rax
+	jz .call
+	mov rcx, (0x6B116A61 ^ 0x72A7230D ^ 0x7744C934)
+	call mt_seed
+.call:
 	jmp mt_rng
 .done:
 	ret
+
+section .data
+HasSeeded:	dq 0

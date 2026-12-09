@@ -51,7 +51,7 @@ BMPUPackedHeader_t *OpenBMP(socket_t *bmp, EFI_GRAPHICS_PIXEL_FORMAT PixelFormat
 	socket_ret rt = {0};
 	rt = socketfcall(bmp, read, 0, sizeof(BMPHeader_t) + sizeof(BITMAPV5HEADER_t));
 	if(socketreterr(rt, sizeof(BMPHeader_t) + sizeof(BITMAPV5HEADER_t))){
-		DEBUGPRINT(L"\nCant read Bytes from file");		return NULL;}
+		DEBUGPRINT(L"\nCant read Bytes from file", 0);		return NULL;}
 	BMPHeader_t *Hdr = rt.data;
 	BITMAPCOREHEADER_t *Core = rt.data + sizeof(BMPHeader_t);
 	if(Hdr->magic._BM[0] == 'B' && Hdr->magic._BM[1] == 'M'){

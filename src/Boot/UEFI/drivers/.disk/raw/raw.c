@@ -19,7 +19,7 @@ EFI_HANDLE FindDiskHandleByGUID(EFI_GUID TargetGUID, EFI_GUID AltGUID){
 			// i, blk->Media->BlockSize, blk->Media->LastBlock, blk->Media->LogicalPartition? "TRUE": "FALSE", blk->Media->MediaId, (status & ~0xF000000000000000));
 		if(blk->Media->LogicalPartition){continue;}
 		UINT64 blockSize = blk->Media->BlockSize;
-		miniGPT *hdr = __calloc(blockSize, 1);
+		DiskGPT_t *hdr = __calloc(blockSize, 1);
 		status = uefi_call_wrapper(dsk->ReadDisk, 0, dsk, 
 			blk->Media->MediaId, blockSize * 1, blockSize, hdr);
 		if(EFI_ERROR(status) || (__memcmp(hdr->sig, GPTsig, 8) != 0)){
@@ -29,7 +29,7 @@ EFI_HANDLE FindDiskHandleByGUID(EFI_GUID TargetGUID, EFI_GUID AltGUID){
 		}
 		// DEBUGDO{DEBUGPRINT(L"\n    Disk-GUID={");prGUID(hdr->dGUID);Print(L"}");}
 		UINT64 entriesSize = hdr->nPartEntries * hdr->partEntrySize;
-		GPTentry *entries = __calloc(entriesSize, 1);
+		DiskGPTPartitionD_t *entries = __calloc(entriesSize, 1);
 		status = uefi_call_wrapper(dsk->ReadDisk, 0, dsk, blk->Media->MediaId,
 			hdr->partEntryLoc * blockSize, entriesSize, entries);
 		if(EFI_ERROR(status)){
@@ -38,7 +38,7 @@ EFI_HANDLE FindDiskHandleByGUID(EFI_GUID TargetGUID, EFI_GUID AltGUID){
 			continue;
 		}
 		for(UINT64 e = 0; e < hdr->nPartEntries; e++){
-			GPTentry *p = (GPTentry *)(((UINT8 *)entries) + (e * hdr->partEntrySize));
+			DiskGPTPartitionD_t *p = (DiskGPTPartitionD_t *)(((UINT8 *)entries) + (e * hdr->partEntrySize));
 			// DEBUGDO{DEBUGPRINT(L"\n    Target-GUID={");prGUID(TargetGUID);Print(L"}    Partition-Unique-GUID={");prGUID(p->uGUID);Print(L"}    Partition-GUID={");prGUID(p->GUID);Print(L"}");}
 			if(__memcmp(&p->uGUID, &TargetGUID, sizeof(EFI_GUID)) == 0 || __memcmp(&p->GUID, &TargetGUID, sizeof(EFI_GUID)) == 0 || 
 				__memcmp(&p->uGUID, &AltGUID, sizeof(EFI_GUID)) == 0 || __memcmp(&p->GUID, &AltGUID, sizeof(EFI_GUID)) == 0){

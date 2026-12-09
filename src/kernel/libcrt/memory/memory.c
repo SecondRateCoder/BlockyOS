@@ -1,10 +1,10 @@
 #include "memory.h"
 #include "kernel/libcrt/SimpleOutput/SimpleOutput.h"
 
-void *memset(void *buffer, int val, uint64_t len){
+void *memset(void *buffer, int val, size_t len){
 	xmmRegister r0;
 	// Only use SIMD if the buffer is large enough and we can get a register
-	if(len >= 16 && AllocateSSERegister(&r0)){
+	if(len >= 16 && AllocateSIMDRegister(&r0)){
 		// Broadcast the 8-bit 'val' to a 128-bit pattern
 		uint8_t v = (uint8_t)val;
 		uint32_t pattern = v | (v << 8) | (v << 16) | (v << 24), 
@@ -17,7 +17,7 @@ void *memset(void *buffer, int val, uint64_t len){
 		
 		// Write 16 bytes at a time
 		for(uint64_t i = 0; i < chunks; i++){LoadUAlignedIntegers(r0, ptr + (i * 16));}
-		FreeSSERegister(r0);
+		FreeSIMDRegister(r0);
 		// Handle remainder bytes
 		for(uint64_t i = chunks * 16; i < len; i++){ptr[i] = v;}
 	// 	Fallback for small buffers
@@ -29,7 +29,7 @@ void *memset(void *buffer, int val, uint64_t len){
 //*	have an assembly wrapper for PMOVMSKB (which is required to extract 
 //*	SIMD comparison results into a CPU register to branch on).
 //*	However, comparing in 64-bit (8-byte) chunks is heavily optimized.
-int memcmp(const void * __restrict__ a, const void * __restrict__ b, uint64_t len){
+int memcmp(const void *a, const void *b, size_t len){
 	const uint8_t *ptr_a = (const uint8_t *)a, 
 				*ptr_b = (const uint8_t *)b;
 	
@@ -48,9 +48,14 @@ int memcmp(const void * __restrict__ a, const void * __restrict__ b, uint64_t le
 	return 0; // Equal
 }
 
-void *memcpy(void * __restrict dst, const void * __restrict src, uint64_t len){
+#include "kernel/libcrt/hardware/RNG/RNG.h"
+void __noinline memsetr(void *dst, size_t len){
+	memset(dst, (uint32_t)GetTrueRandom64(), len);
+}
+
+void *memcpy(void * __restrict dst, const void * __restrict src, size_t len){
 	xmmRegister r0;
-	if(len >= 16 && AllocateSSERegister(&r0)){
+	if(len >= 16 && AllocateSIMDRegister(&r0)){
 		uint64_t chunks = len / 16;
 		uint8_t *d = (uint8_t *)dst;
 		const uint8_t *s = (const uint8_t *)src;
@@ -61,7 +66,7 @@ void *memcpy(void * __restrict dst, const void * __restrict src, uint64_t len){
 			StoreUAlignedIntegers(r0, (void *)(s + offset)); // Mem -> Reg
 			LoadUAlignedIntegers(r0, (void *)(d + offset));  // Reg -> Mem
 		}
-		FreeSSERegister(r0);
+		FreeSIMDRegister(r0);
 		
 		// Handle remainder bytes
 		for(uint64_t i = chunks * 16; i < len; i++){d[i] = s[i];}
@@ -87,10 +92,11 @@ GenericChecksum *ResolveGenericChecksum(void *ptr, uint64_t nbytes){
 }
 
 #include "kernel/libcrt/memory/allocator/malloc.h"
-errno_t memmove_s(void *__restrict a, uint64_t alen, void *__restrict b, uint64_t blen){
+errno_t memmove_s(void *__restrict a, size_t alen, const void *__restrict b, size_t blen){
 	if(!a || !b){return NullError;}
 	if(blen > alen){return OutOfBoundsError;}
-	void *temp = AllocatePages(NULL, blen, (ReadWritable | UserMode), 0x00);
+	void *temp = AllocatePages(InvalidPointer, blen, (ReadWritable | UserMode), 0x00, TypeMask1, sizeof(TypeMask1));
+	_DebugPrintf("\nmemmove_s:\t0x%0z", temp);
 	if(temp == InvalidPointer){return NullError;}
 	memcpy(temp, b, blen);		memcpy(a, temp, blen);
 	FreePages(temp);

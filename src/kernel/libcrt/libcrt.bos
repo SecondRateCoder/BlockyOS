@@ -16,8 +16,8 @@
 		"EXECUTABLE": [
 			{
 				"OUTPUT": "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll", 
-				"CARGS": "-fPIC -mno-stack-arg-probe -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -mcmodel=small -fno-stack-protector -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -nostdinc -fno-unwind-tables -fno-asynchronous-unwind-tables", 
-				"LARGS": "--image-base 0x0 --section-alignment 4096 --file-alignment 4096 -shared -Bsymbolic -flinker-output=dyn --out-implib C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll.a", 
+				"CARGS": "-O0 -mno-stack-arg-probe -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -fno-stack-protector -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -nostdinc -fno-unwind-tables -fno-asynchronous-unwind-tables", 
+				"LARGS": "--enable-reloc-section --image-base 0x0 --section-alignment 4096 --file-alignment 4096 -shared -Bsymbolic -flinker-output=dyn --out-implib C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll.a", 
 				"FILES": [
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/SimpleOutput/SimpleOutput.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/std.asm", 
@@ -41,11 +41,14 @@
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/IDT/IDT.asm", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/IDT/ISR.asm", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/IDT/ISR.c", 
-					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/ACPI/ACPI.c", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/ACPI/ACPI.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/IDT/APIC/APIC.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/IDT/APIC/IOAPIC.c", 
-					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/IDT/APIC/LocalAPIC.c", 
-					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/IDT/APIC/LocalAPICTimer.c", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/IDT/APIC/LAPIC.c", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/IDT/APIC/LAPICTimer.c", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/PIT/PIT.c", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/HPET/HPET.c", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/RTC/RTC.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/hardware.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/BLAKE2/blake2b-ref.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/BLAKE2/blake2bp-ref.c", 
@@ -53,7 +56,9 @@
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/BLAKE2/blake2sp-ref.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/BLAKE2/blake2xb-ref.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/BLAKE2/blake2xs-ref.c", 
-					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/PCIe/PCIe.c", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/ACPI/AML/AML.c", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/ACPI/AML/AMLHelpers.c", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/PCIe/PCI.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/SSE/UTILS.asm", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/libcrt.def"
 				]

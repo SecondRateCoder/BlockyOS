@@ -5,7 +5,7 @@
 #include "Boot/UEFI/drivers/.disk/raw/raw.h"
 #include "Boot/UEFI/tools/tools.h"
 
-#define FCODEHASHMASK	(UINT64_MAX & ~(0xFFFFULL << 48))
+#define FCODEHASHMASK	(UINT64_MAX & ~(UINT16_MAX << 48))
 
 #define FRATSIG "FRAT_FILESYSTEM"
 #define FRATSIG_LEN (sizeof(FRATSIG) - 1)
@@ -29,7 +29,7 @@
 #define __CLUSTERMAPSECTORS_CALC(PARTFIRST, PARTLAST, nLogSectors) ( ((PARTLAST) - ((PARTFIRST) + (nLogSectors))) * (UINT64)sizeof(fsblock) )
 #define CLUSTERMAPSECTORS_CALC(PARTFIRST, PARTLAST, nLogSectors, confSectorSize) (__safediv(__CLUSTERMAPSECTORS_CALC(PARTFIRST, PARTLAST, nLogSectors) + ((confSectorSize) - 1), (confSectorSize)))
 
-enumdef(UINT8, fsattribute){
+enumdef(UINT8, fsattribute_e){
 	__fsfile =						0x0000,
 	__fsdirectory =					0x0001,
 	__fsreadonly =					0x0002,
@@ -38,7 +38,7 @@ enumdef(UINT8, fsattribute){
 	__fsextensionallocatedcluster =	0x0010,
 };
 
-enumdef(UINT16, logoperation){
+enumdef(UINT16, logoperation_e){
 	log__mov,
 	log__delete,
 	log__copy,
@@ -47,9 +47,9 @@ enumdef(UINT16, logoperation){
 
 typedef struct fslogitem{
 	UINT64 sourcefcode		: 48;
-	logoperation logop;
+	logoperation_e logop;
 	UINT64 destfcode		: 48;
-}__attribute__((packed)) fslogitem;
+}__packed fslogitem;
 
 typedef struct fsblock{
 	UINT64 fcodelow;
@@ -57,7 +57,7 @@ typedef struct fsblock{
 	UINT64 attributes		: 16;
 	// UINT32 logalias;
 	UINT32 index;
-}__attribute__((packed)) fsblock;
+}__packed fsblock;
 
 /// @brief This is the expanded block of FileInfo
 typedef struct meta_fsblock{
@@ -98,7 +98,7 @@ typedef struct fsroot{
 				TotalExtensions;
 		LBA		ExtensionTable;
 	}extension;
-}__attribute__((packed)) fsroot;
+}__packed fsroot;
 
 typedef struct conf_fsroot{
 	EFI_GUID GUID, altGUID;
@@ -129,7 +129,7 @@ typedef struct diritem{
 	fsblock f;
 	// A code, if it is 0, then this item is the end of the list
 	INT64 local;
-}__attribute__((packed)) diritem, *diribuffer;
+}__packed diritem, *diribuffer;
 typedef struct dirhandle{
     conf_fsroot *root;
 	fsblock *file;
@@ -165,13 +165,11 @@ typedef struct dirrunner{
 	UINT64 *idx_stack;
 	UINT64 stack_depth;
 }dirrunner;
-
-LBA getloc(conf_fsroot *root, fsblock *fb);
 UINT64 __fsize(fhandle *fh);
 UINT64 __dsize(dirhandle *dh);
 
 BOOLEAN checkdisk(EFI_GUID GUID, EFI_GUID altGUID);
-partdim queryparttablefs(miniGPT *gpt, rawenv re);
+partdim queryparttablefs(DiskGPT_t *gpt, rawenv re);
 BOOLEAN queryfs(rawenv re, LBA base);
 conf_fsroot *fmount(EFI_GUID GUID, EFI_GUID altGUID);
 partdim loadpart(EFI_GUID GUID, EFI_GUID altGUID, GPTeNSTR name);
@@ -215,4 +213,3 @@ void __dirr_free(dirrunner *dr);
 
 void __fprint_info(meta_fsblock *finfo);
 void fuloadroot(conf_fsroot *fr);
-LBA getloc(conf_fsroot *root, fsblock *fb);

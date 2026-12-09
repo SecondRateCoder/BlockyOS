@@ -116,7 +116,7 @@ int blake2bp_init_key( blake2bp_state *S, UINT64 outlen, const void *key, UINT64
 	{
 		UINT8 block[BLAKE2B_BLOCKBYTES];
 		__memset( block, 0, BLAKE2B_BLOCKBYTES );
-		__memcpy( block, key, keylen );
+		__memcpy( block, (void *)key, keylen );
 
 		for( i = 0; i < PARALLELISM_DEGREE; ++i )
 			blake2b_update( S->S[i], block, BLAKE2B_BLOCKBYTES );
@@ -136,7 +136,7 @@ int blake2bp_update( blake2bp_state *S, const void *pin, UINT64 inlen )
 
 	if( left && inlen >= fill )
 	{
-		__memcpy( S->buf + left, in, fill );
+		__memcpy( S->buf + left, (void *)in, fill );
 
 		for( i = 0; i < PARALLELISM_DEGREE; ++i )
 			blake2b_update( S->S[i], S->buf + i * BLAKE2B_BLOCKBYTES, BLAKE2B_BLOCKBYTES );
@@ -172,7 +172,7 @@ int blake2bp_update( blake2bp_state *S, const void *pin, UINT64 inlen )
 	inlen %= PARALLELISM_DEGREE * BLAKE2B_BLOCKBYTES;
 
 	if( inlen > 0 )
-		__memcpy( S->buf + left, in, inlen );
+		__memcpy( S->buf + left, (void *)in, inlen );
 
 	S->buflen = left + inlen;
 	return 0;
@@ -234,7 +234,7 @@ int blake2bp( void *out, UINT64 outlen, const void *in, UINT64 inlen, const void
 	{
 		UINT8 block[BLAKE2B_BLOCKBYTES];
 		__memset( block, 0, BLAKE2B_BLOCKBYTES );
-		__memcpy( block, key, keylen );
+		__memcpy( block, (void *)key, keylen );
 
 		for( i = 0; i < PARALLELISM_DEGREE; ++i )
 			blake2b_update( S[i], block, BLAKE2B_BLOCKBYTES );

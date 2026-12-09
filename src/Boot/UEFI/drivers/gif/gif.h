@@ -161,9 +161,9 @@ void CloseGIF(gifDescriptionSpace_t *gif);
 // 	socketfcall(gif, close, 0);																						\
 // }
 #define GifShow(GIF, GOP) do{                                                                              	\
-	DEBUGPRINT(L"\nPrinting GIF");                                                                         	\
+	DEBUGPRINT(L"\nPrinting GIF", 0);                                                                         	\
 	if(!(GIF) || !(GOP) || !(GOP)->Mode || !(GOP)->Mode->Info || (GIF)->nFrames == 0){                     	\
-		DEBUGPRINT(L"\nInvalid GIF or GOP parameters.");                                                    \
+		DEBUGPRINT(L"\nInvalid GIF or GOP parameters.", 0);                                                    \
 		break;                                                                                              \
 	}                                                                                                       \
 	UINT32 canvasWidth = (GOP)->Mode->Info->HorizontalResolution, 											\
@@ -172,7 +172,7 @@ void CloseGIF(gifDescriptionSpace_t *gif);
 	if(!frameBuffer){break;}                                                                            	\
 	UINT32 *persistentCanvas = (UINT32 *)__calloc(canvasWidth * canvasHeight, sizeof(UINT32));              \
 	if(!persistentCanvas){                                                                                	\
-		DEBUGPRINT(L"\nFailed to allocate persistent canvas.");                                             \
+		DEBUGPRINT(L"\nFailed to allocate persistent canvas.", 0);                                             \
 		break;                                                                                              \
 	}                                                                                                       \
 	UINT64 FC = 0;                                                                                          \

@@ -6,9 +6,11 @@ void SortMemoryDescriptors(void *D_, UINT64 StructSize, UINTN N){
     //	Allocate a temporary buffer for swapping raw descriptor bytes
     //	(EFI_MEMORY_DESCRIPTOR size can vary, typically 48 bytes)
     UINT8 *Base = (UINT8 *)D_;
+	UINT8 current[StructSize];
     for(UINTN i = 1; i < N; ++i){
         UINT8 *currentPtr = Base + (i * StructSize);
-        EFI_MEMORY_DESCRIPTOR *currentDesc = (EFI_MEMORY_DESCRIPTOR *)currentPtr;
+		__memcpy(current, currentPtr, StructSize);
+		EFI_MEMORY_DESCRIPTOR *currentDesc = (EFI_MEMORY_DESCRIPTOR *)current;
         UINT64 currentStart = currentDesc->PhysicalStart;
         UINTN j = i;
         while(j > 0){
@@ -21,12 +23,12 @@ void SortMemoryDescriptors(void *D_, UINT64 StructSize, UINTN N){
             }else{break;}
         }
         //	Insert current descriptor into its sorted position
-        if(j != i){__memcpy(Base + (j * StructSize), currentPtr, StructSize);}
+		if(j != i){__memcpy(Base + (j * StructSize), current, StructSize);}
     }
 }
 
 EFI_MEMORY_DESCRIPTOR *GetMemoryMap(UINTN *mapSize, UINTN *mapKey, UINTN *descSize, UINT32 *descVersion){
-    DEBUGPRINT(L"\nGetting the Memory Map");
+    // DEBUGPRINT(L"\nGetting the Memory Map", 0);
     EFI_STATUS status;
     EFI_MEMORY_DESCRIPTOR *map = NULL;
     *mapSize = 0;
@@ -40,13 +42,12 @@ EFI_MEMORY_DESCRIPTOR *GetMemoryMap(UINTN *mapSize, UINTN *mapKey, UINTN *descSi
     //	Allocate memory pool
     status = uefi_call_wrapper(gBS->AllocatePool, 0, EfiLoaderData, *mapSize, (void **)&map);
     if(EFI_ERROR(status)){
-        DEBUGPRINT(L"\n%a Error", EfiStatusToString(status));
+        DEBUGPRINT(L"\n[0]%a Error", EfiStatusToString(status));
         return NULL;
     }
 
 	UINTN numItems = *mapSize / *descSize;
-	DEBUGPRINT(L"\n=== UEFI Memory Map (%llu entries) ===", numItems);
-	DEBUGPRINT(L"\nMap Size: %llu, Descriptor Size: %llu,\tVersion: %u", *mapSize, *descSize, *descVersion);
+	// DEBUGPRINT(L"\nMap Size: %llu, Descriptor Size: %llu,\tVersion: %u", *mapSize, *descSize, *descVersion);
 
     status = uefi_call_wrapper(gBS->GetMemoryMap, 0, mapSize, map, mapKey, descSize, descVersion);
     if(EFI_ERROR(status)){
@@ -54,7 +55,7 @@ EFI_MEMORY_DESCRIPTOR *GetMemoryMap(UINTN *mapSize, UINTN *mapKey, UINTN *descSi
         uefi_call_wrapper(gBS->FreePool, 1, map);
         return NULL;
     }
-	SortMemoryDescriptors(map, *descSize, (*mapSize / *descSize));
+	SortMemoryDescriptors(map, *descSize, *mapSize / *descSize);
     return map;
 }
 
@@ -79,7 +80,7 @@ static CHAR16 *EfiMemoryTypeToStr(EFI_MEMORY_TYPE type){
 	}
 }
 
-EFI_GRAPHICS_OUTPUT_MODE_INFORMATION InitialiseVideoMemory(void **VideoMemory, UINT64 *PixelSize, UINT64 *Width, UINT64 *Height){
+EFI_GRAPHICS_OUTPUT_MODE_INFORMATION InitialiseVideoMemory(void **VideoMemory){
 	EFI_GUID gopGuid = EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID;
 	EFI_GRAPHICS_OUTPUT_PROTOCOL *gop;
 	EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *info;
@@ -115,9 +116,6 @@ EFI_GRAPHICS_OUTPUT_MODE_INFORMATION InitialiseVideoMemory(void **VideoMemory, U
 	}
 	Print(L"\nwidth %u height %u format %u[%a]", (UINT32)gop->Mode->Info->HorizontalResolution, 
 		(UINT32)gop->Mode->Info->VerticalResolution, (UINT32)gop->Mode->Info->PixelFormat, Fmt);
-	*Width = gop->Mode->Info->HorizontalResolution;
-	*Height = gop->Mode->Info->VerticalResolution;
-	*PixelSize = sizeof(UINT32);
 
 	return *(gop->Mode->Info);
 }
@@ -125,36 +123,39 @@ EFI_GRAPHICS_OUTPUT_MODE_INFORMATION InitialiseVideoMemory(void **VideoMemory, U
 __bootinfo *gatherbootinfo(EFI_HANDLE Image){
 	__bootinfo *out = NULL;
 	uefi_call_wrapper(gBS->AllocatePages, 0, AllocateAnyPages, KernelBinarySpace, __roundup(sizeof(__bootinfo), EFI_PAGE_SIZE) / EFI_PAGE_SIZE, &out);
-	StrnCpy(out->bootentry.BootEntryName, BOOTOPTION16, __min(sizeof(BOOTOPTION16) / sizeof(CHAR16), sizeof(out->bootentry.BootEntryName)));
+	StrnCpy(out->BootMisc.BootEntryName, BOOTOPTION16, __min(sizeof(BOOTOPTION16) / sizeof(CHAR16), sizeof(out->BootMisc.BootEntryName)));
 
 	*out = (__bootinfo){
-		.Stack = {
+		.BootStack = {
 			.Stack = NULL, .StackSize = (EFI_PAGE_SIZE * 512) * 32, //	64 Mb
-		}, .devices = {
-			.devices = NULL, .CTableLength = ST->NumberOfTableEntries, 
-			.CTable = NULL, 
-		}, .memory = {0}, .Video = {0}, 
+		}, .BootDeviceInfo = {
+			.UEFIConfigurationTableLength = ST->NumberOfTableEntries, .UEFIConfigurationTable = NULL, 
+		}, .BootMemCfg = {0}, .BootVideo = {0}, 
 		//	Temporary disable in order to Speed up Bochs.
-		.bootentry.BootEntryCode = 0//	CreateBootEntry(&rootDesc.guid, &rootDesc.uGuid, (CHAR16 *)out->bootentry.BootEntryName), 
+		.BootMisc = {.AGUID = rootDesc.guid, .GUID = rootDesc.uGuid, 
+			.BootEntryCode = CreateBootEntry(&rootDesc.guid, &rootDesc.uGuid, (CHAR16 *)out->BootMisc.BootEntryName)}, 
 	};
-	uefi_call_wrapper(gBS->AllocatePages, 0, AllocateAnyPages, KernelBinarySpace, __roundup(sizeof(EFI_CONFIGURATION_TABLE) * gST->NumberOfTableEntries, EFI_PAGE_SIZE) / EFI_PAGE_SIZE, &(out->devices.CTable));
-	__memcpy(out->devices.CTable, gST->ConfigurationTable, sizeof(EFI_CONFIGURATION_TABLE) * gST->NumberOfTableEntries);
+	uefi_call_wrapper(gBS->AllocatePages, 0, AllocateAnyPages, KernelBinarySpace, __roundup(sizeof(EFI_CONFIGURATION_TABLE) * gST->NumberOfTableEntries, EFI_PAGE_SIZE) / EFI_PAGE_SIZE, &(out->BootDeviceInfo.UEFIConfigurationTable));
+	__memcpy(out->BootDeviceInfo.UEFIConfigurationTable, gST->ConfigurationTable, sizeof(EFI_CONFIGURATION_TABLE) * gST->NumberOfTableEntries);
 
-	out->Video.CurrentVideoMode = InitialiseVideoMemory(&(out->Video.videomemory), &(out->Video.PixelSize), &(out->Video.PixelWidth), &(out->Video.PixelHeight));
-	DEBUGPRINT(L"\nVideo Memory: %p\tPixel Size: %llu\tWidth: %llu\tHeight: %llu", out->Video.videomemory, out->Video.PixelSize, out->Video.PixelWidth, out->Video.PixelHeight);
+	out->BootVideo.CurrentVideoMode = InitialiseVideoMemory(&(out->BootVideo.videomemory));
+	DEBUGPRINT(L"\nVideo Memory: %p\t\tPixelspScanLine: %llu\tWidth: %llu\tHeight: %llu", out->BootVideo.videomemory, 
+		out->BootVideo.CurrentVideoMode.PixelsPerScanLine, out->BootVideo.CurrentVideoMode.HorizontalResolution, 
+		out->BootVideo.CurrentVideoMode.VerticalResolution);
 	
-	EFI_STATUS St = uefi_call_wrapper(gBS->AllocatePages, 0, AllocateAnyPages, KernelBinarySpace, out->Stack.StackSize / EFI_PAGE_SIZE, &(out->Stack.Stack));
-	out->memory.MemoryDescriptors = GetMemoryMap(&(out->memory.MemoryDescriptorBufferSize), &(out->memory.MemoryDescriptorMapKey), 
-		&(out->memory.MemoryDescriptorStructSize), &(out->memory.MDescriptorsVersion));
-	DEBUGPRINT(L"\n\n\n");
+	EFI_STATUS St = uefi_call_wrapper(gBS->AllocatePages, 0, AllocateAnyPages, KernelBinarySpace, out->BootStack.StackSize / EFI_PAGE_SIZE, &(out->BootStack.Stack));
+	// DEBUGPRINT(L"\n\n\n", 0);
+	out->BootMemCfg.MemoryDescriptors = GetMemoryMap(&(out->BootMemCfg.MemoryDescriptorBufferSize), &(out->BootMemCfg.MemoryDescriptorMapKey), 
+		&(out->BootMemCfg.MemoryDescriptorStructSize), &(out->BootMemCfg.MDescriptorsVersion));
+	// Print(L"\n\n\n");
 		
-	St = uefi_call_wrapper(gBS->ExitBootServices, 2, Image, out->memory.MemoryDescriptorMapKey);
-	if(EFI_ERROR(St)){DEBUGPRINT(L"\nFailed to exit Boot Services.\t[%a:%llu]", EfiStatusToString(St), (UINT64)St);}
-	out->memory.TotalMemorySize = 0;
-	for(UINTN cc = 0; cc < (out->memory.MemoryDescriptorBufferSize / out->memory.MemoryDescriptorStructSize); ++cc){
-		EFI_MEMORY_DESCRIPTOR *emd = (void *)out->memory.MemoryDescriptors + (cc * out->memory.MemoryDescriptorStructSize);
+	St = uefi_call_wrapper(gBS->ExitBootServices, 2, Image, out->BootMemCfg.MemoryDescriptorMapKey);
+	if(EFI_ERROR(St)){DEBUGPRINT(L"\nFailed to exit Boot Services.\t[%a:%llu]", EfiStatusToString(St), (UINT64)St);	while(true){__asm__ volatile("hlt");};}
+	out->BootMemCfg.TotalMemorySize = 0;
+	for(UINTN cc = 0; cc < (out->BootMemCfg.MemoryDescriptorBufferSize / out->BootMemCfg.MemoryDescriptorStructSize); ++cc){
+		EFI_MEMORY_DESCRIPTOR *emd = (void *)out->BootMemCfg.MemoryDescriptors + (cc * out->BootMemCfg.MemoryDescriptorStructSize);
 		UINT64 block_end = emd->PhysicalStart + (emd->NumberOfPages * EFI_PAGE_SIZE);
-		if(block_end > out->memory.TotalMemorySize){out->memory.TotalMemorySize = block_end;}
+		if(block_end > out->BootMemCfg.TotalMemorySize){out->BootMemCfg.TotalMemorySize = block_end;}
 	}
 	return out;
 }
@@ -205,7 +206,7 @@ UINT8 CreateBootEntry(EFI_GUID *BootGuid, EFI_GUID *AltGuid, CHAR16 *OutBootVarN
 		EFI_DEVICE_PATH_PROTOCOL Header;
 		EFI_GUID Guid;
 		UINT8 EndNode[4];
-	}__attribute__((packed)) DevPath = {
+	}__packed DevPath = {
 		.Header = { 0x04, 0x0C, sizeof(EFI_DEVICE_PATH_PROTOCOL) + sizeof(EFI_GUID), 0 },
 		.Guid = *AltGuid,
 		.EndNode = { 0x7F, 0xFF, 0x04, 0x00 }

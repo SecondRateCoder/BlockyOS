@@ -9,7 +9,7 @@
 
 typedef uint64_t LBA;
 
-typedef struct miniGPT{
+typedef struct DiskGPT_t{
 	char sig[8];
 	uint32_t rev;
 	uint32_t hSize;
@@ -24,18 +24,18 @@ typedef struct miniGPT{
 	uint32_t nPartEntries;
 	uint32_t partEntrySize;
 	uint32_t partArrayChecksum;
-}__attribute__((packed)) miniGPT;
-typedef struct GPTentry{
+}__attribute__((packed)) DiskGPT_t;
+typedef struct DiskGPTPartitionD_t{
 	_GUID GUID;
 	_GUID uGUID;
 	LBA sLBA;
 	LBA eLBA;
 	uint64_t attr;
 	GPTeNSTR name;
-}__attribute__((packed)) GPTentry;
+}__attribute__((packed)) DiskGPTPartitionD_t;
 
 typedef struct partdim{
-	GPTentry e;
+	DiskGPTPartitionD_t e;
 	LBA base, high;
 }partdim;
 

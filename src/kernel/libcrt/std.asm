@@ -28,33 +28,43 @@ e9print:
 	ret
 
 
-global __halt
+global __ihalt, __halt
+extern _DebugPrintf
 __halt:
+	lea rcx, HaltMsg
+	call _DebugPrintf
+	cli
 .loop:
 	hlt
 	jmp .loop
 
-; global ___chkstk_ms
-; ___chkstk_ms:
-; 	mov rax, 1
-; 	ret
+__ihalt:
+	pause
+	; hlt
+	ret
 
-global __getptr
-__getptr:
-	lea rax, image_base
-	cmp rdi, 0
-	je .getptr
-	mov [rax], rdi
-.getptr:
-	mov rax, [rax]
-	add rax, rsi
+global ___chkstk_ms
+___chkstk_ms:
+	mov rax, 1
+	ret
+
+global __sti
+__sti:
+	sti
+	nop
+	ret
+
+global __cli
+__cli:
+	cli
+	nop
 	ret
 
 global _interrupttrigger
 ;	rdi:	InterruptNumber
 _interrupttrigger:
-	test rdi, rdi
-	jz .return
+	; test rdi, rdi
+	; jz .return
 
 	mov rax, rdi
 	mov rdx, 0
@@ -581,6 +591,6 @@ _interrupttrigger:
 	int 255
 	ret
 
-
-section .bss
-image_base:	dq 0
+section .data
+HaltMsg:	db 0xA, 'Halting CPU', 0
+iHaltMsg:	db 0xA, 'Halting CPU for Inerrupt', 0

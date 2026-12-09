@@ -1,5 +1,6 @@
 #include "kboot.h"
-#include "kdefs.h"
+#include "ASCII.h"
+#include "kernel/libcrt/hardware/RNG/RNG.h"
 #include "kernel/libcrt/SimpleOutput/SimpleOutput.h"
 
 //  Non-Overwritable Memory:    
@@ -14,134 +15,170 @@
 //      EfiBootServicesCode, EfiBootServicesData, 
 //      EfiConventionalMemory
 
-IDTTable64 __linkersection(.bss) InterruptTable;
-static volatile __linkersection(.bss) GDTSystemSegmentDescriptor64 GDTTable[(GDTTableDefaultLength / 2)] = {0};
-static volatile __linkersection(.bss) TSS_t tss;
+IDTTable64 __linkersection(.bss) __align(PAGE_SIZE) InterruptTable;
+static volatile __linkersection(.bss) __align(PAGE_SIZE) GDTSystemSegmentDescriptor64 GDTTable[(GDTTableDefaultLength / 2)] = {0};
+// static volatile __linkersection(.bss) ;
+static volatile __linkersection(.bss) __align(PAGE_SIZE) TSS_t tss;
 
-void InitialiseGDT(uint64_t Stack){
+void InitialiseGDT(void *D_, const uint32_t StructSize, const uint64_t N){
     ((GDTDescriptor *)GDTTable)[0] = (GDTDescriptor){0};
-    ((GDTDescriptor *)GDTTable)[1] = (GDTDescriptor){
-		.ABPresent = true, .ABPriviledgeLevel = 0x00, .ABSystemSegmentBit = true,
+    ((GDTDescriptor *)GDTTable)[1] = (GDTDescriptor){.ABPresent = true, .ABPriviledgeLevel = 0x00, .ABSystemSegmentBit = true,
         .ABExecutableBit = true, .ABDirectionBit = false, .ABReadWritableBit = true, .ABAccessedBit = false,
-        .FLongModeBit = true, .F32BitModeBit = false, .FGranularity = true, 
-		.BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = UINT16_MAX,
+        .FLongModeBit = true, .F32BitModeBit = false, .FGranularity = true, .BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = 15,
     };
-    ((GDTDescriptor *)GDTTable)[2] = (GDTDescriptor){
-		.ABPresent = true, .ABPriviledgeLevel = 0x00, .ABSystemSegmentBit = true,
+    ((GDTDescriptor *)GDTTable)[2] = (GDTDescriptor){.ABPresent = true, .ABPriviledgeLevel = 0x00, .ABSystemSegmentBit = true,
         .ABExecutableBit = false, .ABDirectionBit = false, .ABReadWritableBit = true, .ABAccessedBit = false,
-        .FLongModeBit = true, .F32BitModeBit = false, .FGranularity = true, 
-        .BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = UINT16_MAX,
+        .FLongModeBit = true, .F32BitModeBit = false, .FGranularity = true, .BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = 15,
     };
 
-	((GDTDescriptor *)GDTTable)[3] = (GDTDescriptor){
-		.ABPresent = true, .ABPriviledgeLevel = 0x03, .ABSystemSegmentBit = true,
-		.ABExecutableBit = true, .ABDirectionBit = false, .ABReadWritableBit = true, .ABAccessedBit = false,
-		.FLongModeBit = true, .F32BitModeBit = false, .FGranularity = true, 
-		.BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = UINT16_MAX,
+	((GDTDescriptor *)GDTTable)[3] = (GDTDescriptor){.ABPresent = true, .ABPriviledgeLevel = 0x03, .ABSystemSegmentBit = true,
+		.ABExecutableBit = true, .ABDirectionBit = false, .ABReadWritableBit = true, .ABAccessedBit = false, 
+		.FLongModeBit = false, .F32BitModeBit = true, .FGranularity = true, .BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = 15,
 	};
-	((GDTDescriptor *)GDTTable)[4] = (GDTDescriptor){
-		.ABPresent = true, .ABPriviledgeLevel = 0x03, .ABSystemSegmentBit = true,
+	((GDTDescriptor *)GDTTable)[4] = (GDTDescriptor){.ABPresent = true, .ABPriviledgeLevel = 0x03, .ABSystemSegmentBit = true,
 		.ABExecutableBit = false, .ABDirectionBit = false, .ABReadWritableBit = true, .ABAccessedBit = false,
-		.FLongModeBit = true, .F32BitModeBit = false, .FGranularity = true, 
-		.BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = UINT16_MAX,
-	};
-
-	((GDTDescriptor *)GDTTable)[5] = (GDTDescriptor){
-		.ABPresent = true, .ABPriviledgeLevel = 0x03, .ABSystemSegmentBit = true,
-		.ABExecutableBit = true, .ABDirectionBit = false, .ABReadWritableBit = true, .ABAccessedBit = false,
-		.FLongModeBit = false, .F32BitModeBit = true, .FGranularity = true, 
-		.BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = UINT16_MAX,
-	};
-	((GDTDescriptor *)GDTTable)[6] = (GDTDescriptor){
-		.ABPresent = true, .ABPriviledgeLevel = 0x03, .ABSystemSegmentBit = true,
-		.ABExecutableBit = false, .ABDirectionBit = false, .ABReadWritableBit = true, .ABAccessedBit = false,
-		.FLongModeBit = false, .F32BitModeBit = true, .FGranularity = true, 
-		.BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = UINT16_MAX,
+		.FLongModeBit = false, .F32BitModeBit = true, .FGranularity = true, .BaseLow = 0, .BaseHigh = 0, .LimitLow = UINT16_MAX, .LimitHigh = 15,
 	};
 	
-    *((GDTSystemSegmentDescriptor64 *)((GDTDescriptor *)GDTTable + 7)) = (GDTSystemSegmentDescriptor64){
-        .ABPresent = true, .ABPriviledgeLevel = 0x00, .ABSystemSegmentBit = false, .ABType = TSS64BitAvailable, .FGranularity = false, 
-
-        .BaseLow = (uint64_t)&tss & 0xFFFFFF, .BaseHigh = ((uint64_t)&tss >> 24) & 0xFFFFFF, 
-        .LimitHigh = ((sizeof(TSS_t) - 1) >> 16) & 0xF, .LimitLow = (sizeof(TSS_t) - 1) & 0xFFFF, 
-    };
-    tss = (TSS_t){.io_map_base = UINT64_MAX, .IST = {0}, .RSP = {Stack, Stack, Stack}};
+    const uint64_t T = (uint64_t)&tss;
+	*((GDTSystemSegmentDescriptor64 *)((GDTDescriptor *)GDTTable + 5)) = (GDTSystemSegmentDescriptor64){
+		.ABPresent = true, .ABPriviledgeLevel = 0, .ABSystemSegmentBit = false, .ABType = TSS64BitAvailable, .FGranularity = false, 
+		.BaseLow = T & 0xFFFFFF, .BaseMiddle = (T >> 24) & UINT8_MAX, .BaseHigh = (T >> 32) & UINT32_MAX, 
+		.LimitLow = (sizeof(TSS_t) - 1) & UINT16_MAX, .LimitHigh = ((sizeof(TSS_t) - 1) >> 16) & 0xF};
+	uint64_t TotalPages = 0;
+	uint64_t RSP0 = (AllocateCandidatePool(D_, StructSize, &TotalPages, N, 6, TypeMask1, sizeof(TypeMask1), AttributeMask))->PhysicalStart, 
+			RSP1 = RSP0 + nKB(8), RSP2 = RSP1 + nKB(8);
+	tss = (TSS_t){.io_map_base = UINT16_MAX, .IST = {0}, .RSP = {RSP0, RSP1, RSP2}};
 
     GDTR64 Tmp = {.Base = (UINT64)GDTTable, .Limit = ((sizeof(GDTDescriptor) * 5) + sizeof(GDTSystemSegmentDescriptor64)) - 1};
-    _LoadGDTR(&Tmp);
+    _LoadGDTR(&Tmp, (sizeof(GDTDescriptor) * 5), GDTCodeSegment, GDTDataSegment);
+	_LoadLDTR(0);
 }
 
 void InitialiseIDT(){
-	for(uint32_t cc = 0; cc < IDTLength; ++cc){
-		SetIDTe(InterruptTable, cc, UINT64_MAX, (IDTEntrySegmentSelector64){.LocalDescriptor = false, .PriviledgeLevel = 0x00, .Segment = 0x08}, 0, _64BitInterruptGate, true);}
+	for(uint32_t cc = 0; cc < IDTLength; ++cc){SetIDTe(InterruptTable, cc, 0, GDTCodeSegment, 0, 0, cc < IDTFirstFreeVector? _64BitTrapGate: _64BitInterruptGate, true);}
 	InitialiseInterruptCallbacks();
 	IDTCallbackInit(InterruptTable);
 	IDTR64 temp = {.Base = (uint64_t)InterruptTable, .Limit = sizeof(InterruptTable) - 1};
 	_LoadIDTR(&temp);
 }
 
-ISRCallbackDefinition(GenericIO){DebugPrintf("\nGeneric IO Interrupt");	ISRCallbackReturn;}
-rawenv re;
-void __sysvabi __main(__bootinfo *__restrict__ bootin){
-	//* Set Up Temprary Page Table, Interrupt Descriptor Table (IDT) & GDT
+//	To shut up the IOAPIC for the "vector 0x26 stuck?" Messages.
+HPETTimerCallbackDefinition(Stub){return;}
+LocalAPICTimerCallbackDefinition(LocalVideoFlush){if(!PreflushVideoMemory(Ctx, NULL)){_DebugPrintf("\nFailed to Flush VM");	__chalt(true);}	return UINT32_MAX;}
 
-	for(uint64_t cc = 0; cc < bootin->bootentry.This->NSections; ++cc){
-		if(__builtin_memcpy(bootin->bootentry.This->Sections[cc].Name, PeCodeSection, sizeof(PeCodeSection))){
-			__getptr(bootin->bootentry.This->Sections[cc].Base, NULL);
-			break;
-		}
-	}
-	
-	InitialiseGDT((uint64_t)(bootin->Stack.Stack) + bootin->Stack.StackSize);
+__attribute__((force_align_arg_pointer)) __noreturn void __sysvabi __main(__bootinfo *__restrict__ bootin){
+	//* Set Up Temprary Page Table, Interrupt Descriptor Table (IDT) & GDT
+	__cli();
+	// __halt();
+	// ();
+	//	Initialise w/ LibCrt's Base.
+	_DebugPrintf(
+		"\n\n\nBootIn:\t{"
+		"\n\tBCode: %z, BName: %s, LoadedExec: 0x%0z"
+		"\n\tUEFICfgTable: 0x%0z, UEFICfgTableLength: %z"
+		"\n\tMDVer: %z, MDBfrSize: %z, MDMapKey: %z, MDTable: 0x%0z, MDStructSize: %z, TotalMemorySize: %z"
+		"\n\tStack: 0x%0z, StackSize: %z"
+		"\n\tVideo: 0x%0z\t{"
+		"\n\t\tHRes: %z, VRes: %z"
+		"\n\t\tBitMask:\t{%0z:%0z:%0z:%0z}"
+		"\n\t\tPxPScanLine: %z, PxFmt: %z"
+		"\n\t}"
+		"\n}", 
+			(uint64_t)bootin->BootMisc.BootEntryCode, (uint64_t)bootin->BootMisc.BootEntryName, (uint64_t)bootin->BootMisc.This, 
+			(uint64_t)bootin->BootDeviceInfo.UEFIConfigurationTable, (uint64_t)bootin->BootDeviceInfo.UEFIConfigurationTableLength, 
+			(uint64_t)bootin->BootMemCfg.MDescriptorsVersion, (uint64_t)bootin->BootMemCfg.MemoryDescriptorBufferSize, (uint64_t)bootin->BootMemCfg.MemoryDescriptorMapKey, 
+			(uint64_t)bootin->BootMemCfg.MemoryDescriptors, (uint64_t)bootin->BootMemCfg.MemoryDescriptorStructSize, (uint64_t)bootin->BootMemCfg.TotalMemorySize, 
+			(uint64_t)bootin->BootStack.Stack, (uint64_t)bootin->BootStack.StackSize, 
+			(uint64_t)bootin->BootVideo.videomemory, 
+				(uint64_t)bootin->BootVideo.CurrentVideoMode.HorizontalResolution, (uint64_t)bootin->BootVideo.CurrentVideoMode.VerticalResolution, 
+				(uint64_t)bootin->BootVideo.CurrentVideoMode.PixelInformation.ReservedMask, (uint64_t)bootin->BootVideo.CurrentVideoMode.PixelInformation.RedMask, 
+				(uint64_t)bootin->BootVideo.CurrentVideoMode.PixelInformation.GreenMask, (uint64_t)bootin->BootVideo.CurrentVideoMode.PixelInformation.BlueMask, 
+				(uint64_t)bootin->BootVideo.CurrentVideoMode.PixelsPerScanLine, (uint64_t)bootin->BootVideo.CurrentVideoMode.PixelFormat
+	);
+
+	InitialiseGDT(bootin->BootMemCfg.MemoryDescriptors, bootin->BootMemCfg.MemoryDescriptorStructSize, 
+		bootin->BootMemCfg.MemoryDescriptorBufferSize / bootin->BootMemCfg.MemoryDescriptorStructSize);
 	InitialiseIDT();
-	// InitialiseTemporaryPageTable(bootin->memory.TotalMemorySize);
-	// DebugPrintf("Successfully Initialised");
 	
-	const uint64_t ss = (uint64_t)bootin->memory.MemoryDescriptorStructSize, 
-		n = (uint64_t)bootin->memory.MemoryDescriptorBufferSize / (uint64_t)bootin->memory.MemoryDescriptorStructSize;
-	if(InitialiseAllocationState(bootin->memory.MemoryDescriptors, ss, n, bootin->memory.TotalMemorySize)){
-		void *Tmp = NULL;
-		__bochs();
-		// uint64_t Random = ;
-		// mt_seed(Random);
-		uint8_t cc = 0;
-		// EnableInputAddress(false, true);
-		while(((uint64_t)(Tmp = AllocatePages(InvalidPointer, PAGE_SIZE, ReadWritable, 0x00)) != UINT64_MAX) && cc < 8){cc++;}
-		__halt();
-	}else{DebugPrintf("\nFailed to Initialise Allocation State");	__chalt(true);}
+	const uint64_t ss = (uint64_t)bootin->BootMemCfg.MemoryDescriptorStructSize, 
+		n = (uint64_t)bootin->BootMemCfg.MemoryDescriptorBufferSize / (uint64_t)bootin->BootMemCfg.MemoryDescriptorStructSize;
+	if(!InitialiseAllocationState(bootin->BootMemCfg.MemoryDescriptors, ss, n, bootin->BootMemCfg.TotalMemorySize)){
+		_DebugPrintf("\nFailed to Initialise Allocation State");	__chalt(true);}
+#ifdef ALLOC_TEST
+	for(uint64_t Ptr = 0; Ptr != UINT64_MAX;){
+		Ptr = (uint64_t)AllocatePages(InvalidPointer, GetTrueRandomRange64(PAGE_SIZE * 16, PAGE_SIZE2 * 16), ReadWritable | SupervisorMode, 0x00, TypeMask1, sizeof(TypeMask1));}
+	__halt();
+#endif
 
 	void *ACPIBase = NULL;
-	for(uint32_t cc = 0; cc < bootin->devices.CTableLength; ++cc){
-		if(!memcmp(&(bootin->devices.CTable[cc].VendorGuid), (EFI_GUID[]){ACPI_TABLE_GUID}, sizeof(EFI_GUID)) || 
-			!memcmp(&(bootin->devices.CTable[cc].VendorGuid), (EFI_GUID[]){ACPI_20_TABLE_GUID}, sizeof(EFI_GUID))
-		){ACPIBase = bootin->devices.CTable[cc].VendorTable;			break;}
+	static const EFI_GUID ACPI_20 = ACPI_20_TABLE_GUID, ACPI_10 = ACPI_TABLE_GUID;
+	for(uint32_t cc = 0; cc < bootin->BootDeviceInfo.UEFIConfigurationTableLength; ++cc){
+		if(!memcmp(&(bootin->BootDeviceInfo.UEFIConfigurationTable[cc].VendorGuid), (void *)&ACPI_20, sizeof(EFI_GUID)) || 
+			!memcmp(&(bootin->BootDeviceInfo.UEFIConfigurationTable[cc].VendorGuid), (void *)&ACPI_10, sizeof(EFI_GUID))
+		){ACPIBase = bootin->BootDeviceInfo.UEFIConfigurationTable[cc].VendorTable;			break;}
 	}
-	InitLocalAPIC(ACPIBase, 0x2F, false);
+	if(!ACPIBase){_DebugPrintf("\nFailed to get ACPI");	__chalt(true);}else{PrintACPI(ACPIBase);}
+
+	_DebugPrintf("\nInitialising LAPIC");
+	if(!InitLocalAPIC(ACPIBase, LocalAPICDefaultBaseInterrupt, true)){_DebugPrintf("\nFailed to Initialise LAPIC");	__chalt(true);}
 	
-	__bochs();
-	InitaliseVMA(bootin->Video.videomemory, ACPIBase, 
-		bootin->Video.PixelSize, bootin->Video.PixelWidth, bootin->Video.PixelHeight);
-	uint32_t W = bootin->Video.PixelWidth * bootin->Video.PixelSize, 
-			H = bootin->Video.PixelHeight * bootin->Video.PixelSize;
-	void *vm = AllocateVideoMemory(0, 0, &W, &H);
-	SelectVideoContext(vm, (void **)ASCII, ASCIILength);
+	_DebugPrintf("\nInitialising IOAPIC");
+	if(!EnableIoApic(ACPIBase, 0, 0)){_DebugPrintf("\nFailed to Initialise IOAPIC");	__chalt(true);}
 	
-	__bochs();
-	bool de[32] = {0};	memset(de, true, sizeof(de));
-	uint32_t APIC = GetLocalAPICID();
-	GenericMassStorageDeviceConfig cfg = {
-		.acpibase = ACPIBase, .AHCI = {.DeviceEnable = de, .NVectors = 1, .Out = {0}, .LocalAPICs = &APIC}, 
-		.ATAPI = {.Channel = 0, .Drive = 0, .IOAPIC = 0, .Out = {0}}, .N = 0, 
-		.NVMe = {.Out = {0}}, .Priviledge = 0x00
-	};
-	InitMutex(Mtx);
-	uint8_t IV;
-	AllocateInterruptVector(&IV);
+	if(SearchACPITable("HPET", ACPIBase)){_DebugPrintf("\nInitialising HPET");
+		if(!InitialiseHPET(ACPIBase)){_DebugPrintf("\nFailed to Initialise HPET");	__chalt(true);}
+		HPETStartTimer(0, GetLocalAPICID(), 0x00, 0, 1000000/*1s*/, true, (HPETTimerCallback *)&StubHPET, NULL);
+	}else{_DebugPrintf("\nInitialising PIT");
+		if(!InitialisePIT(ACPIBase, 0x00, GetLocalAPICID(), 0x00)){_DebugPrintf("\nFailed to Initialise PIT");	__chalt(true);}}
+		
+	_DebugPrintf("\nInitialising LAPIC Timer");
+	if(!InitialiseAndCalibrateAPICTimer(0, 4096)){_DebugPrintf("\nFailed to Initialise LAPIC Timer");	__chalt(true);}
+	__sti();
+
+	uint64_t Init = InitaliseVMA(bootin->BootVideo.videomemory, &bootin->BootVideo.CurrentVideoMode);
+	_DebugPrintf("\nVMA Out: %z", Init);
+	if(!Init){_DebugPrintf("\nFailed to Initialise Video Memory");	__chalt(true);}
 	
-	re = OpenRawHandle(&cfg, GetPCIstruct(MassStorage_SATA_AHCI), IV, 512, 0x00, Mtx);
+	uint32_t X = 32, Y = 32, W = 512, H = 512;
+	static __linkersection(.bss) void *vm;	vm = AllocateVideoMemory(X, Y, &W, &H, NULL);
+	if(!SelectVideoContext(vm, (void **)ASCII, ASCIILength)){_DebugPrintf("\nFailed to Set Video Context");	__chalt(true);}
+	AddTimerEvent(0, UINT32_MAX, 8, false, vm, NULL, (LocalAPICTimerCallback)&LocalVideoFlush);
+	PrintLAPICTimerEvents();
+
+	RSDT_FADT_t *FADT = SearchACPITable("FACP", ACPIBase);
+	ACPIStdHeader_t *SSDTHdr = (ACPIStdHeader_t *)SearchACPITable("SSDT", ACPIBase);
+	ACPIStdHeader_t *DSDTHdr = (ACPIStdHeader_t *)(FADT->X_DSDT? FADT->X_DSDT: FADT->DSDT);
+	AMLStreamID_t SSDTStream = 0, DSDTStream = 0;
+	AMLStatus_e SSDTSts = 0, DSDTSts = 0;
+	if((SSDTSts = AML_StreamLoadTable((const void *)SSDTHdr, SSDTHdr->Length, &SSDTStream)) != AML_OK || 
+		(DSDTSts = AML_StreamLoad((const void *)DSDTHdr, DSDTHdr->Length, &DSDTStream)) != AML_OK){
+			_DebugPrintf("\nFailed to load SSDT/DSDT AML Byte Stream");}
+	_DebugPrintf("\nDSDT Stream ID: %z(%z)\tSSDT Stream ID: %z(%z)", (uint64_t)DSDTStream, (uint64_t)DSDTSts, (uint64_t)SSDTStream, (uint64_t)SSDTSts);
+	
+	_DebugPrintf("\nInitialising PCIe Mapping");
+	MapPCIeTable(ACPIBase);
+	
+	static __linkersection(.bss) rawenv re;
+	InitStaticMutex(Mtx);
+	GenericMassStorageDeviceConfig_t cfg = (GenericMassStorageDeviceConfig_t){
+		.AHCI = {.DeviceEnableBitmask = UINT32_MAX, .Out = {0}, .PortTypePreference = {SATA_SIG_ATA, SATA_SIG_ATAPI, UINT8_MAX, UINT8_MAX, UINT8_MAX, UINT8_MAX, UINT8_MAX, UINT8_MAX}}, 
+		.Device = 0, .Device = 0, .DS = GetStorageDS(0), .Mtx = &Mtx, .NVMe = {.Out = {0}}, .Priviledge = 0};
+	if(!cfg.DS){ERRORPrintf(0, EFI_BLUE, 1, "No attached Mass Storage Device");}
+	re = OpenRawHandle(&cfg, 512, 0x00);
+	conf_fsroot *root = re? fmount(re, *(GUID_t *)&bootin->BootMisc.GUID, *(GUID_t *)&bootin->BootMisc.AGUID): NULL;
+	if(!root){ERRORPrintf(UINT32_MAX, GetTrueRandomRange64(UINT16_MAX, UINT64_MAX), 1, "Failed to Mount FRAT Root"); while(true){;}}
+
+	fhandle *f = floadh(re, root, "SYSD/tmp.txt", "f");
+	// VideoPrintf(GetTrueRandomRange64(UINT16_MAX, UINT64_MAX), 1, "\nFHANDLE Out: 0x%0z", f);
+	void *fdata = NULL;		if(!_fread(re, f, __fsize(f), &fdata) || !fdata){
+		ERRORPrintf(UINT32_MAX, GetTrueRandomRange64(UINT16_MAX, UINT64_MAX), 1, "Failed to Read kboot.exe\tOut is: 0x%0z", fdata); while(true){;}}
+	// const uint64_t _sqrt = sqrti(512);
+	// for(uint64_t cc = 0; cc < (512); ++cc){if(!(cc % _sqrt)){_DebugPrintf("\n");}	_DebugPrintf("%0z ", ((uint8_t *)fdata)[cc]);}
+	// VideoPrintf(GetTrueRandomRange64(UINT16_MAX, UINT64_MAX), 1, fdata);
+	_DebugPrintf("\n%s", fdata);
 
 	while(true){;}
-	return;
 	//* Take Over the Page Tables(Virtual Memory)
 	//* Initialize a Stack
 	//* Enable Hardware Interrupts(STI)

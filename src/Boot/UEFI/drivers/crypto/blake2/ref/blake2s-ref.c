@@ -136,7 +136,7 @@ int blake2s_init_key( blake2s_state *S, UINT64 outlen, const void *key, UINT64 k
 	{
 		UINT8 block[BLAKE2S_BLOCKBYTES];
 		__memset( block, 0, BLAKE2S_BLOCKBYTES );
-		__memcpy( block, key, keylen );
+		__memcpy( block, (void *)key, keylen );
 		blake2s_update( S, block, BLAKE2S_BLOCKBYTES );
 		secure_zero_memory( block, BLAKE2S_BLOCKBYTES ); /* Burn the key from stack */
 	}
@@ -219,7 +219,7 @@ int blake2s_update( blake2s_state *S, const void *pin, UINT64 inlen )
 		if( inlen > fill )
 		{
 			S->buflen = 0;
-			__memcpy( S->buf + left, in, fill ); /* Fill buffer */
+			__memcpy( S->buf + left, (void *)in, fill ); /* Fill buffer */
 			blake2s_increment_counter( S, BLAKE2S_BLOCKBYTES );
 			blake2s_compress( S, S->buf ); /* Compress */
 			in += fill; inlen -= fill;
@@ -230,7 +230,7 @@ int blake2s_update( blake2s_state *S, const void *pin, UINT64 inlen )
 				inlen -= BLAKE2S_BLOCKBYTES;
 			}
 		}
-		__memcpy( S->buf + S->buflen, in, inlen );
+		__memcpy( S->buf + S->buflen, (void *)in, inlen );
 		S->buflen += inlen;
 	}
 	return 0;

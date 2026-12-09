@@ -86,20 +86,20 @@
 
 #define __noescape				__noreturn
 
+#define __CallerN(N)			((uint64_t)__builtin_return_address(N))
+#define __caller				__CallerN(0)
+
 #ifdef __restrict
 	#undef __restrict
 #endif
 #define __restrict				__restrict__
 
-#define DLLExport				__declspec(dllexport)
-#define DLLImport				__declspec(dllimport)
-
 #if defined(_WIN32) || defined(__CYGWIN__)
-  #define DLLExport __declspec(dllexport)
-  #define DLLImport __declspec(dllimport)
+	#define DLLExport __declspec(dllexport)
+	#define DLLImport __declspec(dllimport)
 #else
-  #define DLLExport __attribute__((visibility("default")))
-  #define DLLImport
+	#define DLLExport __attribute__((visibility("default")))
+	#define DLLImport
 #endif
 
 #if defined(__EXPORT)
@@ -161,21 +161,33 @@
 #define ReadPTR(base, type, offset, value)	\
 	(value) = *((type *)((base) + (offset)));
 
+#ifdef ARRSIZE
+	#undef ARRSIZE
+#endif
 #define ARRSIZE(ARR)	(sizeof(ARR) / sizeof(*(ARR)))
 
 #define SAFEOP(A, B, CompAOp, CompA, CompBOp, CompB, Comp, OP, Alt) (((A) CompAOp (CompA)) Comp ((B) CompBOp (CompB))? ((A) OP (B)): (Alt))
 #define __safediv(A, B) SAFEOP((A), (B), ||, true, !=, 0, &&, /, 1)
 
-#define BitMask(Mask)	((1 << (Mask)) - 1)
+#define BitMask(Mask)	((1ULL << (Mask)) - 1ULL)
 #define BitMaskH(Mask)	(~BitMask(Mask))
 
-LibAPI extern bool __sysvabi e9print(char *str, unsigned long long n);
-LibAPI extern bool __sysvabi e9printc(char c);
-LibAPI extern void *__sysvabi __getptr(void *imagebase, void *ptr);
+LibAPI extern bool __sysvabi e9print(const char *str, unsigned long long n);
+LibAPI extern bool __sysvabi e9printc(const char c);
+LibAPI extern void __cli(void);
+LibAPI extern void __sti(void);
+LibAPI extern void __bochs(void);
+LibAPI extern __noreturn void __halt(void);
+LibAPI extern void __ihalt(void);
+LibAPI extern __sysvabi void _interrupttrigger(uint8_t Interrupt);
+LibAPI extern __sysvabi bool ___chkstk_ms(void *ptr);
+
+#define __chalt(op)	do{__halt();}while(op);
+#define Sleep(Scale, Val)	if(HPETIsPresent()){HPETDelay##Scale(Val);}else{Sleep##Scale(Val);}
 
 typedef unsigned char		GenericChecksum[2];
 
-enumdef(unsigned long, CPUIDFeatures){
+enumdef(unsigned long, CPUIDFeatures_e){
 	CPUID_FEAT_EBX_BRAND_INDEX        = 0xFF << 0,
 	CPUID_FEAT_EBX_CLFLUSH_LINE_SIZE  = 0xFF << 8,
 	CPUID_FEAT_EBX_APIC_ID_SPACE      = 0xFF << 16,
@@ -274,11 +286,6 @@ enumdef(unsigned long, CPUIDFeatures){
 	#define va_copy(d,s)	__builtin_va_copy(d,s)
 #endif
 
-LibAPI extern void __bochs(void);
-LibAPI extern __noreturn void __halt(void);
-// LibAPI extern bool ___chkstk_ms(void);
-LibAPI extern __sysvabi void _interrupttrigger(uint8_t Interrupt);
-#define __chalt(op)	while(op){;}
 typedef struct{
 	unsigned long long	Breakpoint0Detected			: 1;
 	unsigned long long	Breakpoint1Detected			: 1;
@@ -294,9 +301,11 @@ typedef struct{
 	unsigned long long	Reserved2					: 47;
 }__packed DR6;
 
-enumdef(unsigned char, DR7BreakpointCondition){InstructionExecution = 0b00, 
+#define LINEPrefix(Suffix)	_ ## __LINE__ ## Suffix
+
+enumdef(unsigned char, DR7BreakpointCondition_e){InstructionExecution = 0b00, 
 	DataWritesOnly = 0b01, IOReadWrites = 0b10, DataReadWrites = 0b11};
-enumdef(unsigned char, DR7BreakpointLength){_1ByteBreakpointLength = 0b00, 
+enumdef(unsigned char, DR7BreakpointLength_e){_1ByteBreakpointLength = 0b00, 
 	_2BytesBreakpointLength = 0b01, _4BytesBreakpointLength = 0b11, _8BytesBreakpointLength = 0b10};
 typedef struct{
 	unsigned long long	LocalBreakpoint0Enable			: 1;

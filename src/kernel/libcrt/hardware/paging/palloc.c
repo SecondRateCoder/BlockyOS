@@ -2,20 +2,10 @@
 #include "kernel/libcrt/memory/memory.h"
 #include "kernel/libcrt/SimpleOutput/SimpleOutput.h"
 
-//	Non-Usable Used Persistent Memory.
-static const EFI_MEMORY_TYPE TypeMask0[] = {EfiRuntimeServicesCode, EfiRuntimeServicesData, EfiPalCode, EfiACPIMemoryNVS, EfiUnacceptedMemoryType, EfiUnusableMemory};
-//	Usable Persistent Memory
-static const EFI_MEMORY_TYPE TypeMask1[] = {EfiConventionalMemory, EfiBootServicesCode, EfiBootServicesData, EfiLoaderCode, EfiPersistentMemory};
-//	Used Persistent Memory
-static const EFI_MEMORY_TYPE TypeMask2[] = {EfiLoaderData, KernelBinarySpace, EfiACPIReclaimMemory};
-//	Non-Physical Memory.
-static const EFI_MEMORY_TYPE TypeMask3[] = {EfiReservedMemoryType, EfiMemoryMappedIOPortSpace, EfiMemoryMappedIO, EfiUnacceptedMemoryType, EfiUnusableMemory};
-//	Submapping that encapsulates UnTouchable Memory
-static const EFI_MEMORY_TYPE TypeMask4[] = {EfiUnacceptedMemoryType, EfiUnusableMemory};
-static const uint64_t		AttributeMask = EFI_MEMORY_WP | EFI_MEMORY_RP | EFI_MEMORY_RO | EFI_MEMORY_NV | EFI_MEMORY_RUNTIME;
-static const PageAllocationType	AllocationMask = (PATUnfreeableRegion | PATUntouchableRegion | PATUsedRegion | PATSubDescriptorMapping | PATNonPhysicalDescriptor);
+const PageAllocationType_e	AllocationMask = (PATUnfreeableRegion | PATUntouchableRegion | PATUsedRegion | PATSubDescriptorMapping | PATNonPhysicalDescriptor);
 
-#define SubDescriptorRoundup	(32)
+#define QueryFreeMemoryMaxRanges	(1024ULL)
+#define SubDescriptorRoundup		(PagingTableLength)
 #pragma region Structs, Macros and Helpers
 typedef volatile struct{
 	//	This describes the Physical(in Pages)->Descriptor Index.
@@ -36,9 +26,8 @@ typedef volatile struct{
 	PageCoordinate			IdentityPageTableMax;
 }InternalAllocationState;
 SimpleMemoryRangeDescriptor_t *QueryFreeMemory(void *Physical, uint64_t Pages, uint64_t *Count, const EFI_MEMORY_TYPE *TypeMask, uint64_t TypeMaskLength);
-uint64_t UpdateAllocationTableByPhysical(uint64_t Physical, UATBitMask _BitMask, ...);
-MemoryRangeSubDescriptor *AppendSingleAllocationTableEntry(uint64_t Physical, UATBitMask _BitMask, ...);
-void PrintPage(PageCoordinate PC);
+uint64_t UpdateAllocationTableByPhysical(uint64_t Physical, UATBitMask_e _BitMask, ...);
+MemoryRangeSubDescriptor *AppendSingleAllocationTableEntry(uint64_t Physical, UATBitMask_e _BitMask, ...);
 
 static volatile InternalAllocationState *GetIState(){
 	static __linkersection(.bss) InternalAllocationState __internal = {0};
@@ -56,8 +45,8 @@ static volatile InternalAllocationState *GetIState(){
 static uint64_t _GetPageCoordinateElapsedBytes(PageCoordinate PC){
 	QuickPageWalk(PC, Page){
 		switch(PageLvl){
-			case 3:		{if(((PDPTEntryDirectory *)Page)->PageSize){return PAGE_SIZE3;}else{return UINT64_MAX;}}
-			case 2:		{if(((PageDirectoryEntry *)Page)->PageSize){return PAGE_SIZE2;}else{return UINT64_MAX;}}
+			case 3:		{if(((PDPTEntryDirectory *)Page)->PageSize){return PAGE_SIZE3;}else{return InvalidPointer64;}}
+			case 2:		{if(((PageDirectoryEntry *)Page)->PageSize){return PAGE_SIZE2;}else{return InvalidPointer64;}}
 			case 1:		{return PAGE_SIZE;}
 		}
 	}
@@ -71,29 +60,30 @@ static uint64_t _GetPageCoordinatePhysicalAddress(PageCoordinate PC){
 			case 1:		{return (((PageTableEntry4KB *)Page)->PhysicalAddress << PAGE_SHIFT);}
 		}
 	}
-	return UINT64_MAX;
+	return InvalidPointer64;
 }
 
 //	Faster for Both Details
 static void _GetPageCoordinateDetails(PageCoordinate PC, uint64_t *Bytes, uint64_t *Physical){
-	(*Physical) = UINT64_MAX;
+	(*Physical) = InvalidPointer64;
 	(*Bytes) = 0;
 	QuickPageWalk(PC, Page){
 		switch(PageLvl){
 			case 3:		{
 				(*Physical) = ((PDPTEntryDirectory *)Page)->PageSize? ((uint64_t)((PDPTEntry1GB *)Page)->PhysicalAddress << PAGE_SHIFT3): ((uint64_t)((PDPTEntryDirectory *)Page)->PhysicalAddress << PAGE_SHIFT);
-				(*Bytes) = ((PDPTEntryDirectory *)Page)->PageSize? PAGE_SIZE3: UINT64_MAX;		return;}
+				(*Bytes) = ((PDPTEntryDirectory *)Page)->PageSize? PAGE_SIZE3: InvalidPointer64;		return;}
 			case 2:		{
-				(*Physical) = ((PageDirectoryEntry *)Page)->PageSize? ((uint64_t)((PageDirectoryEntry2MB *)Page)->PhysicalAddress << PAGE_SHIFT2): ((uint64_t)((PageDirectoryEntry *)Page)->PhysicalAddress << PAGE_SHIFT);
-				(*Bytes) = ((PageDirectoryEntry *)Page)->PageSize? PAGE_SIZE2: UINT64_MAX;		return;}
-			case 1:		{(*Physical) = ((uint64_t)((PageTableEntry4KB *)Page)->PhysicalAddress << PAGE_SHIFT);	(*Bytes) = PAGE_SIZE;	return;}
+				(*Physical) = ((PageDirectoryEntry *)Page)->PageSize? (uint64_t)((PageDirectoryEntry2MB *)Page)->PhysicalAddress << PAGE_SHIFT2: (uint64_t)((PageDirectoryEntry *)Page)->PhysicalAddress << PAGE_SHIFT;
+				(*Bytes) = ((PageDirectoryEntry *)Page)->PageSize? PAGE_SIZE2: InvalidPointer64;		return;}
+			case 1:		{(*Physical) = ((uint64_t)((PageTableEntry4KB *)Page)->PhysicalAddress << PAGE_SHIFT);	(*Bytes) = ((PageTableEntry4KB *)Page)->Present? PAGE_SIZE: 0;	return;}
+			default:	{_DebugPrintf("\n[_GetPageCoordinateDetails]Invalid Page\t%z:0b%2z", PageLvl, PC);	break;}
 		}
-	}
+	}else{_DebugPrintf("\nInvalid Address 0b%2z", PC);}
 	return;
 }
 
 static MemoryRangeSubDescriptor *_GetSubDescriptorByPhysical(void *Phys, volatile InternalAllocationState *IState, uint64_t *Offset){
-	Phys = (void *)NormaliseAddress(((uint64_t)Phys & ~BitMask(12)), true);
+	Phys = (void *)((uint64_t)Phys & ~BitMask(12));
 	GetDescriptor(D, Phys, IState){
 		MemoryRangeSubDescriptor *SD = IState->SubDescriptors[IState->CurrentSubDescriptorPool] + D->SubDescriptorIndex;
 		if(Offset){(*Offset) = 0;}
@@ -101,26 +91,23 @@ static MemoryRangeSubDescriptor *_GetSubDescriptorByPhysical(void *Phys, volatil
 			if(SD->Valid){
 				uint64_t CurrPhys = 0x00, Elapsed = 0x00;
 				_GetPageCoordinateDetails(SD->PC, &Elapsed, &CurrPhys);
-				if(!((Elapsed == 0) || (Elapsed == UINT64_MAX) || (CurrPhys == UINT64_MAX))){
+				if(Elapsed && (Elapsed != InvalidPointer64) && (CurrPhys != InvalidPointer64)){
 					if(((uint64_t)Phys >= CurrPhys) && ((uint64_t)Phys < (CurrPhys + Elapsed))){return SD;}
-					if(SD->EndOfList){break;}
-					if(Offset){(*Offset) += _GetPageCoordinateElapsedBytes(SD->PC);}
-				}
+					if(Offset){(*Offset) += Elapsed;}
+				}//else{PrintPage(U64ToPageCoordinate((uint64_t)Phys));
+					//_DebugPrintf("\n[_GetSubDescriptorByPhysical]Invalid Page\t0b%2z\t0x%0z\t0x%0z", SD->PC, Elapsed, CurrPhys);}
 			}
 			if(SD->EndOfList){break;}
 			SD++;
 		}
-	}
-	DebugPrintf("\nNo Mapped Subdescriptor for 0x%0z", Phys);
+	}else{_DebugPrintf("\nNo Valid Descriptor");}
 	return NULL;
 }
 static MemoryRangeSubDescriptor *_GetSubDescriptorByVirtual(void *Virt, volatile InternalAllocationState *IState, uint64_t *Offset){
-	Virt = (void *)NormaliseAddress(__roundup((uint64_t)Virt, PAGE_SIZE), true);
-	VirtualAddress VA = U64ToVirtualAddress((uint64_t)Virt);
-	PageCoordinate PC = InitPageCoordinate(VA);
+	PageCoordinate PC = U64ToPageCoordinate((uint64_t)Virt);
 	uint64_t Phys = _GetPageCoordinatePhysicalAddress(PC);
-	if(Phys != UINT64_MAX){return _GetSubDescriptorByPhysical((void *)Phys, IState, Offset);}
-	DebugPrintf("\nNo Mapped Subdescriptor");
+	if(Phys != InvalidPointer64){return _GetSubDescriptorByPhysical((void *)Phys, IState, Offset);}
+	_DebugPrintf("\nNo Physical");
 	return NULL;
 }
 static uint64_t _GetSubDescriptorCount(MemoryRangeDescriptor *D){
@@ -179,16 +166,14 @@ void *MapVirtual(void *Physical){
 	//	SD->PC is the virtual coordinate that maps this sub-descriptor; Base is the physical address its entry holds.
 	uint64_t Bytes = 0, Base = 0;
 	_GetPageCoordinateDetails(SD->PC, &Bytes, &Base);
-	if((Bytes == 0) || (Bytes == UINT64_MAX) || (Base == UINT64_MAX)){return InvalidPointer;}
+	if((Bytes == 0) || (Bytes == InvalidPointer64) || (Base == InvalidPointer64)){return InvalidPointer;}
 	//	The sub-descriptor search works on a page-aligned address; put the offset back.
-	const uint64_t Phys = NormaliseAddress((uint64_t)Physical, true);
 	VirtualAddress VA = InitVirtualAddress(SD->PC);
-	return (void *)(VirtualAddressToU64(VA) + (Phys - Base));
+	return (void *)(VirtualAddressToU64(VA) + ((uint64_t)Physical - Base));
 }
 void *MapPhysical(void *Virtual){
 	const uint64_t V = (uint64_t)Virtual;
-	VirtualAddress VA = U64ToVirtualAddress(V);
-	PageCoordinate PC = InitPageCoordinate(VA);
+	PageCoordinate PC = U64ToPageCoordinate(V);
 	QuickPageWalk(PC, Page){
 		switch(PageLvl){
 			case 3:	{PDPTEntry1GB *E = Page;			if(!E->Present || !E->PageSize){return InvalidPointer;}	return (void *)(((uint64_t)E->PhysicalAddress << PAGE_SHIFT3) + (V & (PAGE_SIZE3 - 1)));}
@@ -229,7 +214,7 @@ void *WalkEmulatedPageTree(PageCoordinate PC, void *PT, uint32_t *Lvl){
 
 #define PageInMemoryFlagUsetBit	(((uint32_t)UINT16_MAX << 16) | ReadWritable)
 #define PresentBitUsetBit		(((uint32_t)UINT16_MAX << 16) | SupervisorMode)
-bool UpdatePageTable(void *Virtual, uint64_t NBytes, PageAllocationFlags Flags, uint8_t ProtectionKey){
+bool UpdatePageTable(void *Virtual, uint64_t NBytes, PageAllocationFlags_e Flags, uint8_t ProtectionKey){
 	bool L5Enabled = IsLA57Enabled();
 	void *PageTable = GetPageTable(&L5Enabled, _StoredPageTableMode, NULL);
 	//	XD is a reserved bit (fault) unless EFER.NXE is set.
@@ -238,92 +223,99 @@ bool UpdatePageTable(void *Virtual, uint64_t NBytes, PageAllocationFlags Flags, 
 	const bool NX = (EferLow >> 11) & 1;
 	//	Cover whole pages: an unaligned start must not shorten the range (only NBytes used to be rounded).
 	{const uint64_t Lead = (uint64_t)Virtual & (PAGE_SIZE - 1);	Virtual = (void *)((uint64_t)Virtual - Lead);	NBytes = __roundup(NBytes + Lead, PAGE_SIZE);}
-	while(NBytes){
-		//	Level in: top level. Level out: the level the walk stopped at (3: 1GB, 2: 2MB, 1: 4KB).
-		uint32_t Level = IsLA57Enabled()? 5: 4;
-		VirtualAddress VA = U64ToVirtualAddress((uint64_t)Virtual);
-		PageCoordinate PC = InitPageCoordinate(VA);
-		void *PT = WalkEmulatedPageTree(PC, PageTable, &Level);
-		//	WalkEmulatedPageTree returns the slot where it stopped EVEN WHEN THAT SLOT IS EMPTY, so `!PT` never fires.
-		//	Writing flags into an empty slot creates a present mapping of physical 0. Only a non-zero leaf may be updated:
-		//	levels 3 and 2 must carry PS (otherwise it is a missing or non-present table pointer), level 1 must be non-zero,
-		//	and levels 5 and 4 are never leaves.
-		const uint64_t Raw = PT? *(volatile uint64_t *)PT: 0;
-		if(!Raw || (Level > 3) || ((Level > 1) && !(Raw & (1ULL << 7)))){DebugPrintf("\nFailed to get PT");	return false;}
-		//	Step to the end of THIS leaf (it can be larger than the request, or the request can start inside it).
-		const uint64_t Span = 1ULL << (PAGE_SHIFT + (9 * (Level - 1)));
-		uint64_t Step = Span - ((uint64_t)Virtual & (Span - 1));
-		if(Step > NBytes){Step = NBytes;}
-		const bool XD = (!__check(Flags, ExecuteEnable) && NX);
-		switch(Level){
-			case 3: {
-				PDPTEntry1GB *L3 = (PDPTEntry1GB *)PT;
-				L3->PageInMemory = !__check(Flags, PageInMemoryFlagUsetBit);
-				L3->Present = !__check(Flags, PresentBitUsetBit);
-				L3->ExecuteDisable = XD;
-				L3->PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable);
-				L3->PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable);
-				L3->ReadWrite = __check(Flags, ReadWritable);
-				L3->UserMode = __check(Flags, UserMode);
-				L3->ProtectionKey = ProtectionKey;
-				break;
-			} case 2: {
-				PageDirectoryEntry2MB *L2 = (PageDirectoryEntry2MB *)PT;
-				L2->PageInMemory = !__check(Flags, PageInMemoryFlagUsetBit);
-				L2->Present = !__check(Flags, PresentBitUsetBit);
-				L2->ExecuteDisable = XD;
-				L2->PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable);
-				L2->PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable);
-				L2->ReadWrite = __check(Flags, ReadWritable);
-				L2->UserMode = __check(Flags, UserMode);
-				L2->ProtectionKey = ProtectionKey;
-				break;
-			} default: {
-				PageTableEntry4KB *L1 = (PageTableEntry4KB *)PT;
-				L1->PageInMemory = !__check(Flags, PageInMemoryFlagUsetBit);
-				L1->Present = !__check(Flags, PresentBitUsetBit);
-				L1->ExecuteDisable = XD;
-				L1->PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable);
-				L1->PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable);
-				L1->ReadWrite = __check(Flags, ReadWritable);
-				L1->UserMode = __check(Flags, UserMode);
-				L1->ProtectionKey = ProtectionKey;
-				break;
+	GatedExecution(Mtx, {
+		while(NBytes){
+			//	Level in: top level. Level out: the level the walk stopped at (3: 1GB, 2: 2MB, 1: 4KB).
+			uint32_t Level = IsLA57Enabled()? 5: 4;
+			PageCoordinate PC = U64ToPageCoordinate((uint64_t)Virtual);
+			void *PT = WalkEmulatedPageTree(PC, PageTable, &Level);
+			//	WalkEmulatedPageTree returns the slot where it stopped EVEN WHEN THAT SLOT IS EMPTY, so `!PT` never fires.
+			//	Writing flags into an empty slot creates a present mapping of physical 0. Only a non-zero leaf may be updated:
+			//	levels 3 and 2 must carry PS (otherwise it is a missing or non-present table pointer), level 1 must be non-zero,
+			//	and levels 5 and 4 are never leaves.
+			const uint64_t Raw = PT? *(volatile uint64_t *)PT: 0;
+			if(!Raw || (Level > 3) || ((Level > 1) && !(Raw & (1ULL << 7)))){_DebugPrintf("\nFailed to get PT");	GatedReturn(Mtx, false);}
+			//	Step to the end of THIS leaf (it can be larger than the request, or the request can start inside it).
+			const uint64_t Span = 1ULL << (PAGE_SHIFT + (9 * (Level - 1)));
+			uint64_t Step = Span - ((uint64_t)Virtual & (Span - 1));
+			if(Step > NBytes){Step = NBytes;}
+			const bool XD = (!__check(Flags, ExecuteEnable) && NX);
+			switch(Level){
+				case 3: {
+					PDPTEntry1GB *L3 = (PDPTEntry1GB *)PT;
+					L3->PageInMemory = !__check(Flags, PageInMemoryFlagUsetBit);
+					L3->Present = !__check(Flags, PresentBitUsetBit);
+					L3->ExecuteDisable = XD;
+					L3->PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable);
+					L3->PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable);
+					L3->ReadWrite = __check(Flags, ReadWritable);
+					L3->UserMode = __check(Flags, UserMode);
+					L3->ProtectionKey = ProtectionKey;
+					break;
+				} case 2: {
+					PageDirectoryEntry2MB *L2 = (PageDirectoryEntry2MB *)PT;
+					L2->PageInMemory = !__check(Flags, PageInMemoryFlagUsetBit);
+					L2->Present = !__check(Flags, PresentBitUsetBit);
+					L2->ExecuteDisable = XD;
+					L2->PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable);
+					L2->PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable);
+					L2->ReadWrite = __check(Flags, ReadWritable);
+					L2->UserMode = __check(Flags, UserMode);
+					L2->ProtectionKey = ProtectionKey;
+					break;
+				} default: {
+					PageTableEntry4KB *L1 = (PageTableEntry4KB *)PT;
+					L1->PageInMemory = !__check(Flags, PageInMemoryFlagUsetBit);
+					L1->Present = !__check(Flags, PresentBitUsetBit);
+					L1->ExecuteDisable = XD;
+					L1->PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable);
+					L1->PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable);
+					L1->ReadWrite = __check(Flags, ReadWritable);
+					L1->UserMode = __check(Flags, UserMode);
+					L1->ProtectionKey = ProtectionKey;
+					break;
+				}
 			}
+			InvalidatePage(Virtual);
+			Virtual += Step;
+			NBytes -= Step;
 		}
-		InvalidatePage(Virtual);
-		Virtual += Step;
-		NBytes -= Step;
-	}
+	});
 	return true;
 }
-uint64_t RepointVirtualAddress(void *Virtual, void *NewPhysical){
-	VirtualAddress VA = U64ToVirtualAddress((uint64_t)Virtual);
-	PageCoordinate PC = InitPageCoordinate(VA);
-	const uint64_t P = (uint64_t)NewPhysical;
-	QuickPageWalk(PC, Page){
-		switch(PageLvl){
-			case 5:	{PML5Entry *E = Page;	SetPagePhysicalAddress(*E, P >> PAGE_SHIFT);	InvalidatePage(Virtual);	return UINT64_MAX;}
-			case 4: {PML4Entry *E = Page;	SetPagePhysicalAddress(*E, P >> PAGE_SHIFT);	InvalidatePage(Virtual);	return UINT64_MAX;}
-			case 3: {
-				if(((PDPTEntryDirectory *)Page)->PageSize){
-					if(P & (PAGE_SIZE3 - 1)){return UINT64_MIN;}
-					SetPagePhysicalAddress(*(PDPTEntry1GB *)Page, P >> PAGE_SHIFT3);	InvalidatePage(Virtual);	return PAGE_SIZE3;
+
+//	Points the VA to PA2
+//	Doesnt touch the old PA
+//!	Do not use, Is unstable	
+void __deprecated RepointVirtualAddress(void *VA, void *NPA, uint64_t Bytes){
+	GatedExecution(Mtx, {
+		while(Bytes){
+			PageCoordinate PC = U64ToPageCoordinate((uint64_t)VA);
+			uint64_t PgSize = InvalidPointer64;
+			QuickPageWalk(PC, Page){
+				PrintPage(PC);
+				UpdateAllocationTableByPhysical((uint64_t)NPA, UATValidBit | UATPageAllocationType | UATPageCoordinate, true, PATUsedRegion, true, PC);
+				switch(PageLvl){
+					case 5:		{SetPagePhysicalAddress(*(PML5Entry *)Page, (uint64_t)NPA >> PAGE_SHIFT);			InvalidatePage(VA);	_DebugPrintf("Page is L5");	GatedReturn(Mtx, );}
+					case 4:		{SetPagePhysicalAddress(*(PML4Entry *)Page, (uint64_t)NPA >> PAGE_SHIFT);			InvalidatePage(VA);	_DebugPrintf("Page is L4");	GatedReturn(Mtx, );}
+					case 3:		{
+						SetPagePhysicalAddress(*(PDPTEntryDirectory *)Page, (uint64_t)NPA >> PAGE_SHIFT3);			InvalidatePage(VA);
+						if(((PDPTEntryDirectory *)Page)->PageSize){PgSize = PAGE_SIZE3;}else{_DebugPrintf("Page has no PS");	GatedReturn(Mtx, );}
+						break;
+					} case 2:	{
+						SetPagePhysicalAddress(*(PageDirectoryEntry2MB *)Page, (uint64_t)NPA >> PAGE_SHIFT2);		InvalidatePage(VA);
+						if(((PageDirectoryEntry *)Page)->PageSize){PgSize = PAGE_SIZE2;}else{_DebugPrintf("Page has no PS");	GatedReturn(Mtx, );}
+						break;
+					} case 1:	{
+						SetPagePhysicalAddress(*(PageTableEntry4KB *)Page, (uint64_t)NPA >> PAGE_SHIFT);			InvalidatePage(VA);	PgSize = PAGE_SIZE;	break;}
+					default:	{_DebugPrintf("\n[RepointVirtualAddress:1]:\tInvalid Page %z:0b%2z", PageLvl, PC);	break;}
 				}
-				SetPagePhysicalAddress(*(PDPTEntryDirectory *)Page, P >> PAGE_SHIFT);	InvalidatePage(Virtual);	return UINT64_MAX;
-			} case 2: {
-				if(((PageDirectoryEntry *)Page)->PageSize){
-					if(P & (PAGE_SIZE2 - 1)){return UINT64_MIN;}
-					SetPagePhysicalAddress(*(PageDirectoryEntry2MB *)Page, P >> PAGE_SHIFT2);	InvalidatePage(Virtual);	return PAGE_SIZE2;
-				}
-				SetPagePhysicalAddress(*(PageDirectoryEntry *)Page, P >> PAGE_SHIFT);	InvalidatePage(Virtual);	return UINT64_MAX;
-			} case 1: {
-				if(P & (PAGE_SIZE - 1)){return UINT64_MIN;}
-				PageTableEntry4KB *E = Page;	SetPagePhysicalAddress(*E, P >> PAGE_SHIFT);	InvalidatePage(Virtual);	return PAGE_SIZE;
-			}
+			}else{_DebugPrintf("\n[RepointVirtualAddress:2]:\tInvalid Page %z:0b%2z", PageLvl, PC);}
+			if(PgSize < Bytes){Bytes -= PgSize;}else{break;}
+			NPA += PgSize;	VA += PgSize;
 		}
-	}
-	return UINT64_MIN;
+	});
+	return;
 }
 
 
@@ -333,14 +325,15 @@ uint64_t RepointVirtualAddress(void *Virtual, void *NewPhysical){
 	uint64_t TotalBytes##_2MB = TotalBytes##Rem / PAGE_SIZE2;				TotalBytes##Rem %= PAGE_SIZE2;	\
 	if(TotalBytes##Rem >= PAGE_SIZE2 - 8*PAGE_SIZE){TotalBytes##_2MB++;	TotalBytes##Rem = 0;}	\
 	uint64_t TotalBytes##_4KB = __roundup(TotalBytes##Rem, PAGE_SIZE) / PAGE_SIZE;	\
-	DebugPrintf("\nAllocating\t%z\t%z\t%z", TotalBytes##_1GB, TotalBytes##_2MB, TotalBytes##_4KB);	\
 	PC = PageTableAlloc(TotalBytes##_1GB, TotalBytes##_2MB, TotalBytes##_4KB);	}
-#define BufferPageTableAlloc(Count, Bfr, PC)	PageCoordinate PC = {0};	{uint64_t _##Count##_1GB = 0, _##Count##_2MB = 0, _##Count##_4KB = 0;	for(uint64_t cc = 0; cc < Count; ++cc){	\
-		uint64_t _##Count##Rem = Bfr[cc].PhysicalLimit - (uint64_t)Bfr[cc].PhysicalBase; _##Count##_1GB += _##Count##Rem / PAGE_SIZE3;	_##Count##Rem %= PAGE_SIZE3;	\
-		if(_##Count##Rem >= PAGE_SIZE3 - 8*PAGE_SIZE2){_##Count##_1GB++;	_##Count##Rem = 0;}	\
-		_##Count##_2MB += _##Count##Rem / PAGE_SIZE2;				_##Count##Rem %= PAGE_SIZE2;	\
-		if(_##Count##Rem >= PAGE_SIZE2 - 8*PAGE_SIZE){_##Count##_2MB++;	_##Count##Rem = 0;}	\
-		_##Count##_4KB += __roundup(_##Count##Rem, PAGE_SIZE) / PAGE_SIZE;	\
+#define BufferPageTableAlloc(Count, Bfr, PC)	\
+	PageCoordinate PC = {0};	{uint64_t _##Count##_1GB = 0, _##Count##_2MB = 0, _##Count##_4KB = 0;	\
+	for(uint64_t cc = 0; cc < Count; ++cc){uint64_t _##Count##Rem = Bfr[cc].PhysicalLimit - (uint64_t)Bfr[cc].PhysicalBase;	\
+		_##Count##_1GB += _##Count##Rem / PAGE_SIZE3;	_##Count##Rem %= PAGE_SIZE3;			\
+		if(_##Count##Rem >= PAGE_SIZE3 - (8*PAGE_SIZE2)){_##Count##_1GB++;	_##Count##Rem = 0;}	\
+		_##Count##_2MB += _##Count##Rem / PAGE_SIZE2;	_##Count##Rem %= PAGE_SIZE2;			\
+		if(_##Count##Rem >= PAGE_SIZE2 - (8*PAGE_SIZE)){_##Count##_2MB++;	_##Count##Rem = 0;}	\
+		_##Count##_4KB += __roundup(_##Count##Rem, PAGE_SIZE) / PAGE_SIZE;						\
 	}	PC = PageTableAlloc(_##Count##_1GB, _##Count##_2MB, _##Count##_4KB);}
 //*	This function allocates Addresses on the Page Table.
 PageCoordinate PageTableAlloc(uint64_t _1GB, uint64_t _2MB, uint64_t _4KB){
@@ -348,104 +341,104 @@ PageCoordinate PageTableAlloc(uint64_t _1GB, uint64_t _2MB, uint64_t _4KB){
 	InternalAllocationState *IS = GetIState();
 	PageCoordinate PC = IS->IdentityPageTableMax, _PC = IS->IdentityPageTableMax;
 	bool Usable = false;
-	DebugPrintf("\nAllcoating %z GBs, %z MBs, %z KBs from 0b%2z", _1GB, _2MB, _4KB);
+	_DebugPrintf("\nPage Allocating %z GBs, %z MBs, %z KBs\t(%z)", _1GB, _2MB, _4KB, (_1GB * PAGE_SIZE3) + (_2MB * PAGE_SIZE2) + (_4KB * PAGE_SIZE));
+	// _4KB /= 4;	_2MB /= 2;
 	uint64_t PtrCtr = 0;
 	static void *__linkersection(.bss) PtrsToAllocate[512];
-	uint64_t __1GB = _1GB, __2MB = _2MB, __4KB = _4KB;
-	while(true){
-		__bochs();
-		PrintPage(_PC);
-		if(!__1GB && !__2MB && !__4KB){break;}
-		if(!Usable){__1GB = _1GB;	__2MB = _2MB;	__4KB = _4KB;	PC = _PC;	PtrCtr = 0;}
-		QuickPageWalk(_PC, Page){
-			switch(PageLvl){
-				case 5: {
-					PML5Entry *E = Page;
-					if(E->Present){Usable = false;}else{
-						uint64_t Count = 0;
-						SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(InvalidPointer, 1, &Count, TypeMask1, sizeof(TypeMask1));
-						if(!Bfr || !Count){DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
-						for(uint64_t cc = 0; cc < Count; ++cc){PtrsToAllocate[PtrCtr + cc] = Bfr[cc].PhysicalBase;}	PtrCtr += Count;
-						*E = (PML5Entry){.Accessed = false, .ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
-							.PageLevelWriteThrough = false, .PhysicalAddress = 0, .Present = true, .ReadWrite = true, .UserMode = false};
-						SetPagePhysicalAddress(*E, (uint64_t)Bfr[0].PhysicalBase >> PAGE_SHIFT);
-						Usable = true;
-					}
-					break;
-				} case 4: {
-					PML4Entry *E = Page;
-					if(E->Present){Usable = false;}else{
-						uint64_t Count = 0;
-						SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(InvalidPointer, 1, &Count, TypeMask1, sizeof(TypeMask1));
-						if(!Bfr || !Count){DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
-						for(uint64_t cc = 0; cc < Count; ++cc){PtrsToAllocate[PtrCtr + cc] = Bfr[cc].PhysicalBase;}	PtrCtr += Count;
-						*E = (PML4Entry){.Accessed = false, .ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
-							.PageLevelWriteThrough = false, .PhysicalAddress = 0, .Present = true, .ReadWrite = true, .UserMode = false};
-						SetPagePhysicalAddress(*E, (uint64_t)Bfr[0].PhysicalBase >> PAGE_SHIFT);
-						Usable = true;
-					}
-					break;
-				} case 3: {
-					PDPTEntryDirectory *E = Page;
-					if(E->Present){Usable = false;}else{
-						Usable = true;
-						if(!__1GB){
+	//	1 Extra Non-Present Page to catch overwrites/reads
+	uint64_t __1GB = _1GB, __2MB = _2MB, __4KB = _4KB + 1;
+	GatedExecution(Mtx, {
+		while(true){
+			if(!__1GB && !__2MB && !__4KB){break;}
+			//	1 Extra Non-Present Page to catch overwrites/reads
+			if(Usable){;}else{__1GB = _1GB;	__2MB = _2MB;	__4KB = _4KB + 1;	PC = _PC;	PtrCtr = 0;}
+			QuickPageWalk(_PC, Page){
+				switch(PageLvl){
+					case 5: {
+						PML5Entry *E = Page;
+						if(E->Present || E->PageInMemory){Usable = false;	AddPageCoordinate(&_PC, PAGE_SIZE3 * PagingTableLength * PagingTableLength);}else{
+							{VirtualAddress VA = InitVirtualAddress(_PC);	InvalidatePage((void *)VirtualAddressToU64(VA));}
 							uint64_t Count = 0;
 							SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(InvalidPointer, 1, &Count, TypeMask1, sizeof(TypeMask1));
-							if(!Bfr || !Count){DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
+							if(!Bfr || !Count){_DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
 							for(uint64_t cc = 0; cc < Count; ++cc){PtrsToAllocate[PtrCtr + cc] = Bfr[cc].PhysicalBase;}	PtrCtr += Count;
-							*E = (PDPTEntryDirectory){.Accessed = false, .ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
-								.PageLevelWriteThrough = false, .PageSize = false, .PhysicalAddress = 0x00, .Present = true, .ReadWrite = true, .UserMode = false};
+							*E = (PML5Entry){.Accessed = false, .ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
+								.PageLevelWriteThrough = false, .PhysicalAddress = 0, .Present = true, .ReadWrite = true, .UserMode = false};
 							SetPagePhysicalAddress(*E, (uint64_t)Bfr[0].PhysicalBase >> PAGE_SHIFT);
-						}else{__1GB--;	AddPageCoordinate(&_PC, PAGE_SIZE3);}
-					}
-					break;
-				} case 2: {
-					PageDirectoryEntry *E = Page;
-					if(E->Present){Usable = false;}else{
-						Usable = true;
-						if(!__2MB){
+							Usable = true;
+						}
+						break;
+					} case 4: {
+						PML4Entry *E = Page;
+						if(E->Present || E->PageInMemory){Usable = false;	AddPageCoordinate(&_PC, PAGE_SIZE3 * PagingTableLength);}else{
+							{VirtualAddress VA = InitVirtualAddress(_PC);	InvalidatePage((void *)VirtualAddressToU64(VA));}
 							uint64_t Count = 0;
 							SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(InvalidPointer, 1, &Count, TypeMask1, sizeof(TypeMask1));
-							if(!Bfr || !Count){DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
+							if(!Bfr || !Count){_DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
 							for(uint64_t cc = 0; cc < Count; ++cc){PtrsToAllocate[PtrCtr + cc] = Bfr[cc].PhysicalBase;}	PtrCtr += Count;
-							*E = (PageDirectoryEntry){.Accessed = false, .ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
-								.PageLevelWriteThrough = false, .PageSize = false, .PhysicalAddress = 0x00, .Present = true, .ReadWrite = true, .UserMode = false};
+							*E = (PML4Entry){.Accessed = false, .ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
+								.PageLevelWriteThrough = false, .PhysicalAddress = 0, .Present = true, .ReadWrite = true, .UserMode = false};
 							SetPagePhysicalAddress(*E, (uint64_t)Bfr[0].PhysicalBase >> PAGE_SHIFT);
-						}else{__2MB--;	AddPageCoordinate(&_PC, PAGE_SIZE2);}
-					}
-					break;
-				} case 1: {
-					PageDirectoryEntry *E = Page;
-					if(E->Present){Usable = false;}else{
-						Usable = true;
-						if(__4KB){__4KB--;}
-					}
-					AddPageCoordinate(&_PC, PAGE_SIZE);
-					break;
-				} default: {DebugPrintf("\nInvalid Page");}
-			}
-		}else{AddPageCoordinate(&_PC, PAGE_SIZE3 * PagingTableLength * (IsLA57Enabled()? PagingTableLength: 0));}
-	}
+							Usable = true;
+						}
+						break;
+					} case 3: {
+						PDPTEntryDirectory *E = Page;
+						if(E->Present || (E->PageInMemory && E->PageSize)){Usable = false;	AddPageCoordinate(&_PC, PAGE_SIZE3);}else{
+							if(!__1GB){
+								uint64_t Count = 0;
+								SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(InvalidPointer, 1, &Count, TypeMask1, sizeof(TypeMask1));
+								if(!Bfr || !Count){_DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
+								for(uint64_t cc = 0; cc < Count; ++cc){PtrsToAllocate[PtrCtr + cc] = Bfr[cc].PhysicalBase;}	PtrCtr += Count;
+								*E = (PDPTEntryDirectory){.Accessed = false, .ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
+									.PageLevelWriteThrough = false, .PageSize = false, .PhysicalAddress = 0x00, .Present = true, .ReadWrite = true, .UserMode = false};
+								SetPagePhysicalAddress(*E, (uint64_t)Bfr[0].PhysicalBase >> PAGE_SHIFT);
+							}else{__1GB--;	*E = (PDPTEntryDirectory){0};	E->PageSize = true;	AddPageCoordinate(&_PC, PAGE_SIZE3);}
+							Usable = true;
+						}
+						break;
+					} case 2: {
+						PageDirectoryEntry *E = Page;
+						if(E->Present || (E->PageInMemory && E->PageSize)){Usable = false;	AddPageCoordinate(&_PC, PAGE_SIZE2);}else{
+							if(!__2MB){
+								uint64_t Count = 0;
+								SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(InvalidPointer, 1, &Count, TypeMask1, sizeof(TypeMask1));
+								if(!Bfr || !Count){_DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
+								for(uint64_t cc = 0; cc < Count; ++cc){PtrsToAllocate[PtrCtr + cc] = Bfr[cc].PhysicalBase;}	PtrCtr += Count;
+								*E = (PageDirectoryEntry){.Accessed = false, .ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
+									.PageLevelWriteThrough = false, .PageSize = false, .PhysicalAddress = 0x00, .Present = true, .ReadWrite = true, .UserMode = false};
+								SetPagePhysicalAddress(*E, (uint64_t)Bfr[0].PhysicalBase >> PAGE_SHIFT);
+							}else{__2MB--;	*E = (PageDirectoryEntry){0};	E->PageSize = true;	AddPageCoordinate(&_PC, PAGE_SIZE2);}
+							Usable = true;
+						}
+						break;
+					} case 1: {
+						PageTableEntry4KB *E = Page;
+						if(E->Present || E->PageInMemory){Usable = false;}else{Usable = true;	if(__4KB){__4KB--;	*E = (PageTableEntry4KB){0};}}
+						AddPageCoordinate(&_PC, PAGE_SIZE);
+						break;
+					} default: {_DebugPrintf("\n[PageTableAlloc]Invalid Page");}
+				}
+			}else{break;}
+		}
+	});
+	//	This can fail and lead to inf looping between PageTableAlloc and UpdateSubDescriptorTable
 	for(uint64_t cc = 0; cc < PtrCtr; ++cc){
-		uint64_t Tmp = (uint64_t)PtrsToAllocate[cc] / PAGE_SIZE2;
-		VirtualAddress VA = U64ToVirtualAddress(Tmp);
-		PageCoordinate TmpPC = InitPageCoordinate(VA);
-		UpdateAllocationTableByPhysical((uint64_t)PtrsToAllocate[cc], UATPageAllocationType | UATPageCoordinate | UATValidBit, false, PATUsedRegion, TmpPC, (uint32_t)true);
+		const uint64_t Tmp = (uint64_t)PtrsToAllocate[cc] / PAGE_SIZE2;
+		UpdateAllocationTableByPhysical((uint64_t)PtrsToAllocate[cc], UATPageAllocationType | UATPageCoordinate | UATValidBit, false, PATUsedRegion, U64ToPageCoordinate(Tmp), (uint32_t)true, UINT32_MAX);
 	}
-	DebugPrintf("\nAllocated Page Table Entries from 0b%2z", PC);
 	return PC;
 }
 
 #pragma region Initialisation Memory Management/Discovery
-static EFI_MEMORY_DESCRIPTOR *QueryCandidatePool(
+EFI_MEMORY_DESCRIPTOR *QueryCandidatePool(
 	const void *D_, const uint32_t StructSize, uint64_t *TotalPages, const uint64_t N, const uint64_t RequiredPages, 
 	const EFI_MEMORY_TYPE *TypeRequirements, const uint64_t TypeRequirementBufferSize, const uint64_t AttrMask
 ){
 	int64_t Candidate = -1;
-	uint64_t NCandidateEntries = UINT64_MAX, CandidateElapsedPages = UINT64_MAX;
-	DebugPrintf("\nRequirements:\t%z Pages\tAttributes: %2z\tTypeRequirements: ", (uint64_t)RequiredPages, (uint64_t)AttrMask);
-		for(uint32_t cc = 0; cc < (TypeRequirementBufferSize / sizeof(EFI_MEMORY_TYPE)); ++cc){DebugPrintf("%z, ", (uint64_t)(TypeRequirements[cc]));}
+	uint64_t NCandidateEntries = InvalidPointer64, CandidateElapsedPages = InvalidPointer64;
+	// _DebugPrintf("\nRequirements:\t%z Pages\tAttributes: %2z\tTypeRequirements: ", (uint64_t)RequiredPages, (uint64_t)AttrMask);
+	// 	for(uint32_t cc = 0; cc < (TypeRequirementBufferSize / sizeof(EFI_MEMORY_TYPE)); ++cc){_DebugPrintf("%z, ", (uint64_t)(TypeRequirements[cc]));}
 	for(uint64_t cc = 0; cc < N; ++cc){
 		GetEfiMemoryDescriptor(D, D_, cc, StructSize);
 		bool Usable = memcheckl((uint32_t *)TypeRequirements, D->Type, TypeRequirementBufferSize) && ((AttrMask & D->Attribute) == 0);
@@ -468,20 +461,20 @@ static EFI_MEMORY_DESCRIPTOR *QueryCandidatePool(
 			}
 		}
 	}
-	if((Candidate == -1) || (NCandidateEntries == UINT64_MAX) || (CandidateElapsedPages == UINT64_MAX)){DebugPrintf("\nFailed to find valid Candidate");	*TotalPages = 0;	return NULL;}
+	if((Candidate == -1) || (NCandidateEntries == InvalidPointer64) || (CandidateElapsedPages == InvalidPointer64)){_DebugPrintf("\nFailed to find valid Candidate");	*TotalPages = 0;	return NULL;}
 	GetEfiMemoryDescriptor(D, D_, Candidate, StructSize);
 	memset((void *)(D->PhysicalStart), 0, CandidateElapsedPages * PAGE_SIZE);
-	DebugPrintf("\nCandidate: 0x%0z, TotalPages: %1z", D->PhysicalStart, CandidateElapsedPages);
+	// _DebugPrintf("\nCandidate: 0x%0z, TotalPages: %1z", D->PhysicalStart, CandidateElapsedPages);
 	*TotalPages = CandidateElapsedPages;
 	return D;
 }
 //*	A fork of QueryCandidatePool, modifies EFI_MEMORY_DESCRIPTOR Type.
-static EFI_MEMORY_DESCRIPTOR *AllocateCandidatePool(const void *D_, const uint32_t StructSize, uint64_t *TotalPages, const uint64_t N, const uint64_t RequiredPages, 
+EFI_MEMORY_DESCRIPTOR *AllocateCandidatePool(const void *D_, const uint32_t StructSize, uint64_t *TotalPages, const uint64_t N, const uint64_t RequiredPages, 
 	const EFI_MEMORY_TYPE *TypeRequirements, const uint64_t TypeRequirementBufferSize, const uint64_t AttrMask
 ){
 	EFI_MEMORY_DESCRIPTOR *Candidate = QueryCandidatePool(D_, StructSize, TotalPages, N, RequiredPages, TypeRequirements, TypeRequirementBufferSize, AttrMask);
 	if(Candidate){
-		uint64_t Tmp = *TotalPages;
+		uint64_t Tmp = (*TotalPages);
 		for(uint64_t cc = 0; Tmp; ++cc){
 			GetEfiMemoryDescriptor(D, Candidate, cc, StructSize);
 			D->Type = KernelBinarySpace;
@@ -513,7 +506,7 @@ static EFI_MEMORY_DESCRIPTOR *QueryContiguousDescriptors(const void *D_, const u
 	return D;
 }
 #pragma region Initialisation
-static __inline void InitialiseTemporaryPageTable(uint64_t TotalMemorySize){
+static void InitialiseTemporaryPageTable(uint64_t TotalMemorySize){
 	static __linkersection(.bss) __align(4096) PML5Table       L5;
 	static __linkersection(.bss) __align(4096) PML4Table       L4;
 	static __linkersection(.bss) __align(4096) PDPTEntry1GB    L3[PagingTableLength];
@@ -521,7 +514,7 @@ static __inline void InitialiseTemporaryPageTable(uint64_t TotalMemorySize){
 	if(_L5){
 		for(uint32_t cc = 0; cc < PagingTableLength; cc++){
 			L5[cc] = (PML5Entry){
-				.ExecuteDisable = false, .PageInMemory = false, .PageLevelCacheDisable = false, 
+				.ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
 				.Present = true, .UserMode = false, .PageLevelWriteThrough = false, 
 				.PhysicalAddress = (uint64_t)&L4 >> PAGE_SHIFT, .ReadWrite = true
 			};
@@ -530,7 +523,7 @@ static __inline void InitialiseTemporaryPageTable(uint64_t TotalMemorySize){
 	}
 	for(uint32_t cc = 0; cc < PagingTableLength; cc++){
 		L4[cc] = (PML4Entry){
-			.ExecuteDisable = false, .PageInMemory = false, .PageLevelCacheDisable = false, 
+			.ExecuteDisable = false, .PageInMemory = true, .PageLevelCacheDisable = false, 
 			.Present = true, .UserMode = false, .PageLevelWriteThrough = false, 
 			.PhysicalAddress = (uint64_t)&L3 >> PAGE_SHIFT, .ReadWrite = true
 		};
@@ -539,7 +532,7 @@ static __inline void InitialiseTemporaryPageTable(uint64_t TotalMemorySize){
 	uint64_t GBs = __roundup(TotalMemorySize, PAGE_SIZE3) / PAGE_SIZE3, TotalL3 = __min(GBs, PagingTableLength);
     for(uint64_t cc = 0; cc < TotalL3; cc++){
 		L3[cc] = (PDPTEntry1GB){
-			.Accessed = false, .ExecuteDisable = false, .PageInMemory = false, 
+			.Accessed = false, .ExecuteDisable = false, .PageInMemory = true, 
             .PageLevelCacheDisable = false, .PageLevelWriteThrough = false, 
             .PhysicalAddress = cc, .Present = true, .UserMode = false, .ReadWrite = true, 
             .Global = false, .Dirty = false, .PageSize = true, .PageAttributeTable = false
@@ -552,8 +545,7 @@ static __inline void InitialiseTemporaryPageTable(uint64_t TotalMemorySize){
 //	We now only Initialise an L2 Identity Mapped Page Table.
 //	Mainly because we require at least that much Precision to ensure that QueryFreeMemory(At least in the Beginning of Initialisation) can cope with 
 VirtualAddress InstantiatePageTable(const void *D_, const uint64_t StructSize, const uint64_t N, const uint64_t TotalMemoryPages){
-	if(!_1GPageSupport()){DebugPrintf("\nThe CPU does not support 1G Pages, cannot Continue Execution");	__chalt(true);}
-	if(IsLA57Enabled()){DebugPrintf("\nInstantiatePageTable: 5-level paging is not supported");				__chalt(true);}
+	if(!_1GPageSupport()){_DebugPrintf("\nThe CPU does not support 1G Pages, cannot Continue Execution");	__chalt(true);}
 	bool _L = IsLA57Enabled();
 	void *PT = GetPageTable(&_L, _1To1MappingMode, NULL);
 	(GetPageTable(&_L, _UpdatePageTableMode, PT));
@@ -571,10 +563,9 @@ VirtualAddress InstantiatePageTable(const void *D_, const uint64_t StructSize, c
 	uint64_t RequiredPages = L2Tables + L3Tables + L4Tables, CandidatePages = 0;
 	EFI_MEMORY_DESCRIPTOR *Candidate = AllocateCandidatePool(D_, StructSize, &CandidatePages, N, RequiredPages, TypeMask1, sizeof(TypeMask1), AttributeMask);
 	if(!Candidate){
-		DebugPrintf("\nThe System does not have enough Installed Random-Access-Memory or the Startup Configuration may be corrupted, Cannot continue Operation\n\t\"Please Restart the Machine\".");	__chalt(true);}
+		_DebugPrintf("\nThe System does not have enough Installed Random-Access-Memory or the Startup Configuration may be corrupted, Cannot continue Operation\n\t\"Please Restart the Machine\".");	__chalt(true);}
 	void *RootTable = (void *)(Candidate->PhysicalStart);
 	uint64_t Offset = 0, Pointer = 0;	if(IsLA57Enabled()){
-		DebugPrintf("\nInitialising L5 Table");
 		PML5Entry *L5 = RootTable + Offset;
 		memset((void *)L5, 0, PAGE_SIZE);
 		Pointer += sizeof(PML5Table);
@@ -586,7 +577,6 @@ VirtualAddress InstantiatePageTable(const void *D_, const uint64_t StructSize, c
 			SetPagePhysicalAddress(L5[cc], ((uint64_t)RootTable + Pointer + (cc * sizeof(PML4Table))) >> PAGE_SHIFT);
 		}
 	}
-	DebugPrintf("\nInitialising L4 Table");
 	Pointer += L4Tables * sizeof(PML4Table);
 	for(uint64_t cc = 0; cc < L4Tables; ++cc){
 		PML4Entry *L4 = RootTable + Offset;
@@ -599,7 +589,6 @@ VirtualAddress InstantiatePageTable(const void *D_, const uint64_t StructSize, c
 			SetPagePhysicalAddress(L4[cc_], Phys >> PAGE_SHIFT);
 		}
 	}
-	DebugPrintf("\nInitialising L3 Table");
 	Pointer += L3Tables * sizeof(PDPTTable);
 	for(uint64_t cc = 0; cc < L3Tables; ++cc){
 		PDPTEntryDirectory *L3 = RootTable + Offset;
@@ -612,7 +601,6 @@ VirtualAddress InstantiatePageTable(const void *D_, const uint64_t StructSize, c
 			SetPagePhysicalAddress(L3[cc_], Phys >> PAGE_SHIFT);
 		}
 	}
-	DebugPrintf("\nInitialising L2 Table");
 	uint64_t Max = __roundupt(TotalMemoryPages * PAGE_SIZE, PAGE_SIZE2) / PAGE_SIZE2;
 	for(uint64_t cc = 0; cc < L2Tables; ++cc){
 		PageDirectoryEntry2MB *L2 = RootTable + Offset;
@@ -624,13 +612,12 @@ VirtualAddress InstantiatePageTable(const void *D_, const uint64_t StructSize, c
 			SetPagePhysicalAddress(L2[cc_], ((cc * PagingTableLength) + cc_) % Max);
 		}
 	}
-	DebugPrintf("\nLoading CR3");
 	LoadPageTree(RootTable, 0x10, 0x08, (bool64_t)_L);
 	GetPageTable(&_L, _UpdatePageTableMode, RootTable);
-	InvalidatePages(NULL, TotalMemoryPages * PAGE_SIZE);
+	// InvalidatePages(InvalidPointer, TotalMemoryPages * PAGE_SIZE);
+	InvalidateTLB();
 	PageCoordinate Out = {.EnableL1 = false, .EnableL2 = false, .EnableL3 = false, .EnableL4 = true, 
 		.EnableL5 = IsLA57Enabled(), .L1 = 0x00, .L2 = 0, .L3 = 0, .L4 = IsLA57Enabled()? 0: L3Tables, .L5 = IsLA57Enabled()? L4Tables: 0};
-	DebugPrintf("\nPage Table Max:\t0b%2z", Out);
 	return InitVirtualAddress(Out);
 }
 
@@ -638,58 +625,56 @@ void PrintPage(PageCoordinate PC){
 	bool L5 = IsLA57Enabled();
 	uint32_t Lvl = L5? 5: 4;
 	void *_pt = GetPageTable(&L5, _StoredPageTableMode, NULL);
-	DebugPrintf("\n{0b%2z}", PC);
 	void *E = WalkEmulatedPageTree(PC, _pt, &Lvl);
-	if(E == InvalidPointer){DebugPrintf("\t{null}");}else{
+	_DebugPrintf("\n{0b%2z:0x%0z}", PC, E);
+	if(E == InvalidPointer){_DebugPrintf("\t{null}");}else{
 		switch(Lvl){
 			case 5: {
 				PML5Entry *L5 = E;
-				DebugPrintf("\tPML5\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  PIM:%z  PADR:0x%0z  ExD:%z}", 
+				_DebugPrintf("\tPML5\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  PIM:%z  PADR:0x%0z  ExD:%z}", 
 					(uint64_t)L5->Present, (uint64_t)L5->ReadWrite, (uint64_t)L5->UserMode, (uint64_t)L5->PageLevelWriteThrough, (uint64_t)L5->PageLevelCacheDisable, 
 					(uint64_t)L5->Accessed, (uint64_t)L5->PageInMemory, (uint64_t)L5->PhysicalAddress, (uint64_t)L5->ExecuteDisable);
 				break;
 			} case 4: {
 				PML4Entry *L4 = E;
-				DebugPrintf("\tPML4\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  PIM:%z  PADR:0x%0z  ExD:%z}", 
+				_DebugPrintf("\tPML4\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  PIM:%z  PADR:0x%0z  ExD:%z}", 
 					(uint64_t)L4->Present, (uint64_t)L4->ReadWrite, (uint64_t)L4->UserMode, (uint64_t)L4->PageLevelWriteThrough, (uint64_t)L4->PageLevelCacheDisable, 
 					(uint64_t)L4->Accessed, (uint64_t)L4->PageInMemory, (uint64_t)L4->PhysicalAddress, (uint64_t)L4->ExecuteDisable);
 				break;
 			} case 3: {
 				PDPTEntry1GB *L3 = E;	if(L3->PageSize){
-					DebugPrintf("\tPDPT(1GB)\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  D:%z  G:%z  PIM:%z  PAT:%z  PADR:0x%0z  PK:%z  ExD:%z}", 
+					_DebugPrintf("\tPDPT(1GB)\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  D:%z  G:%z  PIM:%z  PAT:%z  PADR:0x%0z  PK:%z  ExD:%z}", 
 					(uint64_t)L3->Present, (uint64_t)L3->ReadWrite, (uint64_t)L3->UserMode, (uint64_t)L3->PageLevelWriteThrough, (uint64_t)L3->PageLevelCacheDisable, (uint64_t)L3->Accessed, (uint64_t)L3->Dirty, 
-					(uint64_t)L3->Global, (uint64_t)L3->PageInMemory, (uint64_t)L3->PageAttributeTable, (uint64_t)L3->PhysicalAddress, (uint64_t)L3->ProtectionKey, (uint64_t)L3->ExecuteDisable);
-				}else{DebugPrintf("\tPDPT\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  PIM:%z  PADR:0x%0z  ExD:%z}", 
+					(uint64_t)L3->Global, (uint64_t)L3->PageInMemory, (uint64_t)L3->PageAttributeTable, (uint64_t)L3->PhysicalAddress << PAGE_SHIFT3, (uint64_t)L3->ProtectionKey, (uint64_t)L3->ExecuteDisable);
+				}else{_DebugPrintf("\tPDPT\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  PIM:%z  PADR:0x%0z  ExD:%z}", 
 					(uint64_t)((PDPTEntryDirectory *)L3)->Present, (uint64_t)((PDPTEntryDirectory *)L3)->ReadWrite, (uint64_t)((PDPTEntryDirectory *)L3)->UserMode, 
-					(uint64_t)((PDPTEntryDirectory *)L3)->PageLevelWriteThrough, (uint64_t)((PDPTEntryDirectory *)L3)->PageLevelCacheDisable, (uint64_t)((PDPTEntryDirectory *)L3)->ExecuteDisable, 
-					(uint64_t)((PDPTEntryDirectory *)L3)->Accessed, (uint64_t)((PDPTEntryDirectory *)L3)->PageInMemory, (uint64_t)((PDPTEntryDirectory *)L3)->PhysicalAddress);
+					(uint64_t)((PDPTEntryDirectory *)L3)->PageLevelWriteThrough, (uint64_t)((PDPTEntryDirectory *)L3)->PageLevelCacheDisable, (uint64_t)((PDPTEntryDirectory *)L3)->Accessed, 
+					(uint64_t)((PDPTEntryDirectory *)L3)->PageInMemory, (uint64_t)((PDPTEntryDirectory *)L3)->PhysicalAddress << PAGE_SHIFT3, (uint64_t)((PDPTEntryDirectory *)L3)->ExecuteDisable);
 				}
 				break;
 			} case 2: {
 				PageDirectoryEntry2MB *L2 = E;	if(L2->PageSize){
-					DebugPrintf("\tPD\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  D:%z  G:%z  PIM:%z  PAT:%z  PADR:0x%0z  PK:%z  ExD:%z}", 
+					_DebugPrintf("\tPD(2MB)\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  D:%z  G:%z  PIM:%z  PAT:%z  PADR:0x%0z  PK:%z  ExD:%z}", 
 						(uint64_t)L2->Present, (uint64_t)L2->ReadWrite, (uint64_t)L2->UserMode, (uint64_t)L2->PageLevelWriteThrough, (uint64_t)L2->PageLevelCacheDisable, (uint64_t)L2->Accessed, (uint64_t)L2->Dirty, 
-						(uint64_t)L2->Global, (uint64_t)L2->PageInMemory, (uint64_t)L2->PageAttributeTable, (uint64_t)L2->PhysicalAddress, (uint64_t)L2->ProtectionKey, (uint64_t)L2->ExecuteDisable);
-				}else{DebugPrintf("\tPD(2MB)\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  PIM:%z  PADR:0x%0z  ExD:%z}", 
+						(uint64_t)L2->Global, (uint64_t)L2->PageInMemory, (uint64_t)L2->PageAttributeTable, (uint64_t)L2->PhysicalAddress << PAGE_SHIFT2, (uint64_t)L2->ProtectionKey, (uint64_t)L2->ExecuteDisable);
+				}else{_DebugPrintf("\tPD\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  PIM:%z  PADR:0x%0z  ExD:%z}", 
 					(uint64_t)((PageDirectoryEntry2MB *)L2)->Present, (uint64_t)((PageDirectoryEntry2MB *)L2)->ReadWrite, (uint64_t)((PageDirectoryEntry2MB *)L2)->UserMode, 
-					(uint64_t)((PageDirectoryEntry2MB *)L2)->PageLevelWriteThrough, (uint64_t)((PageDirectoryEntry2MB *)L2)->PageLevelCacheDisable, (uint64_t)((PageDirectoryEntry2MB *)L2)->ExecuteDisable, 
-					(uint64_t)((PageDirectoryEntry2MB *)L2)->Accessed, (uint64_t)((PageDirectoryEntry2MB *)L2)->PageInMemory, (uint64_t)((PageDirectoryEntry2MB *)L2)->PhysicalAddress);
+					(uint64_t)((PageDirectoryEntry2MB *)L2)->PageLevelWriteThrough, (uint64_t)((PageDirectoryEntry2MB *)L2)->PageLevelCacheDisable, (uint64_t)((PageDirectoryEntry2MB *)L2)->Accessed, 
+					(uint64_t)((PageDirectoryEntry2MB *)L2)->PageInMemory, (uint64_t)((PageDirectoryEntry2MB *)L2)->PhysicalAddress << PAGE_SHIFT2, (uint64_t)((PageDirectoryEntry2MB *)L2)->ExecuteDisable);
 				}
 				break;
 			} case 1: {
-				PageTableEntry4KB *L1 = E;		DebugPrintf("\tPE\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  D:%z  G:%z  PIM:%z  PAT:%z  PADR:0x%0z  PK:%z  ExD:%z}", 
+				PageTableEntry4KB *L1 = E;		_DebugPrintf("\tPE\t{P:%z  RW:%z  UM:%z  PLWT:%z  PLCD:%z  A:%z  D:%z  G:%z  PIM:%z  PAT:%z  PADR:0x%0z  PK:%z  ExD:%z}", 
 					(uint64_t)L1->Present, (uint64_t)L1->ReadWrite, (uint64_t)L1->UserMode, (uint64_t)L1->PageLevelWriteThrough, (uint64_t)L1->PageLevelCacheDisable, (uint64_t)L1->Accessed, (uint64_t)L1->Dirty, 
-					(uint64_t)L1->Global, (uint64_t)L1->PageInMemory, (uint64_t)L1->PageAttributeTable, (uint64_t)L1->PhysicalAddress, (uint64_t)L1->ProtectionKey, (uint64_t)L1->ExecuteDisable);
+					(uint64_t)L1->Global, (uint64_t)L1->PageInMemory, (uint64_t)L1->PageAttributeTable, (uint64_t)L1->PhysicalAddress << PAGE_SHIFT, (uint64_t)L1->ProtectionKey, (uint64_t)L1->ExecuteDisable);
 				break;
-			} default: {DebugPrintf("\t{null}");	break;}
+			} default: {_DebugPrintf("\t{null}");	break;}
 		}
 	}
 }
 
 //	Heavily relies of UEFI's 1:1 Mapping Mode
 bool InitialiseAllocationState(void *D_, const uint64_t StructSize, const uint64_t N, const uint64_t TotalMemory){
-	DebugPrintf("\nInitialising Memory\t%s\tStructSize:%z\tN:%z\tTotalMemory:%z", 
-		(GetIState())->PhysicalDescriptorIndexes? "Initialised": "Uninitialised", StructSize, N, TotalMemory);
 	if((GetIState())->PhysicalDescriptorIndexes){return true;}	//	Memory already Initialised
 	uint64_t		DescriptorAllocation = 0, 
 	//	Allocation for SubDescriptors, Temporary. We can expand later.
@@ -707,7 +692,10 @@ bool InitialiseAllocationState(void *D_, const uint64_t StructSize, const uint64
 			(memcheckl((uint32_t *)TypeMask2, D->Type, sizeof(TypeMask2))? 2: (memcheckl((uint32_t *)TypeMask3, D->Type, sizeof(TypeMask3))? 3: -1)));
 		if(Class < 0){continue;}
 		//	A new Descriptor starts whenever this piece is not contiguous with the previous piece of its class.
-		if(TypeEnd[Class] != (int64_t)D->PhysicalStart){DescriptorAllocation += sizeof(MemoryRangeDescriptor);}
+		if(TypeEnd[Class] != (int64_t)D->PhysicalStart){DescriptorAllocation += sizeof(MemoryRangeDescriptor);}	{
+			// GetEfiMemoryDescriptor(_D, D_, cc + 1, StructSize);
+			// if((cc + 1) < N){if((D->PhysicalStart + (D->NumberOfPages * PAGE_SIZE)) != _D->PhysicalStart){DescriptorAllocation += sizeof(MemoryRangeDescriptor);}}
+		}
 		TypeEnd[Class] = D->PhysicalStart + (D->NumberOfPages * PAGE_SIZE);
 		//	Allocate Extra for Additional Allocations.
 		SubDescriptorAllocation += __roundupt(D->NumberOfPages > (nMB(2ULL) / PAGE_SIZE)? __roundupt(D->NumberOfPages * PAGE_SIZE, nMB(2ULL)) / nMB(2ULL): D->NumberOfPages, SubDescriptorRoundup);
@@ -717,20 +705,12 @@ bool InitialiseAllocationState(void *D_, const uint64_t StructSize, const uint64
 
 	VirtualAddress VA = {0};
 	volatile InternalAllocationState *IState = GetIState();
-	DebugPrintf("\nInitialising Page Table");
 	VA = InstantiatePageTable(D_, StructSize, N, TotalMemory / PAGE_SIZE);
 
 	uint64_t ElapsedPages = 0;
 	EFI_MEMORY_DESCRIPTOR *Candidate = AllocateCandidatePool(D_, StructSize, &ElapsedPages, N, TotalRequiredPages, TypeMask1, sizeof(TypeMask1), AttributeMask);
-	if(!Candidate){DebugPrintf("\nNot enough Memory installed on System; or System Configuration is corrupted. Please Restart.");	__chalt(true);}
-	// DebugPrintf("\nDescriptor Pool: 0x%0z\t%z Pages", Candidate->PhysicalStart, (uint64_t)ElapsedPages);
-	for(uint64_t cc = 0; cc < N; ++cc){
-		GetEfiMemoryDescriptor(D, D_, cc, StructSize);
-		bool Usable = memcheckl((uint32_t *)TypeMask1, D->Type, sizeof(TypeMask1)) && ((AttributeMask& D->Attribute) == 0);
-		DebugPrintf("\n[%z]:\tType: %z(%s){Attr: 0b%2z\tPhys: 0x%0z\tNoPages: %z}", (uint64_t)cc, (uint64_t)D->Type, 
-			(Usable? "Usable": "  ??  "), D->Attribute, D->PhysicalStart, D->NumberOfPages);
-	}
-	DebugPrintf("\nInitialising Internal Allocation State");
+	if(!Candidate){_DebugPrintf("\nNot enough Memory installed on System; or System Configuration is corrupted. Please Restart.");	__chalt(true);}
+	_DebugPrintf("\nInitialising Internal Allocation State");
 
 	*IState = (volatile InternalAllocationState){
 		.Descriptors = (MemoryRangeDescriptor *)__roundupt(Candidate->PhysicalStart, PAGE_SIZE), 
@@ -739,9 +719,9 @@ bool InitialiseAllocationState(void *D_, const uint64_t StructSize, const uint64
 		.TotalDescriptors = DescriptorAllocation / sizeof(MemoryRangeDescriptor), .TotalSubDescriptors = (SubDescriptorAllocation), .LastAllocation = 0, 
 		.CurrentSubDescriptorPool = 0, .TotalSubDescriptorPools = 1, .IdentityPageTableMax = InitPageCoordinate(VA), .Ready = false, .MemoryMaxPages = TotalMemory / PAGE_SIZE, 
 	};	*(IState->SubDescriptors) = (MemoryRangeSubDescriptor *)__roundupt(Candidate->PhysicalStart + DescriptorAllocation + PhysToIndexAllocation, PAGE_SIZE) + sizeof(uint64_t);
-	DebugPrintf("\nD:0x%0z, I:0x%0z, SD:0x%0z, TD:%z, TSD:%z, CSDP:%z, TSDP:%z, DP:0b%2z, Max:%z", IState->Descriptors, IState->PhysicalDescriptorIndexes, IState->SubDescriptors, 
+	_DebugPrintf("\nD:0x%0z, I:0x%0z, SD:0x%0z, TD:%z, TSD:%z, CSDP:%z, TSDP:%z, DP:0b%2z, Max:%z", IState->Descriptors, IState->PhysicalDescriptorIndexes, IState->SubDescriptors, 
 		IState->TotalDescriptors, IState->TotalSubDescriptors, IState->CurrentSubDescriptorPool, IState->TotalSubDescriptorPools, IState->IdentityPageTableMax, IState->MemoryMaxPages);
-	for(uint64_t cc = 0; cc < IState->TotalSubDescriptorPools; ++cc){DebugPrintf(", [%z]0x%0z", cc, IState->SubDescriptors[cc]);}
+	for(uint64_t cc = 0; cc < (TotalMemory / PAGE_SIZE); ++cc){IState->PhysicalDescriptorIndexes[cc] = UINT16_MAX;}
 	TypeEnd[0] = TypeEnd[1] = TypeEnd[2] = TypeEnd[3] = -1;
 	uint64_t CurrentSubDescriptor = 0;	{
 		int64_t ArrayCtr = -1;
@@ -764,9 +744,6 @@ bool InitialiseAllocationState(void *D_, const uint64_t StructSize, const uint64
 				Touchable = !memcheckl((uint32_t *)TypeMask4, D->Type, sizeof(TypeMask4)), Freeable = !memcheckl((uint32_t *)TypeMask0, D->Type, sizeof(TypeMask0)) && Touchable, 
 				IsUsed = memcheckl((uint32_t *)TypeMask2, D->Type, sizeof(TypeMask2)) || memcheckl((uint32_t *)TypeMask0, D->Type, sizeof(TypeMask0)), 
 				IsUsable = Touchable && (IsUsed || IsSubDescriptorMapping || Freeable);
-			DebugPrintf("\nSubDescriptor[%i(0x%0z):%l] Details:\tIsUsed? %s\tIsUsable: %s\tIsPhysical: %s\tIsSubDescriptorMapping: %s\tIsFreeable: %s\tIsTouchable: %s", 
-				(uint32_t)ArrayCtr, (uint64_t)(IState->SubDescriptors[IState->CurrentSubDescriptorPool] + CurrentSubDescriptor), (uint32_t)NSubdescriptors, 
-				(IsUsed? "Used": "??"), (IsUsable? "Usable": "??"), (IsNonPhysical? "??": "Physical"), (IsSubDescriptorMapping? "SD Mapping": "??"), (Freeable? "Freeable": "??"), (Touchable? "Touchable": "??"));
 			const uint64_t Precision = NSubdescriptors? (D->NumberOfPages * PAGE_SIZE) / NSubdescriptors: 0x00;
 			for(uint64_t cc = 0; cc < NSubdescriptors; ++cc){
 				const uint64_t L2 = (D->PhysicalStart + (Precision * cc)) / PAGE_SIZE, L3 = L2? (L2 / PagingTableLength): 0, L4 = L3? (L3 / PagingTableLength): 0x00, L5 = L4? (L4 / PagingTableLength): 0x00;
@@ -774,32 +751,21 @@ bool InitialiseAllocationState(void *D_, const uint64_t StructSize, const uint64
 					.AllocationType = (IsUsed? PATUsedRegion: 0x00) | (IsNonPhysical? PATNonPhysicalDescriptor: 0x00) | (Touchable? 0x00: PATUntouchableRegion) | 
 						(IsSubDescriptorMapping? PATSubDescriptorMapping: 0x00) | (Freeable? 0x00: (PATUnfreeableRegion | PATUntouchableRegion)), .Valid = IsUsed, 
 					.PC = IsUsed? (PageCoordinate){.EnableL1 = false, .EnableL2 = false, .EnableL3 = true, .EnableL4 = true, .EnableL5 = IsLA57Enabled(), 
-						.L5 = L5, .L4 = L4, .L3 = L3, .L2 = L2, .L1 = 0}: PageC_MAX, .EndOfList = (((cc + 1) - NSubdescriptors) == 0? true: false), .VirtualNeighbour = UINT32_MAX};
+						.L5 = L5, .L4 = L4, .L3 = L3, .L2 = L2, .L1 = 0}: PageC_MAX, 
+					.EndOfList = (((cc + 1) - NSubdescriptors) == 0? true: false)};
 			}
-			CurrentSubDescriptor += __roundup(NSubdescriptors, SubDescriptorRoundup);
+			CurrentSubDescriptor += NSubdescriptors;
 			Takeaway += (LastAddress > D->PhysicalStart? D->PhysicalStart - LastAddress: 0x00);
 			LastAddress = D->PhysicalStart + (Pages * PAGE_SIZE);
 		};
 	}
 	IState->Ready = true;
-	DebugPrintf("\nPtr: 0x%0z", AllocNoUpdate(PagingTableLength * 64, ReadWritable | SupervisorMode | ExecuteEnable | PageLevelCacheEnable, 0x00));
-
-	// uint64_t Test = 0;
-	// __bochs();
-	// SimpleMemoryRangeDescriptor_t *Arr = QueryFreeMemory(InvalidPointer, 32 * PagingTableLength, &Test);
-	// DebugPrintf("\nOutput:\t{");
-	// while(Test){
-	// 	DebugPrintf("\n\t[%z]{%z\t%z\t%z}", Test, Arr[Test - 1].PhysicalBase, Arr[Test - 1].PhysicalLimit, Arr[Test - 1].Type);
-	// 	Test--;
-	// }
-	// DebugPrintf("\n}");
-	// BufferPageTableAlloc(Test, Arr, PC)DebugPrintf("\t0b%2z", PC);
-	__chalt(true);
+	return true;
 }
 
 #pragma region Memory Helpers
 
-uint64_t TotalMemorySize(void){return (GetIState())->MemoryMaxPages * PAGE_SIZE;}
+uint64_t TotalMemorySize(void){return PageCoordinateToU64((GetIState())->IdentityPageTableMax);}
 bool MemoryIsMapped(void *ptr){InternalAllocationState *IState = GetIState();	
 	return (_GetSubDescriptorByVirtual(ptr, IState, NULL) == NULL? false: true);}
 uint64_t TotalMappedMemory(void *ptr){
@@ -807,252 +773,287 @@ uint64_t TotalMappedMemory(void *ptr){
 	uint64_t out = 0;
 	while(true){
 		const MemoryRangeSubDescriptor *SD = (const MemoryRangeSubDescriptor *)_GetSubDescriptorByVirtual(ptr, IState, NULL);
-		if(!SD){break;}
-		uint64_t Elapsed = _GetPageCoordinateElapsedBytes(SD->PC);
-		out += Elapsed;
-		ptr += Elapsed;
+		if(SD && SD->Valid){
+			uint64_t Elapsed = _GetPageCoordinateElapsedBytes(SD->PC);
+			if(!Elapsed){break;}
+			out += Elapsed;
+			ptr += Elapsed;
+		}else{break;}
 	}
 	return out;
 }
 
-// void SortSubDescriptors(MemoryRangeDescriptor *D){
-// 	InternalAllocationState *IState = GetIState();
-// 	if(D->SubDescriptorIndex > (IState->TotalSubDescriptors / IState->TotalSubDescriptorPools)){return;}
-// 	MemoryRangeSubDescriptor *SD = IState->SubDescriptors[IState->CurrentSubDescriptorPool] + D->SubDescriptorIndex;
-// 	const uint64_t SDCount = _GetSubDescriptorCount(D);
-// 	for(uint64_t cc = 0; true; ++cc){
-// 		//	Find the Entry w/ the Lowest Diff that is Proceeding
-// 		const uint64_t Curr = _GetPageCoordinatePhysicalAddress(SD[cc].PC);
-// 		uint64_t Diff = UINT64_MAX;
-// 		MemoryRangeSubDescriptor *SD_ = SD;
-// 		uint64_t cc_ = 1, Select = 0;
-// 		for(; true; ++cc_){
-// 			if((uint64_t)(SD_ + cc_) == (uint64_t)(SD + cc)){continue;}
-// 			const uint64_t Cmp = _GetPageCoordinatePhysicalAddress(SD_[cc_].PC);
-// 			if((Cmp < Curr) && ((Curr - Cmp) < Diff)){Diff = Curr - Cmp;	Select = cc_;}
-// 			if(SD_[cc_].EndOfList){break;}
-// 		}
-// 		if((Diff != UINT64_MAX) && Diff){
-// 			MemoryRangeSubDescriptor Tmp = SD[cc];
-// 			SD[cc] = SD_[Select];
-// 			SD_[Select] = Tmp;
-// 			SD[cc].EndOfList = ((cc + 1) - SDCount) == 0;
-// 			SD_[Select].EndOfList = ((Select + 1) - SDCount) == 0;
-// 		}
-// 		if(SD[cc].EndOfList){break;}
-// 	}
-// }
 void SortSubDescriptors(MemoryRangeDescriptor *D){
-	InternalAllocationState *IState = GetIState();
-	if(D->SubDescriptorIndex > (IState->TotalSubDescriptors / IState->TotalSubDescriptorPools)){return;}
-	MemoryRangeSubDescriptor *SD = IState->SubDescriptors[IState->CurrentSubDescriptorPool] + D->SubDescriptorIndex;
-	//	Never read past this descriptor's own block: the last entry carries EndOfList.
-	uint64_t N = 1;
-	while(!SD[N - 1].EndOfList){++N;}
-	//	Ascending selection sort by decoded physical address; unmapped entries (UINT64_MAX) end up last.
-	for(uint64_t i = 0; (i + 1) < N; ++i){
-		uint64_t Best = i, BestKey = _GetPageCoordinatePhysicalAddress(SD[i].PC);
-		for(uint64_t j = i + 1; j < N; ++j){
-			const uint64_t Key = _GetPageCoordinatePhysicalAddress(SD[j].PC);
-			if(Key < BestKey){Best = j;		BestKey = Key;}
+	GatedExecution(Mtx, {
+		InternalAllocationState *IState = GetIState();
+		if(D->SubDescriptorIndex >= (IState->TotalSubDescriptors / IState->TotalSubDescriptorPools)){GatedReturn(Mtx, );}
+		MemoryRangeSubDescriptor *SD = IState->SubDescriptors[IState->CurrentSubDescriptorPool] + D->SubDescriptorIndex;
+		const uint64_t DescriptorIndex = (uint64_t)(D - IState->Descriptors), 
+			BlockEnd = (DescriptorIndex + 1 < IState->TotalDescriptors)? 
+				IState->Descriptors[DescriptorIndex + 1].SubDescriptorIndex: 
+				(IState->TotalSubDescriptors / IState->TotalSubDescriptorPools);
+		if(BlockEnd <= D->SubDescriptorIndex){GatedReturn(Mtx, );}
+		const uint64_t MaxEntries = BlockEnd - D->SubDescriptorIndex;
+		if(!MaxEntries){GatedReturn(Mtx, );}
+		uint64_t N = 0;
+		while((N < MaxEntries) && !SD[N].EndOfList){++N;}
+		if(N == MaxEntries){GatedReturn(Mtx, );}else{++N;}
+		//	Ascending selection sort by decoded physical address; unmapped entries (InvalidPointer64) end up last.
+		for(uint64_t i = 0; (i + 1) < N; ++i){
+			uint64_t Best = i, BestKey = _GetPageCoordinatePhysicalAddress(SD[i].PC);
+			for(uint64_t j = i + 1; j < N; ++j){
+				const uint64_t Key = _GetPageCoordinatePhysicalAddress(SD[j].PC);
+				if(Key < BestKey){Best = j;		BestKey = Key;}}
+			if(Best != i){MemoryRangeSubDescriptor Tmp = SD[i];	SD[i] = SD[Best];	SD[Best] = Tmp;}
 		}
-		if(Best != i){MemoryRangeSubDescriptor Tmp = SD[i];	SD[i] = SD[Best];	SD[Best] = Tmp;}
-	}
-	for(uint64_t k = 0; k < N; ++k){SD[k].EndOfList = ((k + 1) == N);}
+		for(uint64_t k = 0; k < N; ++k){SD[k].EndOfList = ((k + 1) == N);}
+	});
 }
 
 //*	Returns Identity-Mapped Memory, so the Physical and Virtual Addresses are interchangeable.
 //*	The Memory is Fragmented, so the caller must NEVER make assumptions about Memory
-#define QueryFreeMemoryMaxRanges	(204)
-_Static_assert((sizeof(SimpleMemoryRangeDescriptor_t) * QueryFreeMemoryMaxRanges) <= PAGE_SIZE, "QueryFreeMemory's buffer must fit in one page");
-SimpleMemoryRangeDescriptor_t *QueryFreeMemory(void *Physical, uint64_t Pages, uint64_t *Count, const EFI_MEMORY_TYPE *TypeMask, uint64_t TypeMaskLength){
-	DebugPrintf("\nRequesting 0x%0z Pages");
-	volatile InternalAllocationState *IState = GetIState();
-	static __linkersection(.bss) SimpleMemoryRangeDescriptor_t out[QueryFreeMemoryMaxRanges];
+static uint32_t CompressOmission(SimpleMemoryRangeDescriptor_t *O, const uint32_t Length){
+	if(Length < 2){return Length;}
+	//	Insertion sort: the array is already sorted except for the newest entries, so this is near O(n).
+	for(uint32_t i = 1; i < Length; ++i){
+		const SimpleMemoryRangeDescriptor_t Key = O[i];
+		uint32_t j = i;
+		while(j > 0 && (uint64_t)O[j - 1].PhysicalBase > (uint64_t)Key.PhysicalBase){O[j] = O[j - 1];	--j;}
+		O[j] = Key;
+	}
 
+	//	Merge in place. PhysicalLimit is exclusive, so Base == Limit means the ranges touch.
+	uint32_t w = 0;
+	for(uint32_t i = 1; i < Length; ++i){
+		if(((uint64_t)O[i].PhysicalBase <= (uint64_t)O[w].PhysicalLimit) && (O[i].Type == O[w].Type)){
+			if((uint64_t)O[i].PhysicalLimit > (uint64_t)O[w].PhysicalLimit){O[w].PhysicalLimit = O[i].PhysicalLimit;}
+		}else{O[++w] = O[i];}
+	}
+	memset(O + (w + 1), 0, (Length - (w + 1)) * sizeof(SimpleMemoryRangeDescriptor_t));
+	return w + 1;
+}
+SimpleMemoryRangeDescriptor_t *QueryFreeMemory(void *Physical, uint64_t Pages, uint64_t *Count, const EFI_MEMORY_TYPE *TypeMask, const uint64_t TypeMaskLength){
+	volatile InternalAllocationState *IState = GetIState();
+	static __linkersection(.bss) uint32_t Offset = 0, OmissionLength = 0;
+	static __linkersection(.bss) SimpleMemoryRangeDescriptor_t bf[QueryFreeMemoryMaxRanges];
 	static __linkersection(.bss) SimpleMemoryRangeDescriptor_t Omission[QueryFreeMemoryMaxRanges];
-	static uint32_t OmissionLength;
-	// for(uint64_t cc = 0; cc < OmissionLength; ++cc){
-	// 	DebugPrintf("\nOmission:\t[%z]{0x%0z-0x%0z}", (uint64_t)cc, (uint64_t)Omission[cc].PhysicalBase, (uint64_t)Omission[cc].PhysicalLimit);}
-		
+	if(Offset >= QueryFreeMemoryMaxRanges){Offset = 0;}
+	SimpleMemoryRangeDescriptor_t *out = bf + Offset;
+	if(!memcmp(TypeMask0, TypeMask, TypeMaskLength)){return InvalidPointer;}
 	uint64_t Ctr = 0, _Count = 0;
 	if(!Count){Count = &_Count;}
 	*Count = 0;
 	if(!IState->Ready){return NULL;}
-	if(!Pages){DebugPrintf("\nNo Requested Pages");	return out;}
-	if(Pages > IState->MemoryMaxPages){DebugPrintf("\nInvalid NoPages");	return NULL;}
-	const uint64_t Start = Physical == InvalidPointer? 0: __roundup(NormaliseAddress((uint64_t)Physical, true), PAGE_SIZE);
+	if(!Pages){_DebugPrintf("\nNo Requested Pages");	return out;}
+	if(Physical != InvalidPointer){if((Pages + ((uint64_t)Physical / PAGE_SIZE)) > IState->MemoryMaxPages){_DebugPrintf("\nInvalid NoPages");	return NULL;}}
+	const uint64_t Start = Physical == InvalidPointer? (OmissionLength? (uint64_t)Omission[OmissionLength].PhysicalBase: 0): __roundup((uint64_t)Physical, PAGE_SIZE);
 	uint64_t Need = Pages;
-	//	Descriptors are in ascending physical order, so the result is too.
-	for(uint64_t cc = 0; (cc < IState->TotalDescriptors) && Need; ++cc){
-		const MemoryRangeDescriptor *D = IState->Descriptors + IState->PhysicalDescriptorIndexes[Start] + cc;
-		if(!memcheckl((void *)TypeMask, D->EfiMemoryType, TypeMaskLength)){continue;}
-		if(D->SubDescriptorIndex > (IState->TotalSubDescriptors / IState->TotalSubDescriptorPools)){continue;}
-		SortSubDescriptors((MemoryRangeDescriptor *)D);
-		const MemoryRangeSubDescriptor *SD = IState->SubDescriptors[IState->CurrentSubDescriptorPool] + D->SubDescriptorIndex;
-		out[Ctr] = (SimpleMemoryRangeDescriptor_t){.PhysicalBase = (void *)D->Physical, .PhysicalLimit = D->Physical + __min(Need * PAGE_SIZE, D->PageLimit * PAGE_SIZE), .Type = D->EfiMemoryType};
-		//	There are three Criteria
-		//	If we encounter a Mapped SD:
-		//		Bound by the Mapped SD
-		//	Otherwise, of Furthermore:
-		//		Bound by an Omission
-		//	If no Omission, continue
-		//		Decrement Need by out[Ctr] Encompassed Pages.
-		//	If !Need
-		//		Update Omission Buffer
-		uint64_t cc_ = 0;
-		while(Need){
-			// DebugPrintf("\n1");
-			for(; true; ++cc_){
-				// DebugPrintf("\n2");
-				if((uint64_t)(SD + cc_) > (uint64_t)(IState->SubDescriptors[IState->CurrentSubDescriptorPool] + (IState->TotalSubDescriptors / IState->TotalSubDescriptorPools))){break;}
-				if(((SD[cc_].AllocationType & AllocationMask) != 0) && SD[cc_].Valid){
-					const uint64_t Phys = _GetPageCoordinatePhysicalAddress(SD[cc_].PC), Max = (uint64_t)out[Ctr].PhysicalBase + (Need * PAGE_SIZE);
-					if((out[Ctr].PhysicalLimit < Phys) || (Need < Phys)){break;}
-					out[Ctr].PhysicalLimit = __min(Max, Phys);
-					// DebugPrintf("\n3");
-					break;
+	GatedExecution(Mtx, {
+		//	Descriptors are in ascending physical order, so the result is too.
+		for(uint64_t cc = 0; (cc < IState->TotalDescriptors) && Need; ++cc){
+			if(Ctr >= (QueryFreeMemoryMaxRanges - Offset)){_DebugPrintf("\nQueryFreeMemory result buffer exhausted");	return NULL;}
+			const MemoryRangeDescriptor *D = IState->Descriptors + IState->PhysicalDescriptorIndexes[Start] + cc;
+			if(!memcheckl((void *)TypeMask, D->EfiMemoryType, TypeMaskLength)){continue;}
+			if(D->SubDescriptorIndex > (IState->TotalSubDescriptors / IState->TotalSubDescriptorPools)){_DebugPrintf("\tInv Desc");	continue;}
+			SortSubDescriptors((MemoryRangeDescriptor *)D);
+			const MemoryRangeSubDescriptor *SD = IState->SubDescriptors[IState->CurrentSubDescriptorPool] + D->SubDescriptorIndex;
+			const uint64_t DescriptorEnd = D->Physical + (D->PageLimit * PAGE_SIZE);
+			out[Ctr] = (SimpleMemoryRangeDescriptor_t){.PhysicalBase = (void *)__max(D->Physical, Start), 
+				.PhysicalLimit = __min(__max(D->Physical, Start) + (Need * PAGE_SIZE), DescriptorEnd), .Type = D->EfiMemoryType};
+			//	There are three Criteria
+			//	If we encounter a Mapped SD:
+			//		Bound by the Mapped SD
+			//	Otherwise, of Furthermore:
+			//		Bound by an Omission
+			//	If no Omission, continue
+			//		Decrement Need by out[Ctr] Encompassed Pages.
+			//	If !Need
+			//		Update Omission Buffer
+			uint64_t cc_ = 0;
+			while(Need){
+				const uint64_t Base = (uint64_t)out[Ctr].PhysicalBase, Max = __min(Base + (Need * PAGE_SIZE), DescriptorEnd);
+				uint64_t SubDescriptorLimit = InvalidPointer64, OmissionLimit = InvalidPointer64;
+				out[Ctr].PhysicalLimit = Max;
+				for(; true; ++cc_){
+					if((uint64_t)(SD + cc_) >= (uint64_t)(IState->SubDescriptors[IState->CurrentSubDescriptorPool] + (IState->TotalSubDescriptors / IState->TotalSubDescriptorPools))){break;}
+					if(((SD[cc_].AllocationType & AllocationMask) != 0) && SD[cc_].Valid){
+						const uint64_t Phys = _GetPageCoordinatePhysicalAddress(SD[cc_].PC);
+						if(Phys >= Max){break;}
+						if(Phys >= Base){SubDescriptorLimit = Phys;}
+						if(Phys >= Base){break;}
+					}
+					if(SD[cc_].EndOfList){break;}
 				}
-				if(SD[cc_].EndOfList){break;}
+				for(uint64_t cc__ = 0; cc__ < OmissionLength; ++cc__){
+					const uint64_t OB = (uint64_t)Omission[cc__].PhysicalBase, OL = Omission[cc__].PhysicalLimit, 
+									B = (uint64_t)out[Ctr].PhysicalBase, L = __min(B + (Need * PAGE_SIZE), DescriptorEnd);
+					if((B >= OB) && (B < OL)){out[Ctr].PhysicalBase = (void *)OL;}				//	Base is inside an omission: skip it
+					else if((OB > B) && (OB < L)){OmissionLimit = __min(OmissionLimit, OB);}	//	omission ahead: stop before it
+				}
+				const uint64_t RecomputedLimit = __min((uint64_t)out[Ctr].PhysicalBase + (Need * PAGE_SIZE), DescriptorEnd);
+				out[Ctr].PhysicalLimit = RecomputedLimit;
+				if((SubDescriptorLimit >= (uint64_t)out[Ctr].PhysicalBase) && (SubDescriptorLimit < out[Ctr].PhysicalLimit)){out[Ctr].PhysicalLimit = SubDescriptorLimit;}
+				if((OmissionLimit >= (uint64_t)out[Ctr].PhysicalBase) && (OmissionLimit < out[Ctr].PhysicalLimit)){out[Ctr].PhysicalLimit = OmissionLimit;}
+				if((out[Ctr].PhysicalLimit > (uint64_t)out[Ctr].PhysicalBase)){
+					const uint64_t _Pages = (out[Ctr].PhysicalLimit - (uint64_t)out[Ctr].PhysicalBase) / PAGE_SIZE;
+					if(Need <= _Pages){Need = 0;}else{
+						Need -= _Pages;
+						if((Ctr + 1) >= (QueryFreeMemoryMaxRanges - Offset)){_DebugPrintf("\nQueryFreeMemory result buffer exhausted");	GatedReturn(Mtx, NULL);}
+						out[Ctr + 1] = (SimpleMemoryRangeDescriptor_t){.PhysicalBase = (void *)out[Ctr].PhysicalLimit, 
+							.PhysicalLimit = __min(out[Ctr].PhysicalLimit + (Need * PAGE_SIZE), DescriptorEnd), .Type = D->EfiMemoryType};
+						Ctr++;
+					}
+				}else{break;}
 			}
-			DebugPrintf("\nCandidate:[%z]{0x%0z-0x%0z}", Ctr, out[Ctr].PhysicalBase, out[Ctr].PhysicalLimit);
-			for(uint64_t cc__ = 0; cc__ < OmissionLength; ++cc__){
-				// DebugPrintf("\n4");
-				// DebugPrintf("\nOmission:\t[%z]{0x%0z-0x%0z}", (uint64_t)cc__, (uint64_t)Omission[cc__].PhysicalBase, (uint64_t)Omission[cc__].PhysicalLimit);
-				if((((uint64_t)out[Ctr].PhysicalBase >= (uint64_t)Omission[cc__].PhysicalBase) && ((uint64_t)out[Ctr].PhysicalBase < Omission[cc__].PhysicalLimit)) || 
-					((((uint64_t)Omission[cc__].PhysicalLimit >= (uint64_t)out[Ctr].PhysicalBase) && ((uint64_t)Omission[cc__].PhysicalLimit < out[Ctr].PhysicalLimit)))){
-						out[Ctr].PhysicalBase = (void *)Omission[cc__].PhysicalLimit;
-				}
-				if((((uint64_t)out[Ctr].PhysicalLimit >= (uint64_t)Omission[cc__].PhysicalBase) && ((uint64_t)out[Ctr].PhysicalLimit < Omission[cc__].PhysicalLimit)) || 
-					(((uint64_t)Omission[cc__].PhysicalBase >= out[Ctr].PhysicalBase) && ((uint64_t)Omission[cc__].PhysicalBase < out[Ctr].PhysicalLimit))){
-						out[Ctr].PhysicalLimit = (uint64_t)Omission[cc__].PhysicalBase;
-				}
-			}
-			// DebugPrintf("\n5");
-			DebugPrintf("\n\t[%z]{0x%0z-0x%0z}", Ctr, out[Ctr].PhysicalBase, out[Ctr].PhysicalLimit);
-			if(out[Ctr].PhysicalLimit > out[Ctr].PhysicalBase){
-				// DebugPrintf("\n6");
-				const uint64_t _Pages = (out[Ctr].PhysicalLimit - (uint64_t)out[Ctr].PhysicalBase) / PAGE_SIZE;
-				if(Need <= _Pages){Need = 0;}else{
-					Need -= _Pages;
-					out[Ctr + 1] = (SimpleMemoryRangeDescriptor_t){.PhysicalBase = (void *)out[Ctr].PhysicalLimit, 
-						.PhysicalLimit = D->Physical + __min(Need * PAGE_SIZE, D->PageLimit * PAGE_SIZE), .Type = D->EfiMemoryType};
-					Ctr++;
-				}
-			}else{out[Ctr].PhysicalLimit = __min((uint64_t)out[Ctr].PhysicalBase + (Need * PAGE_SIZE), D->Physical + (D->PageLimit * PAGE_SIZE));	break;}
-			DebugPrintf("\nRemaining Pages %z", Need);
 		}
-	}
-	*Count = (Ctr + 1);
-	if(Need){DebugPrintf("\nFailed to Find enough Memory");	*Count = 0;	return NULL;}
-	if((OmissionLength + (*Count)) >= QueryFreeMemoryMaxRanges){OmissionLength = 0;}
-	for(uint64_t cc = 0; cc < (*Count); ++cc){
-		out[cc].PhysicalLimit = __min(out[cc].PhysicalLimit, (uint64_t)out[cc].PhysicalBase + (Pages * PAGE_SIZE));
-		memset(out[cc].PhysicalBase, 0, out[cc].PhysicalLimit - (uint64_t)out[cc].PhysicalBase);
-		DebugPrintf("\nOutput:[%z]{0x%0z-0x%0z}", cc, out[cc].PhysicalBase, out[cc].PhysicalLimit);
-		Omission[OmissionLength] = out[cc];
-		Omission[OmissionLength].Type = PATUsedRegion;
-		OmissionLength++;
-	}
+		*Count = (Ctr + 1);
+		if(Need){_DebugPrintf("\nFailed to Find enough Memory\t%z Pages Left", Need);	*Count = 0;	GatedReturn(Mtx, NULL);}
+		if((OmissionLength + (*Count)) >= QueryFreeMemoryMaxRanges){OmissionLength = 0;}
+		for(uint64_t cc = 0; cc < (*Count); ++cc){
+			out[cc].PhysicalLimit = __min(out[cc].PhysicalLimit, (uint64_t)out[cc].PhysicalBase + (Pages * PAGE_SIZE));
+			if(memcheckl((void *)TypeMask1, out[Ctr].Type, TypeMaskLength)){memset(out[cc].PhysicalBase, 0, out[cc].PhysicalLimit - (uint64_t)out[cc].PhysicalBase);}
+			_DebugPrintf("\n\t[%z]{(%z)0x%0z-0x%0z}", cc, out[cc].Type, out[cc].PhysicalBase, out[cc].PhysicalLimit);
+			Omission[OmissionLength] = out[cc];
+			Omission[OmissionLength].Type = PATUsedRegion;
+			OmissionLength++;
+		}
+		CompressOmission(Omission, OmissionLength);
+		Offset += (*Count);
+		if(Offset >= QueryFreeMemoryMaxRanges){Offset = 0;}
+	});
 	// OmissionLength++;
 	return out;
 }
 
-MemoryRangeSubDescriptor *_AppendSingleAllocationTableEntry(uint64_t Physical, UATBitMask _BitMask, va_list ls){
+MemoryRangeSubDescriptor *_AppendSingleAllocationTableEntry(uint64_t Physical, UATBitMask_e _BitMask, va_list ls){
 	InternalAllocationState *IState = GetIState();
-	if(Physical != UINT64_MAX){
+	static __linkersection(.bss) MemoryRangeDescriptor *_D = NULL;
+	static __linkersection(.bss) uint64_t Ctr = 0;
+	if(Physical != InvalidPointer64){
 		GetDescriptor(D, Physical, IState){
-			if(D->SubDescriptorIndex > (IState->TotalSubDescriptors / IState->TotalSubDescriptorPools)){DebugPrintf("\nInvalid Descriptor");	return false;}
+			if((uint64_t)D != (uint64_t)_D){Ctr = 0;}	_D = D;
+			if(D->SubDescriptorIndex > (IState->TotalSubDescriptors / IState->TotalSubDescriptorPools)){_DebugPrintf("\nInvalid Descriptor");	return NULL;}
 			MemoryRangeSubDescriptor *SD = IState->SubDescriptors[IState->CurrentSubDescriptorPool] + D->SubDescriptorIndex;
-			for(uint8_t N = 0; true; N++){
-				DebugPrintf("\n\t[%z]:{0x%0z\t%z\t0b%2z\t%z\t0x%0z}", N, (uint64_t)SD[N].AllocationType, 
-					(uint64_t)SD[N].EndOfList, SD[N].PC, (uint64_t)SD[N].Valid, (uint64_t)SD[N].VirtualNeighbour);
-				if((SD[N].AllocationType & AllocationMask) == 0){
-					SD[N].AllocationType = __check(_BitMask, UATPageAllocationType)? va_arg(ls, PageAllocationType): 0x00;
-					SD[N].PC = __check(_BitMask, UATPageCoordinate)? va_arg(ls, PageCoordinate): (PageCoordinate){0};
-					SD[N].Valid = __check(_BitMask, UATValidBit)? va_arg(ls, uint32_t): 0x00;
-					SD[N].VirtualNeighbour = __check(_BitMask, UATVirtualNeighbour)? va_arg(ls, uint32_t): 0x00;
-					DebugPrintf("\n\t\t[%z:0x%0z]:{0x%0z\t%z\t0b%2z\t%z\t0x%0z}", N, SD + N, (uint64_t)SD[N].AllocationType, 
-						(uint64_t)SD[N].EndOfList, SD[N].PC, (uint64_t)SD[N].Valid, (uint64_t)SD[N].VirtualNeighbour);
-					return SD + N;
-				}
+			for(uint64_t N = Ctr; true; N++){
+				GatedExecution(Mtx, {
+					if((SD[N].AllocationType & AllocationMask) == 0){
+						SD[N].AllocationType = __check(_BitMask, UATPageAllocationType)? va_arg(ls, PageAllocationType_e): 0x00;
+						SD[N].PC = __check(_BitMask, UATPageCoordinate)? va_arg(ls, PageCoordinate): (PageCoordinate){0};
+						SD[N].Valid = __check(_BitMask, UATValidBit)? va_arg(ls, uint32_t): 0x00;
+						// _DebugPrintf("\n\t[%z:0x%0z]:{0x%0z\t%z\t0b%2z\t%z\t0x%0z}", N, SD + N, (uint64_t)SD[N].AllocationType, 
+						// 	(uint64_t)SD[N].EndOfList, SD[N].PC, (uint64_t)SD[N].Valid, (uint64_t)SD[N].VirtualNeighbour);
+						Ctr = N;
+						GatedReturn(Mtx, SD + N);
+					}
+				});
 				if(SD[N].EndOfList){break;}
 			}
-		}else{DebugPrintf("\nFailed to find associated Descriptor for Physical Region");}
-		return false;
+			_DebugPrintf("\nDescriptor Full");
+		}else{_DebugPrintf("\nFailed to find associated Descriptor for Physical Region");	return false;}
 	}else{
-		DebugPrintf("\nWalking DT");
 		//!	We need to frigging walk the Entire Descriptor Table
 		//!		On everything slime out the Caller Function.
 		for(uint64_t cc = 0; cc < IState->TotalDescriptors; ++cc){
-			MemoryRangeDescriptor *D = IState->Descriptors + cc;	{
-				MemoryRangeSubDescriptor *SD = IState->SubDescriptors[IState->CurrentSubDescriptorPool] + D->SubDescriptorIndex;
-				for(uint8_t N = 0; true; ++N){
+			MemoryRangeDescriptor *D = IState->Descriptors + cc;
+			MemoryRangeSubDescriptor *SD = IState->SubDescriptors[IState->CurrentSubDescriptorPool] + D->SubDescriptorIndex;
+			for(uint8_t N = 0; true; ++N){
+				GatedExecution(Mtx, {
 					if((SD[N].AllocationType & AllocationMask) == 0){
-						SD[N].AllocationType = __check(_BitMask, UATPageAllocationType)? va_arg(ls, PageAllocationType): 0x00;
+						SD[N].AllocationType = __check(_BitMask, UATPageAllocationType)? va_arg(ls, PageAllocationType_e): 0x00;
 						SD[N].PC = __check(_BitMask, UATPageCoordinate)? va_arg(ls, PageCoordinate): (PageCoordinate){0};
 						SD[N].Valid = __check(_BitMask, UATValidBit)? va_arg(ls, uint32_t): 0x00;
-						SD[N].VirtualNeighbour = __check(_BitMask, UATVirtualNeighbour)? va_arg(ls, uint32_t): 0x00;
-						return SD + N;
+						GatedReturn(Mtx, SD + N);
 					}
-					if(SD[N].EndOfList){break;}
-				}
-				return NULL;
+				});
+				if(SD[N].EndOfList){break;}
 			}
+			return NULL;
 		}
-		//!	Not enough Memory
-		//*	Allocate additional SubDescriptor pool; giving all 'sub'pools an extra %macro% SubdescriptorRoundup, number of entries.
-		const uint64_t TotalBytes = ((IState->TotalSubDescriptors + (IState->TotalDescriptors * SubDescriptorRoundup)) * sizeof(MemoryRangeSubDescriptor)) + (sizeof(uint64_t) * (IState->TotalSubDescriptorPools + 1)), 
-						TotalPages = __roundup(TotalBytes, PAGE_SIZE) / PAGE_SIZE;
-		void *Base = AllocNoUpdate(TotalPages, ReadWritable | SupervisorMode | GlobalEnable, 0x00);
-		uint64_t *Tmp = (uint64_t *)Base;
-		for(uint64_t cc = 0; cc < IState->TotalSubDescriptorPools; ++cc){
-			Tmp[cc] = (uint64_t)(Tmp + (IState->TotalSubDescriptorPools + 1)) + (((IState->TotalSubDescriptors / IState->TotalSubDescriptorPools) + SubDescriptorRoundup) * sizeof(MemoryRangeSubDescriptor));
-			memcpy((void *)Tmp[cc], IState->SubDescriptors[cc], IState->TotalSubDescriptors / IState->TotalSubDescriptorPools);
-			//	Update all allocation tables to have a New EndOfList.
-			for(uint64_t cc_ = 0; cc_ < SubDescriptorRoundup; ++cc_){
-				((MemoryRangeSubDescriptor *)Tmp[cc])[(IState->TotalSubDescriptors / IState->TotalSubDescriptorPools) + cc_ - 1].EndOfList = ((cc_ + 1) - SubDescriptorRoundup) == 0;}
-		}
-		IState->TotalSubDescriptors = (IState->TotalSubDescriptors + (IState->TotalDescriptors * SubDescriptorRoundup));
-		IState->TotalSubDescriptorPools++;
-
 	}
-	return false;
+	//!	Not enough Memory
+	//	We need to avoid going to PageTableAlloc, so we will use the Identity-Mapped Table.
+	_DebugPrintf("\nReallocating SubDescriptor Tables");	
+	//*	Allocate additional SubDescriptor pool; giving all 'sub'pools an extra %macro% SubdescriptorRoundup, number of entries.
+	const uint64_t PreviousTotalDescriptors = IState->TotalSubDescriptors;
+	uint64_t TotalBytes = ((IState->TotalSubDescriptors + (IState->TotalSubDescriptorPools * IState->TotalDescriptors * SubDescriptorRoundup)) * 
+		sizeof(MemoryRangeSubDescriptor)) + (IState->TotalSubDescriptorPools * sizeof(uint64_t)), 
+			TotalPages = __roundup(TotalBytes, PAGE_SIZE) / PAGE_SIZE, BfrCount = 0;
+	GatedExecution(Mtx, {
+		SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(InvalidPointer, TotalPages, &BfrCount, TypeMask1, sizeof(TypeMask1));
+		IState->TotalSubDescriptors += (IState->TotalSubDescriptorPools * IState->TotalDescriptors * SubDescriptorRoundup);
+		//	I genuinely need to make this assumption about Memory, wallahi
+		for(uint64_t cc = 0; (cc < 64) && (BfrCount > 1) && Bfr; ++cc){
+			_DebugPrintf("\nRequerying Memory");	Bfr = QueryFreeMemory(InvalidPointer, TotalPages, &BfrCount, TypeMask1, sizeof(TypeMask1));}
+		if(!BfrCount || !Bfr || (BfrCount > 1)){_DebugPrintf("\nFailed to Find Free Memory\t%z", BfrCount);	__chalt(true);}
+		//	Since we're in Identity Mapped Mode we can js set whatever we frigging want.
+		void *Base = (void *)Bfr->PhysicalBase;
+		for(uint64_t cc = 0; cc < IState->TotalDescriptors; ++cc){
+			MemoryRangeDescriptor *D = IState->Descriptors + cc;
+			const uint64_t N = (cc + 1) < IState->TotalDescriptors? D[1].SubDescriptorIndex - D->SubDescriptorIndex: 
+				(PreviousTotalDescriptors / IState->TotalSubDescriptorPools) - D->SubDescriptorIndex;
+			for(uint64_t cc_ = 0; cc_ < IState->TotalSubDescriptorPools; ++cc_){
+				((uint64_t *)Base)[cc_] = (uint64_t)Base + (IState->TotalSubDescriptorPools * sizeof(uint64_t)) + 
+					((IState->TotalSubDescriptors / IState->TotalSubDescriptorPools) * sizeof(MemoryRangeSubDescriptor) * cc_);
+				MemoryRangeSubDescriptor *SD = (MemoryRangeSubDescriptor *)(((uint64_t *)Base)[cc_]) + D->SubDescriptorIndex + (cc * SubDescriptorRoundup);
+				memcpy((void *)SD, (const void *)(IState->SubDescriptors[cc_] + D->SubDescriptorIndex), N * sizeof(MemoryRangeSubDescriptor));
+				do{SD++;}while(!SD->EndOfList);
+				// SD->EndOfList = false;
+				// SD[SubDescriptorRoundup].EndOfList = true;
+				for(uint64_t cc__ = 0; cc__ < (SubDescriptorRoundup + 1); ++cc__){SD[cc__].EndOfList = ((cc__ + 1) - SubDescriptorRoundup) == 0;}
+			}
+			D->SubDescriptorIndex += (SubDescriptorRoundup * cc);
+		}
+		//	We need to alloc and update the SD Mappings for Individual SDs. Since D.SDIndex are sorted and Contiguous, it makes it easier.
+		IState->SubDescriptors = Base;
+		_DebugPrintf("\nD:0x%0z, I:0x%0z, SD:0x%0z, TD:%z, TSD:%z, CSDP:%z, TSDP:%z, DP:0b%2z, Max:%z", IState->Descriptors, IState->PhysicalDescriptorIndexes, IState->SubDescriptors, 
+			IState->TotalDescriptors, IState->TotalSubDescriptors, IState->CurrentSubDescriptorPool, IState->TotalSubDescriptorPools, IState->IdentityPageTableMax, IState->MemoryMaxPages);
+		while(TotalBytes){
+			PageCoordinate PC = U64ToPageCoordinate((uint64_t)Base);
+			uint64_t Elapsed = _GetPageCoordinateElapsedBytes(PC);
+			if(!Elapsed || Elapsed == InvalidPointer64){break;}
+			AppendSingleAllocationTableEntry((uint64_t)Base, UATPageAllocationType | UATPageCoordinate | UATValidBit, false, PATUsedRegion | PATSubDescriptorMapping, PC, (uint32_t)true,  UINT32_MAX);
+			if(TotalBytes > Elapsed){TotalBytes -= Elapsed;}else{TotalBytes = 0;}	Base += Elapsed;
+		}
+	});
+	_DebugPrintf("\nReallocated SD Table");
+	return _AppendSingleAllocationTableEntry(Physical, _BitMask, ls);
 }
-MemoryRangeSubDescriptor *AppendSingleAllocationTableEntry(uint64_t Physical, UATBitMask _BitMask, ...){
+MemoryRangeSubDescriptor *AppendSingleAllocationTableEntry(uint64_t Physical, UATBitMask_e _BitMask, ...){
 	va_list ls;	va_start(ls, _BitMask);
 	MemoryRangeSubDescriptor *out = _AppendSingleAllocationTableEntry(Physical, _BitMask, ls);
 	va_end(ls);
 	return out;
 }
 
-uint64_t _UpdateAllocationTableByPhysical(uint64_t Physical, UATBitMask _BitMask, va_list ls){
-	if(Physical == UINT64_MAX){return 0;}
+uint64_t _UpdateAllocationTableByPhysical(uint64_t Physical, UATBitMask_e _BitMask, va_list ls){
+	if(Physical == InvalidPointer64){return 0;}
 	InternalAllocationState *IState = GetIState();
 	uint64_t Offset = 0x00;
-	MemoryRangeSubDescriptor *SD = _GetSubDescriptorByPhysical((void *)Physical, IState, &Offset);
-	if(!SD){va_list _ls;	va_copy(_ls, ls);	
-		/*Pop the boolean if it is Enabled*/
-		if(__check(_BitMask, UATPageAllocationType)){va_arg(_ls, uint32_t);}
-		if(!(SD = _AppendSingleAllocationTableEntry(Physical, _BitMask, _ls))){
-			DebugPrintf("\nCould not Append Allocation");	va_end(_ls);	return 0;}
-		va_end(_ls);
-	}
-	if(SD){
-		if(__check(_BitMask, UATPageAllocationType)){
-			SD->AllocationType = va_arg(ls, uint32_t)? 
-				(SD->AllocationType & va_arg(ls, PageAllocationType)): 
-				(SD->AllocationType | va_arg(ls, PageAllocationType));}
-		if(__check(_BitMask, UATPageCoordinate)){SD->PC = va_arg(ls, PageCoordinate);}
-		if(__check(_BitMask, UATValidBit)){SD->Valid = va_arg(ls, uint32_t);}
-		if(__check(_BitMask, UATVirtualNeighbour)){SD->VirtualNeighbour = va_arg(ls, uint32_t);}
-		uint64_t El = _GetPageCoordinateElapsedBytes(SD->PC);
-		return El? El: (uint64_t)true;
-	}
+	GatedExecution(Mtx, {
+		MemoryRangeSubDescriptor *SD = _GetSubDescriptorByPhysical((void *)Physical, IState, &Offset);
+		if(!SD){va_list _ls;	va_copy(_ls, ls);	
+			/*Pop the boolean if it is Enabled*/
+			if(__check(_BitMask, UATPageAllocationType)){va_arg(_ls, uint32_t);}
+			if(!(SD = _AppendSingleAllocationTableEntry(Physical, _BitMask, _ls))){
+				_DebugPrintf("\nCould not Append Allocation");	va_end(_ls);	GatedReturn(Mtx, 0);}
+			va_end(_ls);
+		}
+		if(SD){
+			if(__check(_BitMask, UATPageAllocationType)){
+				SD->AllocationType = va_arg(ls, uint32_t)? 
+					(SD->AllocationType & va_arg(ls, PageAllocationType_e)): 
+					(SD->AllocationType | va_arg(ls, PageAllocationType_e));}
+			if(__check(_BitMask, UATPageCoordinate)){SD->PC = va_arg(ls, PageCoordinate);}
+			if(__check(_BitMask, UATValidBit)){SD->Valid = va_arg(ls, uint32_t);}
+			uint64_t El = _GetPageCoordinateElapsedBytes(SD->PC);
+			GatedReturn(Mtx, El? El: (uint64_t)true);
+		}
+	});
+	_DebugPrintf("\tCould not Update SD");
 	return 0;
 }
-#define UpdateAllocationTableByVirtual(Virtual, ...)	UpdateAllocationTableByPhysical((uint64_t)MapPhysical(Virtual), __VA_ARGS__)
-uint64_t UpdateAllocationTableByPhysical(uint64_t Physical, UATBitMask _BitMask, ...){
+#define UpdateAllocationTableByVirtual(Virtual, ...)	UpdateAllocationTableByPhysical((uint64_t)MapPhysical((void *)(Virtual)), __VA_ARGS__)
+uint64_t UpdateAllocationTableByPhysical(uint64_t Physical, UATBitMask_e _BitMask, ...){
 	va_list ls;	va_start(ls, _BitMask);
 	uint64_t out = _UpdateAllocationTableByPhysical(Physical, _BitMask, ls);
 	va_end(ls);
@@ -1061,41 +1062,77 @@ uint64_t UpdateAllocationTableByPhysical(uint64_t Physical, UATBitMask _BitMask,
 
 #pragma region Allocation/Freeing
 //*	Allocates Memory, without updating the SubDescriptor Table.
-void *AllocNoUpdate(uint64_t Pages, PageAllocationFlags Flags, uint8_t ProtectionKey){
-	// const uint64_t TotalBytes = Pages * PAGE_SIZE;
+void *AllocNoUpdate(void *Base, uint64_t Pages, PageAllocationFlags_e Flags, uint8_t ProtectionKey, const EFI_MEMORY_TYPE *TypeMask, const uint64_t TypeMaskBufferSize){
 	uint64_t Count = 0;
-	SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(InvalidPointer, Pages, &Count, TypeMask1, sizeof(TypeMask1));
-	if(!Bfr || !Count){DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
-	// QuickPageTableAlloc(TotalBytes, PC);
+	_DebugPrintf("\nAlloc-No-Update: %z Pages", Pages);
+	SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(Base, Pages, &Count, TypeMask, TypeMaskBufferSize);
+	if(__check(Flags, ContiguousPhysicalPages)){bool _noncontiguous = true;	do{
+		Bfr = QueryFreeMemory(Base, Pages, &Count, TypeMask, TypeMaskBufferSize);
+		if(!Bfr || !Count){break;}	uint64_t curr = (uint64_t)Bfr[0].PhysicalBase;
+		_noncontiguous = false;
+		for(uint64_t cc = 0; cc < Count; ++cc){if(curr != (uint64_t)Bfr[cc].PhysicalBase){_noncontiguous = true;	break;}curr = Bfr[cc].PhysicalLimit;}
+	}while(_noncontiguous);}
+	if(!Bfr || !Count){_DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
 	BufferPageTableAlloc(Count, Bfr, PC);
 	const PageCoordinate _PC = PC;
 	uint64_t Bytes = Pages * PAGE_SIZE;
-	for(uint64_t cc = 0; Bytes && (cc < Count); ){
-		PrintPage(PC);
+	while(Bytes){
 		QuickPageWalk(PC, Page){
+			uint64_t Offset = 0;
+			for(uint64_t cc = 0; cc < Count; ++cc){
+				uint64_t Bytes = Bfr[cc].PhysicalLimit - (uint64_t)Bfr[cc].PhysicalBase;
+				bool Selected = false;
+				Offset = (uint64_t)Bfr[cc].PhysicalBase;
+				switch(PageLvl){
+					case 3:	{
+						if(Bytes >= (PAGE_SIZE3 - (8*PAGE_SIZE2))){
+							Offset = (uint64_t)Bfr[cc].PhysicalBase;
+							if(((uint64_t)Bfr[cc].PhysicalBase + PAGE_SIZE3) >= Bfr[cc].PhysicalLimit){Bfr = Bfr + 1;	Count--;}else{Bfr[cc].PhysicalBase += PAGE_SIZE3;}
+							Selected = true;
+						}
+						break;
+					} case 2: {
+						if(Bytes >= (PAGE_SIZE2 - (8*PAGE_SIZE))){
+							if(((uint64_t)Bfr[cc].PhysicalBase + PAGE_SIZE2) >= Bfr[cc].PhysicalLimit){
+								Offset = (uint64_t)Bfr[cc].PhysicalBase;	Bfr = Bfr + 1;	Count--;}else{Bfr[cc].PhysicalBase += PAGE_SIZE2;}
+							Selected = true;
+						}
+						break;
+					} case 1: {
+						if(((uint64_t)Bfr[cc].PhysicalBase + PAGE_SIZE) >= Bfr[cc].PhysicalLimit){
+							Offset = (uint64_t)Bfr[cc].PhysicalBase;	Bfr = Bfr + 1;	Count--;}else{Bfr[cc].PhysicalBase += PAGE_SIZE;}
+						Selected = true;
+						break;
+					} default: {_DebugPrintf("\n[AllocNoUpdate]Invalid Page");	__chalt(true);}
+				}
+				if(Selected == true){break;}
+			}
 			switch(PageLvl){
 				case 3: {
 					PDPTEntry1GB *L3 = Page;
-					if(!L3->PageSize){break;}
-					*L3 = (PDPTEntry1GB){.Accessed = false, .Dirty = false, .ExecuteDisable = !__check(Flags, ExecuteEnable), 
-						.Global = __check(Flags, GlobalEnable), .PageAttributeTable = __check(Flags, PageAttributeTableEnable), 
-						.PageInMemory = true, .PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable), 
-						.PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable), .PageSize = true, .PhysicalAddress = 0x00, 
-						.Present = true, .ProtectionKey = ProtectionKey, .ReadWrite = __check(Flags, ReadWritable), .UserMode = __check(Flags, UserMode)};
-					SetPagePhysicalAddress(*L3, (uint64_t)Bfr[cc].PhysicalBase >> PAGE_SHIFT3);
-					if(Bytes > PAGE_SIZE3){Bytes -= PAGE_SIZE3;}else{Bytes = 0;}
+					if(L3->PageSize){
+						*L3 = (PDPTEntry1GB){.Accessed = false, .Dirty = false, .ExecuteDisable = !__check(Flags, ExecuteEnable), 
+							.Global = __check(Flags, GlobalEnable), .PageAttributeTable = __check(Flags, PageAttributeTableEnable), 
+							.PageInMemory = true, .PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable), 
+							.PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable), .PageSize = true, .PhysicalAddress = 0x00, 
+							.Present = true, .ProtectionKey = ProtectionKey, .ReadWrite = __check(Flags, ReadWritable), .UserMode = __check(Flags, UserMode)};
+						SetPagePhysicalAddress(*L3, (uint64_t)Offset >> PAGE_SHIFT3);
+					}//	PrintPage(PC);
+					if(Bytes > PAGE_SIZE3){Bytes -= PAGE_SIZE3;}else{Bytes = 0;}	Offset += PAGE_SIZE3;
+					InvalidatePage((void *)PageCoordinateToU64(PC));
 					AddPageCoordinate(&PC, PAGE_SIZE3);
 					break;
 				} case 2: {
 					PageDirectoryEntry2MB *L2 = Page;
-					if(!L2->PageSize){break;}
-					*L2 = (PageDirectoryEntry2MB){.Accessed = false, .Dirty = false, .ExecuteDisable = !__check(Flags, ExecuteEnable), 
-						.Global = __check(Flags, GlobalEnable), .PageAttributeTable = __check(Flags, PageAttributeTableEnable), 
-						.PageInMemory = true, .PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable), 
-						.PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable), .PageSize = true, .PhysicalAddress = 0x00, 
-						.Present = true, .ProtectionKey = ProtectionKey, .ReadWrite = __check(Flags, ReadWritable), .UserMode = __check(Flags, UserMode)};
-					SetPagePhysicalAddress(*L2, (uint64_t)Bfr[cc].PhysicalBase >> PAGE_SHIFT2);
-					if(Bytes > PAGE_SIZE2){Bytes -= PAGE_SIZE2;}else{Bytes = 0;}
+					if(L2->PageSize){
+						*L2 = (PageDirectoryEntry2MB){.Accessed = false, .Dirty = false, .ExecuteDisable = !__check(Flags, ExecuteEnable), .UserMode = __check(Flags, UserMode), 
+							.Global = __check(Flags, GlobalEnable), .PageAttributeTable = __check(Flags, PageAttributeTableEnable), .PageInMemory = true, 
+							.PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable), .PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable), 
+							.PageSize = true, .PhysicalAddress = 0x00, .Present = true, .ProtectionKey = ProtectionKey, .ReadWrite = __check(Flags, ReadWritable)};
+						SetPagePhysicalAddress(*L2, (uint64_t)Offset >> PAGE_SHIFT2);
+					}//	PrintPage(PC);
+					if(Bytes > PAGE_SIZE2){Bytes -= PAGE_SIZE2;}else{Bytes = 0;}	Offset += PAGE_SIZE2;
+					InvalidatePage((void *)PageCoordinateToU64(PC));
 					AddPageCoordinate(&PC, PAGE_SIZE2);
 					break;
 				} case 1: {
@@ -1105,69 +1142,137 @@ void *AllocNoUpdate(uint64_t Pages, PageAllocationFlags Flags, uint8_t Protectio
 						.PageInMemory = true, .PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable), .Present = true, 
 						.PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable), .PhysicalAddress = 0x00, 
 						.ProtectionKey = ProtectionKey, .ReadWrite = __check(Flags, ReadWritable), .UserMode = __check(Flags, UserMode)};
-					SetPagePhysicalAddress(*L1, (uint64_t)Bfr[cc].PhysicalBase >> PAGE_SHIFT2);
-					if(Bytes > PAGE_SIZE2){Bytes -= PAGE_SIZE2;}else{Bytes = 0;}
-					AddPageCoordinate(&PC, PAGE_SIZE2);
+					SetPagePhysicalAddress(*L1, (uint64_t)Offset >> PAGE_SHIFT);
+					//	PrintPage(PC);
+					if(Bytes > PAGE_SIZE){Bytes -= PAGE_SIZE;}else{Bytes = 0;}	Offset += PAGE_SIZE;
+					InvalidatePage((void *)PageCoordinateToU64(PC));
+					AddPageCoordinate(&PC, PAGE_SIZE);
 					break;
 				} 
 			}
-		}else{break;}
+		}else{_DebugPrintf("\nFailed to get Page"); break;}
 	}
 	VirtualAddress VA = InitVirtualAddress(_PC);
 	return (void *)VirtualAddressToU64(VA);
 }
 
-void *AllocatePages(void *Base, uint64_t NBytes, PageAllocationFlags Flags, uint8_t ProtectionKey){
-	InternalAllocationState *IState = GetIState();
-	uint64_t Count = 0;
-	NBytes = __roundup(NBytes, PAGE_SIZE);
-	SimpleMemoryRangeDescriptor_t *Bfr = QueryFreeMemory(Base, NBytes / PAGE_SIZE, &Count, TypeMask1, sizeof(TypeMask1));
-	if(!Bfr || !Count){DebugPrintf("\nFailed to discover Free Memory");	__chalt(true);}
-	BufferPageTableAlloc(Count, Bfr, PC);
-	MemoryRangeSubDescriptor *Tmp[Count];
-	{uint64_t Offset = 0;	PageCoordinate _PC = PC;
-		for(uint64_t cc = 0; cc < Count; ++cc){
-			if(!(Tmp[cc] = _GetSubDescriptorByPhysical(Bfr[cc].PhysicalBase, IState, NULL))){
-				MemoryRangeSubDescriptor *Next = (cc + 1) < Count? _GetSubDescriptorByPhysical(Bfr[cc + 1].PhysicalBase, IState, NULL): InvalidPointer;
-				if(!Next){Next = InvalidPointer;}
-				if(!(Tmp[cc] = AppendSingleAllocationTableEntry((uint64_t)Bfr[cc].PhysicalBase, 
-					UATPageAllocationType | UATPageCoordinate | UATValidBit | UATVirtualNeighbour, PATUsedRegion, _PC, true, 
-					((uint64_t)Next - (uint64_t)IState->SubDescriptors[IState->CurrentSubDescriptorPool]) / sizeof(MemoryRangeSubDescriptor))
-				)){return InvalidPointer;}
-			}
-			const uint64_t Elapsed = _GetPageCoordinateElapsedBytes(_PC);
-			const VirtualAddress VA = InitVirtualAddress(_PC);
-			UpdatePageTable((void *)VirtualAddressToU64(VA), Elapsed, Flags, ProtectionKey);
-			AddPageCoordinate(&_PC, Elapsed);	Offset += Elapsed;
-		}
-	}
-	VirtualAddress VA = InitVirtualAddress(PC);
-	uint64_t Virtual = VirtualAddressToU64(VA);
-	UpdatePageTable((void *)Virtual, NBytes, Flags, ProtectionKey);
-	for(uint64_t cc = 0; cc < Count; ++cc){
-		(UpdateAllocationTableByPhysical((uint64_t)(Bfr[cc].PhysicalBase), UATMaximumValue, false, PATUsedRegion, PC, (uint32_t)true, 
-			((uint64_t)(Tmp[cc < (Count - 1)? cc + 1: cc]) - (uint64_t)(IState->SubDescriptors[IState->CurrentSubDescriptorPool])) / sizeof(MemoryRangeSubDescriptor)));
-		uint64_t _Tmp = Bfr[cc].PhysicalLimit - (uint64_t)Bfr[cc].PhysicalBase;
-		while(_Tmp){
+void *AllocNonMapped(void *Base, uint64_t Pages, PageAllocationFlags_e Flags, uint8_t ProtectionKey){
+	const uint64_t Total = Pages * PAGE_SIZE;
+	_DebugPrintf("\nNon-Mapped Alloc: %z Pages", Pages);
+	QuickPageTableAlloc(Total, PC);
+	const PageCoordinate _PC = PC;
+	uint64_t Bytes = Pages * PAGE_SIZE, Offset = (uint64_t)Base;
+	GatedExecution(Mtx, {
+		while(Bytes){
 			QuickPageWalk(PC, Page){
 				switch(PageLvl){
-					case 3:	{SetPagePhysicalAddress(*(PDPTEntry1GB *)Page, ((uint64_t)Bfr[cc].PhysicalBase) >> PAGE_SHIFT3);
-						if(_Tmp < PAGE_SIZE3){_Tmp = 0;}else{_Tmp -= PAGE_SIZE3;}	AddPageCoordinate(&PC, PAGE_SIZE3);	break;}
-					case 2:	{SetPagePhysicalAddress(*(PageDirectoryEntry2MB *)Page, ((uint64_t)Bfr[cc].PhysicalBase) >> PAGE_SHIFT2);
-						if(_Tmp < PAGE_SIZE2){_Tmp = 0;}else{_Tmp -= PAGE_SIZE2;}	AddPageCoordinate(&PC, PAGE_SIZE2);	break;}
-					case 1:	{SetPagePhysicalAddress(*(PageTableEntry4KB *)Page, ((uint64_t)Bfr[cc].PhysicalBase) >> PAGE_SHIFT);	
-						if(_Tmp < PAGE_SIZE){_Tmp = 0;}else{_Tmp -= PAGE_SIZE;}	AddPageCoordinate(&PC, PAGE_SIZE);	break;}
+					case 3: {
+						PDPTEntry1GB *L3 = Page;
+						if(L3->PageSize){
+							*L3 = (PDPTEntry1GB){.Accessed = false, .Dirty = false, .ExecuteDisable = !__check(Flags, ExecuteEnable), 
+								.Global = __check(Flags, GlobalEnable), .PageAttributeTable = __check(Flags, PageAttributeTableEnable), 
+								.PageInMemory = true, .PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable), 
+								.PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable), .PageSize = true, .PhysicalAddress = 0x00, 
+								.Present = true, .ProtectionKey = ProtectionKey, .ReadWrite = __check(Flags, ReadWritable), .UserMode = __check(Flags, UserMode)};
+							SetPagePhysicalAddress(*L3, (uint64_t)Offset >> PAGE_SHIFT3);
+						}
+						if(Bytes > PAGE_SIZE3){Bytes -= PAGE_SIZE3;}else{Bytes = 0;}	Offset += PAGE_SIZE3;
+						InvalidatePage((void *)PageCoordinateToU64(PC));
+						AddPageCoordinate(&PC, PAGE_SIZE3);
+						break;
+					} case 2: {
+						PageDirectoryEntry2MB *L2 = Page;
+						if(L2->PageSize){
+							*L2 = (PageDirectoryEntry2MB){.Accessed = false, .Dirty = false, .ExecuteDisable = !__check(Flags, ExecuteEnable), .UserMode = __check(Flags, UserMode), 
+								.Global = __check(Flags, GlobalEnable), .PageAttributeTable = __check(Flags, PageAttributeTableEnable), .PageInMemory = true, 
+								.PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable), .PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable), 
+								.PageSize = true, .PhysicalAddress = 0x00, .Present = true, .ProtectionKey = ProtectionKey, .ReadWrite = __check(Flags, ReadWritable)};
+							SetPagePhysicalAddress(*L2, (uint64_t)Offset >> PAGE_SHIFT2);
+						}
+						if(Bytes > PAGE_SIZE2){Bytes -= PAGE_SIZE2;}else{Bytes = 0;}	Offset += PAGE_SIZE2;
+						InvalidatePage((void *)PageCoordinateToU64(PC));
+						AddPageCoordinate(&PC, PAGE_SIZE2);
+						break;
+					} case 1: {
+						PageTableEntry4KB *L1 = Page;
+						*L1 = (PageTableEntry4KB){.Accessed = false, .Dirty = false, .ExecuteDisable = !__check(Flags, ExecuteEnable), 
+							.Global = __check(Flags, GlobalEnable), .PageAttributeTable = __check(Flags, PageAttributeTableEnable), 
+							.PageInMemory = true, .PageLevelCacheDisable = !__check(Flags, PageLevelCacheEnable), .Present = true, 
+							.PageLevelWriteThrough = __check(Flags, PageLevelWriteThroughEnable), .PhysicalAddress = 0x00, 
+							.ProtectionKey = ProtectionKey, .ReadWrite = __check(Flags, ReadWritable), .UserMode = __check(Flags, UserMode)};
+						SetPagePhysicalAddress(*L1, (uint64_t)Offset >> PAGE_SHIFT);
+						if(Bytes > PAGE_SIZE){Bytes -= PAGE_SIZE;}else{Bytes = 0;}	Offset += PAGE_SIZE;
+						InvalidatePage((void *)PageCoordinateToU64(PC));
+						AddPageCoordinate(&PC, PAGE_SIZE);
+						break;
+					} 
 				}
-			}else{break;}
+			}else{_DebugPrintf("\nFailed to get Page"); break;}
 		}
-	}
-	return (void *)Virtual;
+	});
+	uint64_t Tmp = PageCoordinateToU64(_PC);
+	return (void *)Tmp;
+}
+
+void *AllocatePages(void *Base, uint64_t NBytes, PageAllocationFlags_e Flags, uint8_t ProtectionKey, const EFI_MEMORY_TYPE *TypeMask, const uint64_t TypeMaskBufferSize){
+	InternalAllocationState *IState = GetIState();
+	const uint64_t Total = __roundup(NBytes, PAGE_SIZE);
+	// _DebugPrintf("\nAllocating %z Bytes", Total);
+	if(!Total){return InvalidPointer;}
+	void *Out = AllocNoUpdate(Base, Total / PAGE_SIZE, Flags, ProtectionKey, TypeMask, TypeMaskBufferSize);
+	if(Out == InvalidPointer){_DebugPrintf("\nAllocNoUpdate failed to Allocate Memory");	return InvalidPointer;}
+
+	//	Link each SubDescriptor to the one covering the next part of THIS allocation (UINT32_MAX for the last).
+	const uint64_t End = (uint64_t)Out + Total;
+	GatedExecution(Mtx, {
+		for(uint64_t V = (uint64_t)Out; V < End; ){
+			PageCoordinate PC = U64ToPageCoordinate(V);
+			uint64_t Elapsed = _GetPageCoordinateElapsedBytes(PC);
+			if(!Elapsed || (Elapsed == InvalidPointer64) || (Elapsed == true)){break;}
+			
+			if((V + Elapsed) < End){UpdateAllocationTableByVirtual(V + Elapsed, UATPageAllocationType | UATPageCoordinate | UATValidBit, 
+				false, PATUsedRegion, U64ToPageCoordinate(V+Elapsed), (uint32_t)true, UINT32_MAX);}
+			MemoryRangeSubDescriptor *Next = (V + Elapsed) < End? _GetSubDescriptorByVirtual((void *)V + Elapsed, IState, NULL): NULL;
+	
+			UpdateAllocationTableByVirtual(V, UATPageAllocationType | UATPageCoordinate | UATValidBit, false, 
+				PATUsedRegion | (((TypeMaskBufferSize == sizeof(TypeMask3)? !memcmp(TypeMask3, TypeMask, sizeof(TypeMask3)): false) || 
+					(TypeMaskBufferSize == sizeof(TypeMask4)? !memcmp(TypeMask4, TypeMask, sizeof(TypeMask4)): false))? PATNonPhysicalDescriptor: false), PC, (uint32_t)true, 
+				Next? (uint32_t)(((uint64_t)Next - (uint64_t)(IState->SubDescriptors[IState->CurrentSubDescriptorPool])) / sizeof(MemoryRangeSubDescriptor)): UINT32_MAX);
+			V += Elapsed;
+		}
+	});
+	_DebugPrintf("\t0x%0z(0x%0z):0b%2z", Out, MapPhysical(Out), Flags);	memset(Out, 0, Total);
+	return Out;
 }
 
 void FreePages(void *Virtual){
 	InternalAllocationState *IState = GetIState();
+	uint64_t Total = TotalMappedMemory(Virtual);
+	_DebugPrintf("\nFreeing 0x%0z-0x%0z", Virtual, Virtual + Total);
 	if(_GetSubDescriptorByVirtual(Virtual, IState, NULL)){
-		UpdateAllocationTableByVirtual(Virtual, UATPageAllocationType, true, ~PATUsedRegion);
-		UpdatePageTable(Virtual, TotalMappedMemory(Virtual), PresentBitUsetBit, 0x00);
+		GatedExecution(Mtx, {
+			UpdatePageTable(Virtual, Total, PresentBitUsetBit, 0);
+			while(Total){
+				uint64_t Tmp = UpdateAllocationTableByVirtual(Virtual, UATPageAllocationType, true, ~PATUsedRegion);
+				if(!Tmp){break;}
+				if(Tmp > Total){Total = 0;}else{Total -= Tmp;}
+			}
+		});
+	}
+}
+
+void FreePhysicalPages(void *Physical){
+	InternalAllocationState *IState = GetIState();
+	uint64_t Total = TotalMappedMemory(MapVirtual(Physical));
+	_DebugPrintf("\nFreeing 0x%0z-0x%0z", Physical, Physical + Total);
+	if(_GetSubDescriptorByPhysical(Physical, IState, NULL)){
+		GatedExecution(Mtx, {
+			UpdatePageTable(MapVirtual(Physical), Total, PresentBitUsetBit, 0);
+			while(Total){
+				uint64_t Tmp = UpdateAllocationTableByPhysical((uint64_t)Physical, UATPageAllocationType, true, ~PATUsedRegion);
+				if(!Tmp){break;}
+				if(Tmp > Total){Total = 0;}else{Total -= Tmp;}
+			}
+		});
 	}
 }

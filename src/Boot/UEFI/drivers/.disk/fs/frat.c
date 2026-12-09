@@ -1,12 +1,17 @@
 #include "src/Boot/UEFI/tools/tools.h"
 #include "frat.h"
 
+LBA getloc(conf_fsroot *root, fsblock *fb){
+	// DEBUGPRINT(L" l: %llu", DATAFIRST(root) + __safediv(((UINT64)fb - (UINT64)root->clusterbuffer.clusterMap), sizeof(fsblock)));
+	return DATAFIRST(root) + __safediv(((UINT64)fb - (UINT64)root->clusterbuffer.clusterMap), sizeof(fsblock));
+}
+
 BOOLEAN checkdisk(EFI_GUID GUID, EFI_GUID altGUID){
 	// DEBUGPRINT(L"\nVerifying Disk GPT");
 	bool out = false;
 	rawenv re = startup(GUID, altGUID, 0x00, __FS_DEFAULTBLOCKSIZE);
-	uint8_t *block = readblocks(re, GPT_LBA, sizeof(miniGPT));
-	miniGPT *gpt = (miniGPT *)block;
+	uint8_t *block = readblocks(re, GPT_LBA, sizeof(DiskGPT_t));
+	DiskGPT_t *gpt = (DiskGPT_t *)block;
 	DEBUGDO{
 		// DEBUGPRINT(
 		// 	L"\nGPT Dump:"
@@ -45,8 +50,8 @@ partdim loadpart(EFI_GUID GUID, EFI_GUID altGUID, GPTeNSTR name){
 		// DEBUGPRINT(L"\n[%s:%u]  >>  Loading Partition:    %a", (L"" __FILE__), __LINE__, gptname);
 	if(checkdisk(GUID, altGUID)){
 		rawenv re = startup(GUID, altGUID, 0x00, __FS_DEFAULTBLOCKSIZE);
-		miniGPT *gpt = (miniGPT *)readblocks(re, GPT_LBA, sizeof(miniGPT));
-		GPTentry *ge = (GPTentry *)readblocks(re, gpt->partEntryLoc, gpt->nPartEntries * sizeof(GPTentry));
+		DiskGPT_t *gpt = (DiskGPT_t *)readblocks(re, GPT_LBA, sizeof(DiskGPT_t));
+		DiskGPTPartitionD_t *ge = (DiskGPTPartitionD_t *)readblocks(re, gpt->partEntryLoc, gpt->nPartEntries * sizeof(DiskGPTPartitionD_t));
 		dispose(re);
 		for(UINT32 i = 0x00; i < gpt->nPartEntries; i++){
 			if(!__memcmp(name, ge[i].name, GPTeNAMESIZE)){
@@ -124,10 +129,10 @@ void formatpart(
 	// DEBUGPRINT(L"\n[%s:%u]  >>  Formatted Partition", (L"" __FILE__), __LINE__);
 }
 
-partdim queryparttablefs(miniGPT *gpt, rawenv re){
+partdim queryparttablefs(DiskGPT_t *gpt, rawenv re){
 	// DEBUGPRINT(L"\n[%s:%u]  >>  Querying Part Table", (L"" __FILE__), __LINE__);
 	// Query all Partitions for the FileSystem.
-	GPTentry *ge = (GPTentry *)readblocks(re, gpt->partEntryLoc, gpt->nPartEntries * sizeof(GPTentry));
+	DiskGPTPartitionD_t *ge = (DiskGPTPartitionD_t *)readblocks(re, gpt->partEntryLoc, gpt->nPartEntries * sizeof(DiskGPTPartitionD_t));
 	for(UINT32 i = 0x00; i < gpt->nPartEntries; i++){
 		char gptname[GPTeNAMELEN + 1];	ZeroMem(gptname, GPTeNAMELEN + 1);
 		for(UINT8 cc = 0x00; cc < GPTeNAMELEN; ++cc){gptname[cc] = (ge[i].name[cc] & 0xFF);}
@@ -181,8 +186,8 @@ conf_fsroot *fmount(EFI_GUID GUID, EFI_GUID altGUID){
 	if(checkdisk(GUID, altGUID)){
 		// Get the LBA Info for a Partition
 		rawenv re = startup(GUID, altGUID, 0x00, __FS_DEFAULTBLOCKSIZE);
-		void *block = readblocks(re, GPT_LBA, sizeof(miniGPT));
-		miniGPT *gpt = (miniGPT *)block;
+		void *block = readblocks(re, GPT_LBA, sizeof(DiskGPT_t));
+		DiskGPT_t *gpt = (DiskGPT_t *)block;
 		if((partition = queryparttablefs(gpt, re)).high){__free(gpt);}else{__free(gpt);    return NULL;}
 		DEBUGPRINT(L"\n[%s:%u]  >>  Found Formatted Partition: %llu:%llu -> %llu", 
 			(L"" __FILE__),__LINE__, partition.base, partition.high, partition.high - partition.base);
@@ -205,6 +210,14 @@ conf_fsroot *fmount(EFI_GUID GUID, EFI_GUID altGUID){
 				.clusterMap = readblocks(re, partition.base + (CLUSTERMAPOFFSET(fsroot_->confLogSectors) * fsroot_->confBlockSize), fsroot_->confClusterSize)
 			}, .GUID = GUID, .altGUID = altGUID
 		};
+		DEBUGPRINT(L"\nroot:\t{.root: {.CBS: %llu, .CCS: %llu, .CLS: %llu, .Ext: {.EN: %llu, .Tab: 0x%llu, .Min: %llu, .Total: %llu}, .Sig: \"%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c\", .Ver: %llu, .Loc: %llu}}\n\n", 
+			(uint64_t)largeroot->root->confBlockSize, (uint64_t)largeroot->root->confClusterSize, (uint64_t)largeroot->root->confLogSectors, (uint64_t)largeroot->root->extension.ExtensionEnabled, 
+			(uint64_t)largeroot->root->extension.ExtensionTable, (uint64_t)largeroot->root->extension.MinimumExtensionSupport, (uint64_t)largeroot->root->extension.TotalExtensions, 
+			(uint64_t)largeroot->root->signature[0], (uint64_t)largeroot->root->signature[1], (uint64_t)largeroot->root->signature[2], (uint64_t)largeroot->root->signature[3], 
+			(uint64_t)largeroot->root->signature[4], (uint64_t)largeroot->root->signature[5], (uint64_t)largeroot->root->signature[6], (uint64_t)largeroot->root->signature[7], 
+			(uint64_t)largeroot->root->signature[8], (uint64_t)largeroot->root->signature[9], (uint64_t)largeroot->root->signature[10], (uint64_t)largeroot->root->signature[11], 
+			(uint64_t)largeroot->root->signature[12], (uint64_t)largeroot->root->signature[13], (uint64_t)largeroot->root->signature[14], (uint64_t)largeroot->root->signature[15], 
+			(uint64_t)largeroot->root->verCode, (uint64_t)largeroot->loc);
 		return largeroot;
 	}
 	return NULL;
@@ -382,7 +395,7 @@ void __fpush1(conf_fsroot *root, fsblock *fb, UINT64 *i, void *buffer){
 	}else{
 		if(flagcheck(fb->attributes, __fsmetadatacluster)){
 			// Reject the Write
-			DEBUGPRINT(L"\nError: Attempted Write to Protected Metadata Cluster");
+			DEBUGPRINT(L"\nError: Attempted Write to Protected Metadata Cluster", 0);
 			return;
 		}else{loc = getloc(root, fb);}
 		
@@ -513,7 +526,7 @@ meta_fsblock *__freadinfo(conf_fsroot *root, fsblock *fb){
 }
 
 void __fupdatetstamp(conf_fsroot *root, fsblock *file, BOOLEAN wt){
-	meta_fsblock *finfo = __freadinfo(root, file);
+	meta_fsblock *finfo = __freadinfo(root, file);//	__fprint_info(finfo);
 	LBA loc = getloc(root, file);
 	EFI_TIME time;
 	if(!EFI_ERROR(uefi_call_wrapper(gRT->GetTime, 0x00, &time, NULL))){
@@ -530,13 +543,8 @@ void __fupdatetstamp(conf_fsroot *root, fsblock *file, BOOLEAN wt){
 
 UINT64 __fsize(fhandle *fh){
 	UINT64 size = 0x00;
-	UINT32 cc = 1;
-	fsblock *tmp = NULL;
-	while((tmp = __ffindhi(fh->root, (UINT64[2]){fh->file->fcodelow, fh->file->fcodehigh}, cc))){
-		if(!flagcheck(tmp->attributes, __fsmetadatacluster)){size += fh->root->root->confBlockSize;}
-		cc++;
-	}
-	// DEBUGPRINT(L"\nFile Size %llu", size);
+	UINT32 cc = 0;
+	while(__ffindhi(fh->root, (uint64_t[2]){fh->file->fcodelow, fh->file->fcodehigh}, cc)){size += fh->root->root->confBlockSize;	cc++;}
 	return size;
 }
 UINT64 __dsize(dirhandle *dh){
@@ -827,24 +835,23 @@ unhandle *__dirr(dirrunner *dr){
 }
 
 void __fprint_info(meta_fsblock *finfo){
-	Print(
+	DEBUGPRINT(
 		L"\nFile Info:"
-		L"\nSignature: %.8s"
+		L"\nSignature: %.8a"
 		L"\nVersion: %llu"
 		L"\nfCode: [%llu:%llu]"
 		L"\nAttributes:"
 		L"\n\tIs Directory: [%a]"
 		L"\n\tIs File: [%a]"
 		L"\n\tIs Readonly: [%a]"
-		L"\nName: %.32s"
+		L"\nName: %a"
 		L"\nAccess Time: %u:%u:%u"
 		L"\nWrite Time: %u:%u:%u"
 		L"\nAccess Date: %u"
 		L"\nWrite Date: %u",
-		finfo->fsig, finfo->headerversion, (UINT64)finfo->f.fcodehigh, finfo->f.fcodehigh,
+		finfo->fsig, finfo->headerversion, (UINT64)finfo->f.fcodelow, finfo->f.fcodehigh,
 		(flagcheck(finfo->f.attributes, __fsdirectory) ? "TRUE": "FALSE"), (flagcheck(finfo->f.attributes, __fsfile) ? "TRUE": "FALSE"), 
-		(flagcheck(finfo->f.attributes, __fsreadonly) ? "TRUE": "FALSE"), 
-		finfo->name, 
+		(flagcheck(finfo->f.attributes, __fsreadonly) ? "TRUE": "FALSE"), finfo->name, 
 		(UINT32)(__safediv(finfo->accesstime, 3600)), 
 		(UINT32)(__safediv((finfo->accesstime % 3600), 60)),
 		(UINT32)(finfo->accesstime % 60), 
@@ -853,8 +860,4 @@ void __fprint_info(meta_fsblock *finfo){
 		(UINT32)(finfo->writetime % 60), 
 		finfo->accessdate, finfo->writedate
 	);
-}
-
-LBA getloc(conf_fsroot *root, fsblock *fb){
-	return DATAFIRST(root) + __safediv(((UINT64)fb - (UINT64)root->clusterbuffer.clusterMap), sizeof(fsblock));
 }

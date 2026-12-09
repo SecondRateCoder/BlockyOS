@@ -12,15 +12,26 @@ EXPORTS
     __outsb
     __outsl
     __outsw
+	__ihalt
+	QueryCandidatePool
+	AllocateCandidatePool
     absf
+	PCIePCIGetDevice
+	MapPTVirtual
+	va_DebugPrintf
     absi
     absl
     absll
     AddTimerEvent
     AllocateInterruptVector
     AllocateIST
-    AllocateSSERegister
+    AllocateSIMDRegister
+	PrintIFrame
+	MapPCIeTable
+	InstructionStep
+	FreePhysicalPages
     AllocateSystemDescriptor
+	WalkEmulatedPageTree
     blake2
     blake2b
     blake2b_final
@@ -73,8 +84,9 @@ EXPORTS
     fast_logf
     fmod
     FreeAlignedPages
+	AllocNonMapped
     FreePages
-    FreeSSERegister
+    FreeSIMDRegister
     GetACPIRevision
     GetMaxPhysicalAddressBits
     GetPageTable
@@ -82,16 +94,23 @@ EXPORTS
     GetTrueRandom64
     GetTrueRandomRange64
     GetTrueRandomRange64U
-	SetTrueRandomRangedBytes
+	SetTrueRandomRangedQWords
     InitialiseAllocationState
-    InitializeAndCalibrateAPICTimer
-    InitializePIT
+    InitialiseAndCalibrateAPICTimer
+    InitialisePIT
     InitLocalAPIC
+	PITInternalCount
+	PITSetInternalCount
+	LapicEOI
+	printmem
+	mtest
+	DecodeX64Instruction
     integral
     InvalidatePage
     InvalidatePages
     IoApicSetRedirection
     isdigit
+	PrintACPI
 	isascii
     IsLA57Enabled
     IsLA57Supported
@@ -105,6 +124,8 @@ EXPORTS
     MapVirtual
     memcmp
     memmove_s
+	memsetr
+	PrintPage
 	memcheckb
 	memcheckw
 	memcheckl
@@ -113,10 +134,8 @@ EXPORTS
     mfree
     mIsMapped
     mt_rng
+	InvalidateTLB
     pattmatch
-    PCIeBARSize
-    PCIeDisableMsiX
-    PCIeEnableMsiX
     LoadSSEState
     popStore
     pow_10
@@ -136,17 +155,26 @@ EXPORTS
     ReadIoApicInterruptRegister
     ReadIoApicRegister
     ReadMSR
-    ReadPCIeU32
-    ReadPCIeVOIDPTR
     RepointVirtualAddress
     setprecision
     SleepMS
+	SleepNS
+	HPETDelayS
+	IsLAPICEnabled
+	MarkInterruptVectorAllocated
     sqrtf
     sqrtf_newton
     sqrti
     strchecks
     strcmpc
+	___chkstk_ms
+	RSDP_FADT_WriteGenericAddressValue
+	RSDP_FADT_ReadGenericAddressValue
+	XSDP_FADT_WriteGenericAddressValue
+	XSDP_FADT_ReadGenericAddressValue
     strlen
+	strlen16
+	strlen32
     switchCurrentStore
     TestAPIC
     TestMSR
@@ -164,23 +192,18 @@ EXPORTS
     WriteIoApicInterruptRegister
     WriteIoApicRegister
     WriteMSR
-    WritePCIeU32
-    WritePCIeVOIDPTR
 	InterruptCallbacks
 	mcalloc
-	PCIeSearchDevice
 	SafeAllocatePages
 	AllocateAlignedPages
 	AllocatePages
-	GetLocalAPICBase
+	GetCPULAPICBase
 	ISRSetCallback
 	MapPhysical
 	SearchACPITable
 	ISRGetStackHeader
 	mmalloc
 	mrealloc
-	SearchPCIeCapabilitiesN
-	PCIeResolveBar
 	memcpy
 	memset
 	WalkPageTreeByVirtual
@@ -216,7 +239,7 @@ EXPORTS
 	SendIPI
 	e9print
 	e9printc
-	DebugPrintf
+	_DebugPrintf
 	_1GPageSupport
 	AddPageCoordinate
 	__cli
@@ -276,7 +299,54 @@ EXPORTS
 	AddVectorYmm
 	SubVectorYmm
 	MulVectorYmm
-	__getptr
+	InitialiseHPET
+	HPETIsPresent
+	HPETReadCounter
+	HPETCounterMask
+	HPETFrequencyHz
+	HPETTimerCount
+	HPETCounterToNS
+	HPETNSToCounter
+	HPETNow
+	HPETDelayNS
+	HPETDelayMS
+	HPETStartTimer
+	HPETStopTimer
+	_PCIReadVOIDPTR
+	PCIReadVOIDPTR
+	_PCIWriteVOIDPTR
+	PCIWriteVOIDPTR
+	PCIeGetDevice
+	PCIGetDevice
+	_PCIReadBAR
+	PCIMSIMessageVal
+	PCIMSIMessageCount
+	PCIeBSFO
+	PCIReadBAR
+	_PCIWriteBAR
+	PCIWriteBAR
+	SearchPCICapabilityN
+	PCIMSIMessageVal
+	PCIMSIMessageCount
+	PCIeBSFO
+	ReadPCICapabilitiesList
+	IsPCIe
+	PrintLAPICTimerEvents
+	AML_StreamLoad
+	AML_StreamLoadTable
+	AML_StreamUnload
+	AML_StreamIsLoaded
+	AML_StreamCount
+	AML_StreamGet
+	AML_StreamRevision
+	AML_NameToString
+	AML_Walk
+	AML_WalkRange
+	AML_LookupOp
+	AML_EnumerateDevices
+	AML_FindSleepType
+	AML_Shutdown
+	AML_Reboot
 	isrCallback0
 	isrCallback1
 	isrCallback2

@@ -1,0 +1,3038 @@
+
+C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001000 <VMAIState>:
+    1000:	88 4c 24 08          	mov    %cl,0x8(%rsp)
+    1004:	48 89 54 24 10       	mov    %rdx,0x10(%rsp)
+    1009:	80 7c 24 08 00       	cmpb   $0x0,0x8(%rsp)
+    100e:	74 67                	je     1077 <VMAIState+0x77>
+    1010:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    1015:	48 8b 10             	mov    (%rax),%rdx
+    1018:	48 89 15 e1 3f 00 00 	mov    %rdx,0x3fe1(%rip)        # 5000 <__bss_start__>
+    101f:	48 8b 50 08          	mov    0x8(%rax),%rdx
+    1023:	48 89 15 de 3f 00 00 	mov    %rdx,0x3fde(%rip)        # 5008 <__bss_start__+0x8>
+    102a:	48 8b 50 10          	mov    0x10(%rax),%rdx
+    102e:	48 89 15 db 3f 00 00 	mov    %rdx,0x3fdb(%rip)        # 5010 <__bss_start__+0x10>
+    1035:	48 8b 50 18          	mov    0x18(%rax),%rdx
+    1039:	48 89 15 d8 3f 00 00 	mov    %rdx,0x3fd8(%rip)        # 5018 <__bss_start__+0x18>
+    1040:	48 8b 50 20          	mov    0x20(%rax),%rdx
+    1044:	48 89 15 d5 3f 00 00 	mov    %rdx,0x3fd5(%rip)        # 5020 <__bss_start__+0x20>
+    104b:	48 8b 50 28          	mov    0x28(%rax),%rdx
+    104f:	48 89 15 d2 3f 00 00 	mov    %rdx,0x3fd2(%rip)        # 5028 <__bss_start__+0x28>
+    1056:	48 8b 50 30          	mov    0x30(%rax),%rdx
+    105a:	48 89 15 cf 3f 00 00 	mov    %rdx,0x3fcf(%rip)        # 5030 <__bss_start__+0x30>
+    1061:	48 8b 50 38          	mov    0x38(%rax),%rdx
+    1065:	48 89 15 cc 3f 00 00 	mov    %rdx,0x3fcc(%rip)        # 5038 <__bss_start__+0x38>
+    106c:	48 8b 40 40          	mov    0x40(%rax),%rax
+    1070:	48 89 05 c9 3f 00 00 	mov    %rax,0x3fc9(%rip)        # 5040 <__bss_start__+0x40>
+    1077:	48 8d 05 82 3f 00 00 	lea    0x3f82(%rip),%rax        # 5000 <__bss_start__>
+    107e:	c3                   	ret
+
+000000000000107f <VMAMemoryPoll>:
+    107f:	48 83 ec 68          	sub    $0x68,%rsp
+    1083:	89 7c 24 2c          	mov    %edi,0x2c(%rsp)
+    1087:	48 89 74 24 20       	mov    %rsi,0x20(%rsp)
+    108c:	ba 00 00 00 00       	mov    $0x0,%edx
+    1091:	b9 00 00 00 00       	mov    $0x0,%ecx
+    1096:	e8 65 ff ff ff       	call   1000 <VMAIState>
+    109b:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    10a0:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    10a5:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    10a9:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    10ae:	48 8b 40 10          	mov    0x10(%rax),%rax
+    10b2:	48 83 e8 01          	sub    $0x1,%rax
+    10b6:	8b 74 24 2c          	mov    0x2c(%rsp),%esi
+    10ba:	ba 00 00 00 00       	mov    $0x0,%edx
+    10bf:	48 f7 f6             	div    %rsi
+    10c2:	48 89 d0             	mov    %rdx,%rax
+    10c5:	48 01 c0             	add    %rax,%rax
+    10c8:	48 01 d0             	add    %rdx,%rax
+    10cb:	48 c1 e0 04          	shl    $0x4,%rax
+    10cf:	48 01 c8             	add    %rcx,%rax
+    10d2:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    10d7:	48 83 7c 24 58 00    	cmpq   $0x0,0x58(%rsp)
+    10dd:	74 0e                	je     10ed <VMAMemoryPoll+0x6e>
+    10df:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    10e4:	48 8b 40 10          	mov    0x10(%rax),%rax
+    10e8:	48 85 c0             	test   %rax,%rax
+    10eb:	75 19                	jne    1106 <VMAMemoryPoll+0x87>
+    10ed:	48 8d 05 90 30 00 00 	lea    0x3090(%rip),%rax        # 4184 <XSDT_NSupported+0x4>
+    10f4:	48 89 c1             	mov    %rax,%rcx
+    10f7:	e8 8c 2c 00 00       	call   3d88 <_DebugPrintf>
+    10fc:	b8 00 00 00 00       	mov    $0x0,%eax
+    1101:	e9 3c 01 00 00       	jmp    1242 <VMAMemoryPoll+0x1c3>
+    1106:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    110b:	48 8b 40 10          	mov    0x10(%rax),%rax
+    110f:	48 83 e8 01          	sub    $0x1,%rax
+    1113:	8b 4c 24 2c          	mov    0x2c(%rsp),%ecx
+    1117:	ba 00 00 00 00       	mov    $0x0,%edx
+    111c:	48 f7 f1             	div    %rcx
+    111f:	48 89 54 24 50       	mov    %rdx,0x50(%rsp)
+    1124:	eb 19                	jmp    113f <VMAMemoryPoll+0xc0>
+    1126:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    112b:	0f b6 40 28          	movzbl 0x28(%rax),%eax
+    112f:	84 c0                	test   %al,%al
+    1131:	75 1e                	jne    1151 <VMAMemoryPoll+0xd2>
+    1133:	48 83 44 24 58 30    	addq   $0x30,0x58(%rsp)
+    1139:	48 83 44 24 50 01    	addq   $0x1,0x50(%rsp)
+    113f:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1144:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1148:	48 39 44 24 50       	cmp    %rax,0x50(%rsp)
+    114d:	72 d7                	jb     1126 <VMAMemoryPoll+0xa7>
+    114f:	eb 01                	jmp    1152 <VMAMemoryPoll+0xd3>
+    1151:	90                   	nop
+    1152:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1157:	48 8b 40 10          	mov    0x10(%rax),%rax
+    115b:	48 39 44 24 50       	cmp    %rax,0x50(%rsp)
+    1160:	75 0a                	jne    116c <VMAMemoryPoll+0xed>
+    1162:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+    1167:	e9 d6 00 00 00       	jmp    1242 <VMAMemoryPoll+0x1c3>
+    116c:	48 c7 44 24 48 00 00 	movq   $0x0,0x48(%rsp)
+    1173:	00 00 
+    1175:	e9 89 00 00 00       	jmp    1203 <VMAMemoryPoll+0x184>
+    117a:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    117f:	48 8b 10             	mov    (%rax),%rdx
+    1182:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    1187:	8b 40 20             	mov    0x20(%rax),%eax
+    118a:	89 c6                	mov    %eax,%esi
+    118c:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    1191:	8b 40 24             	mov    0x24(%rax),%eax
+    1194:	89 c1                	mov    %eax,%ecx
+    1196:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    119b:	48 01 c1             	add    %rax,%rcx
+    119e:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    11a3:	8b 40 40             	mov    0x40(%rax),%eax
+    11a6:	89 c0                	mov    %eax,%eax
+    11a8:	48 0f af c1          	imul   %rcx,%rax
+    11ac:	48 01 f0             	add    %rsi,%rax
+    11af:	48 c1 e0 02          	shl    $0x2,%rax
+    11b3:	48 01 d0             	add    %rdx,%rax
+    11b6:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    11bb:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    11c0:	8b 40 18             	mov    0x18(%rax),%eax
+    11c3:	89 c0                	mov    %eax,%eax
+    11c5:	48 8d 0c 85 00 00 00 	lea    0x0(,%rax,4),%rcx
+    11cc:	00 
+    11cd:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    11d2:	48 8b 50 08          	mov    0x8(%rax),%rdx
+    11d6:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    11db:	8b 40 18             	mov    0x18(%rax),%eax
+    11de:	89 c0                	mov    %eax,%eax
+    11e0:	48 0f af 44 24 48    	imul   0x48(%rsp),%rax
+    11e6:	48 c1 e0 02          	shl    $0x2,%rax
+    11ea:	48 01 c2             	add    %rax,%rdx
+    11ed:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    11f2:	49 89 c8             	mov    %rcx,%r8
+    11f5:	48 89 c1             	mov    %rax,%rcx
+    11f8:	e8 a3 2b 00 00       	call   3da0 <memcpy>
+    11fd:	48 83 44 24 48 01    	addq   $0x1,0x48(%rsp)
+    1203:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    1208:	8b 40 1c             	mov    0x1c(%rax),%eax
+    120b:	89 c0                	mov    %eax,%eax
+    120d:	48 39 44 24 48       	cmp    %rax,0x48(%rsp)
+    1212:	0f 82 62 ff ff ff    	jb     117a <VMAMemoryPoll+0xfb>
+    1218:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    121d:	48 8b 00             	mov    (%rax),%rax
+    1220:	48 85 c0             	test   %rax,%rax
+    1223:	74 0f                	je     1234 <VMAMemoryPoll+0x1b5>
+    1225:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    122a:	48 8b 00             	mov    (%rax),%rax
+    122d:	48 c7 00 00 00 00 00 	movq   $0x0,(%rax)
+    1234:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    1239:	c6 40 28 00          	movb   $0x0,0x28(%rax)
+    123d:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+    1242:	48 83 c4 68          	add    $0x68,%rsp
+    1246:	c3                   	ret
+
+0000000000001247 <InitialiseVideoMemoryAllocator>:
+    1247:	41 54                	push   %r12
+    1249:	55                   	push   %rbp
+    124a:	57                   	push   %rdi
+    124b:	56                   	push   %rsi
+    124c:	53                   	push   %rbx
+    124d:	48 81 ec e0 00 00 00 	sub    $0xe0,%rsp
+    1254:	48 89 8c 24 10 01 00 	mov    %rcx,0x110(%rsp)
+    125b:	00 
+    125c:	48 89 94 24 18 01 00 	mov    %rdx,0x118(%rsp)
+    1263:	00 
+    1264:	ba 00 00 00 00       	mov    $0x0,%edx
+    1269:	b9 00 00 00 00       	mov    $0x0,%ecx
+    126e:	e8 8d fd ff ff       	call   1000 <VMAIState>
+    1273:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    127a:	00 
+    127b:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    1282:	00 
+    1283:	8b 50 20             	mov    0x20(%rax),%edx
+    1286:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    128d:	00 
+    128e:	8b 40 08             	mov    0x8(%rax),%eax
+    1291:	0f af c2             	imul   %edx,%eax
+    1294:	89 c0                	mov    %eax,%eax
+    1296:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    129d:	00 
+    129e:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    12a5:	00 
+    12a6:	49 89 d0             	mov    %rdx,%r8
+    12a9:	ba 00 00 00 00       	mov    $0x0,%edx
+    12ae:	48 89 c1             	mov    %rax,%rcx
+    12b1:	e8 f2 2a 00 00       	call   3da8 <memset>
+    12b6:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    12bd:	00 
+    12be:	8b 50 08             	mov    0x8(%rax),%edx
+    12c1:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    12c8:	00 
+    12c9:	8b 40 20             	mov    0x20(%rax),%eax
+    12cc:	0f af c2             	imul   %edx,%eax
+    12cf:	89 c0                	mov    %eax,%eax
+    12d1:	48 c1 e0 02          	shl    $0x2,%rax
+    12d5:	48 05 ff 0f 00 00    	add    $0xfff,%rax
+    12db:	48 c1 e8 0c          	shr    $0xc,%rax
+    12df:	48 89 c2             	mov    %rax,%rdx
+    12e2:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    12e9:	00 
+    12ea:	41 b9 00 00 00 00    	mov    $0x0,%r9d
+    12f0:	41 b8 0d 00 00 00    	mov    $0xd,%r8d
+    12f6:	48 89 c1             	mov    %rax,%rcx
+    12f9:	e8 7a 2a 00 00       	call   3d78 <AllocNonMapped>
+    12fe:	48 89 c2             	mov    %rax,%rdx
+    1301:	48 8b 8c 24 10 01 00 	mov    0x110(%rsp),%rcx
+    1308:	00 
+    1309:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    1310:	00 
+    1311:	4c 8b 00             	mov    (%rax),%r8
+    1314:	4c 89 84 24 b4 00 00 	mov    %r8,0xb4(%rsp)
+    131b:	00 
+    131c:	4c 8b 40 08          	mov    0x8(%rax),%r8
+    1320:	4c 89 84 24 bc 00 00 	mov    %r8,0xbc(%rsp)
+    1327:	00 
+    1328:	4c 8b 40 10          	mov    0x10(%rax),%r8
+    132c:	4c 89 84 24 c4 00 00 	mov    %r8,0xc4(%rsp)
+    1333:	00 
+    1334:	4c 8b 40 18          	mov    0x18(%rax),%r8
+    1338:	4c 89 84 24 cc 00 00 	mov    %r8,0xcc(%rsp)
+    133f:	00 
+    1340:	8b 40 20             	mov    0x20(%rax),%eax
+    1343:	89 84 24 d4 00 00 00 	mov    %eax,0xd4(%rsp)
+    134a:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    1351:	00 
+    1352:	48 89 10             	mov    %rdx,(%rax)
+    1355:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    135c:	00 
+    135d:	48 89 48 08          	mov    %rcx,0x8(%rax)
+    1361:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    1368:	00 
+    1369:	48 c7 40 10 00 00 00 	movq   $0x0,0x10(%rax)
+    1370:	00 
+    1371:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    1378:	00 
+    1379:	48 c7 40 18 00 00 00 	movq   $0x0,0x18(%rax)
+    1380:	00 
+    1381:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    1388:	00 
+    1389:	48 8b 94 24 b4 00 00 	mov    0xb4(%rsp),%rdx
+    1390:	00 
+    1391:	48 89 50 20          	mov    %rdx,0x20(%rax)
+    1395:	48 8b 94 24 bc 00 00 	mov    0xbc(%rsp),%rdx
+    139c:	00 
+    139d:	48 89 50 28          	mov    %rdx,0x28(%rax)
+    13a1:	48 8b 94 24 c4 00 00 	mov    0xc4(%rsp),%rdx
+    13a8:	00 
+    13a9:	48 89 50 30          	mov    %rdx,0x30(%rax)
+    13ad:	48 8b 94 24 cc 00 00 	mov    0xcc(%rsp),%rdx
+    13b4:	00 
+    13b5:	48 89 50 38          	mov    %rdx,0x38(%rax)
+    13b9:	8b 94 24 d4 00 00 00 	mov    0xd4(%rsp),%edx
+    13c0:	89 50 40             	mov    %edx,0x40(%rax)
+    13c3:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    13ca:	00 
+    13cb:	8b 40 38             	mov    0x38(%rax),%eax
+    13ce:	89 c5                	mov    %eax,%ebp
+    13d0:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    13d7:	00 
+    13d8:	8b 40 34             	mov    0x34(%rax),%eax
+    13db:	89 c7                	mov    %eax,%edi
+    13dd:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    13e4:	00 
+    13e5:	8b 40 30             	mov    0x30(%rax),%eax
+    13e8:	89 c6                	mov    %eax,%esi
+    13ea:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    13f1:	00 
+    13f2:	8b 40 3c             	mov    0x3c(%rax),%eax
+    13f5:	89 c3                	mov    %eax,%ebx
+    13f7:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    13fe:	00 
+    13ff:	8b 40 2c             	mov    0x2c(%rax),%eax
+    1402:	41 89 c3             	mov    %eax,%r11d
+    1405:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    140c:	00 
+    140d:	8b 40 40             	mov    0x40(%rax),%eax
+    1410:	41 89 c2             	mov    %eax,%r10d
+    1413:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    141a:	00 
+    141b:	8b 40 28             	mov    0x28(%rax),%eax
+    141e:	41 89 c1             	mov    %eax,%r9d
+    1421:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    1428:	00 
+    1429:	8b 40 24             	mov    0x24(%rax),%eax
+    142c:	41 89 c0             	mov    %eax,%r8d
+    142f:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    1436:	00 
+    1437:	48 8b 40 18          	mov    0x18(%rax),%rax
+    143b:	49 89 c4             	mov    %rax,%r12
+    143e:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    1445:	00 
+    1446:	48 8b 50 08          	mov    0x8(%rax),%rdx
+    144a:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    1451:	00 
+    1452:	48 8b 00             	mov    (%rax),%rax
+    1455:	48 89 c1             	mov    %rax,%rcx
+    1458:	48 8d 05 31 2d 00 00 	lea    0x2d31(%rip),%rax        # 4190 <XSDT_NSupported+0x10>
+    145f:	48 89 6c 24 58       	mov    %rbp,0x58(%rsp)
+    1464:	48 89 7c 24 50       	mov    %rdi,0x50(%rsp)
+    1469:	48 89 74 24 48       	mov    %rsi,0x48(%rsp)
+    146e:	48 89 5c 24 40       	mov    %rbx,0x40(%rsp)
+    1473:	4c 89 5c 24 38       	mov    %r11,0x38(%rsp)
+    1478:	4c 89 54 24 30       	mov    %r10,0x30(%rsp)
+    147d:	4c 89 4c 24 28       	mov    %r9,0x28(%rsp)
+    1482:	4c 89 44 24 20       	mov    %r8,0x20(%rsp)
+    1487:	4d 89 e1             	mov    %r12,%r9
+    148a:	49 89 d0             	mov    %rdx,%r8
+    148d:	48 89 ca             	mov    %rcx,%rdx
+    1490:	48 89 c1             	mov    %rax,%rcx
+    1493:	e8 f0 28 00 00       	call   3d88 <_DebugPrintf>
+    1498:	48 8d 05 e0 fb ff ff 	lea    -0x420(%rip),%rax        # 107f <VMAMemoryPoll>
+    149f:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    14a4:	48 c7 44 24 28 00 00 	movq   $0x0,0x28(%rsp)
+    14ab:	00 00 
+    14ad:	48 c7 44 24 20 00 00 	movq   $0x0,0x20(%rsp)
+    14b4:	00 00 
+    14b6:	41 b9 00 00 00 00    	mov    $0x0,%r9d
+    14bc:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+    14c2:	ba ff ff ff ff       	mov    $0xffffffff,%edx
+    14c7:	b9 00 00 00 00       	mov    $0x0,%ecx
+    14cc:	e8 9f 28 00 00       	call   3d70 <AddTimerEvent>
+    14d1:	83 f0 01             	xor    $0x1,%eax
+    14d4:	84 c0                	test   %al,%al
+    14d6:	74 16                	je     14ee <InitialiseVideoMemoryAllocator+0x2a7>
+    14d8:	48 8d 05 41 2d 00 00 	lea    0x2d41(%rip),%rax        # 4220 <XSDT_NSupported+0xa0>
+    14df:	48 89 c1             	mov    %rax,%rcx
+    14e2:	e8 a1 28 00 00       	call   3d88 <_DebugPrintf>
+    14e7:	b8 00 00 00 00       	mov    $0x0,%eax
+    14ec:	eb 08                	jmp    14f6 <InitialiseVideoMemoryAllocator+0x2af>
+    14ee:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    14f5:	00 
+    14f6:	48 81 c4 e0 00 00 00 	add    $0xe0,%rsp
+    14fd:	5b                   	pop    %rbx
+    14fe:	5e                   	pop    %rsi
+    14ff:	5f                   	pop    %rdi
+    1500:	5d                   	pop    %rbp
+    1501:	41 5c                	pop    %r12
+    1503:	c3                   	ret
+
+0000000000001504 <RequestVideoMemory>:
+    1504:	41 54                	push   %r12
+    1506:	55                   	push   %rbp
+    1507:	57                   	push   %rdi
+    1508:	56                   	push   %rsi
+    1509:	53                   	push   %rbx
+    150a:	48 81 ec b0 00 00 00 	sub    $0xb0,%rsp
+    1511:	48 89 8c 24 e0 00 00 	mov    %rcx,0xe0(%rsp)
+    1518:	00 
+    1519:	89 94 24 e8 00 00 00 	mov    %edx,0xe8(%rsp)
+    1520:	44 89 84 24 f0 00 00 	mov    %r8d,0xf0(%rsp)
+    1527:	00 
+    1528:	4c 89 8c 24 f8 00 00 	mov    %r9,0xf8(%rsp)
+    152f:	00 
+    1530:	8b 94 24 f0 00 00 00 	mov    0xf0(%rsp),%edx
+    1537:	8b 8c 24 e8 00 00 00 	mov    0xe8(%rsp),%ecx
+    153e:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    1545:	00 
+    1546:	8b 00                	mov    (%rax),%eax
+    1548:	41 89 c0             	mov    %eax,%r8d
+    154b:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    1552:	00 
+    1553:	8b 00                	mov    (%rax),%eax
+    1555:	41 89 c2             	mov    %eax,%r10d
+    1558:	48 8d 05 e1 2c 00 00 	lea    0x2ce1(%rip),%rax        # 4240 <XSDT_NSupported+0xc0>
+    155f:	48 89 54 24 20       	mov    %rdx,0x20(%rsp)
+    1564:	49 89 c9             	mov    %rcx,%r9
+    1567:	4c 89 d2             	mov    %r10,%rdx
+    156a:	48 89 c1             	mov    %rax,%rcx
+    156d:	e8 16 28 00 00       	call   3d88 <_DebugPrintf>
+    1572:	48 83 bc 24 f8 00 00 	cmpq   $0x0,0xf8(%rsp)
+    1579:	00 00 
+    157b:	74 0b                	je     1588 <RequestVideoMemory+0x84>
+    157d:	48 83 bc 24 00 01 00 	cmpq   $0x0,0x100(%rsp)
+    1584:	00 00 
+    1586:	75 19                	jne    15a1 <RequestVideoMemory+0x9d>
+    1588:	48 8d 05 e9 2c 00 00 	lea    0x2ce9(%rip),%rax        # 4278 <XSDT_NSupported+0xf8>
+    158f:	48 89 c1             	mov    %rax,%rcx
+    1592:	e8 f1 27 00 00       	call   3d88 <_DebugPrintf>
+    1597:	b8 00 00 00 00       	mov    $0x0,%eax
+    159c:	e9 4d 03 00 00       	jmp    18ee <RequestVideoMemory+0x3ea>
+    15a1:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    15a8:	00 
+    15a9:	8b 40 40             	mov    0x40(%rax),%eax
+    15ac:	2b 84 24 e8 00 00 00 	sub    0xe8(%rsp),%eax
+    15b3:	89 c2                	mov    %eax,%edx
+    15b5:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    15bc:	00 
+    15bd:	8b 00                	mov    (%rax),%eax
+    15bf:	39 c2                	cmp    %eax,%edx
+    15c1:	0f 46 c2             	cmovbe %edx,%eax
+    15c4:	89 c0                	mov    %eax,%eax
+    15c6:	48 89 84 24 a8 00 00 	mov    %rax,0xa8(%rsp)
+    15cd:	00 
+    15ce:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    15d5:	00 
+    15d6:	8b 40 28             	mov    0x28(%rax),%eax
+    15d9:	2b 84 24 f0 00 00 00 	sub    0xf0(%rsp),%eax
+    15e0:	89 c2                	mov    %eax,%edx
+    15e2:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    15e9:	00 
+    15ea:	8b 00                	mov    (%rax),%eax
+    15ec:	39 c2                	cmp    %eax,%edx
+    15ee:	0f 46 c2             	cmovbe %edx,%eax
+    15f1:	89 c0                	mov    %eax,%eax
+    15f3:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    15fa:	00 
+    15fb:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    1602:	00 
+    1603:	89 c2                	mov    %eax,%edx
+    1605:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    160c:	00 
+    160d:	89 10                	mov    %edx,(%rax)
+    160f:	48 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%rax
+    1616:	00 
+    1617:	89 c2                	mov    %eax,%edx
+    1619:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    1620:	00 
+    1621:	89 10                	mov    %edx,(%rax)
+    1623:	48 83 bc 24 a8 00 00 	cmpq   $0x0,0xa8(%rsp)
+    162a:	00 00 
+    162c:	74 0b                	je     1639 <RequestVideoMemory+0x135>
+    162e:	48 83 bc 24 a0 00 00 	cmpq   $0x0,0xa0(%rsp)
+    1635:	00 00 
+    1637:	75 19                	jne    1652 <RequestVideoMemory+0x14e>
+    1639:	48 8d 05 60 2c 00 00 	lea    0x2c60(%rip),%rax        # 42a0 <XSDT_NSupported+0x120>
+    1640:	48 89 c1             	mov    %rax,%rcx
+    1643:	e8 40 27 00 00       	call   3d88 <_DebugPrintf>
+    1648:	b8 00 00 00 00       	mov    $0x0,%eax
+    164d:	e9 9c 02 00 00       	jmp    18ee <RequestVideoMemory+0x3ea>
+    1652:	9c                   	pushf
+    1653:	58                   	pop    %rax
+    1654:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+    165b:	00 
+    165c:	48 8b 05 e5 39 00 00 	mov    0x39e5(%rip),%rax        # 5048 <Mtx.2>
+    1663:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    1669:	74 f1                	je     165c <RequestVideoMemory+0x158>
+    166b:	48 c7 05 d2 39 00 00 	movq   $0xa1,0x39d2(%rip)        # 5048 <Mtx.2>
+    1672:	a1 00 00 00 
+    1676:	e8 15 27 00 00       	call   3d90 <__cli>
+    167b:	48 c7 05 c2 39 00 00 	movq   $0xa1,0x39c2(%rip)        # 5048 <Mtx.2>
+    1682:	a1 00 00 00 
+    1686:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    168d:	00 
+    168e:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1692:	48 8d 50 01          	lea    0x1(%rax),%rdx
+    1696:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    169d:	00 
+    169e:	48 89 50 10          	mov    %rdx,0x10(%rax)
+    16a2:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    16a9:	00 
+    16aa:	48 8b 50 10          	mov    0x10(%rax),%rdx
+    16ae:	48 89 d0             	mov    %rdx,%rax
+    16b1:	48 01 c0             	add    %rax,%rax
+    16b4:	48 01 d0             	add    %rdx,%rax
+    16b7:	48 c1 e0 04          	shl    $0x4,%rax
+    16bb:	48 89 c2             	mov    %rax,%rdx
+    16be:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    16c5:	00 
+    16c6:	48 8b 40 18          	mov    0x18(%rax),%rax
+    16ca:	48 89 c1             	mov    %rax,%rcx
+    16cd:	e8 e6 26 00 00       	call   3db8 <mrealloc>
+    16d2:	48 89 c2             	mov    %rax,%rdx
+    16d5:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    16dc:	00 
+    16dd:	48 89 50 18          	mov    %rdx,0x18(%rax)
+    16e1:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    16e8:	00 
+    16e9:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    16ed:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    16f4:	00 
+    16f5:	48 8b 50 10          	mov    0x10(%rax),%rdx
+    16f9:	48 89 d0             	mov    %rdx,%rax
+    16fc:	48 01 c0             	add    %rax,%rax
+    16ff:	48 01 d0             	add    %rdx,%rax
+    1702:	48 c1 e0 04          	shl    $0x4,%rax
+    1706:	48 83 e8 30          	sub    $0x30,%rax
+    170a:	48 01 c8             	add    %rcx,%rax
+    170d:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    1714:	00 
+    1715:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    171c:	00 
+    171d:	48 0f af 84 24 a0 00 	imul   0xa0(%rsp),%rax
+    1724:	00 00 
+    1726:	48 c1 e0 02          	shl    $0x2,%rax
+    172a:	48 c7 44 24 28 14 00 	movq   $0x14,0x28(%rsp)
+    1731:	00 00 
+    1733:	48 8d 15 f6 28 00 00 	lea    0x28f6(%rip),%rdx        # 4030 <TypeMask1>
+    173a:	48 89 54 24 20       	mov    %rdx,0x20(%rsp)
+    173f:	41 b9 00 00 00 00    	mov    $0x0,%r9d
+    1745:	41 b8 0b 00 00 00    	mov    $0xb,%r8d
+    174b:	48 89 c2             	mov    %rax,%rdx
+    174e:	48 c7 c1 ff ff ff ff 	mov    $0xffffffffffffffff,%rcx
+    1755:	e8 26 26 00 00       	call   3d80 <AllocatePages>
+    175a:	48 8b 94 24 a8 00 00 	mov    0xa8(%rsp),%rdx
+    1761:	00 
+    1762:	41 89 d1             	mov    %edx,%r9d
+    1765:	48 8b 94 24 a0 00 00 	mov    0xa0(%rsp),%rdx
+    176c:	00 
+    176d:	41 89 d0             	mov    %edx,%r8d
+    1770:	48 8b 94 24 90 00 00 	mov    0x90(%rsp),%rdx
+    1777:	00 
+    1778:	48 8b 8c 24 08 01 00 	mov    0x108(%rsp),%rcx
+    177f:	00 
+    1780:	48 89 0a             	mov    %rcx,(%rdx)
+    1783:	48 8b 94 24 90 00 00 	mov    0x90(%rsp),%rdx
+    178a:	00 
+    178b:	48 89 42 08          	mov    %rax,0x8(%rdx)
+    178f:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    1796:	00 
+    1797:	48 c7 40 10 00 00 00 	movq   $0x0,0x10(%rax)
+    179e:	00 
+    179f:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    17a6:	00 
+    17a7:	44 89 48 18          	mov    %r9d,0x18(%rax)
+    17ab:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    17b2:	00 
+    17b3:	44 89 40 1c          	mov    %r8d,0x1c(%rax)
+    17b7:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    17be:	00 
+    17bf:	8b 94 24 e8 00 00 00 	mov    0xe8(%rsp),%edx
+    17c6:	89 50 20             	mov    %edx,0x20(%rax)
+    17c9:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    17d0:	00 
+    17d1:	8b 94 24 f0 00 00 00 	mov    0xf0(%rsp),%edx
+    17d8:	89 50 24             	mov    %edx,0x24(%rax)
+    17db:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    17e2:	00 
+    17e3:	c6 40 28 00          	movb   $0x0,0x28(%rax)
+    17e7:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    17ee:	00 
+    17ef:	0f b6 40 28          	movzbl 0x28(%rax),%eax
+    17f3:	0f b6 c8             	movzbl %al,%ecx
+    17f6:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    17fd:	00 
+    17fe:	8b 40 1c             	mov    0x1c(%rax),%eax
+    1801:	89 c5                	mov    %eax,%ebp
+    1803:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    180a:	00 
+    180b:	8b 40 24             	mov    0x24(%rax),%eax
+    180e:	89 c7                	mov    %eax,%edi
+    1810:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    1817:	00 
+    1818:	8b 40 18             	mov    0x18(%rax),%eax
+    181b:	89 c6                	mov    %eax,%esi
+    181d:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    1824:	00 
+    1825:	8b 40 20             	mov    0x20(%rax),%eax
+    1828:	89 c3                	mov    %eax,%ebx
+    182a:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    1831:	00 
+    1832:	48 8b 00             	mov    (%rax),%rax
+    1835:	49 89 c3             	mov    %rax,%r11
+    1838:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    183f:	00 
+    1840:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1844:	49 89 c1             	mov    %rax,%r9
+    1847:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    184e:	00 
+    184f:	48 8b 40 08          	mov    0x8(%rax),%rax
+    1853:	49 89 c4             	mov    %rax,%r12
+    1856:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    185d:	00 
+    185e:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1862:	4c 8d 50 ff          	lea    -0x1(%rax),%r10
+    1866:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    186d:	00 
+    186e:	4c 8b 40 18          	mov    0x18(%rax),%r8
+    1872:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    1879:	00 
+    187a:	48 8b 50 10          	mov    0x10(%rax),%rdx
+    187e:	48 89 d0             	mov    %rdx,%rax
+    1881:	48 01 c0             	add    %rax,%rax
+    1884:	48 01 d0             	add    %rdx,%rax
+    1887:	48 c1 e0 04          	shl    $0x4,%rax
+    188b:	48 83 e8 30          	sub    $0x30,%rax
+    188f:	4c 01 c0             	add    %r8,%rax
+    1892:	48 89 c2             	mov    %rax,%rdx
+    1895:	48 8d 05 34 2a 00 00 	lea    0x2a34(%rip),%rax        # 42d0 <XSDT_NSupported+0x150>
+    189c:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    18a1:	48 89 6c 24 48       	mov    %rbp,0x48(%rsp)
+    18a6:	48 89 7c 24 40       	mov    %rdi,0x40(%rsp)
+    18ab:	48 89 74 24 38       	mov    %rsi,0x38(%rsp)
+    18b0:	48 89 5c 24 30       	mov    %rbx,0x30(%rsp)
+    18b5:	4c 89 5c 24 28       	mov    %r11,0x28(%rsp)
+    18ba:	4c 89 4c 24 20       	mov    %r9,0x20(%rsp)
+    18bf:	4d 89 e1             	mov    %r12,%r9
+    18c2:	4d 89 d0             	mov    %r10,%r8
+    18c5:	48 89 c1             	mov    %rax,%rcx
+    18c8:	e8 bb 24 00 00       	call   3d88 <_DebugPrintf>
+    18cd:	48 c7 05 70 37 00 00 	movq   $0x0,0x3770(%rip)        # 5048 <Mtx.2>
+    18d4:	00 00 00 00 
+    18d8:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    18df:	00 
+    18e0:	50                   	push   %rax
+    18e1:	9d                   	popf
+    18e2:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    18e9:	00 
+    18ea:	48 8b 40 08          	mov    0x8(%rax),%rax
+    18ee:	48 81 c4 b0 00 00 00 	add    $0xb0,%rsp
+    18f5:	5b                   	pop    %rbx
+    18f6:	5e                   	pop    %rsi
+    18f7:	5f                   	pop    %rdi
+    18f8:	5d                   	pop    %rbp
+    18f9:	41 5c                	pop    %r12
+    18fb:	c3                   	ret
+
+00000000000018fc <FlushVideoMemory>:
+    18fc:	48 83 ec 38          	sub    $0x38,%rsp
+    1900:	48 89 4c 24 40       	mov    %rcx,0x40(%rsp)
+    1905:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+    190a:	4c 89 44 24 50       	mov    %r8,0x50(%rsp)
+    190f:	9c                   	pushf
+    1910:	58                   	pop    %rax
+    1911:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    1916:	48 8b 05 33 37 00 00 	mov    0x3733(%rip),%rax        # 5050 <Mtx.2+0x8>
+    191d:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    1923:	74 f1                	je     1916 <FlushVideoMemory+0x1a>
+    1925:	48 c7 05 20 37 00 00 	movq   $0xa1,0x3720(%rip)        # 5050 <Mtx.2+0x8>
+    192c:	a1 00 00 00 
+    1930:	e8 5b 24 00 00       	call   3d90 <__cli>
+    1935:	48 c7 05 10 37 00 00 	movq   $0xa1,0x3710(%rip)        # 5050 <Mtx.2+0x8>
+    193c:	a1 00 00 00 
+    1940:	c7 44 24 2c 00 00 00 	movl   $0x0,0x2c(%rsp)
+    1947:	00 
+    1948:	e9 88 00 00 00       	jmp    19d5 <FlushVideoMemory+0xd9>
+    194d:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1952:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1956:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    195a:	48 89 d0             	mov    %rdx,%rax
+    195d:	48 01 c0             	add    %rax,%rax
+    1960:	48 01 d0             	add    %rdx,%rax
+    1963:	48 c1 e0 04          	shl    $0x4,%rax
+    1967:	48 01 c8             	add    %rcx,%rax
+    196a:	48 8b 40 08          	mov    0x8(%rax),%rax
+    196e:	48 39 44 24 48       	cmp    %rax,0x48(%rsp)
+    1973:	75 5b                	jne    19d0 <FlushVideoMemory+0xd4>
+    1975:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    197a:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    197e:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    1982:	48 89 d0             	mov    %rdx,%rax
+    1985:	48 01 c0             	add    %rax,%rax
+    1988:	48 01 d0             	add    %rdx,%rax
+    198b:	48 c1 e0 04          	shl    $0x4,%rax
+    198f:	48 01 c8             	add    %rcx,%rax
+    1992:	c6 40 28 01          	movb   $0x1,0x28(%rax)
+    1996:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    199b:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    199f:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    19a3:	48 89 d0             	mov    %rdx,%rax
+    19a6:	48 01 c0             	add    %rax,%rax
+    19a9:	48 01 d0             	add    %rdx,%rax
+    19ac:	48 c1 e0 04          	shl    $0x4,%rax
+    19b0:	48 8d 14 01          	lea    (%rcx,%rax,1),%rdx
+    19b4:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    19b9:	48 89 02             	mov    %rax,(%rdx)
+    19bc:	48 c7 05 89 36 00 00 	movq   $0x0,0x3689(%rip)        # 5050 <Mtx.2+0x8>
+    19c3:	00 00 00 00 
+    19c7:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    19cc:	50                   	push   %rax
+    19cd:	9d                   	popf
+    19ce:	eb 3d                	jmp    1a0d <FlushVideoMemory+0x111>
+    19d0:	83 44 24 2c 01       	addl   $0x1,0x2c(%rsp)
+    19d5:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    19d9:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    19de:	48 8b 40 10          	mov    0x10(%rax),%rax
+    19e2:	48 39 c2             	cmp    %rax,%rdx
+    19e5:	0f 82 62 ff ff ff    	jb     194d <FlushVideoMemory+0x51>
+    19eb:	48 c7 05 5a 36 00 00 	movq   $0x0,0x365a(%rip)        # 5050 <Mtx.2+0x8>
+    19f2:	00 00 00 00 
+    19f6:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    19fb:	50                   	push   %rax
+    19fc:	9d                   	popf
+    19fd:	48 8d 05 3f 29 00 00 	lea    0x293f(%rip),%rax        # 4343 <XSDT_NSupported+0x1c3>
+    1a04:	48 89 c1             	mov    %rax,%rcx
+    1a07:	e8 7c 23 00 00       	call   3d88 <_DebugPrintf>
+    1a0c:	90                   	nop
+    1a0d:	48 83 c4 38          	add    $0x38,%rsp
+    1a11:	c3                   	ret
+
+0000000000001a12 <ReleaseVideoMemory>:
+    1a12:	48 83 ec 38          	sub    $0x38,%rsp
+    1a16:	48 89 4c 24 40       	mov    %rcx,0x40(%rsp)
+    1a1b:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+    1a20:	9c                   	pushf
+    1a21:	58                   	pop    %rax
+    1a22:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    1a27:	48 8b 05 2a 36 00 00 	mov    0x362a(%rip),%rax        # 5058 <Mtx.0>
+    1a2e:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    1a34:	74 f1                	je     1a27 <ReleaseVideoMemory+0x15>
+    1a36:	48 c7 05 17 36 00 00 	movq   $0xa1,0x3617(%rip)        # 5058 <Mtx.0>
+    1a3d:	a1 00 00 00 
+    1a41:	e8 4a 23 00 00       	call   3d90 <__cli>
+    1a46:	48 c7 05 07 36 00 00 	movq   $0xa1,0x3607(%rip)        # 5058 <Mtx.0>
+    1a4d:	a1 00 00 00 
+    1a51:	c7 44 24 2c 00 00 00 	movl   $0x0,0x2c(%rsp)
+    1a58:	00 
+    1a59:	e9 35 01 00 00       	jmp    1b93 <ReleaseVideoMemory+0x181>
+    1a5e:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1a63:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1a67:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    1a6b:	48 89 d0             	mov    %rdx,%rax
+    1a6e:	48 01 c0             	add    %rax,%rax
+    1a71:	48 01 d0             	add    %rdx,%rax
+    1a74:	48 c1 e0 04          	shl    $0x4,%rax
+    1a78:	48 01 c8             	add    %rcx,%rax
+    1a7b:	48 8b 40 08          	mov    0x8(%rax),%rax
+    1a7f:	48 39 44 24 48       	cmp    %rax,0x48(%rsp)
+    1a84:	0f 85 04 01 00 00    	jne    1b8e <ReleaseVideoMemory+0x17c>
+    1a8a:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1a8f:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1a93:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    1a97:	48 89 d0             	mov    %rdx,%rax
+    1a9a:	48 01 c0             	add    %rax,%rax
+    1a9d:	48 01 d0             	add    %rdx,%rax
+    1aa0:	48 c1 e0 04          	shl    $0x4,%rax
+    1aa4:	48 01 c8             	add    %rcx,%rax
+    1aa7:	48 8b 40 08          	mov    0x8(%rax),%rax
+    1aab:	48 89 c1             	mov    %rax,%rcx
+    1aae:	e8 fd 22 00 00       	call   3db0 <mfree>
+    1ab3:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1ab8:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1abc:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    1ac0:	48 89 d0             	mov    %rdx,%rax
+    1ac3:	48 01 c0             	add    %rax,%rax
+    1ac6:	48 01 d0             	add    %rdx,%rax
+    1ac9:	48 c1 e0 04          	shl    $0x4,%rax
+    1acd:	48 01 c8             	add    %rcx,%rax
+    1ad0:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1ad4:	48 85 c0             	test   %rax,%rax
+    1ad7:	74 29                	je     1b02 <ReleaseVideoMemory+0xf0>
+    1ad9:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1ade:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1ae2:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    1ae6:	48 89 d0             	mov    %rdx,%rax
+    1ae9:	48 01 c0             	add    %rax,%rax
+    1aec:	48 01 d0             	add    %rdx,%rax
+    1aef:	48 c1 e0 04          	shl    $0x4,%rax
+    1af3:	48 01 c8             	add    %rcx,%rax
+    1af6:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1afa:	48 89 c1             	mov    %rax,%rcx
+    1afd:	e8 ae 22 00 00       	call   3db0 <mfree>
+    1b02:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1b07:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1b0b:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    1b0f:	83 c2 01             	add    $0x1,%edx
+    1b12:	89 d1                	mov    %edx,%ecx
+    1b14:	48 29 c8             	sub    %rcx,%rax
+    1b17:	48 89 c2             	mov    %rax,%rdx
+    1b1a:	48 89 d0             	mov    %rdx,%rax
+    1b1d:	48 01 c0             	add    %rax,%rax
+    1b20:	48 01 d0             	add    %rdx,%rax
+    1b23:	48 c1 e0 04          	shl    $0x4,%rax
+    1b27:	49 89 c1             	mov    %rax,%r9
+    1b2a:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1b2f:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1b33:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    1b37:	48 8d 50 01          	lea    0x1(%rax),%rdx
+    1b3b:	48 89 d0             	mov    %rdx,%rax
+    1b3e:	48 01 c0             	add    %rax,%rax
+    1b41:	48 01 d0             	add    %rdx,%rax
+    1b44:	48 c1 e0 04          	shl    $0x4,%rax
+    1b48:	48 01 c1             	add    %rax,%rcx
+    1b4b:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1b50:	4c 8b 40 18          	mov    0x18(%rax),%r8
+    1b54:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    1b58:	48 89 d0             	mov    %rdx,%rax
+    1b5b:	48 01 c0             	add    %rax,%rax
+    1b5e:	48 01 d0             	add    %rdx,%rax
+    1b61:	48 c1 e0 04          	shl    $0x4,%rax
+    1b65:	4c 01 c0             	add    %r8,%rax
+    1b68:	4d 89 c8             	mov    %r9,%r8
+    1b6b:	48 89 ca             	mov    %rcx,%rdx
+    1b6e:	48 89 c1             	mov    %rax,%rcx
+    1b71:	e8 2a 22 00 00       	call   3da0 <memcpy>
+    1b76:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1b7b:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1b7f:	48 8d 50 ff          	lea    -0x1(%rax),%rdx
+    1b83:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1b88:	48 89 50 10          	mov    %rdx,0x10(%rax)
+    1b8c:	eb 1b                	jmp    1ba9 <ReleaseVideoMemory+0x197>
+    1b8e:	83 44 24 2c 01       	addl   $0x1,0x2c(%rsp)
+    1b93:	8b 54 24 2c          	mov    0x2c(%rsp),%edx
+    1b97:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1b9c:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1ba0:	48 39 c2             	cmp    %rax,%rdx
+    1ba3:	0f 82 b5 fe ff ff    	jb     1a5e <ReleaseVideoMemory+0x4c>
+    1ba9:	48 c7 05 a4 34 00 00 	movq   $0x0,0x34a4(%rip)        # 5058 <Mtx.0>
+    1bb0:	00 00 00 00 
+    1bb4:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1bb9:	50                   	push   %rax
+    1bba:	9d                   	popf
+    1bbb:	90                   	nop
+    1bbc:	48 83 c4 38          	add    $0x38,%rsp
+    1bc0:	c3                   	ret
+    1bc1:	90                   	nop
+    1bc2:	90                   	nop
+    1bc3:	90                   	nop
+    1bc4:	90                   	nop
+    1bc5:	90                   	nop
+    1bc6:	90                   	nop
+    1bc7:	90                   	nop
+    1bc8:	90                   	nop
+    1bc9:	90                   	nop
+    1bca:	90                   	nop
+    1bcb:	90                   	nop
+    1bcc:	90                   	nop
+    1bcd:	90                   	nop
+    1bce:	90                   	nop
+    1bcf:	90                   	nop
+
+0000000000001bd0 <InitaliseVMA>:
+    1bd0:	48 83 ec 38          	sub    $0x38,%rsp
+    1bd4:	48 89 4c 24 40       	mov    %rcx,0x40(%rsp)
+    1bd9:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+    1bde:	ba 00 00 00 00       	mov    $0x0,%edx
+    1be3:	b9 00 00 00 00       	mov    $0x0,%ecx
+    1be8:	e8 13 f4 ff ff       	call   1000 <VMAIState>
+    1bed:	48 8b 00             	mov    (%rax),%rax
+    1bf0:	48 85 c0             	test   %rax,%rax
+    1bf3:	74 07                	je     1bfc <InitaliseVMA+0x2c>
+    1bf5:	b8 01 00 00 00       	mov    $0x1,%eax
+    1bfa:	eb 41                	jmp    1c3d <InitaliseVMA+0x6d>
+    1bfc:	48 8b 54 24 48       	mov    0x48(%rsp),%rdx
+    1c01:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1c06:	48 89 c1             	mov    %rax,%rcx
+    1c09:	e8 39 f6 ff ff       	call   1247 <InitialiseVideoMemoryAllocator>
+    1c0e:	48 8b 00             	mov    (%rax),%rax
+    1c11:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    1c16:	b9 00 00 00 00       	mov    $0x0,%ecx
+    1c1b:	e8 42 05 00 00       	call   2162 <SetINFOSeverity>
+    1c20:	b9 00 00 00 00       	mov    $0x0,%ecx
+    1c25:	e8 de 06 00 00       	call   2308 <SetDEBUGSeverity>
+    1c2a:	b9 00 00 00 00       	mov    $0x0,%ecx
+    1c2f:	e8 01 06 00 00       	call   2235 <SetERRORSeverity>
+    1c34:	48 83 7c 24 28 00    	cmpq   $0x0,0x28(%rsp)
+    1c3a:	0f 95 c0             	setne  %al
+    1c3d:	48 83 c4 38          	add    $0x38,%rsp
+    1c41:	c3                   	ret
+
+0000000000001c42 <SelectVideoContext>:
+    1c42:	48 83 ec 68          	sub    $0x68,%rsp
+    1c46:	48 89 4c 24 70       	mov    %rcx,0x70(%rsp)
+    1c4b:	48 89 54 24 78       	mov    %rdx,0x78(%rsp)
+    1c50:	44 89 84 24 80 00 00 	mov    %r8d,0x80(%rsp)
+    1c57:	00 
+    1c58:	ba 00 00 00 00       	mov    $0x0,%edx
+    1c5d:	b9 00 00 00 00       	mov    $0x0,%ecx
+    1c62:	e8 99 f3 ff ff       	call   1000 <VMAIState>
+    1c67:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    1c6c:	9c                   	pushf
+    1c6d:	58                   	pop    %rax
+    1c6e:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    1c73:	48 8b 05 36 44 00 00 	mov    0x4436(%rip),%rax        # 60b0 <Mtx.4>
+    1c7a:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    1c80:	74 f1                	je     1c73 <SelectVideoContext+0x31>
+    1c82:	48 c7 05 23 44 00 00 	movq   $0xa1,0x4423(%rip)        # 60b0 <Mtx.4>
+    1c89:	a1 00 00 00 
+    1c8d:	e8 fe 20 00 00       	call   3d90 <__cli>
+    1c92:	48 c7 05 13 44 00 00 	movq   $0xa1,0x4413(%rip)        # 60b0 <Mtx.4>
+    1c99:	a1 00 00 00 
+    1c9d:	c7 44 24 5c 00 00 00 	movl   $0x0,0x5c(%rsp)
+    1ca4:	00 
+    1ca5:	e9 a9 00 00 00       	jmp    1d53 <SelectVideoContext+0x111>
+    1caa:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    1caf:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1cb3:	8b 54 24 5c          	mov    0x5c(%rsp),%edx
+    1cb7:	48 89 d0             	mov    %rdx,%rax
+    1cba:	48 01 c0             	add    %rax,%rax
+    1cbd:	48 01 d0             	add    %rdx,%rax
+    1cc0:	48 c1 e0 04          	shl    $0x4,%rax
+    1cc4:	48 01 c8             	add    %rcx,%rax
+    1cc7:	48 8b 40 08          	mov    0x8(%rax),%rax
+    1ccb:	48 39 44 24 70       	cmp    %rax,0x70(%rsp)
+    1cd0:	74 28                	je     1cfa <SelectVideoContext+0xb8>
+    1cd2:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    1cd7:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1cdb:	8b 54 24 5c          	mov    0x5c(%rsp),%edx
+    1cdf:	48 89 d0             	mov    %rdx,%rax
+    1ce2:	48 01 c0             	add    %rax,%rax
+    1ce5:	48 01 d0             	add    %rdx,%rax
+    1ce8:	48 c1 e0 04          	shl    $0x4,%rax
+    1cec:	48 01 c8             	add    %rcx,%rax
+    1cef:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1cf3:	48 39 44 24 70       	cmp    %rax,0x70(%rsp)
+    1cf8:	75 54                	jne    1d4e <SelectVideoContext+0x10c>
+    1cfa:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    1cff:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1d03:	8b 54 24 5c          	mov    0x5c(%rsp),%edx
+    1d07:	48 89 d0             	mov    %rdx,%rax
+    1d0a:	48 01 c0             	add    %rax,%rax
+    1d0d:	48 01 d0             	add    %rdx,%rax
+    1d10:	48 c1 e0 04          	shl    $0x4,%rax
+    1d14:	48 01 c8             	add    %rcx,%rax
+    1d17:	8b 40 18             	mov    0x18(%rax),%eax
+    1d1a:	89 c0                	mov    %eax,%eax
+    1d1c:	48 89 05 45 33 00 00 	mov    %rax,0x3345(%rip)        # 5068 <vmcontextW>
+    1d23:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    1d28:	48 8b 48 18          	mov    0x18(%rax),%rcx
+    1d2c:	8b 54 24 5c          	mov    0x5c(%rsp),%edx
+    1d30:	48 89 d0             	mov    %rdx,%rax
+    1d33:	48 01 c0             	add    %rax,%rax
+    1d36:	48 01 d0             	add    %rdx,%rax
+    1d39:	48 c1 e0 04          	shl    $0x4,%rax
+    1d3d:	48 01 c8             	add    %rcx,%rax
+    1d40:	8b 40 1c             	mov    0x1c(%rax),%eax
+    1d43:	89 c0                	mov    %eax,%eax
+    1d45:	48 89 05 24 33 00 00 	mov    %rax,0x3324(%rip)        # 5070 <vmcontextH>
+    1d4c:	eb 1b                	jmp    1d69 <SelectVideoContext+0x127>
+    1d4e:	83 44 24 5c 01       	addl   $0x1,0x5c(%rsp)
+    1d53:	8b 54 24 5c          	mov    0x5c(%rsp),%edx
+    1d57:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    1d5c:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1d60:	48 39 c2             	cmp    %rax,%rdx
+    1d63:	0f 82 41 ff ff ff    	jb     1caa <SelectVideoContext+0x68>
+    1d69:	8b 54 24 5c          	mov    0x5c(%rsp),%edx
+    1d6d:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    1d72:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1d76:	48 39 c2             	cmp    %rax,%rdx
+    1d79:	75 1c                	jne    1d97 <SelectVideoContext+0x155>
+    1d7b:	48 c7 05 2a 43 00 00 	movq   $0x0,0x432a(%rip)        # 60b0 <Mtx.4>
+    1d82:	00 00 00 00 
+    1d86:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    1d8b:	50                   	push   %rax
+    1d8c:	9d                   	popf
+    1d8d:	b8 00 00 00 00       	mov    $0x0,%eax
+    1d92:	e9 b7 00 00 00       	jmp    1e4e <SelectVideoContext+0x20c>
+    1d97:	48 8d 05 02 33 00 00 	lea    0x3302(%rip),%rax        # 50a0 <stdout>
+    1d9e:	41 b8 00 10 00 00    	mov    $0x1000,%r8d
+    1da4:	ba 00 00 00 00       	mov    $0x0,%edx
+    1da9:	48 89 c1             	mov    %rax,%rcx
+    1dac:	e8 f7 1f 00 00       	call   3da8 <memset>
+    1db1:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    1db6:	48 89 05 a3 32 00 00 	mov    %rax,0x32a3(%rip)        # 5060 <vmcontext>
+    1dbd:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    1dc2:	48 89 05 d7 42 00 00 	mov    %rax,0x42d7(%rip)        # 60a0 <GlobalGlyphs>
+    1dc9:	8b 84 24 80 00 00 00 	mov    0x80(%rsp),%eax
+    1dd0:	89 05 d2 42 00 00    	mov    %eax,0x42d2(%rip)        # 60a8 <GlobalGlyphTableLength>
+    1dd6:	48 c7 05 97 32 00 00 	movq   $0x0,0x3297(%rip)        # 5078 <vmcontextMemoryX>
+    1ddd:	00 00 00 00 
+    1de1:	48 c7 05 94 32 00 00 	movq   $0x0,0x3294(%rip)        # 5080 <vmcontextMemoryY>
+    1de8:	00 00 00 00 
+    1dec:	48 c7 05 b9 42 00 00 	movq   $0x0,0x42b9(%rip)        # 60b0 <Mtx.4>
+    1df3:	00 00 00 00 
+    1df7:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    1dfc:	50                   	push   %rax
+    1dfd:	9d                   	popf
+    1dfe:	44 8b 05 a3 42 00 00 	mov    0x42a3(%rip),%r8d        # 60a8 <GlobalGlyphTableLength>
+    1e05:	48 8b 15 94 42 00 00 	mov    0x4294(%rip),%rdx        # 60a0 <GlobalGlyphs>
+    1e0c:	4c 8b 0d 5d 32 00 00 	mov    0x325d(%rip),%r9        # 5070 <vmcontextH>
+    1e13:	4c 8b 15 4e 32 00 00 	mov    0x324e(%rip),%r10        # 5068 <vmcontextW>
+    1e1a:	48 8b 05 3f 32 00 00 	mov    0x323f(%rip),%rax        # 5060 <vmcontext>
+    1e21:	48 8d 0d c0 26 00 00 	lea    0x26c0(%rip),%rcx        # 44e8 <XSDT_NSupported+0x8>
+    1e28:	44 89 44 24 30       	mov    %r8d,0x30(%rsp)
+    1e2d:	48 89 54 24 28       	mov    %rdx,0x28(%rsp)
+    1e32:	48 8d 15 67 32 00 00 	lea    0x3267(%rip),%rdx        # 50a0 <stdout>
+    1e39:	48 89 54 24 20       	mov    %rdx,0x20(%rsp)
+    1e3e:	4d 89 d0             	mov    %r10,%r8
+    1e41:	48 89 c2             	mov    %rax,%rdx
+    1e44:	e8 3f 1f 00 00       	call   3d88 <_DebugPrintf>
+    1e49:	b8 01 00 00 00       	mov    $0x1,%eax
+    1e4e:	48 83 c4 68          	add    $0x68,%rsp
+    1e52:	c3                   	ret
+
+0000000000001e53 <VMGetCurrentCtx>:
+    1e53:	48 89 4c 24 08       	mov    %rcx,0x8(%rsp)
+    1e58:	48 89 54 24 10       	mov    %rdx,0x10(%rsp)
+    1e5d:	4c 89 44 24 18       	mov    %r8,0x18(%rsp)
+    1e62:	4c 89 4c 24 20       	mov    %r9,0x20(%rsp)
+    1e67:	48 83 7c 24 08 00    	cmpq   $0x0,0x8(%rsp)
+    1e6d:	74 0f                	je     1e7e <VMGetCurrentCtx+0x2b>
+    1e6f:	48 8b 15 ea 31 00 00 	mov    0x31ea(%rip),%rdx        # 5060 <vmcontext>
+    1e76:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    1e7b:	48 89 10             	mov    %rdx,(%rax)
+    1e7e:	48 83 7c 24 10 00    	cmpq   $0x0,0x10(%rsp)
+    1e84:	74 0f                	je     1e95 <VMGetCurrentCtx+0x42>
+    1e86:	48 8b 15 db 31 00 00 	mov    0x31db(%rip),%rdx        # 5068 <vmcontextW>
+    1e8d:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    1e92:	48 89 10             	mov    %rdx,(%rax)
+    1e95:	48 83 7c 24 18 00    	cmpq   $0x0,0x18(%rsp)
+    1e9b:	74 0f                	je     1eac <VMGetCurrentCtx+0x59>
+    1e9d:	48 8b 15 cc 31 00 00 	mov    0x31cc(%rip),%rdx        # 5070 <vmcontextH>
+    1ea4:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    1ea9:	48 89 10             	mov    %rdx,(%rax)
+    1eac:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    1eb2:	74 0f                	je     1ec3 <VMGetCurrentCtx+0x70>
+    1eb4:	48 8b 15 bd 31 00 00 	mov    0x31bd(%rip),%rdx        # 5078 <vmcontextMemoryX>
+    1ebb:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1ec0:	48 89 10             	mov    %rdx,(%rax)
+    1ec3:	48 83 7c 24 28 00    	cmpq   $0x0,0x28(%rsp)
+    1ec9:	74 0f                	je     1eda <VMGetCurrentCtx+0x87>
+    1ecb:	48 8b 15 ae 31 00 00 	mov    0x31ae(%rip),%rdx        # 5080 <vmcontextMemoryY>
+    1ed2:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    1ed7:	48 89 10             	mov    %rdx,(%rax)
+    1eda:	48 83 7c 24 30 00    	cmpq   $0x0,0x30(%rsp)
+    1ee0:	74 0f                	je     1ef1 <VMGetCurrentCtx+0x9e>
+    1ee2:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    1ee7:	48 8d 15 b2 31 00 00 	lea    0x31b2(%rip),%rdx        # 50a0 <stdout>
+    1eee:	48 89 10             	mov    %rdx,(%rax)
+    1ef1:	48 83 7c 24 38 00    	cmpq   $0x0,0x38(%rsp)
+    1ef7:	74 0f                	je     1f08 <VMGetCurrentCtx+0xb5>
+    1ef9:	48 8b 15 a0 41 00 00 	mov    0x41a0(%rip),%rdx        # 60a0 <GlobalGlyphs>
+    1f00:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    1f05:	48 89 10             	mov    %rdx,(%rax)
+    1f08:	48 83 7c 24 40 00    	cmpq   $0x0,0x40(%rsp)
+    1f0e:	74 0d                	je     1f1d <VMGetCurrentCtx+0xca>
+    1f10:	8b 15 92 41 00 00    	mov    0x4192(%rip),%edx        # 60a8 <GlobalGlyphTableLength>
+    1f16:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1f1b:	89 10                	mov    %edx,(%rax)
+    1f1d:	90                   	nop
+    1f1e:	c3                   	ret
+
+0000000000001f1f <VideoPrintf>:
+    1f1f:	48 83 ec 38          	sub    $0x38,%rsp
+    1f23:	48 89 4c 24 40       	mov    %rcx,0x40(%rsp)
+    1f28:	89 54 24 48          	mov    %edx,0x48(%rsp)
+    1f2c:	4c 89 44 24 50       	mov    %r8,0x50(%rsp)
+    1f31:	4c 89 4c 24 58       	mov    %r9,0x58(%rsp)
+    1f36:	48 8b 05 23 31 00 00 	mov    0x3123(%rip),%rax        # 5060 <vmcontext>
+    1f3d:	48 85 c0             	test   %rax,%rax
+    1f40:	74 16                	je     1f58 <VideoPrintf+0x39>
+    1f42:	48 8b 05 57 41 00 00 	mov    0x4157(%rip),%rax        # 60a0 <GlobalGlyphs>
+    1f49:	48 85 c0             	test   %rax,%rax
+    1f4c:	74 0a                	je     1f58 <VideoPrintf+0x39>
+    1f4e:	8b 05 54 41 00 00    	mov    0x4154(%rip),%eax        # 60a8 <GlobalGlyphTableLength>
+    1f54:	85 c0                	test   %eax,%eax
+    1f56:	75 07                	jne    1f5f <VideoPrintf+0x40>
+    1f58:	b8 00 00 00 00       	mov    $0x0,%eax
+    1f5d:	eb 34                	jmp    1f93 <VideoPrintf+0x74>
+    1f5f:	48 8d 44 24 58       	lea    0x58(%rsp),%rax
+    1f64:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    1f69:	4c 8b 44 24 20       	mov    0x20(%rsp),%r8
+    1f6e:	48 8b 4c 24 50       	mov    0x50(%rsp),%rcx
+    1f73:	8b 54 24 48          	mov    0x48(%rsp),%edx
+    1f77:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1f7c:	4d 89 c1             	mov    %r8,%r9
+    1f7f:	49 89 c8             	mov    %rcx,%r8
+    1f82:	48 89 c1             	mov    %rax,%rcx
+    1f85:	e8 0e 00 00 00       	call   1f98 <va_VideoPrintf>
+    1f8a:	88 44 24 2f          	mov    %al,0x2f(%rsp)
+    1f8e:	0f b6 44 24 2f       	movzbl 0x2f(%rsp),%eax
+    1f93:	48 83 c4 38          	add    $0x38,%rsp
+    1f97:	c3                   	ret
+
+0000000000001f98 <va_VideoPrintf>:
+    1f98:	48 81 ec 98 00 00 00 	sub    $0x98,%rsp
+    1f9f:	48 89 8c 24 a0 00 00 	mov    %rcx,0xa0(%rsp)
+    1fa6:	00 
+    1fa7:	89 94 24 a8 00 00 00 	mov    %edx,0xa8(%rsp)
+    1fae:	4c 89 84 24 b0 00 00 	mov    %r8,0xb0(%rsp)
+    1fb5:	00 
+    1fb6:	4c 89 8c 24 b8 00 00 	mov    %r9,0xb8(%rsp)
+    1fbd:	00 
+    1fbe:	48 8b 05 9b 30 00 00 	mov    0x309b(%rip),%rax        # 5060 <vmcontext>
+    1fc5:	48 85 c0             	test   %rax,%rax
+    1fc8:	74 16                	je     1fe0 <va_VideoPrintf+0x48>
+    1fca:	48 8b 05 cf 40 00 00 	mov    0x40cf(%rip),%rax        # 60a0 <GlobalGlyphs>
+    1fd1:	48 85 c0             	test   %rax,%rax
+    1fd4:	74 0a                	je     1fe0 <va_VideoPrintf+0x48>
+    1fd6:	8b 05 cc 40 00 00    	mov    0x40cc(%rip),%eax        # 60a8 <GlobalGlyphTableLength>
+    1fdc:	85 c0                	test   %eax,%eax
+    1fde:	75 0a                	jne    1fea <va_VideoPrintf+0x52>
+    1fe0:	b8 00 00 00 00       	mov    $0x0,%eax
+    1fe5:	e9 70 01 00 00       	jmp    215a <va_VideoPrintf+0x1c2>
+    1fea:	48 c7 84 24 88 00 00 	movq   $0x1000,0x88(%rsp)
+    1ff1:	00 00 10 00 00 
+    1ff6:	ba 00 00 00 00       	mov    $0x0,%edx
+    1ffb:	b9 00 00 00 00       	mov    $0x0,%ecx
+    2000:	e8 fb ef ff ff       	call   1000 <VMAIState>
+    2005:	48 8b 50 20          	mov    0x20(%rax),%rdx
+    2009:	48 89 54 24 64       	mov    %rdx,0x64(%rsp)
+    200e:	48 8b 50 28          	mov    0x28(%rax),%rdx
+    2012:	48 89 54 24 6c       	mov    %rdx,0x6c(%rsp)
+    2017:	48 8b 50 30          	mov    0x30(%rax),%rdx
+    201b:	48 89 54 24 74       	mov    %rdx,0x74(%rsp)
+    2020:	48 8b 50 38          	mov    0x38(%rax),%rdx
+    2024:	48 89 54 24 7c       	mov    %rdx,0x7c(%rsp)
+    2029:	8b 40 40             	mov    0x40(%rax),%eax
+    202c:	89 84 24 84 00 00 00 	mov    %eax,0x84(%rsp)
+    2033:	48 8b 05 2e 30 00 00 	mov    0x302e(%rip),%rax        # 5068 <vmcontextW>
+    203a:	89 44 24 68          	mov    %eax,0x68(%rsp)
+    203e:	48 8b 05 2b 30 00 00 	mov    0x302b(%rip),%rax        # 5070 <vmcontextH>
+    2045:	89 44 24 6c          	mov    %eax,0x6c(%rsp)
+    2049:	8b 84 24 84 00 00 00 	mov    0x84(%rsp),%eax
+    2050:	89 c2                	mov    %eax,%edx
+    2052:	48 8b 05 0f 30 00 00 	mov    0x300f(%rip),%rax        # 5068 <vmcontextW>
+    2059:	48 39 c2             	cmp    %rax,%rdx
+    205c:	48 0f 46 c2          	cmovbe %rdx,%rax
+    2060:	89 84 24 84 00 00 00 	mov    %eax,0x84(%rsp)
+    2067:	4c 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%r8
+    206e:	00 
+    206f:	48 8d 94 24 b0 00 00 	lea    0xb0(%rsp),%rdx
+    2076:	00 
+    2077:	48 8d 84 24 88 00 00 	lea    0x88(%rsp),%rax
+    207e:	00 
+    207f:	48 8d 0d 1a 30 00 00 	lea    0x301a(%rip),%rcx        # 50a0 <stdout>
+    2086:	4d 89 c1             	mov    %r8,%r9
+    2089:	49 89 d0             	mov    %rdx,%r8
+    208c:	48 89 c2             	mov    %rax,%rdx
+    208f:	e8 42 15 00 00       	call   35d6 <TextCopyF>
+    2094:	48 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%rax
+    209b:	00 
+    209c:	41 89 c3             	mov    %eax,%r11d
+    209f:	8b 0d 03 40 00 00    	mov    0x4003(%rip),%ecx        # 60a8 <GlobalGlyphTableLength>
+    20a5:	4c 8b 0d f4 3f 00 00 	mov    0x3ff4(%rip),%r9        # 60a0 <GlobalGlyphs>
+    20ac:	48 8b 05 ad 2f 00 00 	mov    0x2fad(%rip),%rax        # 5060 <vmcontext>
+    20b3:	4c 8d 15 c6 2f 00 00 	lea    0x2fc6(%rip),%r10        # 5080 <vmcontextMemoryY>
+    20ba:	48 8d 15 b7 2f 00 00 	lea    0x2fb7(%rip),%rdx        # 5078 <vmcontextMemoryX>
+    20c1:	4c 8d 44 24 64       	lea    0x64(%rsp),%r8
+    20c6:	4c 89 44 24 40       	mov    %r8,0x40(%rsp)
+    20cb:	44 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%r8d
+    20d2:	00 
+    20d3:	44 89 44 24 38       	mov    %r8d,0x38(%rsp)
+    20d8:	4c 8d 05 c1 2f 00 00 	lea    0x2fc1(%rip),%r8        # 50a0 <stdout>
+    20df:	4c 89 44 24 30       	mov    %r8,0x30(%rsp)
+    20e4:	44 89 5c 24 28       	mov    %r11d,0x28(%rsp)
+    20e9:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+    20ed:	4d 89 d0             	mov    %r10,%r8
+    20f0:	48 89 c1             	mov    %rax,%rcx
+    20f3:	e8 29 14 00 00       	call   3521 <PrintText8ByGlyph>
+    20f8:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    20ff:	00 
+    2100:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    2105:	48 8b 54 24 58       	mov    0x58(%rsp),%rdx
+    210a:	48 8b 84 24 b0 00 00 	mov    0xb0(%rsp),%rax
+    2111:	00 
+    2112:	48 89 c1             	mov    %rax,%rcx
+    2115:	e8 a6 1c 00 00       	call   3dc0 <va_DebugPrintf>
+    211a:	48 c7 05 93 3f 00 00 	movq   $0x0,0x3f93(%rip)        # 60b8 <Mtx.3>
+    2121:	00 00 00 00 
+    2125:	48 8b 05 34 2f 00 00 	mov    0x2f34(%rip),%rax        # 5060 <vmcontext>
+    212c:	48 8d 15 85 3f 00 00 	lea    0x3f85(%rip),%rdx        # 60b8 <Mtx.3>
+    2133:	48 89 c1             	mov    %rax,%rcx
+    2136:	e8 64 03 00 00       	call   249f <PreflushVideoMemory>
+    213b:	48 8b 05 76 3f 00 00 	mov    0x3f76(%rip),%rax        # 60b8 <Mtx.3>
+    2142:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    2148:	74 f1                	je     213b <va_VideoPrintf+0x1a3>
+    214a:	48 c7 05 63 3f 00 00 	movq   $0xa1,0x3f63(%rip)        # 60b8 <Mtx.3>
+    2151:	a1 00 00 00 
+    2155:	b8 01 00 00 00       	mov    $0x1,%eax
+    215a:	48 81 c4 98 00 00 00 	add    $0x98,%rsp
+    2161:	c3                   	ret
+
+0000000000002162 <SetINFOSeverity>:
+    2162:	89 4c 24 08          	mov    %ecx,0x8(%rsp)
+    2166:	8b 44 24 08          	mov    0x8(%rsp),%eax
+    216a:	89 05 50 3f 00 00    	mov    %eax,0x3f50(%rip)        # 60c0 <INFOSeverity>
+    2170:	c3                   	ret
+
+0000000000002171 <INFOPrintf>:
+    2171:	48 83 ec 48          	sub    $0x48,%rsp
+    2175:	89 4c 24 50          	mov    %ecx,0x50(%rsp)
+    2179:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    217e:	44 89 44 24 60       	mov    %r8d,0x60(%rsp)
+    2183:	4c 89 4c 24 68       	mov    %r9,0x68(%rsp)
+    2188:	8b 05 32 3f 00 00    	mov    0x3f32(%rip),%eax        # 60c0 <INFOSeverity>
+    218e:	39 44 24 50          	cmp    %eax,0x50(%rsp)
+    2192:	72 16                	jb     21aa <INFOPrintf+0x39>
+    2194:	48 8b 05 05 3f 00 00 	mov    0x3f05(%rip),%rax        # 60a0 <GlobalGlyphs>
+    219b:	48 85 c0             	test   %rax,%rax
+    219e:	74 0a                	je     21aa <INFOPrintf+0x39>
+    21a0:	8b 05 02 3f 00 00    	mov    0x3f02(%rip),%eax        # 60a8 <GlobalGlyphTableLength>
+    21a6:	85 c0                	test   %eax,%eax
+    21a8:	75 07                	jne    21b1 <INFOPrintf+0x40>
+    21aa:	b8 00 00 00 00       	mov    $0x0,%eax
+    21af:	eb 7f                	jmp    2230 <INFOPrintf+0xbf>
+    21b1:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    21b6:	0f b6 00             	movzbl (%rax),%eax
+    21b9:	3c 0a                	cmp    $0xa,%al
+    21bb:	74 0c                	je     21c9 <INFOPrintf+0x58>
+    21bd:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    21c2:	0f b6 00             	movzbl (%rax),%eax
+    21c5:	3c 0d                	cmp    $0xd,%al
+    21c7:	75 06                	jne    21cf <INFOPrintf+0x5e>
+    21c9:	48 83 44 24 68 01    	addq   $0x1,0x68(%rsp)
+    21cf:	8b 44 24 50          	mov    0x50(%rsp),%eax
+    21d3:	48 8b 54 24 48       	mov    0x48(%rsp),%rdx
+    21d8:	48 89 d1             	mov    %rdx,%rcx
+    21db:	48 8b 15 86 23 00 00 	mov    0x2386(%rip),%rdx        # 4568 <INFOMsg.2>
+    21e2:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    21e7:	49 89 c9             	mov    %rcx,%r9
+    21ea:	49 89 d0             	mov    %rdx,%r8
+    21ed:	ba 01 00 00 00       	mov    $0x1,%edx
+    21f2:	b9 0e 00 00 00       	mov    $0xe,%ecx
+    21f7:	e8 23 fd ff ff       	call   1f1f <VideoPrintf>
+    21fc:	48 8d 44 24 70       	lea    0x70(%rsp),%rax
+    2201:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    2206:	4c 8b 44 24 30       	mov    0x30(%rsp),%r8
+    220b:	48 8b 4c 24 68       	mov    0x68(%rsp),%rcx
+    2210:	8b 54 24 60          	mov    0x60(%rsp),%edx
+    2214:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2219:	4d 89 c1             	mov    %r8,%r9
+    221c:	49 89 c8             	mov    %rcx,%r8
+    221f:	48 89 c1             	mov    %rax,%rcx
+    2222:	e8 71 fd ff ff       	call   1f98 <va_VideoPrintf>
+    2227:	88 44 24 3f          	mov    %al,0x3f(%rsp)
+    222b:	0f b6 44 24 3f       	movzbl 0x3f(%rsp),%eax
+    2230:	48 83 c4 48          	add    $0x48,%rsp
+    2234:	c3                   	ret
+
+0000000000002235 <SetERRORSeverity>:
+    2235:	89 4c 24 08          	mov    %ecx,0x8(%rsp)
+    2239:	8b 44 24 08          	mov    0x8(%rsp),%eax
+    223d:	89 05 81 3e 00 00    	mov    %eax,0x3e81(%rip)        # 60c4 <ERRORSeverity>
+    2243:	c3                   	ret
+
+0000000000002244 <ERRORPrintf>:
+    2244:	48 83 ec 48          	sub    $0x48,%rsp
+    2248:	89 4c 24 50          	mov    %ecx,0x50(%rsp)
+    224c:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    2251:	44 89 44 24 60       	mov    %r8d,0x60(%rsp)
+    2256:	4c 89 4c 24 68       	mov    %r9,0x68(%rsp)
+    225b:	8b 05 63 3e 00 00    	mov    0x3e63(%rip),%eax        # 60c4 <ERRORSeverity>
+    2261:	39 44 24 50          	cmp    %eax,0x50(%rsp)
+    2265:	72 16                	jb     227d <ERRORPrintf+0x39>
+    2267:	48 8b 05 32 3e 00 00 	mov    0x3e32(%rip),%rax        # 60a0 <GlobalGlyphs>
+    226e:	48 85 c0             	test   %rax,%rax
+    2271:	74 0a                	je     227d <ERRORPrintf+0x39>
+    2273:	8b 05 2f 3e 00 00    	mov    0x3e2f(%rip),%eax        # 60a8 <GlobalGlyphTableLength>
+    2279:	85 c0                	test   %eax,%eax
+    227b:	75 07                	jne    2284 <ERRORPrintf+0x40>
+    227d:	b8 00 00 00 00       	mov    $0x0,%eax
+    2282:	eb 7f                	jmp    2303 <ERRORPrintf+0xbf>
+    2284:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    2289:	0f b6 00             	movzbl (%rax),%eax
+    228c:	3c 0a                	cmp    $0xa,%al
+    228e:	74 0c                	je     229c <ERRORPrintf+0x58>
+    2290:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    2295:	0f b6 00             	movzbl (%rax),%eax
+    2298:	3c 0d                	cmp    $0xd,%al
+    229a:	75 06                	jne    22a2 <ERRORPrintf+0x5e>
+    229c:	48 83 44 24 68 01    	addq   $0x1,0x68(%rsp)
+    22a2:	8b 44 24 50          	mov    0x50(%rsp),%eax
+    22a6:	48 8b 54 24 48       	mov    0x48(%rsp),%rdx
+    22ab:	48 89 d1             	mov    %rdx,%rcx
+    22ae:	48 8b 15 d3 22 00 00 	mov    0x22d3(%rip),%rdx        # 4588 <ERRORMsg.1>
+    22b5:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    22ba:	49 89 c9             	mov    %rcx,%r9
+    22bd:	49 89 d0             	mov    %rdx,%r8
+    22c0:	ba 01 00 00 00       	mov    $0x1,%edx
+    22c5:	b9 04 00 00 00       	mov    $0x4,%ecx
+    22ca:	e8 50 fc ff ff       	call   1f1f <VideoPrintf>
+    22cf:	48 8d 44 24 70       	lea    0x70(%rsp),%rax
+    22d4:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    22d9:	4c 8b 44 24 30       	mov    0x30(%rsp),%r8
+    22de:	48 8b 4c 24 68       	mov    0x68(%rsp),%rcx
+    22e3:	8b 54 24 60          	mov    0x60(%rsp),%edx
+    22e7:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    22ec:	4d 89 c1             	mov    %r8,%r9
+    22ef:	49 89 c8             	mov    %rcx,%r8
+    22f2:	48 89 c1             	mov    %rax,%rcx
+    22f5:	e8 9e fc ff ff       	call   1f98 <va_VideoPrintf>
+    22fa:	88 44 24 3f          	mov    %al,0x3f(%rsp)
+    22fe:	0f b6 44 24 3f       	movzbl 0x3f(%rsp),%eax
+    2303:	48 83 c4 48          	add    $0x48,%rsp
+    2307:	c3                   	ret
+
+0000000000002308 <SetDEBUGSeverity>:
+    2308:	89 4c 24 08          	mov    %ecx,0x8(%rsp)
+    230c:	8b 44 24 08          	mov    0x8(%rsp),%eax
+    2310:	89 05 b2 3d 00 00    	mov    %eax,0x3db2(%rip)        # 60c8 <DEBUGSeverity>
+    2316:	c3                   	ret
+
+0000000000002317 <DEBUGPrintf>:
+    2317:	48 83 ec 48          	sub    $0x48,%rsp
+    231b:	89 4c 24 50          	mov    %ecx,0x50(%rsp)
+    231f:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    2324:	44 89 44 24 60       	mov    %r8d,0x60(%rsp)
+    2329:	4c 89 4c 24 68       	mov    %r9,0x68(%rsp)
+    232e:	8b 05 94 3d 00 00    	mov    0x3d94(%rip),%eax        # 60c8 <DEBUGSeverity>
+    2334:	39 44 24 50          	cmp    %eax,0x50(%rsp)
+    2338:	72 16                	jb     2350 <DEBUGPrintf+0x39>
+    233a:	48 8b 05 5f 3d 00 00 	mov    0x3d5f(%rip),%rax        # 60a0 <GlobalGlyphs>
+    2341:	48 85 c0             	test   %rax,%rax
+    2344:	74 0a                	je     2350 <DEBUGPrintf+0x39>
+    2346:	8b 05 5c 3d 00 00    	mov    0x3d5c(%rip),%eax        # 60a8 <GlobalGlyphTableLength>
+    234c:	85 c0                	test   %eax,%eax
+    234e:	75 07                	jne    2357 <DEBUGPrintf+0x40>
+    2350:	b8 00 00 00 00       	mov    $0x0,%eax
+    2355:	eb 7f                	jmp    23d6 <DEBUGPrintf+0xbf>
+    2357:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    235c:	0f b6 00             	movzbl (%rax),%eax
+    235f:	3c 0a                	cmp    $0xa,%al
+    2361:	74 0c                	je     236f <DEBUGPrintf+0x58>
+    2363:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    2368:	0f b6 00             	movzbl (%rax),%eax
+    236b:	3c 0d                	cmp    $0xd,%al
+    236d:	75 06                	jne    2375 <DEBUGPrintf+0x5e>
+    236f:	48 83 44 24 68 01    	addq   $0x1,0x68(%rsp)
+    2375:	8b 44 24 50          	mov    0x50(%rsp),%eax
+    2379:	48 8b 54 24 48       	mov    0x48(%rsp),%rdx
+    237e:	48 89 d1             	mov    %rdx,%rcx
+    2381:	48 8b 15 20 22 00 00 	mov    0x2220(%rip),%rdx        # 45a8 <DEBUGMsg.0>
+    2388:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    238d:	49 89 c9             	mov    %rcx,%r9
+    2390:	49 89 d0             	mov    %rdx,%r8
+    2393:	ba 01 00 00 00       	mov    $0x1,%edx
+    2398:	b9 01 00 00 00       	mov    $0x1,%ecx
+    239d:	e8 7d fb ff ff       	call   1f1f <VideoPrintf>
+    23a2:	48 8d 44 24 70       	lea    0x70(%rsp),%rax
+    23a7:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    23ac:	4c 8b 44 24 30       	mov    0x30(%rsp),%r8
+    23b1:	48 8b 4c 24 68       	mov    0x68(%rsp),%rcx
+    23b6:	8b 54 24 60          	mov    0x60(%rsp),%edx
+    23ba:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    23bf:	4d 89 c1             	mov    %r8,%r9
+    23c2:	49 89 c8             	mov    %rcx,%r8
+    23c5:	48 89 c1             	mov    %rax,%rcx
+    23c8:	e8 cb fb ff ff       	call   1f98 <va_VideoPrintf>
+    23cd:	88 44 24 3f          	mov    %al,0x3f(%rsp)
+    23d1:	0f b6 44 24 3f       	movzbl 0x3f(%rsp),%eax
+    23d6:	48 83 c4 48          	add    $0x48,%rsp
+    23da:	c3                   	ret
+
+00000000000023db <AllocateVideoMemory>:
+    23db:	48 83 ec 38          	sub    $0x38,%rsp
+    23df:	89 4c 24 40          	mov    %ecx,0x40(%rsp)
+    23e3:	89 54 24 48          	mov    %edx,0x48(%rsp)
+    23e7:	4c 89 44 24 50       	mov    %r8,0x50(%rsp)
+    23ec:	4c 89 4c 24 58       	mov    %r9,0x58(%rsp)
+    23f1:	ba 00 00 00 00       	mov    $0x0,%edx
+    23f6:	b9 00 00 00 00       	mov    $0x0,%ecx
+    23fb:	e8 00 ec ff ff       	call   1000 <VMAIState>
+    2400:	48 8b 00             	mov    (%rax),%rax
+    2403:	48 85 c0             	test   %rax,%rax
+    2406:	75 07                	jne    240f <AllocateVideoMemory+0x34>
+    2408:	b8 00 00 00 00       	mov    $0x0,%eax
+    240d:	eb 3b                	jmp    244a <AllocateVideoMemory+0x6f>
+    240f:	ba 00 00 00 00       	mov    $0x0,%edx
+    2414:	b9 00 00 00 00       	mov    $0x0,%ecx
+    2419:	e8 e2 eb ff ff       	call   1000 <VMAIState>
+    241e:	48 89 c1             	mov    %rax,%rcx
+    2421:	4c 8b 4c 24 50       	mov    0x50(%rsp),%r9
+    2426:	44 8b 44 24 48       	mov    0x48(%rsp),%r8d
+    242b:	8b 44 24 40          	mov    0x40(%rsp),%eax
+    242f:	48 8b 54 24 60       	mov    0x60(%rsp),%rdx
+    2434:	48 89 54 24 28       	mov    %rdx,0x28(%rsp)
+    2439:	48 8b 54 24 58       	mov    0x58(%rsp),%rdx
+    243e:	48 89 54 24 20       	mov    %rdx,0x20(%rsp)
+    2443:	89 c2                	mov    %eax,%edx
+    2445:	e8 ba f0 ff ff       	call   1504 <RequestVideoMemory>
+    244a:	48 83 c4 38          	add    $0x38,%rsp
+    244e:	c3                   	ret
+
+000000000000244f <FreeVideoMemory>:
+    244f:	48 83 ec 28          	sub    $0x28,%rsp
+    2453:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    2458:	ba 00 00 00 00       	mov    $0x0,%edx
+    245d:	b9 00 00 00 00       	mov    $0x0,%ecx
+    2462:	e8 99 eb ff ff       	call   1000 <VMAIState>
+    2467:	48 8b 00             	mov    (%rax),%rax
+    246a:	48 85 c0             	test   %rax,%rax
+    246d:	75 07                	jne    2476 <FreeVideoMemory+0x27>
+    246f:	b8 00 00 00 00       	mov    $0x0,%eax
+    2474:	eb 24                	jmp    249a <FreeVideoMemory+0x4b>
+    2476:	ba 00 00 00 00       	mov    $0x0,%edx
+    247b:	b9 00 00 00 00       	mov    $0x0,%ecx
+    2480:	e8 7b eb ff ff       	call   1000 <VMAIState>
+    2485:	48 89 c1             	mov    %rax,%rcx
+    2488:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    248d:	48 89 c2             	mov    %rax,%rdx
+    2490:	e8 7d f5 ff ff       	call   1a12 <ReleaseVideoMemory>
+    2495:	b8 01 00 00 00       	mov    $0x1,%eax
+    249a:	48 83 c4 28          	add    $0x28,%rsp
+    249e:	c3                   	ret
+
+000000000000249f <PreflushVideoMemory>:
+    249f:	48 83 ec 28          	sub    $0x28,%rsp
+    24a3:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    24a8:	48 89 54 24 38       	mov    %rdx,0x38(%rsp)
+    24ad:	ba 00 00 00 00       	mov    $0x0,%edx
+    24b2:	b9 00 00 00 00       	mov    $0x0,%ecx
+    24b7:	e8 44 eb ff ff       	call   1000 <VMAIState>
+    24bc:	48 8b 00             	mov    (%rax),%rax
+    24bf:	48 85 c0             	test   %rax,%rax
+    24c2:	75 07                	jne    24cb <PreflushVideoMemory+0x2c>
+    24c4:	b8 00 00 00 00       	mov    $0x0,%eax
+    24c9:	eb 2c                	jmp    24f7 <PreflushVideoMemory+0x58>
+    24cb:	ba 00 00 00 00       	mov    $0x0,%edx
+    24d0:	b9 00 00 00 00       	mov    $0x0,%ecx
+    24d5:	e8 26 eb ff ff       	call   1000 <VMAIState>
+    24da:	48 89 c1             	mov    %rax,%rcx
+    24dd:	48 8b 54 24 38       	mov    0x38(%rsp),%rdx
+    24e2:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    24e7:	49 89 d0             	mov    %rdx,%r8
+    24ea:	48 89 c2             	mov    %rax,%rdx
+    24ed:	e8 0a f4 ff ff       	call   18fc <FlushVideoMemory>
+    24f2:	b8 01 00 00 00       	mov    $0x1,%eax
+    24f7:	48 83 c4 28          	add    $0x28,%rsp
+    24fb:	c3                   	ret
+    24fc:	90                   	nop
+    24fd:	90                   	nop
+    24fe:	90                   	nop
+    24ff:	90                   	nop
+
+0000000000002500 <PlacePixel8Bpp>:
+    2500:	48 83 ec 28          	sub    $0x28,%rsp
+    2504:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    2509:	48 89 54 24 38       	mov    %rdx,0x38(%rsp)
+    250e:	44 89 44 24 40       	mov    %r8d,0x40(%rsp)
+    2513:	44 89 4c 24 48       	mov    %r9d,0x48(%rsp)
+    2518:	48 83 7c 24 30 00    	cmpq   $0x0,0x30(%rsp)
+    251e:	0f 84 8c 00 00 00    	je     25b0 <PlacePixel8Bpp+0xb0>
+    2524:	83 7c 24 48 00       	cmpl   $0x0,0x48(%rsp)
+    2529:	75 08                	jne    2533 <PlacePixel8Bpp+0x33>
+    252b:	c7 44 24 48 01 00 00 	movl   $0x1,0x48(%rsp)
+    2532:	00 
+    2533:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2538:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    253d:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    2544:	00 00 
+    2546:	eb 5b                	jmp    25a3 <PlacePixel8Bpp+0xa3>
+    2548:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    254d:	48 0f af 44 24 38    	imul   0x38(%rsp),%rax
+    2553:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    255a:	00 
+    255b:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    2560:	48 01 d0             	add    %rdx,%rax
+    2563:	48 89 04 24          	mov    %rax,(%rsp)
+    2567:	48 c7 44 24 10 00 00 	movq   $0x0,0x10(%rsp)
+    256e:	00 00 
+    2570:	eb 20                	jmp    2592 <PlacePixel8Bpp+0x92>
+    2572:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    2577:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    257e:	00 
+    257f:	48 8b 04 24          	mov    (%rsp),%rax
+    2583:	48 01 c2             	add    %rax,%rdx
+    2586:	8b 44 24 40          	mov    0x40(%rsp),%eax
+    258a:	89 02                	mov    %eax,(%rdx)
+    258c:	48 83 44 24 10 01    	addq   $0x1,0x10(%rsp)
+    2592:	8b 44 24 48          	mov    0x48(%rsp),%eax
+    2596:	48 39 44 24 10       	cmp    %rax,0x10(%rsp)
+    259b:	72 d5                	jb     2572 <PlacePixel8Bpp+0x72>
+    259d:	48 83 44 24 18 01    	addq   $0x1,0x18(%rsp)
+    25a3:	8b 44 24 48          	mov    0x48(%rsp),%eax
+    25a7:	48 39 44 24 18       	cmp    %rax,0x18(%rsp)
+    25ac:	72 9a                	jb     2548 <PlacePixel8Bpp+0x48>
+    25ae:	eb 01                	jmp    25b1 <PlacePixel8Bpp+0xb1>
+    25b0:	90                   	nop
+    25b1:	48 83 c4 28          	add    $0x28,%rsp
+    25b5:	c3                   	ret
+
+00000000000025b6 <GetWeightedPixel8Bpp>:
+    25b6:	48 81 ec b8 00 00 00 	sub    $0xb8,%rsp
+    25bd:	48 89 8c 24 c0 00 00 	mov    %rcx,0xc0(%rsp)
+    25c4:	00 
+    25c5:	48 89 94 24 c8 00 00 	mov    %rdx,0xc8(%rsp)
+    25cc:	00 
+    25cd:	4c 89 84 24 d0 00 00 	mov    %r8,0xd0(%rsp)
+    25d4:	00 
+    25d5:	4c 89 8c 24 d8 00 00 	mov    %r9,0xd8(%rsp)
+    25dc:	00 
+    25dd:	48 83 bc 24 c0 00 00 	cmpq   $0x0,0xc0(%rsp)
+    25e4:	00 00 
+    25e6:	75 0a                	jne    25f2 <GetWeightedPixel8Bpp+0x3c>
+    25e8:	b8 00 00 00 00       	mov    $0x0,%eax
+    25ed:	e9 7b 03 00 00       	jmp    296d <GetWeightedPixel8Bpp+0x3b7>
+    25f2:	80 bc 24 e0 00 00 00 	cmpb   $0x0,0xe0(%rsp)
+    25f9:	00 
+    25fa:	75 08                	jne    2604 <GetWeightedPixel8Bpp+0x4e>
+    25fc:	c6 84 24 e0 00 00 00 	movb   $0x1,0xe0(%rsp)
+    2603:	01 
+    2604:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    260b:	00 
+    260c:	48 0f af 84 24 c8 00 	imul   0xc8(%rsp),%rax
+    2613:	00 00 
+    2615:	48 89 c2             	mov    %rax,%rdx
+    2618:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    261f:	00 
+    2620:	48 01 d0             	add    %rdx,%rax
+    2623:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    262a:	00 
+    262b:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    2632:	00 
+    2633:	48 01 d0             	add    %rdx,%rax
+    2636:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    263b:	48 c7 44 24 10 00 00 	movq   $0x0,0x10(%rsp)
+    2642:	00 00 
+    2644:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    264b:	00 00 
+    264d:	48 c7 44 24 20 00 00 	movq   $0x0,0x20(%rsp)
+    2654:	00 00 
+    2656:	48 c7 44 24 28 00 00 	movq   $0x0,0x28(%rsp)
+    265d:	00 00 
+    265f:	48 c7 84 24 a8 00 00 	movq   $0x0,0xa8(%rsp)
+    2666:	00 00 00 00 00 
+    266b:	e9 cc 00 00 00       	jmp    273c <GetWeightedPixel8Bpp+0x186>
+    2670:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    2677:	00 
+    2678:	48 0f af 84 24 c8 00 	imul   0xc8(%rsp),%rax
+    267f:	00 00 
+    2681:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    2688:	00 
+    2689:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    268e:	48 01 d0             	add    %rdx,%rax
+    2691:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    2696:	48 c7 84 24 a0 00 00 	movq   $0x0,0xa0(%rsp)
+    269d:	00 00 00 00 00 
+    26a2:	eb 79                	jmp    271d <GetWeightedPixel8Bpp+0x167>
+    26a4:	c7 84 24 9c 00 00 00 	movl   $0x0,0x9c(%rsp)
+    26ab:	00 00 00 00 
+    26af:	eb 59                	jmp    270a <GetWeightedPixel8Bpp+0x154>
+    26b1:	8b 84 24 9c 00 00 00 	mov    0x9c(%rsp),%eax
+    26b8:	48 98                	cltq
+    26ba:	48 8b 54 c4 10       	mov    0x10(%rsp,%rax,8),%rdx
+    26bf:	48 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%rax
+    26c6:	00 
+    26c7:	48 8d 0c 85 00 00 00 	lea    0x0(,%rax,4),%rcx
+    26ce:	00 
+    26cf:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    26d4:	48 01 c8             	add    %rcx,%rax
+    26d7:	44 8b 00             	mov    (%rax),%r8d
+    26da:	8b 84 24 9c 00 00 00 	mov    0x9c(%rsp),%eax
+    26e1:	c1 e0 03             	shl    $0x3,%eax
+    26e4:	89 c1                	mov    %eax,%ecx
+    26e6:	41 d3 e8             	shr    %cl,%r8d
+    26e9:	44 89 c0             	mov    %r8d,%eax
+    26ec:	89 c0                	mov    %eax,%eax
+    26ee:	0f b6 c0             	movzbl %al,%eax
+    26f1:	48 01 c2             	add    %rax,%rdx
+    26f4:	8b 84 24 9c 00 00 00 	mov    0x9c(%rsp),%eax
+    26fb:	48 98                	cltq
+    26fd:	48 89 54 c4 10       	mov    %rdx,0x10(%rsp,%rax,8)
+    2702:	83 84 24 9c 00 00 00 	addl   $0x1,0x9c(%rsp)
+    2709:	01 
+    270a:	83 bc 24 9c 00 00 00 	cmpl   $0x3,0x9c(%rsp)
+    2711:	03 
+    2712:	7e 9d                	jle    26b1 <GetWeightedPixel8Bpp+0xfb>
+    2714:	48 83 84 24 a0 00 00 	addq   $0x1,0xa0(%rsp)
+    271b:	00 01 
+    271d:	0f b6 84 24 e0 00 00 	movzbl 0xe0(%rsp),%eax
+    2724:	00 
+    2725:	48 39 84 24 a0 00 00 	cmp    %rax,0xa0(%rsp)
+    272c:	00 
+    272d:	0f 82 71 ff ff ff    	jb     26a4 <GetWeightedPixel8Bpp+0xee>
+    2733:	48 83 84 24 a8 00 00 	addq   $0x1,0xa8(%rsp)
+    273a:	00 01 
+    273c:	0f b6 84 24 e0 00 00 	movzbl 0xe0(%rsp),%eax
+    2743:	00 
+    2744:	48 39 84 24 a8 00 00 	cmp    %rax,0xa8(%rsp)
+    274b:	00 
+    274c:	0f 82 1e ff ff ff    	jb     2670 <GetWeightedPixel8Bpp+0xba>
+    2752:	0f b6 94 24 e0 00 00 	movzbl 0xe0(%rsp),%edx
+    2759:	00 
+    275a:	0f b6 84 24 e0 00 00 	movzbl 0xe0(%rsp),%eax
+    2761:	00 
+    2762:	48 0f af c2          	imul   %rdx,%rax
+    2766:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    276b:	c7 84 24 98 00 00 00 	movl   $0x0,0x98(%rsp)
+    2772:	00 00 00 00 
+    2776:	eb 2e                	jmp    27a6 <GetWeightedPixel8Bpp+0x1f0>
+    2778:	8b 84 24 98 00 00 00 	mov    0x98(%rsp),%eax
+    277f:	48 98                	cltq
+    2781:	48 8b 44 c4 10       	mov    0x10(%rsp,%rax,8),%rax
+    2786:	ba 00 00 00 00       	mov    $0x0,%edx
+    278b:	48 f7 74 24 50       	divq   0x50(%rsp)
+    2790:	89 c2                	mov    %eax,%edx
+    2792:	8b 84 24 98 00 00 00 	mov    0x98(%rsp),%eax
+    2799:	48 98                	cltq
+    279b:	89 14 84             	mov    %edx,(%rsp,%rax,4)
+    279e:	83 84 24 98 00 00 00 	addl   $0x1,0x98(%rsp)
+    27a5:	01 
+    27a6:	83 bc 24 98 00 00 00 	cmpl   $0x3,0x98(%rsp)
+    27ad:	03 
+    27ae:	7e c8                	jle    2778 <GetWeightedPixel8Bpp+0x1c2>
+    27b0:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    27b5:	8b 00                	mov    (%rax),%eax
+    27b7:	89 84 24 94 00 00 00 	mov    %eax,0x94(%rsp)
+    27be:	48 c7 84 24 88 00 00 	movq   $0x0,0x88(%rsp)
+    27c5:	00 00 00 00 00 
+    27ca:	48 c7 84 24 80 00 00 	movq   $0x0,0x80(%rsp)
+    27d1:	00 00 00 00 00 
+    27d6:	e9 12 01 00 00       	jmp    28ed <GetWeightedPixel8Bpp+0x337>
+    27db:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    27e2:	00 
+    27e3:	48 0f af 84 24 c8 00 	imul   0xc8(%rsp),%rax
+    27ea:	00 00 
+    27ec:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    27f3:	00 
+    27f4:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    27f9:	48 01 d0             	add    %rdx,%rax
+    27fc:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    2801:	48 c7 44 24 78 00 00 	movq   $0x0,0x78(%rsp)
+    2808:	00 00 
+    280a:	e9 c2 00 00 00       	jmp    28d1 <GetWeightedPixel8Bpp+0x31b>
+    280f:	48 c7 44 24 70 00 00 	movq   $0x0,0x70(%rsp)
+    2816:	00 00 
+    2818:	c7 44 24 6c 00 00 00 	movl   $0x0,0x6c(%rsp)
+    281f:	00 
+    2820:	eb 68                	jmp    288a <GetWeightedPixel8Bpp+0x2d4>
+    2822:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    2827:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    282e:	00 
+    282f:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    2834:	48 01 d0             	add    %rdx,%rax
+    2837:	8b 10                	mov    (%rax),%edx
+    2839:	8b 44 24 6c          	mov    0x6c(%rsp),%eax
+    283d:	c1 e0 03             	shl    $0x3,%eax
+    2840:	89 c1                	mov    %eax,%ecx
+    2842:	d3 ea                	shr    %cl,%edx
+    2844:	89 d0                	mov    %edx,%eax
+    2846:	25 ff 00 00 00       	and    $0xff,%eax
+    284b:	89 44 24 3c          	mov    %eax,0x3c(%rsp)
+    284f:	8b 44 24 6c          	mov    0x6c(%rsp),%eax
+    2853:	48 98                	cltq
+    2855:	8b 04 84             	mov    (%rsp,%rax,4),%eax
+    2858:	3b 44 24 3c          	cmp    0x3c(%rsp),%eax
+    285c:	73 13                	jae    2871 <GetWeightedPixel8Bpp+0x2bb>
+    285e:	8b 44 24 6c          	mov    0x6c(%rsp),%eax
+    2862:	48 98                	cltq
+    2864:	8b 04 84             	mov    (%rsp,%rax,4),%eax
+    2867:	8b 54 24 3c          	mov    0x3c(%rsp),%edx
+    286b:	29 c2                	sub    %eax,%edx
+    286d:	89 d0                	mov    %edx,%eax
+    286f:	eb 0f                	jmp    2880 <GetWeightedPixel8Bpp+0x2ca>
+    2871:	8b 44 24 6c          	mov    0x6c(%rsp),%eax
+    2875:	48 98                	cltq
+    2877:	8b 04 84             	mov    (%rsp,%rax,4),%eax
+    287a:	2b 44 24 3c          	sub    0x3c(%rsp),%eax
+    287e:	89 c0                	mov    %eax,%eax
+    2880:	48 01 44 24 70       	add    %rax,0x70(%rsp)
+    2885:	83 44 24 6c 01       	addl   $0x1,0x6c(%rsp)
+    288a:	83 7c 24 6c 03       	cmpl   $0x3,0x6c(%rsp)
+    288f:	7e 91                	jle    2822 <GetWeightedPixel8Bpp+0x26c>
+    2891:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2896:	48 39 84 24 88 00 00 	cmp    %rax,0x88(%rsp)
+    289d:	00 
+    289e:	73 2b                	jae    28cb <GetWeightedPixel8Bpp+0x315>
+    28a0:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    28a5:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+    28ac:	00 
+    28ad:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    28b2:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    28b9:	00 
+    28ba:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    28bf:	48 01 d0             	add    %rdx,%rax
+    28c2:	8b 00                	mov    (%rax),%eax
+    28c4:	89 84 24 94 00 00 00 	mov    %eax,0x94(%rsp)
+    28cb:	48 83 44 24 78 01    	addq   $0x1,0x78(%rsp)
+    28d1:	0f b6 84 24 e0 00 00 	movzbl 0xe0(%rsp),%eax
+    28d8:	00 
+    28d9:	48 39 44 24 78       	cmp    %rax,0x78(%rsp)
+    28de:	0f 82 2b ff ff ff    	jb     280f <GetWeightedPixel8Bpp+0x259>
+    28e4:	48 83 84 24 80 00 00 	addq   $0x1,0x80(%rsp)
+    28eb:	00 01 
+    28ed:	0f b6 84 24 e0 00 00 	movzbl 0xe0(%rsp),%eax
+    28f4:	00 
+    28f5:	48 39 84 24 80 00 00 	cmp    %rax,0x80(%rsp)
+    28fc:	00 
+    28fd:	0f 82 d8 fe ff ff    	jb     27db <GetWeightedPixel8Bpp+0x225>
+    2903:	c7 44 24 68 00 00 00 	movl   $0x0,0x68(%rsp)
+    290a:	00 
+    290b:	c7 44 24 64 00 00 00 	movl   $0x0,0x64(%rsp)
+    2912:	00 
+    2913:	eb 4d                	jmp    2962 <GetWeightedPixel8Bpp+0x3ac>
+    2915:	8b 44 24 64          	mov    0x64(%rsp),%eax
+    2919:	c1 e0 03             	shl    $0x3,%eax
+    291c:	8b 94 24 94 00 00 00 	mov    0x94(%rsp),%edx
+    2923:	89 c1                	mov    %eax,%ecx
+    2925:	d3 ea                	shr    %cl,%edx
+    2927:	89 d0                	mov    %edx,%eax
+    2929:	25 ff 00 00 00       	and    $0xff,%eax
+    292e:	89 44 24 4c          	mov    %eax,0x4c(%rsp)
+    2932:	8b 44 24 64          	mov    0x64(%rsp),%eax
+    2936:	48 98                	cltq
+    2938:	8b 14 84             	mov    (%rsp,%rax,4),%edx
+    293b:	89 d0                	mov    %edx,%eax
+    293d:	01 c0                	add    %eax,%eax
+    293f:	01 c2                	add    %eax,%edx
+    2941:	8b 44 24 4c          	mov    0x4c(%rsp),%eax
+    2945:	01 d0                	add    %edx,%eax
+    2947:	c1 e8 02             	shr    $0x2,%eax
+    294a:	89 c2                	mov    %eax,%edx
+    294c:	8b 44 24 64          	mov    0x64(%rsp),%eax
+    2950:	c1 e0 03             	shl    $0x3,%eax
+    2953:	89 c1                	mov    %eax,%ecx
+    2955:	d3 e2                	shl    %cl,%edx
+    2957:	89 d0                	mov    %edx,%eax
+    2959:	09 44 24 68          	or     %eax,0x68(%rsp)
+    295d:	83 44 24 64 01       	addl   $0x1,0x64(%rsp)
+    2962:	83 7c 24 64 03       	cmpl   $0x3,0x64(%rsp)
+    2967:	7e ac                	jle    2915 <GetWeightedPixel8Bpp+0x35f>
+    2969:	8b 44 24 68          	mov    0x68(%rsp),%eax
+    296d:	48 81 c4 b8 00 00 00 	add    $0xb8,%rsp
+    2974:	c3                   	ret
+
+0000000000002975 <ScaleImage>:
+    2975:	53                   	push   %rbx
+    2976:	48 83 c4 80          	add    $0xffffffffffffff80,%rsp
+    297a:	48 89 8c 24 90 00 00 	mov    %rcx,0x90(%rsp)
+    2981:	00 
+    2982:	48 89 94 24 98 00 00 	mov    %rdx,0x98(%rsp)
+    2989:	00 
+    298a:	44 88 84 24 a0 00 00 	mov    %r8b,0xa0(%rsp)
+    2991:	00 
+    2992:	44 89 8c 24 a8 00 00 	mov    %r9d,0xa8(%rsp)
+    2999:	00 
+    299a:	48 83 bc 24 90 00 00 	cmpq   $0x0,0x90(%rsp)
+    29a1:	00 00 
+    29a3:	0f 84 29 02 00 00    	je     2bd2 <ScaleImage+0x25d>
+    29a9:	48 83 bc 24 98 00 00 	cmpq   $0x0,0x98(%rsp)
+    29b0:	00 00 
+    29b2:	0f 84 1a 02 00 00    	je     2bd2 <ScaleImage+0x25d>
+    29b8:	48 83 bc 24 b0 00 00 	cmpq   $0x0,0xb0(%rsp)
+    29bf:	00 00 
+    29c1:	0f 84 0b 02 00 00    	je     2bd2 <ScaleImage+0x25d>
+    29c7:	48 83 bc 24 b8 00 00 	cmpq   $0x0,0xb8(%rsp)
+    29ce:	00 00 
+    29d0:	0f 84 fc 01 00 00    	je     2bd2 <ScaleImage+0x25d>
+    29d6:	83 bc 24 a8 00 00 00 	cmpl   $0x0,0xa8(%rsp)
+    29dd:	00 
+    29de:	74 0d                	je     29ed <ScaleImage+0x78>
+    29e0:	8b 84 24 a8 00 00 00 	mov    0xa8(%rsp),%eax
+    29e7:	89 44 24 7c          	mov    %eax,0x7c(%rsp)
+    29eb:	eb 08                	jmp    29f5 <ScaleImage+0x80>
+    29ed:	c7 44 24 7c 01 00 00 	movl   $0x1,0x7c(%rsp)
+    29f4:	00 
+    29f5:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    29fc:	00 
+    29fd:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    2a02:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    2a09:	00 
+    2a0a:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    2a0f:	0f b6 84 24 a0 00 00 	movzbl 0xa0(%rsp),%eax
+    2a16:	00 
+    2a17:	83 f0 01             	xor    $0x1,%eax
+    2a1a:	84 c0                	test   %al,%al
+    2a1c:	0f 84 d6 00 00 00    	je     2af8 <ScaleImage+0x183>
+    2a22:	8b 44 24 7c          	mov    0x7c(%rsp),%eax
+    2a26:	48 8b 94 24 b0 00 00 	mov    0xb0(%rsp),%rdx
+    2a2d:	00 
+    2a2e:	48 0f af c2          	imul   %rdx,%rax
+    2a32:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    2a37:	48 c7 44 24 70 00 00 	movq   $0x0,0x70(%rsp)
+    2a3e:	00 00 
+    2a40:	e9 9b 00 00 00       	jmp    2ae0 <ScaleImage+0x16b>
+    2a45:	48 c7 44 24 68 00 00 	movq   $0x0,0x68(%rsp)
+    2a4c:	00 00 
+    2a4e:	eb 77                	jmp    2ac7 <ScaleImage+0x152>
+    2a50:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2a55:	48 0f af 84 24 b0 00 	imul   0xb0(%rsp),%rax
+    2a5c:	00 00 
+    2a5e:	48 89 c2             	mov    %rax,%rdx
+    2a61:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    2a66:	48 01 d0             	add    %rdx,%rax
+    2a69:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    2a70:	00 
+    2a71:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    2a76:	48 01 d0             	add    %rdx,%rax
+    2a79:	44 8b 00             	mov    (%rax),%r8d
+    2a7c:	8b 44 24 7c          	mov    0x7c(%rsp),%eax
+    2a80:	48 0f af 44 24 70    	imul   0x70(%rsp),%rax
+    2a86:	48 0f af 44 24 30    	imul   0x30(%rsp),%rax
+    2a8c:	48 89 c2             	mov    %rax,%rdx
+    2a8f:	8b 44 24 7c          	mov    0x7c(%rsp),%eax
+    2a93:	48 0f af 44 24 68    	imul   0x68(%rsp),%rax
+    2a99:	48 01 d0             	add    %rdx,%rax
+    2a9c:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    2aa3:	00 
+    2aa4:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2aa9:	48 8d 0c 02          	lea    (%rdx,%rax,1),%rcx
+    2aad:	8b 54 24 7c          	mov    0x7c(%rsp),%edx
+    2ab1:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2ab6:	41 89 d1             	mov    %edx,%r9d
+    2ab9:	48 89 c2             	mov    %rax,%rdx
+    2abc:	e8 3f fa ff ff       	call   2500 <PlacePixel8Bpp>
+    2ac1:	48 83 44 24 68 01    	addq   $0x1,0x68(%rsp)
+    2ac7:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    2acc:	48 3b 84 24 b0 00 00 	cmp    0xb0(%rsp),%rax
+    2ad3:	00 
+    2ad4:	0f 82 76 ff ff ff    	jb     2a50 <ScaleImage+0xdb>
+    2ada:	48 83 44 24 70 01    	addq   $0x1,0x70(%rsp)
+    2ae0:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2ae5:	48 3b 84 24 b8 00 00 	cmp    0xb8(%rsp),%rax
+    2aec:	00 
+    2aed:	0f 82 52 ff ff ff    	jb     2a45 <ScaleImage+0xd0>
+    2af3:	e9 db 00 00 00       	jmp    2bd3 <ScaleImage+0x25e>
+    2af8:	8b 5c 24 7c          	mov    0x7c(%rsp),%ebx
+    2afc:	48 8b 84 24 b0 00 00 	mov    0xb0(%rsp),%rax
+    2b03:	00 
+    2b04:	ba 00 00 00 00       	mov    $0x0,%edx
+    2b09:	48 f7 f3             	div    %rbx
+    2b0c:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    2b11:	8b 5c 24 7c          	mov    0x7c(%rsp),%ebx
+    2b15:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    2b1c:	00 
+    2b1d:	ba 00 00 00 00       	mov    $0x0,%edx
+    2b22:	48 f7 f3             	div    %rbx
+    2b25:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    2b2a:	48 c7 44 24 60 00 00 	movq   $0x0,0x60(%rsp)
+    2b31:	00 00 
+    2b33:	e9 88 00 00 00       	jmp    2bc0 <ScaleImage+0x24b>
+    2b38:	48 c7 44 24 58 00 00 	movq   $0x0,0x58(%rsp)
+    2b3f:	00 00 
+    2b41:	eb 6b                	jmp    2bae <ScaleImage+0x239>
+    2b43:	8b 44 24 7c          	mov    0x7c(%rsp),%eax
+    2b47:	89 c1                	mov    %eax,%ecx
+    2b49:	8b 44 24 7c          	mov    0x7c(%rsp),%eax
+    2b4d:	48 0f af 44 24 60    	imul   0x60(%rsp),%rax
+    2b53:	49 89 c1             	mov    %rax,%r9
+    2b56:	8b 44 24 7c          	mov    0x7c(%rsp),%eax
+    2b5a:	48 0f af 44 24 58    	imul   0x58(%rsp),%rax
+    2b60:	49 89 c0             	mov    %rax,%r8
+    2b63:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2b68:	48 0f af 44 24 40    	imul   0x40(%rsp),%rax
+    2b6e:	48 89 c2             	mov    %rax,%rdx
+    2b71:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2b76:	48 01 d0             	add    %rdx,%rax
+    2b79:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    2b80:	00 
+    2b81:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2b86:	48 8d 1c 02          	lea    (%rdx,%rax,1),%rbx
+    2b8a:	48 8b 94 24 b0 00 00 	mov    0xb0(%rsp),%rdx
+    2b91:	00 
+    2b92:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    2b97:	0f b6 c9             	movzbl %cl,%ecx
+    2b9a:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+    2b9e:	48 89 c1             	mov    %rax,%rcx
+    2ba1:	e8 10 fa ff ff       	call   25b6 <GetWeightedPixel8Bpp>
+    2ba6:	89 03                	mov    %eax,(%rbx)
+    2ba8:	48 83 44 24 58 01    	addq   $0x1,0x58(%rsp)
+    2bae:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2bb3:	48 3b 44 24 40       	cmp    0x40(%rsp),%rax
+    2bb8:	72 89                	jb     2b43 <ScaleImage+0x1ce>
+    2bba:	48 83 44 24 60 01    	addq   $0x1,0x60(%rsp)
+    2bc0:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2bc5:	48 3b 44 24 38       	cmp    0x38(%rsp),%rax
+    2bca:	0f 82 68 ff ff ff    	jb     2b38 <ScaleImage+0x1c3>
+    2bd0:	eb 01                	jmp    2bd3 <ScaleImage+0x25e>
+    2bd2:	90                   	nop
+    2bd3:	48 83 ec 80          	sub    $0xffffffffffffff80,%rsp
+    2bd7:	5b                   	pop    %rbx
+    2bd8:	c3                   	ret
+    2bd9:	90                   	nop
+    2bda:	90                   	nop
+    2bdb:	90                   	nop
+    2bdc:	90                   	nop
+    2bdd:	90                   	nop
+    2bde:	90                   	nop
+    2bdf:	90                   	nop
+
+0000000000002be0 <GlyphToImage>:
+    2be0:	48 83 ec 68          	sub    $0x68,%rsp
+    2be4:	48 89 4c 24 70       	mov    %rcx,0x70(%rsp)
+    2be9:	89 54 24 78          	mov    %edx,0x78(%rsp)
+    2bed:	48 83 7c 24 70 00    	cmpq   $0x0,0x70(%rsp)
+    2bf3:	74 2a                	je     2c1f <GlyphToImage+0x3f>
+    2bf5:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2bfa:	48 83 c0 0c          	add    $0xc,%rax
+    2bfe:	48 85 c0             	test   %rax,%rax
+    2c01:	74 1c                	je     2c1f <GlyphToImage+0x3f>
+    2c03:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2c08:	0f b7 40 04          	movzwl 0x4(%rax),%eax
+    2c0c:	66 85 c0             	test   %ax,%ax
+    2c0f:	74 0e                	je     2c1f <GlyphToImage+0x3f>
+    2c11:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2c16:	0f b7 40 06          	movzwl 0x6(%rax),%eax
+    2c1a:	66 85 c0             	test   %ax,%ax
+    2c1d:	75 0a                	jne    2c29 <GlyphToImage+0x49>
+    2c1f:	b8 00 00 00 00       	mov    $0x0,%eax
+    2c24:	e9 2b 01 00 00       	jmp    2d54 <GlyphToImage+0x174>
+    2c29:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2c2e:	0f b7 40 04          	movzwl 0x4(%rax),%eax
+    2c32:	0f b7 c0             	movzwl %ax,%eax
+    2c35:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    2c3a:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2c3f:	0f b7 40 06          	movzwl 0x6(%rax),%eax
+    2c43:	0f b7 c0             	movzwl %ax,%eax
+    2c46:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    2c4b:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2c50:	48 83 c0 07          	add    $0x7,%rax
+    2c54:	48 c1 e8 03          	shr    $0x3,%rax
+    2c58:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    2c5d:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2c62:	48 0f af 44 24 40    	imul   0x40(%rsp),%rax
+    2c68:	ba 04 00 00 00       	mov    $0x4,%edx
+    2c6d:	48 89 c1             	mov    %rax,%rcx
+    2c70:	e8 23 11 00 00       	call   3d98 <mcalloc>
+    2c75:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    2c7a:	48 83 7c 24 30 00    	cmpq   $0x0,0x30(%rsp)
+    2c80:	75 0a                	jne    2c8c <GlyphToImage+0xac>
+    2c82:	b8 00 00 00 00       	mov    $0x0,%eax
+    2c87:	e9 c8 00 00 00       	jmp    2d54 <GlyphToImage+0x174>
+    2c8c:	48 c7 44 24 58 00 00 	movq   $0x0,0x58(%rsp)
+    2c93:	00 00 
+    2c95:	e9 a5 00 00 00       	jmp    2d3f <GlyphToImage+0x15f>
+    2c9a:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2c9f:	48 8d 50 0c          	lea    0xc(%rax),%rdx
+    2ca3:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2ca8:	48 0f af 44 24 38    	imul   0x38(%rsp),%rax
+    2cae:	48 01 d0             	add    %rdx,%rax
+    2cb1:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    2cb6:	48 c7 44 24 50 00 00 	movq   $0x0,0x50(%rsp)
+    2cbd:	00 00 
+    2cbf:	eb 6c                	jmp    2d2d <GlyphToImage+0x14d>
+    2cc1:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    2cc6:	f7 d0                	not    %eax
+    2cc8:	83 e0 07             	and    $0x7,%eax
+    2ccb:	88 44 24 27          	mov    %al,0x27(%rsp)
+    2ccf:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    2cd4:	48 c1 e8 03          	shr    $0x3,%rax
+    2cd8:	48 89 c2             	mov    %rax,%rdx
+    2cdb:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2ce0:	48 01 d0             	add    %rdx,%rax
+    2ce3:	0f b6 00             	movzbl (%rax),%eax
+    2ce6:	0f b6 d0             	movzbl %al,%edx
+    2ce9:	0f b6 44 24 27       	movzbl 0x27(%rsp),%eax
+    2cee:	89 c1                	mov    %eax,%ecx
+    2cf0:	d3 fa                	sar    %cl,%edx
+    2cf2:	89 d0                	mov    %edx,%eax
+    2cf4:	83 e0 01             	and    $0x1,%eax
+    2cf7:	85 c0                	test   %eax,%eax
+    2cf9:	74 2c                	je     2d27 <GlyphToImage+0x147>
+    2cfb:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2d00:	48 0f af 44 24 48    	imul   0x48(%rsp),%rax
+    2d06:	48 89 c2             	mov    %rax,%rdx
+    2d09:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    2d0e:	48 01 d0             	add    %rdx,%rax
+    2d11:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    2d18:	00 
+    2d19:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2d1e:	48 01 c2             	add    %rax,%rdx
+    2d21:	8b 44 24 78          	mov    0x78(%rsp),%eax
+    2d25:	89 02                	mov    %eax,(%rdx)
+    2d27:	48 83 44 24 50 01    	addq   $0x1,0x50(%rsp)
+    2d2d:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    2d32:	48 3b 44 24 48       	cmp    0x48(%rsp),%rax
+    2d37:	72 88                	jb     2cc1 <GlyphToImage+0xe1>
+    2d39:	48 83 44 24 58 01    	addq   $0x1,0x58(%rsp)
+    2d3f:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2d44:	48 3b 44 24 40       	cmp    0x40(%rsp),%rax
+    2d49:	0f 82 4b ff ff ff    	jb     2c9a <GlyphToImage+0xba>
+    2d4f:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2d54:	48 83 c4 68          	add    $0x68,%rsp
+    2d58:	c3                   	ret
+    2d59:	90                   	nop
+    2d5a:	90                   	nop
+    2d5b:	90                   	nop
+    2d5c:	90                   	nop
+    2d5d:	90                   	nop
+    2d5e:	90                   	nop
+    2d5f:	90                   	nop
+
+0000000000002d60 <PackChannel>:
+    2d60:	48 83 ec 18          	sub    $0x18,%rsp
+    2d64:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+    2d68:	88 54 24 28          	mov    %dl,0x28(%rsp)
+    2d6c:	83 7c 24 20 00       	cmpl   $0x0,0x20(%rsp)
+    2d71:	75 07                	jne    2d7a <PackChannel+0x1a>
+    2d73:	b8 00 00 00 00       	mov    $0x0,%eax
+    2d78:	eb 44                	jmp    2dbe <PackChannel+0x5e>
+    2d7a:	c6 44 24 0f 00       	movb   $0x0,0xf(%rsp)
+    2d7f:	eb 0c                	jmp    2d8d <PackChannel+0x2d>
+    2d81:	0f b6 44 24 0f       	movzbl 0xf(%rsp),%eax
+    2d86:	83 c0 01             	add    $0x1,%eax
+    2d89:	88 44 24 0f          	mov    %al,0xf(%rsp)
+    2d8d:	80 7c 24 0f 20       	cmpb   $0x20,0xf(%rsp)
+    2d92:	76 16                	jbe    2daa <PackChannel+0x4a>
+    2d94:	0f b6 44 24 0f       	movzbl 0xf(%rsp),%eax
+    2d99:	8b 54 24 20          	mov    0x20(%rsp),%edx
+    2d9d:	89 c1                	mov    %eax,%ecx
+    2d9f:	d3 ea                	shr    %cl,%edx
+    2da1:	89 d0                	mov    %edx,%eax
+    2da3:	83 e0 01             	and    $0x1,%eax
+    2da6:	85 c0                	test   %eax,%eax
+    2da8:	74 d7                	je     2d81 <PackChannel+0x21>
+    2daa:	0f b6 54 24 28       	movzbl 0x28(%rsp),%edx
+    2daf:	0f b6 44 24 0f       	movzbl 0xf(%rsp),%eax
+    2db4:	89 c1                	mov    %eax,%ecx
+    2db6:	d3 e2                	shl    %cl,%edx
+    2db8:	89 d0                	mov    %edx,%eax
+    2dba:	23 44 24 20          	and    0x20(%rsp),%eax
+    2dbe:	48 83 c4 18          	add    $0x18,%rsp
+    2dc2:	c3                   	ret
+
+0000000000002dc3 <PrintGlyph>:
+    2dc3:	53                   	push   %rbx
+    2dc4:	48 83 ec 40          	sub    $0x40,%rsp
+    2dc8:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    2dcd:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    2dd2:	44 89 44 24 60       	mov    %r8d,0x60(%rsp)
+    2dd7:	44 89 4c 24 68       	mov    %r9d,0x68(%rsp)
+    2ddc:	48 83 7c 24 50 00    	cmpq   $0x0,0x50(%rsp)
+    2de2:	74 24                	je     2e08 <PrintGlyph+0x45>
+    2de4:	48 83 7c 24 58 00    	cmpq   $0x0,0x58(%rsp)
+    2dea:	74 1c                	je     2e08 <PrintGlyph+0x45>
+    2dec:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2df1:	0f b7 40 04          	movzwl 0x4(%rax),%eax
+    2df5:	66 85 c0             	test   %ax,%ax
+    2df8:	74 0e                	je     2e08 <PrintGlyph+0x45>
+    2dfa:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2dff:	0f b7 40 06          	movzwl 0x6(%rax),%eax
+    2e03:	66 85 c0             	test   %ax,%ax
+    2e06:	75 0a                	jne    2e12 <PrintGlyph+0x4f>
+    2e08:	b8 00 00 00 00       	mov    $0x0,%eax
+    2e0d:	e9 96 01 00 00       	jmp    2fa8 <PrintGlyph+0x1e5>
+    2e12:	83 7c 24 68 00       	cmpl   $0x0,0x68(%rsp)
+    2e17:	75 08                	jne    2e21 <PrintGlyph+0x5e>
+    2e19:	c7 44 24 68 01 00 00 	movl   $0x1,0x68(%rsp)
+    2e20:	00 
+    2e21:	8b 44 24 60          	mov    0x60(%rsp),%eax
+    2e25:	c1 e8 10             	shr    $0x10,%eax
+    2e28:	88 44 24 3b          	mov    %al,0x3b(%rsp)
+    2e2c:	8b 44 24 60          	mov    0x60(%rsp),%eax
+    2e30:	c1 e8 08             	shr    $0x8,%eax
+    2e33:	88 44 24 3a          	mov    %al,0x3a(%rsp)
+    2e37:	8b 44 24 60          	mov    0x60(%rsp),%eax
+    2e3b:	88 44 24 39          	mov    %al,0x39(%rsp)
+    2e3f:	c7 44 24 3c 00 00 00 	movl   $0x0,0x3c(%rsp)
+    2e46:	00 
+    2e47:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2e4c:	8b 40 0c             	mov    0xc(%rax),%eax
+    2e4f:	83 f8 02             	cmp    $0x2,%eax
+    2e52:	74 66                	je     2eba <PrintGlyph+0xf7>
+    2e54:	83 f8 02             	cmp    $0x2,%eax
+    2e57:	0f 87 bb 00 00 00    	ja     2f18 <PrintGlyph+0x155>
+    2e5d:	85 c0                	test   %eax,%eax
+    2e5f:	74 0a                	je     2e6b <PrintGlyph+0xa8>
+    2e61:	83 f8 01             	cmp    $0x1,%eax
+    2e64:	74 2e                	je     2e94 <PrintGlyph+0xd1>
+    2e66:	e9 ad 00 00 00       	jmp    2f18 <PrintGlyph+0x155>
+    2e6b:	0f b6 44 24 39       	movzbl 0x39(%rsp),%eax
+    2e70:	c1 e0 10             	shl    $0x10,%eax
+    2e73:	89 c2                	mov    %eax,%edx
+    2e75:	0f b6 44 24 3a       	movzbl 0x3a(%rsp),%eax
+    2e7a:	c1 e0 08             	shl    $0x8,%eax
+    2e7d:	09 c2                	or     %eax,%edx
+    2e7f:	0f b6 44 24 3b       	movzbl 0x3b(%rsp),%eax
+    2e84:	09 d0                	or     %edx,%eax
+    2e86:	0d 00 00 00 ff       	or     $0xff000000,%eax
+    2e8b:	89 44 24 3c          	mov    %eax,0x3c(%rsp)
+    2e8f:	e9 8e 00 00 00       	jmp    2f22 <PrintGlyph+0x15f>
+    2e94:	0f b6 44 24 3b       	movzbl 0x3b(%rsp),%eax
+    2e99:	c1 e0 10             	shl    $0x10,%eax
+    2e9c:	89 c2                	mov    %eax,%edx
+    2e9e:	0f b6 44 24 3a       	movzbl 0x3a(%rsp),%eax
+    2ea3:	c1 e0 08             	shl    $0x8,%eax
+    2ea6:	09 c2                	or     %eax,%edx
+    2ea8:	0f b6 44 24 39       	movzbl 0x39(%rsp),%eax
+    2ead:	09 d0                	or     %edx,%eax
+    2eaf:	0d 00 00 00 ff       	or     $0xff000000,%eax
+    2eb4:	89 44 24 3c          	mov    %eax,0x3c(%rsp)
+    2eb8:	eb 68                	jmp    2f22 <PrintGlyph+0x15f>
+    2eba:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2ebf:	8b 40 1c             	mov    0x1c(%rax),%eax
+    2ec2:	ba ff 00 00 00       	mov    $0xff,%edx
+    2ec7:	89 c1                	mov    %eax,%ecx
+    2ec9:	e8 92 fe ff ff       	call   2d60 <PackChannel>
+    2ece:	89 c3                	mov    %eax,%ebx
+    2ed0:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2ed5:	8b 40 10             	mov    0x10(%rax),%eax
+    2ed8:	0f b6 54 24 3b       	movzbl 0x3b(%rsp),%edx
+    2edd:	89 c1                	mov    %eax,%ecx
+    2edf:	e8 7c fe ff ff       	call   2d60 <PackChannel>
+    2ee4:	09 c3                	or     %eax,%ebx
+    2ee6:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2eeb:	8b 40 14             	mov    0x14(%rax),%eax
+    2eee:	0f b6 54 24 3a       	movzbl 0x3a(%rsp),%edx
+    2ef3:	89 c1                	mov    %eax,%ecx
+    2ef5:	e8 66 fe ff ff       	call   2d60 <PackChannel>
+    2efa:	09 c3                	or     %eax,%ebx
+    2efc:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    2f01:	8b 40 18             	mov    0x18(%rax),%eax
+    2f04:	0f b6 54 24 39       	movzbl 0x39(%rsp),%edx
+    2f09:	89 c1                	mov    %eax,%ecx
+    2f0b:	e8 50 fe ff ff       	call   2d60 <PackChannel>
+    2f10:	09 d8                	or     %ebx,%eax
+    2f12:	89 44 24 3c          	mov    %eax,0x3c(%rsp)
+    2f16:	eb 0a                	jmp    2f22 <PrintGlyph+0x15f>
+    2f18:	b8 00 00 00 00       	mov    $0x0,%eax
+    2f1d:	e9 86 00 00 00       	jmp    2fa8 <PrintGlyph+0x1e5>
+    2f22:	83 7c 24 3c 00       	cmpl   $0x0,0x3c(%rsp)
+    2f27:	75 08                	jne    2f31 <PrintGlyph+0x16e>
+    2f29:	c7 44 24 3c dd cc bb 	movl   $0xaabbccdd,0x3c(%rsp)
+    2f30:	aa 
+    2f31:	8b 54 24 3c          	mov    0x3c(%rsp),%edx
+    2f35:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2f3a:	48 89 c1             	mov    %rax,%rcx
+    2f3d:	e8 9e fc ff ff       	call   2be0 <GlyphToImage>
+    2f42:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    2f47:	48 83 7c 24 30 00    	cmpq   $0x0,0x30(%rsp)
+    2f4d:	75 07                	jne    2f56 <PrintGlyph+0x193>
+    2f4f:	b8 00 00 00 00       	mov    $0x0,%eax
+    2f54:	eb 52                	jmp    2fa8 <PrintGlyph+0x1e5>
+    2f56:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2f5b:	0f b7 40 06          	movzwl 0x6(%rax),%eax
+    2f5f:	44 0f b7 c0          	movzwl %ax,%r8d
+    2f63:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2f68:	0f b7 40 04          	movzwl 0x4(%rax),%eax
+    2f6c:	0f b7 c8             	movzwl %ax,%ecx
+    2f6f:	44 8b 4c 24 68       	mov    0x68(%rsp),%r9d
+    2f74:	48 8b 54 24 50       	mov    0x50(%rsp),%rdx
+    2f79:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2f7e:	4c 89 44 24 28       	mov    %r8,0x28(%rsp)
+    2f83:	48 89 4c 24 20       	mov    %rcx,0x20(%rsp)
+    2f88:	41 b8 00 00 00 00    	mov    $0x0,%r8d
+    2f8e:	48 89 c1             	mov    %rax,%rcx
+    2f91:	e8 df f9 ff ff       	call   2975 <ScaleImage>
+    2f96:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2f9b:	48 89 c1             	mov    %rax,%rcx
+    2f9e:	e8 0d 0e 00 00       	call   3db0 <mfree>
+    2fa3:	b8 01 00 00 00       	mov    $0x1,%eax
+    2fa8:	48 83 c4 40          	add    $0x40,%rsp
+    2fac:	5b                   	pop    %rbx
+    2fad:	c3                   	ret
+
+0000000000002fae <PrintCodepoint>:
+    2fae:	48 81 ec a8 00 00 00 	sub    $0xa8,%rsp
+    2fb5:	48 89 8c 24 b0 00 00 	mov    %rcx,0xb0(%rsp)
+    2fbc:	00 
+    2fbd:	48 89 94 24 b8 00 00 	mov    %rdx,0xb8(%rsp)
+    2fc4:	00 
+    2fc5:	4c 89 84 24 c0 00 00 	mov    %r8,0xc0(%rsp)
+    2fcc:	00 
+    2fcd:	4c 89 8c 24 c8 00 00 	mov    %r9,0xc8(%rsp)
+    2fd4:	00 
+    2fd5:	83 bc 24 e8 00 00 00 	cmpl   $0x0,0xe8(%rsp)
+    2fdc:	00 
+    2fdd:	75 0b                	jne    2fea <PrintCodepoint+0x3c>
+    2fdf:	c7 84 24 e8 00 00 00 	movl   $0x1,0xe8(%rsp)
+    2fe6:	01 00 00 00 
+    2fea:	83 bc 24 d0 00 00 00 	cmpl   $0x20,0xd0(%rsp)
+    2ff1:	20 
+    2ff2:	76 19                	jbe    300d <PrintCodepoint+0x5f>
+    2ff4:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    2ffb:	00 
+    2ffc:	48 8b 80 00 01 00 00 	mov    0x100(%rax),%rax
+    3003:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+    300a:	00 
+    300b:	eb 0c                	jmp    3019 <PrintCodepoint+0x6b>
+    300d:	48 c7 84 24 98 00 00 	movq   $0x0,0x98(%rsp)
+    3014:	00 00 00 00 00 
+    3019:	48 83 bc 24 98 00 00 	cmpq   $0x0,0x98(%rsp)
+    3020:	00 00 
+    3022:	74 23                	je     3047 <PrintCodepoint+0x99>
+    3024:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    302b:	00 
+    302c:	0f b7 40 04          	movzwl 0x4(%rax),%eax
+    3030:	0f b7 d0             	movzwl %ax,%edx
+    3033:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    303a:	00 
+    303b:	0f b7 40 0a          	movzwl 0xa(%rax),%eax
+    303f:	0f b7 c0             	movzwl %ax,%eax
+    3042:	48 01 c2             	add    %rax,%rdx
+    3045:	eb 05                	jmp    304c <PrintCodepoint+0x9e>
+    3047:	ba 08 00 00 00       	mov    $0x8,%edx
+    304c:	8b 84 24 e8 00 00 00 	mov    0xe8(%rsp),%eax
+    3053:	48 0f af c2          	imul   %rdx,%rax
+    3057:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    305c:	48 83 bc 24 98 00 00 	cmpq   $0x0,0x98(%rsp)
+    3063:	00 00 
+    3065:	74 23                	je     308a <PrintCodepoint+0xdc>
+    3067:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    306e:	00 
+    306f:	0f b7 40 06          	movzwl 0x6(%rax),%eax
+    3073:	0f b7 d0             	movzwl %ax,%edx
+    3076:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    307d:	00 
+    307e:	0f b7 40 08          	movzwl 0x8(%rax),%eax
+    3082:	0f b7 c0             	movzwl %ax,%eax
+    3085:	48 01 c2             	add    %rax,%rdx
+    3088:	eb 05                	jmp    308f <PrintCodepoint+0xe1>
+    308a:	ba 08 00 00 00       	mov    $0x8,%edx
+    308f:	8b 84 24 e8 00 00 00 	mov    0xe8(%rsp),%eax
+    3096:	48 0f af c2          	imul   %rdx,%rax
+    309a:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    309f:	83 bc 24 e0 00 00 00 	cmpl   $0xd,0xe0(%rsp)
+    30a6:	0d 
+    30a7:	74 27                	je     30d0 <PrintCodepoint+0x122>
+    30a9:	83 bc 24 e0 00 00 00 	cmpl   $0xd,0xe0(%rsp)
+    30b0:	0d 
+    30b1:	0f 87 a9 00 00 00    	ja     3160 <PrintCodepoint+0x1b2>
+    30b7:	83 bc 24 e0 00 00 00 	cmpl   $0x9,0xe0(%rsp)
+    30be:	09 
+    30bf:	74 55                	je     3116 <PrintCodepoint+0x168>
+    30c1:	83 bc 24 e0 00 00 00 	cmpl   $0xa,0xe0(%rsp)
+    30c8:	0a 
+    30c9:	74 19                	je     30e4 <PrintCodepoint+0x136>
+    30cb:	e9 90 00 00 00       	jmp    3160 <PrintCodepoint+0x1b2>
+    30d0:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    30d7:	00 
+    30d8:	48 c7 00 00 00 00 00 	movq   $0x0,(%rax)
+    30df:	e9 35 04 00 00       	jmp    3519 <PrintCodepoint+0x56b>
+    30e4:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    30eb:	00 
+    30ec:	48 c7 00 00 00 00 00 	movq   $0x0,(%rax)
+    30f3:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    30fa:	00 
+    30fb:	48 8b 10             	mov    (%rax),%rdx
+    30fe:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3103:	48 01 c2             	add    %rax,%rdx
+    3106:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    310d:	00 
+    310e:	48 89 10             	mov    %rdx,(%rax)
+    3111:	e9 03 04 00 00       	jmp    3519 <PrintCodepoint+0x56b>
+    3116:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    311d:	00 
+    311e:	48 8b 00             	mov    (%rax),%rax
+    3121:	48 8b 54 24 78       	mov    0x78(%rsp),%rdx
+    3126:	48 c1 e2 02          	shl    $0x2,%rdx
+    312a:	48 01 d0             	add    %rdx,%rax
+    312d:	48 8b 54 24 78       	mov    0x78(%rsp),%rdx
+    3132:	48 8d 0c 95 00 00 00 	lea    0x0(,%rdx,4),%rcx
+    3139:	00 
+    313a:	ba 00 00 00 00       	mov    $0x0,%edx
+    313f:	48 f7 f1             	div    %rcx
+    3142:	48 0f af 44 24 78    	imul   0x78(%rsp),%rax
+    3148:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    314f:	00 
+    3150:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    3157:	00 
+    3158:	48 89 10             	mov    %rdx,(%rax)
+    315b:	e9 b9 03 00 00       	jmp    3519 <PrintCodepoint+0x56b>
+    3160:	8b 84 24 e0 00 00 00 	mov    0xe0(%rsp),%eax
+    3167:	3b 84 24 d0 00 00 00 	cmp    0xd0(%rsp),%eax
+    316e:	73 27                	jae    3197 <PrintCodepoint+0x1e9>
+    3170:	8b 84 24 e0 00 00 00 	mov    0xe0(%rsp),%eax
+    3177:	48 8d 14 c5 00 00 00 	lea    0x0(,%rax,8),%rdx
+    317e:	00 
+    317f:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    3186:	00 
+    3187:	48 01 d0             	add    %rdx,%rax
+    318a:	48 8b 00             	mov    (%rax),%rax
+    318d:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    3194:	00 
+    3195:	eb 0c                	jmp    31a3 <PrintCodepoint+0x1f5>
+    3197:	48 c7 84 24 90 00 00 	movq   $0x0,0x90(%rsp)
+    319e:	00 00 00 00 00 
+    31a3:	48 83 bc 24 90 00 00 	cmpq   $0x0,0x90(%rsp)
+    31aa:	00 00 
+    31ac:	75 23                	jne    31d1 <PrintCodepoint+0x223>
+    31ae:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    31b5:	00 
+    31b6:	48 8b 10             	mov    (%rax),%rdx
+    31b9:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    31be:	48 01 c2             	add    %rax,%rdx
+    31c1:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    31c8:	00 
+    31c9:	48 89 10             	mov    %rdx,(%rax)
+    31cc:	e9 48 03 00 00       	jmp    3519 <PrintCodepoint+0x56b>
+    31d1:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    31d8:	00 
+    31d9:	0f b7 40 04          	movzwl 0x4(%rax),%eax
+    31dd:	0f b7 d0             	movzwl %ax,%edx
+    31e0:	8b 84 24 e8 00 00 00 	mov    0xe8(%rsp),%eax
+    31e7:	48 0f af c2          	imul   %rdx,%rax
+    31eb:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+    31f0:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    31f7:	00 
+    31f8:	0f b7 40 06          	movzwl 0x6(%rax),%eax
+    31fc:	0f b7 d0             	movzwl %ax,%edx
+    31ff:	8b 84 24 e8 00 00 00 	mov    0xe8(%rsp),%eax
+    3206:	48 0f af c2          	imul   %rdx,%rax
+    320a:	48 89 44 24 60       	mov    %rax,0x60(%rsp)
+    320f:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    3216:	00 
+    3217:	0f b7 40 0a          	movzwl 0xa(%rax),%eax
+    321b:	0f b7 d0             	movzwl %ax,%edx
+    321e:	8b 84 24 e8 00 00 00 	mov    0xe8(%rsp),%eax
+    3225:	48 0f af c2          	imul   %rdx,%rax
+    3229:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    322e:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    3235:	00 
+    3236:	0f b7 40 08          	movzwl 0x8(%rax),%eax
+    323a:	0f b7 d0             	movzwl %ax,%edx
+    323d:	8b 84 24 e8 00 00 00 	mov    0xe8(%rsp),%eax
+    3244:	48 0f af c2          	imul   %rdx,%rax
+    3248:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    324d:	48 8b 54 24 58       	mov    0x58(%rsp),%rdx
+    3252:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    3257:	48 01 d0             	add    %rdx,%rax
+    325a:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    325f:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    3266:	00 
+    3267:	48 8b 10             	mov    (%rax),%rdx
+    326a:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    326f:	48 01 c2             	add    %rax,%rdx
+    3272:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    3279:	00 
+    327a:	8b 40 20             	mov    0x20(%rax),%eax
+    327d:	89 c0                	mov    %eax,%eax
+    327f:	48 39 d0             	cmp    %rdx,%rax
+    3282:	73 2d                	jae    32b1 <PrintCodepoint+0x303>
+    3284:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    328b:	00 
+    328c:	48 c7 00 00 00 00 00 	movq   $0x0,(%rax)
+    3293:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    329a:	00 
+    329b:	48 8b 10             	mov    (%rax),%rdx
+    329e:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    32a3:	48 01 c2             	add    %rax,%rdx
+    32a6:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    32ad:	00 
+    32ae:	48 89 10             	mov    %rdx,(%rax)
+    32b1:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    32b8:	00 
+    32b9:	48 8b 10             	mov    (%rax),%rdx
+    32bc:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    32c1:	48 01 c2             	add    %rax,%rdx
+    32c4:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    32c9:	48 01 c2             	add    %rax,%rdx
+    32cc:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    32d3:	00 
+    32d4:	8b 40 08             	mov    0x8(%rax),%eax
+    32d7:	89 c0                	mov    %eax,%eax
+    32d9:	48 39 d0             	cmp    %rdx,%rax
+    32dc:	73 14                	jae    32f2 <PrintCodepoint+0x344>
+    32de:	48 8d 05 83 14 00 00 	lea    0x1483(%rip),%rax        # 4768 <AttributeMask+0x8>
+    32e5:	48 89 c1             	mov    %rax,%rcx
+    32e8:	e8 9b 0a 00 00       	call   3d88 <_DebugPrintf>
+    32ed:	e9 27 02 00 00       	jmp    3519 <PrintCodepoint+0x56b>
+    32f2:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    32f7:	48 0f af 44 24 60    	imul   0x60(%rsp),%rax
+    32fd:	ba 04 00 00 00       	mov    $0x4,%edx
+    3302:	48 89 c1             	mov    %rax,%rcx
+    3305:	e8 8e 0a 00 00       	call   3d98 <mcalloc>
+    330a:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    330f:	48 83 7c 24 40 00    	cmpq   $0x0,0x40(%rsp)
+    3315:	75 32                	jne    3349 <PrintCodepoint+0x39b>
+    3317:	48 8d 05 59 14 00 00 	lea    0x1459(%rip),%rax        # 4777 <AttributeMask+0x17>
+    331e:	48 89 c1             	mov    %rax,%rcx
+    3321:	e8 62 0a 00 00       	call   3d88 <_DebugPrintf>
+    3326:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    332d:	00 
+    332e:	48 8b 10             	mov    (%rax),%rdx
+    3331:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    3336:	48 01 c2             	add    %rax,%rdx
+    3339:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    3340:	00 
+    3341:	48 89 10             	mov    %rdx,(%rax)
+    3344:	e9 d0 01 00 00       	jmp    3519 <PrintCodepoint+0x56b>
+    3349:	44 8b 8c 24 e8 00 00 	mov    0xe8(%rsp),%r9d
+    3350:	00 
+    3351:	44 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%r8d
+    3358:	00 
+    3359:	48 8b 94 24 90 00 00 	mov    0x90(%rsp),%rdx
+    3360:	00 
+    3361:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    3366:	48 8b 8c 24 f0 00 00 	mov    0xf0(%rsp),%rcx
+    336d:	00 
+    336e:	48 89 4c 24 20       	mov    %rcx,0x20(%rsp)
+    3373:	48 89 c1             	mov    %rax,%rcx
+    3376:	e8 48 fa ff ff       	call   2dc3 <PrintGlyph>
+    337b:	48 85 c0             	test   %rax,%rax
+    337e:	0f 84 5b 01 00 00    	je     34df <PrintCodepoint+0x531>
+    3384:	48 c7 84 24 88 00 00 	movq   $0x0,0x88(%rsp)
+    338b:	00 00 00 00 00 
+    3390:	e9 35 01 00 00       	jmp    34ca <PrintCodepoint+0x51c>
+    3395:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    339c:	00 
+    339d:	48 8b 10             	mov    (%rax),%rdx
+    33a0:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    33a5:	48 01 c2             	add    %rax,%rdx
+    33a8:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    33af:	00 
+    33b0:	48 01 c2             	add    %rax,%rdx
+    33b3:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    33ba:	00 
+    33bb:	8b 40 20             	mov    0x20(%rax),%eax
+    33be:	89 c0                	mov    %eax,%eax
+    33c0:	48 0f af d0          	imul   %rax,%rdx
+    33c4:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    33cb:	00 
+    33cc:	48 8b 00             	mov    (%rax),%rax
+    33cf:	48 01 c2             	add    %rax,%rdx
+    33d2:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    33d7:	48 01 d0             	add    %rdx,%rax
+    33da:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    33e1:	00 
+    33e2:	48 8b 84 24 b0 00 00 	mov    0xb0(%rsp),%rax
+    33e9:	00 
+    33ea:	48 01 d0             	add    %rdx,%rax
+    33ed:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    33f2:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    33f9:	00 
+    33fa:	48 0f af 44 24 68    	imul   0x68(%rsp),%rax
+    3400:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    3407:	00 
+    3408:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    340d:	48 01 d0             	add    %rdx,%rax
+    3410:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    3415:	48 c7 84 24 80 00 00 	movq   $0x0,0x80(%rsp)
+    341c:	00 00 00 00 00 
+    3421:	eb 5b                	jmp    347e <PrintCodepoint+0x4d0>
+    3423:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    342a:	00 
+    342b:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    3432:	00 
+    3433:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3438:	48 01 d0             	add    %rdx,%rax
+    343b:	8b 00                	mov    (%rax),%eax
+    343d:	85 c0                	test   %eax,%eax
+    343f:	74 34                	je     3475 <PrintCodepoint+0x4c7>
+    3441:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    3448:	00 
+    3449:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+    3450:	00 
+    3451:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3456:	48 01 d0             	add    %rdx,%rax
+    3459:	48 8b 94 24 80 00 00 	mov    0x80(%rsp),%rdx
+    3460:	00 
+    3461:	48 8d 0c 95 00 00 00 	lea    0x0(,%rdx,4),%rcx
+    3468:	00 
+    3469:	48 8b 54 24 38       	mov    0x38(%rsp),%rdx
+    346e:	48 01 ca             	add    %rcx,%rdx
+    3471:	8b 00                	mov    (%rax),%eax
+    3473:	89 02                	mov    %eax,(%rdx)
+    3475:	48 83 84 24 80 00 00 	addq   $0x1,0x80(%rsp)
+    347c:	00 01 
+    347e:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    3485:	00 
+    3486:	48 3b 44 24 68       	cmp    0x68(%rsp),%rax
+    348b:	73 34                	jae    34c1 <PrintCodepoint+0x513>
+    348d:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    3494:	00 
+    3495:	48 8b 10             	mov    (%rax),%rdx
+    3498:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    349d:	48 01 c2             	add    %rax,%rdx
+    34a0:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    34a7:	00 
+    34a8:	48 01 c2             	add    %rax,%rdx
+    34ab:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    34b2:	00 
+    34b3:	8b 40 20             	mov    0x20(%rax),%eax
+    34b6:	89 c0                	mov    %eax,%eax
+    34b8:	48 39 c2             	cmp    %rax,%rdx
+    34bb:	0f 82 62 ff ff ff    	jb     3423 <PrintCodepoint+0x475>
+    34c1:	48 83 84 24 88 00 00 	addq   $0x1,0x88(%rsp)
+    34c8:	00 01 
+    34ca:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    34d1:	00 
+    34d2:	48 3b 44 24 60       	cmp    0x60(%rsp),%rax
+    34d7:	0f 82 b8 fe ff ff    	jb     3395 <PrintCodepoint+0x3e7>
+    34dd:	eb 0f                	jmp    34ee <PrintCodepoint+0x540>
+    34df:	48 8d 05 ac 12 00 00 	lea    0x12ac(%rip),%rax        # 4792 <AttributeMask+0x32>
+    34e6:	48 89 c1             	mov    %rax,%rcx
+    34e9:	e8 9a 08 00 00       	call   3d88 <_DebugPrintf>
+    34ee:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    34f3:	48 89 c1             	mov    %rax,%rcx
+    34f6:	e8 b5 08 00 00       	call   3db0 <mfree>
+    34fb:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    3502:	00 
+    3503:	48 8b 10             	mov    (%rax),%rdx
+    3506:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    350b:	48 01 c2             	add    %rax,%rdx
+    350e:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    3515:	00 
+    3516:	48 89 10             	mov    %rdx,(%rax)
+    3519:	48 81 c4 a8 00 00 00 	add    $0xa8,%rsp
+    3520:	c3                   	ret
+
+0000000000003521 <PrintText8ByGlyph>:
+    3521:	48 83 ec 58          	sub    $0x58,%rsp
+    3525:	48 89 4c 24 60       	mov    %rcx,0x60(%rsp)
+    352a:	48 89 54 24 68       	mov    %rdx,0x68(%rsp)
+    352f:	4c 89 44 24 70       	mov    %r8,0x70(%rsp)
+    3534:	4c 89 4c 24 78       	mov    %r9,0x78(%rsp)
+    3539:	48 83 bc 24 90 00 00 	cmpq   $0x0,0x90(%rsp)
+    3540:	00 00 
+    3542:	75 11                	jne    3555 <PrintText8ByGlyph+0x34>
+    3544:	48 8d 05 56 12 00 00 	lea    0x1256(%rip),%rax        # 47a1 <AttributeMask+0x41>
+    354b:	48 89 c1             	mov    %rax,%rcx
+    354e:	e8 35 08 00 00       	call   3d88 <_DebugPrintf>
+    3553:	eb 7c                	jmp    35d1 <PrintText8ByGlyph+0xb0>
+    3555:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    355c:	00 
+    355d:	0f b6 00             	movzbl (%rax),%eax
+    3560:	0f b6 c8             	movzbl %al,%ecx
+    3563:	4c 8b 4c 24 78       	mov    0x78(%rsp),%r9
+    3568:	4c 8b 54 24 70       	mov    0x70(%rsp),%r10
+    356d:	48 8b 54 24 68       	mov    0x68(%rsp),%rdx
+    3572:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    3577:	4c 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%r8
+    357e:	00 
+    357f:	4c 89 44 24 40       	mov    %r8,0x40(%rsp)
+    3584:	44 8b 84 24 98 00 00 	mov    0x98(%rsp),%r8d
+    358b:	00 
+    358c:	44 89 44 24 38       	mov    %r8d,0x38(%rsp)
+    3591:	89 4c 24 30          	mov    %ecx,0x30(%rsp)
+    3595:	8b 8c 24 88 00 00 00 	mov    0x88(%rsp),%ecx
+    359c:	89 4c 24 28          	mov    %ecx,0x28(%rsp)
+    35a0:	8b 8c 24 80 00 00 00 	mov    0x80(%rsp),%ecx
+    35a7:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+    35ab:	4d 89 d0             	mov    %r10,%r8
+    35ae:	48 89 c1             	mov    %rax,%rcx
+    35b1:	e8 f8 f9 ff ff       	call   2fae <PrintCodepoint>
+    35b6:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    35bd:	00 
+    35be:	48 8d 50 01          	lea    0x1(%rax),%rdx
+    35c2:	48 89 94 24 90 00 00 	mov    %rdx,0x90(%rsp)
+    35c9:	00 
+    35ca:	0f b6 00             	movzbl (%rax),%eax
+    35cd:	84 c0                	test   %al,%al
+    35cf:	75 84                	jne    3555 <PrintText8ByGlyph+0x34>
+    35d1:	48 83 c4 58          	add    $0x58,%rsp
+    35d5:	c3                   	ret
+
+00000000000035d6 <TextCopyF>:
+    35d6:	48 81 ec d8 00 00 00 	sub    $0xd8,%rsp
+    35dd:	48 89 8c 24 e0 00 00 	mov    %rcx,0xe0(%rsp)
+    35e4:	00 
+    35e5:	48 89 94 24 e8 00 00 	mov    %rdx,0xe8(%rsp)
+    35ec:	00 
+    35ed:	4c 89 84 24 f0 00 00 	mov    %r8,0xf0(%rsp)
+    35f4:	00 
+    35f5:	4c 89 8c 24 f8 00 00 	mov    %r9,0xf8(%rsp)
+    35fc:	00 
+    35fd:	48 83 bc 24 e0 00 00 	cmpq   $0x0,0xe0(%rsp)
+    3604:	00 00 
+    3606:	0f 84 54 07 00 00    	je     3d60 <TextCopyF+0x78a>
+    360c:	48 83 bc 24 e8 00 00 	cmpq   $0x0,0xe8(%rsp)
+    3613:	00 00 
+    3615:	0f 84 45 07 00 00    	je     3d60 <TextCopyF+0x78a>
+    361b:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    3622:	00 
+    3623:	48 8b 00             	mov    (%rax),%rax
+    3626:	48 85 c0             	test   %rax,%rax
+    3629:	0f 84 31 07 00 00    	je     3d60 <TextCopyF+0x78a>
+    362f:	48 83 bc 24 f0 00 00 	cmpq   $0x0,0xf0(%rsp)
+    3636:	00 00 
+    3638:	0f 84 22 07 00 00    	je     3d60 <TextCopyF+0x78a>
+    363e:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    3645:	00 
+    3646:	48 8b 00             	mov    (%rax),%rax
+    3649:	48 85 c0             	test   %rax,%rax
+    364c:	0f 84 0e 07 00 00    	je     3d60 <TextCopyF+0x78a>
+    3652:	48 c7 84 24 c8 00 00 	movq   $0x0,0xc8(%rsp)
+    3659:	00 00 00 00 00 
+    365e:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    3665:	00 
+    3666:	48 8b 00             	mov    (%rax),%rax
+    3669:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+    3670:	00 
+    3671:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    3678:	00 
+    3679:	48 8b 00             	mov    (%rax),%rax
+    367c:	48 83 e8 01          	sub    $0x1,%rax
+    3680:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    3687:	00 
+    3688:	48 c7 84 24 c0 00 00 	movq   $0x0,0xc0(%rsp)
+    368f:	00 00 00 00 00 
+    3694:	e9 66 06 00 00       	jmp    3cff <TextCopyF+0x729>
+    3699:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    36a0:	00 
+    36a1:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    36a8:	00 
+    36a9:	48 01 d0             	add    %rdx,%rax
+    36ac:	0f b6 00             	movzbl (%rax),%eax
+    36af:	3c 25                	cmp    $0x25,%al
+    36b1:	74 3d                	je     36f0 <TextCopyF+0x11a>
+    36b3:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    36ba:	00 
+    36bb:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    36c2:	00 
+    36c3:	48 8d 0c 02          	lea    (%rdx,%rax,1),%rcx
+    36c7:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    36ce:	00 
+    36cf:	48 8d 50 01          	lea    0x1(%rax),%rdx
+    36d3:	48 89 94 24 c8 00 00 	mov    %rdx,0xc8(%rsp)
+    36da:	00 
+    36db:	48 8b 94 24 e0 00 00 	mov    0xe0(%rsp),%rdx
+    36e2:	00 
+    36e3:	48 01 c2             	add    %rax,%rdx
+    36e6:	0f b6 01             	movzbl (%rcx),%eax
+    36e9:	88 02                	mov    %al,(%rdx)
+    36eb:	e9 06 06 00 00       	jmp    3cf6 <TextCopyF+0x720>
+    36f0:	48 83 84 24 c0 00 00 	addq   $0x1,0xc0(%rsp)
+    36f7:	00 01 
+    36f9:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    3700:	00 
+    3701:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    3708:	00 
+    3709:	48 01 d0             	add    %rdx,%rax
+    370c:	0f b6 00             	movzbl (%rax),%eax
+    370f:	84 c0                	test   %al,%al
+    3711:	0f 84 1a 06 00 00    	je     3d31 <TextCopyF+0x75b>
+    3717:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    371e:	00 
+    371f:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    3726:	00 
+    3727:	48 01 d0             	add    %rdx,%rax
+    372a:	0f b6 00             	movzbl (%rax),%eax
+    372d:	3c 25                	cmp    $0x25,%al
+    372f:	75 27                	jne    3758 <TextCopyF+0x182>
+    3731:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    3738:	00 
+    3739:	48 8d 50 01          	lea    0x1(%rax),%rdx
+    373d:	48 89 94 24 c8 00 00 	mov    %rdx,0xc8(%rsp)
+    3744:	00 
+    3745:	48 8b 94 24 e0 00 00 	mov    0xe0(%rsp),%rdx
+    374c:	00 
+    374d:	48 01 d0             	add    %rdx,%rax
+    3750:	c6 00 25             	movb   $0x25,(%rax)
+    3753:	e9 9e 05 00 00       	jmp    3cf6 <TextCopyF+0x720>
+    3758:	48 c7 84 24 b8 00 00 	movq   $0xa,0xb8(%rsp)
+    375f:	00 0a 00 00 00 
+    3764:	48 c7 84 24 b0 00 00 	movq   $0x0,0xb0(%rsp)
+    376b:	00 00 00 00 00 
+    3770:	c6 84 24 af 00 00 00 	movb   $0x0,0xaf(%rsp)
+    3777:	00 
+    3778:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    377f:	00 
+    3780:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    3787:	00 
+    3788:	48 01 d0             	add    %rdx,%rax
+    378b:	0f b6 00             	movzbl (%rax),%eax
+    378e:	0f b6 c0             	movzbl %al,%eax
+    3791:	83 f8 32             	cmp    $0x32,%eax
+    3794:	74 3f                	je     37d5 <TextCopyF+0x1ff>
+    3796:	83 f8 32             	cmp    $0x32,%eax
+    3799:	7f 50                	jg     37eb <TextCopyF+0x215>
+    379b:	83 f8 30             	cmp    $0x30,%eax
+    379e:	74 07                	je     37a7 <TextCopyF+0x1d1>
+    37a0:	83 f8 31             	cmp    $0x31,%eax
+    37a3:	74 19                	je     37be <TextCopyF+0x1e8>
+    37a5:	eb 44                	jmp    37eb <TextCopyF+0x215>
+    37a7:	48 c7 84 24 b8 00 00 	movq   $0x10,0xb8(%rsp)
+    37ae:	00 10 00 00 00 
+    37b3:	48 83 84 24 c0 00 00 	addq   $0x1,0xc0(%rsp)
+    37ba:	00 01 
+    37bc:	eb 2d                	jmp    37eb <TextCopyF+0x215>
+    37be:	48 c7 84 24 b8 00 00 	movq   $0xa,0xb8(%rsp)
+    37c5:	00 0a 00 00 00 
+    37ca:	48 83 84 24 c0 00 00 	addq   $0x1,0xc0(%rsp)
+    37d1:	00 01 
+    37d3:	eb 16                	jmp    37eb <TextCopyF+0x215>
+    37d5:	48 c7 84 24 b8 00 00 	movq   $0x2,0xb8(%rsp)
+    37dc:	00 02 00 00 00 
+    37e1:	48 83 84 24 c0 00 00 	addq   $0x1,0xc0(%rsp)
+    37e8:	00 01 
+    37ea:	90                   	nop
+    37eb:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    37f2:	00 
+    37f3:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    37fa:	00 
+    37fb:	48 01 d0             	add    %rdx,%rax
+    37fe:	0f b6 00             	movzbl (%rax),%eax
+    3801:	84 c0                	test   %al,%al
+    3803:	0f 84 2b 05 00 00    	je     3d34 <TextCopyF+0x75e>
+    3809:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    3810:	00 
+    3811:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    3818:	00 
+    3819:	48 01 d0             	add    %rdx,%rax
+    381c:	0f b6 00             	movzbl (%rax),%eax
+    381f:	0f b6 c0             	movzbl %al,%eax
+    3822:	83 f8 7a             	cmp    $0x7a,%eax
+    3825:	0f 84 0b 01 00 00    	je     3936 <TextCopyF+0x360>
+    382b:	83 f8 7a             	cmp    $0x7a,%eax
+    382e:	0f 8f 6b 03 00 00    	jg     3b9f <TextCopyF+0x5c9>
+    3834:	83 f8 75             	cmp    $0x75,%eax
+    3837:	0f 84 88 00 00 00    	je     38c5 <TextCopyF+0x2ef>
+    383d:	83 f8 75             	cmp    $0x75,%eax
+    3840:	0f 8f 59 03 00 00    	jg     3b9f <TextCopyF+0x5c9>
+    3846:	83 f8 73             	cmp    $0x73,%eax
+    3849:	0f 84 a1 02 00 00    	je     3af0 <TextCopyF+0x51a>
+    384f:	83 f8 73             	cmp    $0x73,%eax
+    3852:	0f 8f 47 03 00 00    	jg     3b9f <TextCopyF+0x5c9>
+    3858:	83 f8 72             	cmp    $0x72,%eax
+    385b:	0f 84 bf 01 00 00    	je     3a20 <TextCopyF+0x44a>
+    3861:	83 f8 72             	cmp    $0x72,%eax
+    3864:	0f 8f 35 03 00 00    	jg     3b9f <TextCopyF+0x5c9>
+    386a:	83 f8 6f             	cmp    $0x6f,%eax
+    386d:	0f 84 e7 00 00 00    	je     395a <TextCopyF+0x384>
+    3873:	83 f8 6f             	cmp    $0x6f,%eax
+    3876:	0f 8f 23 03 00 00    	jg     3b9f <TextCopyF+0x5c9>
+    387c:	83 f8 6c             	cmp    $0x6c,%eax
+    387f:	0f 84 8c 00 00 00    	je     3911 <TextCopyF+0x33b>
+    3885:	83 f8 6c             	cmp    $0x6c,%eax
+    3888:	0f 8f 11 03 00 00    	jg     3b9f <TextCopyF+0x5c9>
+    388e:	83 f8 69             	cmp    $0x69,%eax
+    3891:	0f 84 f0 01 00 00    	je     3a87 <TextCopyF+0x4b1>
+    3897:	83 f8 69             	cmp    $0x69,%eax
+    389a:	0f 8f ff 02 00 00    	jg     3b9f <TextCopyF+0x5c9>
+    38a0:	83 f8 68             	cmp    $0x68,%eax
+    38a3:	74 46                	je     38eb <TextCopyF+0x315>
+    38a5:	83 f8 68             	cmp    $0x68,%eax
+    38a8:	0f 8f f1 02 00 00    	jg     3b9f <TextCopyF+0x5c9>
+    38ae:	83 f8 63             	cmp    $0x63,%eax
+    38b1:	0f 84 aa 02 00 00    	je     3b61 <TextCopyF+0x58b>
+    38b7:	83 f8 65             	cmp    $0x65,%eax
+    38ba:	0f 84 02 01 00 00    	je     39c2 <TextCopyF+0x3ec>
+    38c0:	e9 da 02 00 00       	jmp    3b9f <TextCopyF+0x5c9>
+    38c5:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    38cc:	00 
+    38cd:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    38d1:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    38d8:	00 
+    38d9:	8b 00                	mov    (%rax),%eax
+    38db:	0f b6 c0             	movzbl %al,%eax
+    38de:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    38e5:	00 
+    38e6:	e9 f1 02 00 00       	jmp    3bdc <TextCopyF+0x606>
+    38eb:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    38f2:	00 
+    38f3:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    38f7:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    38fe:	00 
+    38ff:	8b 00                	mov    (%rax),%eax
+    3901:	0f b7 c0             	movzwl %ax,%eax
+    3904:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    390b:	00 
+    390c:	e9 cb 02 00 00       	jmp    3bdc <TextCopyF+0x606>
+    3911:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    3918:	00 
+    3919:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    391d:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    3924:	00 
+    3925:	8b 00                	mov    (%rax),%eax
+    3927:	89 c0                	mov    %eax,%eax
+    3929:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    3930:	00 
+    3931:	e9 a6 02 00 00       	jmp    3bdc <TextCopyF+0x606>
+    3936:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    393d:	00 
+    393e:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    3942:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    3949:	00 
+    394a:	48 8b 00             	mov    (%rax),%rax
+    394d:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    3954:	00 
+    3955:	e9 82 02 00 00       	jmp    3bdc <TextCopyF+0x606>
+    395a:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    3961:	00 
+    3962:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    3966:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    396d:	00 
+    396e:	8b 00                	mov    (%rax),%eax
+    3970:	88 84 24 8b 00 00 00 	mov    %al,0x8b(%rsp)
+    3977:	0f b6 84 24 8b 00 00 	movzbl 0x8b(%rsp),%eax
+    397e:	00 
+    397f:	c0 e8 07             	shr    $0x7,%al
+    3982:	88 84 24 af 00 00 00 	mov    %al,0xaf(%rsp)
+    3989:	80 bc 24 af 00 00 00 	cmpb   $0x0,0xaf(%rsp)
+    3990:	00 
+    3991:	74 19                	je     39ac <TextCopyF+0x3d6>
+    3993:	48 0f be 84 24 8b 00 	movsbq 0x8b(%rsp),%rax
+    399a:	00 00 
+    399c:	48 f7 d8             	neg    %rax
+    399f:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    39a6:	00 
+    39a7:	e9 30 02 00 00       	jmp    3bdc <TextCopyF+0x606>
+    39ac:	48 0f be 84 24 8b 00 	movsbq 0x8b(%rsp),%rax
+    39b3:	00 00 
+    39b5:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    39bc:	00 
+    39bd:	e9 1a 02 00 00       	jmp    3bdc <TextCopyF+0x606>
+    39c2:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    39c9:	00 
+    39ca:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    39ce:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    39d5:	00 
+    39d6:	8b 00                	mov    (%rax),%eax
+    39d8:	66 89 44 24 7e       	mov    %ax,0x7e(%rsp)
+    39dd:	0f b7 44 24 7e       	movzwl 0x7e(%rsp),%eax
+    39e2:	66 c1 e8 0f          	shr    $0xf,%ax
+    39e6:	88 84 24 af 00 00 00 	mov    %al,0xaf(%rsp)
+    39ed:	80 bc 24 af 00 00 00 	cmpb   $0x0,0xaf(%rsp)
+    39f4:	00 
+    39f5:	74 16                	je     3a0d <TextCopyF+0x437>
+    39f7:	48 0f bf 44 24 7e    	movswq 0x7e(%rsp),%rax
+    39fd:	48 f7 d8             	neg    %rax
+    3a00:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    3a07:	00 
+    3a08:	e9 cf 01 00 00       	jmp    3bdc <TextCopyF+0x606>
+    3a0d:	48 0f bf 44 24 7e    	movswq 0x7e(%rsp),%rax
+    3a13:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    3a1a:	00 
+    3a1b:	e9 bc 01 00 00       	jmp    3bdc <TextCopyF+0x606>
+    3a20:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    3a27:	00 
+    3a28:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    3a2c:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    3a33:	00 
+    3a34:	8b 00                	mov    (%rax),%eax
+    3a36:	89 84 24 8c 00 00 00 	mov    %eax,0x8c(%rsp)
+    3a3d:	8b 84 24 8c 00 00 00 	mov    0x8c(%rsp),%eax
+    3a44:	c1 e8 1f             	shr    $0x1f,%eax
+    3a47:	88 84 24 af 00 00 00 	mov    %al,0xaf(%rsp)
+    3a4e:	80 bc 24 af 00 00 00 	cmpb   $0x0,0xaf(%rsp)
+    3a55:	00 
+    3a56:	74 19                	je     3a71 <TextCopyF+0x49b>
+    3a58:	8b 84 24 8c 00 00 00 	mov    0x8c(%rsp),%eax
+    3a5f:	48 98                	cltq
+    3a61:	48 f7 d8             	neg    %rax
+    3a64:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    3a6b:	00 
+    3a6c:	e9 6b 01 00 00       	jmp    3bdc <TextCopyF+0x606>
+    3a71:	8b 84 24 8c 00 00 00 	mov    0x8c(%rsp),%eax
+    3a78:	48 98                	cltq
+    3a7a:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    3a81:	00 
+    3a82:	e9 55 01 00 00       	jmp    3bdc <TextCopyF+0x606>
+    3a87:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    3a8e:	00 
+    3a8f:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    3a93:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    3a9a:	00 
+    3a9b:	48 8b 00             	mov    (%rax),%rax
+    3a9e:	48 89 84 24 80 00 00 	mov    %rax,0x80(%rsp)
+    3aa5:	00 
+    3aa6:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    3aad:	00 
+    3aae:	48 c1 e8 3f          	shr    $0x3f,%rax
+    3ab2:	88 84 24 af 00 00 00 	mov    %al,0xaf(%rsp)
+    3ab9:	80 bc 24 af 00 00 00 	cmpb   $0x0,0xaf(%rsp)
+    3ac0:	00 
+    3ac1:	74 18                	je     3adb <TextCopyF+0x505>
+    3ac3:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    3aca:	00 
+    3acb:	48 f7 d8             	neg    %rax
+    3ace:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    3ad5:	00 
+    3ad6:	e9 01 01 00 00       	jmp    3bdc <TextCopyF+0x606>
+    3adb:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    3ae2:	00 
+    3ae3:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    3aea:	00 
+    3aeb:	e9 ec 00 00 00       	jmp    3bdc <TextCopyF+0x606>
+    3af0:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    3af7:	00 
+    3af8:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    3afc:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    3b03:	00 
+    3b04:	48 8b 00             	mov    (%rax),%rax
+    3b07:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    3b0c:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3b11:	48 85 c0             	test   %rax,%rax
+    3b14:	75 0c                	jne    3b22 <TextCopyF+0x54c>
+    3b16:	48 8d 05 8d 0c 00 00 	lea    0xc8d(%rip),%rax        # 47aa <AttributeMask+0x4a>
+    3b1d:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    3b22:	4c 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%r8
+    3b29:	00 
+    3b2a:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    3b31:	00 
+    3b32:	48 8b 10             	mov    (%rax),%rdx
+    3b35:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3b3c:	00 
+    3b3d:	48 8d 0c 02          	lea    (%rdx,%rax,1),%rcx
+    3b41:	48 8d 54 24 70       	lea    0x70(%rsp),%rdx
+    3b46:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    3b4d:	00 
+    3b4e:	4d 89 c1             	mov    %r8,%r9
+    3b51:	49 89 d0             	mov    %rdx,%r8
+    3b54:	48 89 c2             	mov    %rax,%rdx
+    3b57:	e8 7a fa ff ff       	call   35d6 <TextCopyF>
+    3b5c:	e9 95 01 00 00       	jmp    3cf6 <TextCopyF+0x720>
+    3b61:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    3b68:	00 
+    3b69:	48 8d 50 08          	lea    0x8(%rax),%rdx
+    3b6d:	48 89 94 24 f8 00 00 	mov    %rdx,0xf8(%rsp)
+    3b74:	00 
+    3b75:	8b 08                	mov    (%rax),%ecx
+    3b77:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    3b7e:	00 
+    3b7f:	48 8d 50 01          	lea    0x1(%rax),%rdx
+    3b83:	48 89 94 24 c8 00 00 	mov    %rdx,0xc8(%rsp)
+    3b8a:	00 
+    3b8b:	48 8b 94 24 e0 00 00 	mov    0xe0(%rsp),%rdx
+    3b92:	00 
+    3b93:	48 01 d0             	add    %rdx,%rax
+    3b96:	89 ca                	mov    %ecx,%edx
+    3b98:	88 10                	mov    %dl,(%rax)
+    3b9a:	e9 57 01 00 00       	jmp    3cf6 <TextCopyF+0x720>
+    3b9f:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    3ba6:	00 
+    3ba7:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    3bae:	00 
+    3baf:	48 8d 0c 02          	lea    (%rdx,%rax,1),%rcx
+    3bb3:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    3bba:	00 
+    3bbb:	48 8d 50 01          	lea    0x1(%rax),%rdx
+    3bbf:	48 89 94 24 c8 00 00 	mov    %rdx,0xc8(%rsp)
+    3bc6:	00 
+    3bc7:	48 8b 94 24 e0 00 00 	mov    0xe0(%rsp),%rdx
+    3bce:	00 
+    3bcf:	48 01 c2             	add    %rax,%rdx
+    3bd2:	0f b6 01             	movzbl (%rcx),%eax
+    3bd5:	88 02                	mov    %al,(%rdx)
+    3bd7:	e9 1a 01 00 00       	jmp    3cf6 <TextCopyF+0x720>
+    3bdc:	c7 84 24 a8 00 00 00 	movl   $0x0,0xa8(%rsp)
+    3be3:	00 00 00 00 
+    3be7:	48 83 bc 24 b0 00 00 	cmpq   $0x0,0xb0(%rsp)
+    3bee:	00 00 
+    3bf0:	75 71                	jne    3c63 <TextCopyF+0x68d>
+    3bf2:	8b 84 24 a8 00 00 00 	mov    0xa8(%rsp),%eax
+    3bf9:	8d 50 01             	lea    0x1(%rax),%edx
+    3bfc:	89 94 24 a8 00 00 00 	mov    %edx,0xa8(%rsp)
+    3c03:	48 98                	cltq
+    3c05:	c6 44 04 2a 30       	movb   $0x30,0x2a(%rsp,%rax,1)
+    3c0a:	eb 62                	jmp    3c6e <TextCopyF+0x698>
+    3c0c:	48 8b 84 24 b0 00 00 	mov    0xb0(%rsp),%rax
+    3c13:	00 
+    3c14:	ba 00 00 00 00       	mov    $0x0,%edx
+    3c19:	48 f7 b4 24 b8 00 00 	divq   0xb8(%rsp)
+    3c20:	00 
+    3c21:	48 89 d1             	mov    %rdx,%rcx
+    3c24:	8b 84 24 a8 00 00 00 	mov    0xa8(%rsp),%eax
+    3c2b:	8d 50 01             	lea    0x1(%rax),%edx
+    3c2e:	89 94 24 a8 00 00 00 	mov    %edx,0xa8(%rsp)
+    3c35:	48 8d 15 84 0b 00 00 	lea    0xb84(%rip),%rdx        # 47c0 <sample.0>
+    3c3c:	0f b6 14 11          	movzbl (%rcx,%rdx,1),%edx
+    3c40:	48 98                	cltq
+    3c42:	88 54 04 2a          	mov    %dl,0x2a(%rsp,%rax,1)
+    3c46:	48 8b 84 24 b0 00 00 	mov    0xb0(%rsp),%rax
+    3c4d:	00 
+    3c4e:	ba 00 00 00 00       	mov    $0x0,%edx
+    3c53:	48 f7 b4 24 b8 00 00 	divq   0xb8(%rsp)
+    3c5a:	00 
+    3c5b:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    3c62:	00 
+    3c63:	48 83 bc 24 b0 00 00 	cmpq   $0x0,0xb0(%rsp)
+    3c6a:	00 00 
+    3c6c:	75 9e                	jne    3c0c <TextCopyF+0x636>
+    3c6e:	80 bc 24 af 00 00 00 	cmpb   $0x0,0xaf(%rsp)
+    3c75:	00 
+    3c76:	74 18                	je     3c90 <TextCopyF+0x6ba>
+    3c78:	8b 84 24 a8 00 00 00 	mov    0xa8(%rsp),%eax
+    3c7f:	8d 50 01             	lea    0x1(%rax),%edx
+    3c82:	89 94 24 a8 00 00 00 	mov    %edx,0xa8(%rsp)
+    3c89:	48 98                	cltq
+    3c8b:	c6 44 04 2a 2d       	movb   $0x2d,0x2a(%rsp,%rax,1)
+    3c90:	8b 84 24 a8 00 00 00 	mov    0xa8(%rsp),%eax
+    3c97:	83 e8 01             	sub    $0x1,%eax
+    3c9a:	89 84 24 a4 00 00 00 	mov    %eax,0xa4(%rsp)
+    3ca1:	eb 37                	jmp    3cda <TextCopyF+0x704>
+    3ca3:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    3caa:	00 
+    3cab:	48 8d 50 01          	lea    0x1(%rax),%rdx
+    3caf:	48 89 94 24 c8 00 00 	mov    %rdx,0xc8(%rsp)
+    3cb6:	00 
+    3cb7:	48 8b 94 24 e0 00 00 	mov    0xe0(%rsp),%rdx
+    3cbe:	00 
+    3cbf:	48 01 c2             	add    %rax,%rdx
+    3cc2:	8b 84 24 a4 00 00 00 	mov    0xa4(%rsp),%eax
+    3cc9:	48 98                	cltq
+    3ccb:	0f b6 44 04 2a       	movzbl 0x2a(%rsp,%rax,1),%eax
+    3cd0:	88 02                	mov    %al,(%rdx)
+    3cd2:	83 ac 24 a4 00 00 00 	subl   $0x1,0xa4(%rsp)
+    3cd9:	01 
+    3cda:	83 bc 24 a4 00 00 00 	cmpl   $0x0,0xa4(%rsp)
+    3ce1:	00 
+    3ce2:	78 12                	js     3cf6 <TextCopyF+0x720>
+    3ce4:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    3ceb:	00 
+    3cec:	48 3b 84 24 90 00 00 	cmp    0x90(%rsp),%rax
+    3cf3:	00 
+    3cf4:	72 ad                	jb     3ca3 <TextCopyF+0x6cd>
+    3cf6:	48 83 84 24 c0 00 00 	addq   $0x1,0xc0(%rsp)
+    3cfd:	00 01 
+    3cff:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    3d06:	00 
+    3d07:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    3d0e:	00 
+    3d0f:	48 01 d0             	add    %rdx,%rax
+    3d12:	0f b6 00             	movzbl (%rax),%eax
+    3d15:	84 c0                	test   %al,%al
+    3d17:	74 1c                	je     3d35 <TextCopyF+0x75f>
+    3d19:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    3d20:	00 
+    3d21:	48 3b 84 24 90 00 00 	cmp    0x90(%rsp),%rax
+    3d28:	00 
+    3d29:	0f 82 6a f9 ff ff    	jb     3699 <TextCopyF+0xc3>
+    3d2f:	eb 04                	jmp    3d35 <TextCopyF+0x75f>
+    3d31:	90                   	nop
+    3d32:	eb 01                	jmp    3d35 <TextCopyF+0x75f>
+    3d34:	90                   	nop
+    3d35:	48 8b 94 24 e0 00 00 	mov    0xe0(%rsp),%rdx
+    3d3c:	00 
+    3d3d:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    3d44:	00 
+    3d45:	48 01 d0             	add    %rdx,%rax
+    3d48:	c6 00 00             	movb   $0x0,(%rax)
+    3d4b:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    3d52:	00 
+    3d53:	48 8b 94 24 c8 00 00 	mov    0xc8(%rsp),%rdx
+    3d5a:	00 
+    3d5b:	48 89 10             	mov    %rdx,(%rax)
+    3d5e:	eb 01                	jmp    3d61 <TextCopyF+0x78b>
+    3d60:	90                   	nop
+    3d61:	48 81 c4 d8 00 00 00 	add    $0xd8,%rsp
+    3d68:	c3                   	ret
+    3d69:	90                   	nop
+    3d6a:	90                   	nop
+    3d6b:	90                   	nop
+    3d6c:	90                   	nop
+    3d6d:	90                   	nop
+    3d6e:	90                   	nop
+    3d6f:	90                   	nop
+
+0000000000003d70 <AddTimerEvent>:
+    3d70:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 8088 <__IAT_start__>
+    3d76:	90                   	nop
+    3d77:	90                   	nop
+
+0000000000003d78 <AllocNonMapped>:
+    3d78:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 8090 <__imp_AllocNonMapped>
+    3d7e:	90                   	nop
+    3d7f:	90                   	nop
+
+0000000000003d80 <AllocatePages>:
+    3d80:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 8098 <__imp_AllocatePages>
+    3d86:	90                   	nop
+    3d87:	90                   	nop
+
+0000000000003d88 <_DebugPrintf>:
+    3d88:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 80a0 <__imp__DebugPrintf>
+    3d8e:	90                   	nop
+    3d8f:	90                   	nop
+
+0000000000003d90 <__cli>:
+    3d90:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 80a8 <__imp___cli>
+    3d96:	90                   	nop
+    3d97:	90                   	nop
+
+0000000000003d98 <mcalloc>:
+    3d98:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 80b0 <__imp_mcalloc>
+    3d9e:	90                   	nop
+    3d9f:	90                   	nop
+
+0000000000003da0 <memcpy>:
+    3da0:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 80b8 <__imp_memcpy>
+    3da6:	90                   	nop
+    3da7:	90                   	nop
+
+0000000000003da8 <memset>:
+    3da8:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 80c0 <__imp_memset>
+    3dae:	90                   	nop
+    3daf:	90                   	nop
+
+0000000000003db0 <mfree>:
+    3db0:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 80c8 <__imp_mfree>
+    3db6:	90                   	nop
+    3db7:	90                   	nop
+
+0000000000003db8 <mrealloc>:
+    3db8:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 80d0 <__imp_mrealloc>
+    3dbe:	90                   	nop
+    3dbf:	90                   	nop
+
+0000000000003dc0 <va_DebugPrintf>:
+    3dc0:	ff 25 12 43 00 00    	jmp    *0x4312(%rip)        # 80d8 <__imp_va_DebugPrintf>
+    3dc6:	90                   	nop
+    3dc7:	90                   	nop

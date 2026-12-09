@@ -21,7 +21,7 @@ void SimpleCopyF(char *stream, uint64_t *size, const char **f, va_list ls){
             //	SAFELY EXTRACT VARIADIC ARGUMENTS
             // Smaller integer types (char, short) are automatically promoted to int/unsigned int by the C compiler.
             switch(format[cc]){
-                case FormatUInteger8:	{value = (uint64_t)(uint8_t) va_arg(ls, unsigned int);	break;}
+                case FormatUInteger8:	{value = (uint64_t)(uint8_t)va_arg(ls, unsigned int);	break;}
                 case FormatUInteger16:	{value = (uint64_t)(uint16_t)va_arg(ls, unsigned int);	break;}
                 case FormatUInteger32:	{value = (uint64_t)va_arg(ls, uint32_t);				break;}
                 case FormatUInteger64:	{value = va_arg(ls, uint64_t);							break;}
@@ -82,17 +82,23 @@ void SimpleCopyF(char *stream, uint64_t *size, const char **f, va_list ls){
     //	GUARANTEE NULL TERMINATION
     stream[counter] = '\0';
 	*size = counter;
-    
-    va_end(ls);
 
 	*f = format;
+	return;
 }
 
-void DebugPrintf(const char *f, ...){
-	va_list	ls;	va_start(ls, f);
-	static __linkersection(.bss) char stream[1024] = {0};
-	// memset(stream, 0, sizeof(stream));
+static __linkersection(.bss) char stream[EFI_PAGE_SIZE] = {0};
+void va_DebugPrintf(const char *f, va_list ls){
 	uint64_t size = sizeof(stream);
 	SimpleCopyF(stream, &size, &f, ls);
 	e9print(stream, size);
+	memset(stream, 0, size + 1);
+	return;
+}
+
+void _DebugPrintf(const char *f, ...){
+	va_list	ls;	va_start(ls, f);
+	va_DebugPrintf(f, ls);
+	va_end(ls);
+	return;
 }

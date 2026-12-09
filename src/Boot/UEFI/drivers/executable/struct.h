@@ -43,7 +43,7 @@ typedef struct PeHeader{
 	UINT16			mSizeOfOptionalHeader;
 	//	The flags that indicate the attributes of the file.
 	PeCharacteristics	mCharacteristics;
-}__attribute__((packed)) PeHeader;
+}__packed PeHeader;
 
 //* Source: "https://wiki.osdev.org/PE?__cf_chl_f_tk=.T9lp0m3.pXqaiO7WEjHNnPHRi0IizT0Sdh0f8gCWoc-1783009675-1.0.1.1-2_VObqX4vqRP0wizoNJxGCEW3LE17pF155H4lNteJTw"
 // Index	Position			Contents											Section			Notes
@@ -66,7 +66,7 @@ typedef struct PeHeader{
 // 15		216 	232			reserved 		both fields must be zero 
 typedef struct PeRVAnSize{
 	UINT32 RVA, Size;
-}__attribute__((packed)) PeRVAnSize, PeDataDirectory[];
+}__packed PeRVAnSize, PeDataDirectory[];
 
 typedef struct Pe32OptionalHeader{
 	PeOptionalHeaderType			mMagic; // 0x010b - PE32
@@ -99,7 +99,7 @@ typedef struct Pe32OptionalHeader{
 	UINT32				mSizeOfHeapCommit;
 	UINT32				mLoaderFlags;
 	UINT32				mNumberOfRvaAndSizes;
-}__attribute__((packed)) Pe32OptionalHeader;
+}__packed Pe32OptionalHeader;
 typedef struct Pe32PlusOptionalHeader{
 	PeOptionalHeaderType			mMagic; // 0x020b - PE32+ (64 bit)
 	UINT8					mMajorLinkerVersion;
@@ -130,7 +130,7 @@ typedef struct Pe32PlusOptionalHeader{
 	UINT64				mSizeOfHeapCommit;
 	UINT32				mLoaderFlags;
 	UINT32				mNumberOfRvaAndSizes;
-}__attribute__((packed)) Pe32PlusOptionalHeader;
+}__packed Pe32PlusOptionalHeader;
 
 
 //	There is a Chunk of The PE32(+) Format that contains an array of These(Around 16 as since the Spec defines for 16, 
@@ -146,7 +146,7 @@ typedef struct PeImageSectionHeader{ // size 40 bytes
 	UINT16    				mNumberOfRelocations;
 	UINT16    				mNumberOfLinenumbers;
 	PeSectionCharacteristics    mCharacteristics;
-}__attribute__((packed)) PeImageSectionHeader;
+}__packed PeImageSectionHeader;
 
 // At PeDataDirectory[0]
 
@@ -156,19 +156,19 @@ typedef struct{
 	UINT32	mHandler;
 	UINT32	mHandlerData;
 	UINT32	mVirtualPrologAddress;
-}__attribute__((packed)) Pe32MIPSExceptionDataEntry;
+}__packed Pe32MIPSExceptionDataEntry;
 typedef struct{
 	UINT32	mAddressRVA;
 	UINT32	mEndRVA;
 	UINT32	mUnwindRVA;
-}__attribute__((packed)) Pe32PlusExceptionDataEntry, PeItaniumExceptionDataEntry;
+}__packed Pe32PlusExceptionDataEntry, PeItaniumExceptionDataEntry;
 typedef struct{
 	UINT32	mVirtualAddress;
 	UINT32	mPrologLength	:	8;
 	UINT32	mFunctionLength	:	22;
 	UINT32	mIs32Bit		:	1;
 	UINT32	mHasHandler		:	1;
-}__attribute__((packed)) PeARMExceptionDataEntry, PePowerPCExceptionDataEntry, PeSH3WinCEExceptionDataEntry, PeSH4WinCEExceptionDataEntry;
+}__packed PeARMExceptionDataEntry, PePowerPCExceptionDataEntry, PeSH3WinCEExceptionDataEntry, PeSH4WinCEExceptionDataEntry;
 
 typedef struct PeResourceRootDirectory{
 	PeResourceType					mCharacteristics;
@@ -183,7 +183,7 @@ typedef struct PeResourceRootDirectory{
 	//		Name, 
 	//		Language entries. 
 	UINT16						mNIDEntres;
-}__attribute__((packed)) PeResourceRootDirectory;
+}__packed PeResourceRootDirectory;
 typedef struct PeResourceDirectoryEntry{
 	union{
 		//	The actual Integer ID.
@@ -205,7 +205,7 @@ typedef struct PeResourceDirectoryEntry{
 			UINT32 mIsDirectory	:	1;
 		};
 	};
-}__attribute__((packed)) PeResourceDirectoryEntry;
+}__packed PeResourceDirectoryEntry;
 
 typedef struct PeResourceString{
 	UINT16 mLength;
@@ -227,7 +227,7 @@ typedef struct PeResourceDataEntry{
 
 typedef struct PeExportAddressEntry{
 	UINT32 mExportRVA;
-}__attribute__((packed)) PeExportAddressEntry;
+}__packed PeExportAddressEntry;
 //	The Name Pointer refers to the Exported Name for an Index, 
 //	whilst the Ordinal Pointer RVAs refers to a Biased Indices to the Actual Addresses/Pointers that are exported.
 //	Since the Indices are the Same: 
@@ -250,7 +250,7 @@ typedef struct PeExportDirectoryEntry{
 	//	Ordinals are biased by the Ordinal Base field of the export directory table.
 	//	In other words, the ordinal base must be subtracted from the ordinals to obtain true indexes into the export address table.
 	UINT32	OrdinalPointerRVA;
-}__attribute__((packed)) PeExportDirectoryEntry;
+}__packed PeExportDirectoryEntry;
 
 typedef struct PeImportDirectoryEntry{
 	//	The RVA of the import lookup table.
@@ -289,7 +289,7 @@ typedef union PeImportLookupEntry32{
         // Bit 31: 1 if imported by ordinal, 0 if imported by name
         UINT32 ImportByOrdinal        : 1;
     }Bits;
-}__attribute__((packed)) PeImportLookupEntry32;
+}__packed PeImportLookupEntry32;
 // Import Lookup Table Entry (ILT) - PE32+
 //	Bit(s)		Size		Bit-field				Description
 //	63			1			Ordinal/Name Flag		If this bit is set, import by ordinal. Otherwise, import by name.
@@ -308,13 +308,13 @@ typedef union PeImportLookupEntry64{
         // Bit 63: 1 if imported by ordinal, 0 if imported by name
         UINT64 ImportByOrdinal        : 1;
     }Bits;
-}__attribute__((packed)) PeImportLookupEntry64;
+}__packed PeImportLookupEntry64;
 
 // Import Name Entry (when importing by name)
 typedef struct PeImportNameEntry{
     UINT16 Hint;                      // Index into Export Name Pointer table (for faster lookup)
     char Name[];                       // NULL-terminated name string (variable length)
-}__attribute__((packed)) PeImportNameEntry, PeImportHintEntry;
+}__packed PeImportNameEntry, PeImportHintEntry;
 
 // Macros for relocation entry
 #define PE_RELOC_OFFSET(entry)          ((entry).Data & 0x0FFF)
@@ -326,10 +326,10 @@ typedef union PeRelocationEntry{
 	struct{
 		//	The Offset within the Page, that this Relocation is in.
 		//	It can point to a 32-bit(Pe32) or 64-bit(Pe32Plus) Integer.
-		UINT16 Offset		: 12;
+		UINT16 Offset	: 12;
 		UINT16 Type		: 4;
-	};
-}__attribute__((packed)) PeRelocationEntry, PeRelocationTable[];
+	}__packed;
+}__packed PeRelocationEntry, PeRelocationTable[];
 // Relocations within a 4kB Page.
 typedef struct PeBaseRelocationBlock{
 	//	This is the base address of the 4KB page.
@@ -337,7 +337,7 @@ typedef struct PeBaseRelocationBlock{
     UINT32 PageRVA;
 	// Total Size of this relocation block, Being All Relocation Entries + Relocation Base
     UINT32 BlockSize;
-}__attribute__((packed)) PeBaseRelocationBlock;
+}__packed PeBaseRelocationBlock;
 
 typedef union PeUnwindCode{
     struct {
@@ -419,7 +419,7 @@ typedef struct ExpandedPeExecutable{
 				void *Raw;
 				PeBaseRelocationBlock *relocations;
 			}data;
-			UINT32 nRelocationBlocks, *nRelocationEntriesPerBlock;
+			UINT32 nRelocationBlocks;
 		}reloc;
 		union{
 			void *Raw;

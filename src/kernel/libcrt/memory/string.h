@@ -2,11 +2,16 @@
 
 #include "memory.h"
 
+#ifdef STR
+	#undef STR
+#endif
+#define STR(Tok)	#Tok
+
 #define strncmp(a, b, len) memcmp((a), (b), (len))
-#define strcmp(a, b) strlen(a) != strlen(b)? false: memcmp((a), (b), (strlen(a) < strlen((b))? strlen(a): strlen(b)))
+#define strcmp(a, b) (strlen(a) != strlen(b)? false: memcmp((a), (b), strlen(a)))
 
 #define strncpy(dest, src, len) memcpy((dest), (src), (len))
-#define strcpy(dest, src) memcpy((dest), (src), (strlen((dest)) < strlen((src))? strlen((dest)): strlen((src))))
+#define strcpy(dest, src) memcpy((dest), (src), __min(strlen(dest), strlen(src)))
 
 #define strnclr(str, len) memset((str), 0, (len))
 #define strclr(str) memset((str), 0, strlen(str))
@@ -24,6 +29,8 @@ typedef uint32_t char32_t;
 bool isascii(char c);
 LibAPI bool isdigit(char c);
 LibAPI size_t strlen(const char *str);
+LibAPI size_t strlen16(const char16_t *str);
+LibAPI size_t strlen32(const char32_t *str);
 LibAPI bool strchecks(const char *str, const char *snippet);
 LibAPI int strcmpc(const char *a, const char *b);
 

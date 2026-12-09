@@ -35,7 +35,7 @@ static BLAKE2_INLINE UINT32 load32( const void *src )
 {
 #if defined(NATIVE_LITTLE_ENDIAN)
 	UINT32 w;
-	__memcpy(&w, src, sizeof w);
+	__memcpy((void *)&w, (void *)src, sizeof w);
 	return w;
 #else
 	const UINT8 *p = ( const UINT8 * )src;
@@ -50,7 +50,7 @@ static BLAKE2_INLINE UINT64 load64( const void *src )
 {
 #if defined(NATIVE_LITTLE_ENDIAN)
 	UINT64 w;
-	__memcpy(&w, src, sizeof w);
+	__memcpy((void *)&w, (void *)src, sizeof w);
 	return w;
 #else
 	const UINT8 *p = ( const UINT8 * )src;
@@ -69,7 +69,7 @@ static BLAKE2_INLINE UINT16 load16( const void *src )
 {
 #if defined(NATIVE_LITTLE_ENDIAN)
 	UINT16 w;
-	__memcpy(&w, src, sizeof w);
+	__memcpy((void *)&w, (void *)src, sizeof w);
 	return w;
 #else
 	const UINT8 *p = ( const UINT8 * )src;

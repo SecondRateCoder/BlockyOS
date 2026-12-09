@@ -1,13 +1,17 @@
 #include "frat.h"
 
+LBA getloc(conf_fsroot *root, fsblock *fb){
+	return DATAFIRST(root) + __safediv(((uint64_t)fb - (uint64_t)root->clusterbuffer.clusterMap), sizeof(fsblock));
+}
+
 bool checkdisk(char *path){
 #ifdef _DEBUG
 	dualprintf(fs_logf, stdout, "\nVerifying Disk GPT");
 #endif
 	bool out = false;
 	rawenv re = startup(path, 0x00, __FS_DEFAULTBLOCKSIZE);
-	uint8_t *block = readblocks(re, GPT_LBA, sizeof(miniGPT));
-	miniGPT *gpt = (miniGPT *)block;
+	uint8_t *block = readblocks(re, GPT_LBA, sizeof(DiskGPT_t));
+	DiskGPT_t *gpt = (DiskGPT_t *)block;
 #ifdef _DEBUG
 	// dualprintf(fs_logf, stdout, 
 	// 	"\nGPT Dump:"
@@ -49,8 +53,8 @@ partdim loadpart(char *path, GPTeNSTR name){
 #endif
 	if(checkdisk(path)){
 		rawenv re = startup(path, 0x00, __FS_DEFAULTBLOCKSIZE);
-		miniGPT *gpt = (miniGPT *)readblocks(re, GPT_LBA, sizeof(miniGPT));
-		GPTentry *ge = (GPTentry *)readblocks(re, gpt->partEntryLoc, gpt->nPartEntries * sizeof(GPTentry));
+		DiskGPT_t *gpt = (DiskGPT_t *)readblocks(re, GPT_LBA, sizeof(DiskGPT_t));
+		DiskGPTPartitionD_t *ge = (DiskGPTPartitionD_t *)readblocks(re, gpt->partEntryLoc, gpt->nPartEntries * sizeof(DiskGPTPartitionD_t));
 		dispose(re);
 		for(uint32_t i = 0x00; i < gpt->nPartEntries; i++){
 			if(!memcmp(name, ge[i].name, GPTeNAMESIZE)){
@@ -132,12 +136,12 @@ void formatpart(
 #endif
 }
 
-partdim queryparttablefs(miniGPT *gpt, rawenv re){
+partdim queryparttablefs(DiskGPT_t *gpt, rawenv re){
 #ifdef _DEBUG
 	dualprintf(fs_logf, stdout, "\n[%s:%u]  >>  Querying Part Table", __FILE__, __LINE__);
 #endif
 	// Query all Partitions for the FileSystem.
-	GPTentry *ge = (GPTentry *)readblocks(re, gpt->partEntryLoc, gpt->nPartEntries * sizeof(GPTentry));
+	DiskGPTPartitionD_t *ge = (DiskGPTPartitionD_t *)readblocks(re, gpt->partEntryLoc, gpt->nPartEntries * sizeof(DiskGPTPartitionD_t));
 	for(uint32_t i = 0x00; i < gpt->nPartEntries; i++){
 		char gptname[GPTeNAMELEN + 1];	memset(gptname, 0x00, GPTeNAMESIZE);
 		for(uint8_t cc = 0x00; cc < GPTeNAMELEN; ++cc){gptname[cc] = (ge[i].name[cc] & 0xFF);}
@@ -199,8 +203,8 @@ conf_fsroot *fmount(char *path){
 	if(checkdisk(path)){
 		// Get the LBA Info for a Partition
 		rawenv re = startup(path, 0x00, __FS_DEFAULTBLOCKSIZE);
-		void *block = readblocks(re, GPT_LBA, sizeof(miniGPT));
-		miniGPT *gpt = (miniGPT *)block;
+		void *block = readblocks(re, GPT_LBA, sizeof(DiskGPT_t));
+		DiskGPT_t *gpt = (DiskGPT_t *)block;
 		if(!(PART = queryparttablefs(gpt, re)).high){free(gpt); dispose(re);	return NULL;}
 		free(gpt);
 		re->Partition = PART.base;
@@ -364,7 +368,7 @@ void __finit(conf_fsroot *root, fsblock *fb, char *path){
 #endif
 	char *name = NULL;
 	for(uint64_t i = strlen(path); i > 0; i--){
-		if(i > GPTeNAMELEN){path[i] = '\0x00';}else{
+		if(i > GPTeNAMELEN){path[i] = '\0';}else{
 			if(path[i] == PATHnoSEP || path[i] == PATHSEP){name = path + i++;	break;}else 
 			if(!isascii(path[i])){path[i] = 0x00;}
 		}
@@ -636,11 +640,7 @@ void __fupdatetstamp(conf_fsroot *root, fsblock *file, bool wt){
 uint64_t __fsize(fhandle *fh){
 	uint64_t size = 0x00;
 	uint32_t cc = 0;
-	fsblock *tmp = NULL;
-	while((tmp = __ffindhi(fh->root, (uint64_t[2]){fh->file->fcodelow, fh->file->fcodehigh}, cc))){
-		if(!flagcheck(tmp->attributes, __fsmetadatacluster)){size += fh->root->root->confBlockSize;}
-		cc++;
-	}
+	while(__ffindhi(fh->root, (uint64_t[2]){fh->file->fcodelow, fh->file->fcodehigh}, cc)){size += fh->root->root->confBlockSize;	cc++;}
 	return size;
 }
 uint64_t __dsize(dirhandle *dh){
@@ -953,8 +953,4 @@ void __fprint_info(meta_fsblock *finfo){
 		(uint32_t)(finfo->writetime % 60), 
 		finfo->accessdate, finfo->writedate
 	);
-}
-
-LBA getloc(conf_fsroot *root, fsblock *fb){
-	return DATAFIRST(root) + __safediv(((uint64_t)fb - (uint64_t)root->clusterbuffer.clusterMap), sizeof(fsblock));
 }

@@ -11,6 +11,7 @@
 	#undef KernelBinarySpace
 #endif
 #define KernelBinarySpace	(0x80000010ULL)
+#define UnknownNonPhysicalSpace	(0x80000020ULL)
 #define BOOT_OPTION_ATTR (LOAD_OPTION_ACTIVE)
 
 #define KERNELEXE "SystemBoot\\kboot.apexe"
@@ -25,7 +26,23 @@ typedef struct __bootinfo{
 	struct{
 		void	*Stack;
 		UINT32	StackSize;
-	}Stack;
+	}BootStack;
+	struct{
+		// __efiDevNode **devices;
+		// UINT32 nnodes;
+		EFI_CONFIGURATION_TABLE *UEFIConfigurationTable;
+		UINT32 UEFIConfigurationTableLength;
+	}BootDeviceInfo;
+	struct{
+		CHAR16 BootEntryName[32];
+		UINT8 BootEntryCode;
+		LoadedPeExecutable *This;
+		EFI_GUID			GUID, AGUID;
+	}BootMisc;
+	struct{
+		void *videomemory;
+		EFI_GRAPHICS_OUTPUT_MODE_INFORMATION CurrentVideoMode;
+	}BootVideo;
 	struct{
 		UINTN MemoryDescriptorBufferSize, 
 			MemoryDescriptorMapKey, 
@@ -33,23 +50,7 @@ typedef struct __bootinfo{
 		UINT32 MDescriptorsVersion;
 		UINT64 TotalMemorySize;
 		EFI_MEMORY_DESCRIPTOR *MemoryDescriptors;
-	}memory;
-	struct{
-		__efiDevNode **devices;
-		UINT32 nnodes;
-		EFI_CONFIGURATION_TABLE *CTable;
-		UINT32 CTableLength;
-	}devices;
-	struct{
-		CHAR16 BootEntryName[32];
-		UINT8 BootEntryCode;
-		LoadedPeExecutable *This;
-	}bootentry;
-	struct{
-		void *videomemory;
-		UINT64 PixelSize, PixelWidth, PixelHeight;
-		EFI_GRAPHICS_OUTPUT_MODE_INFORMATION CurrentVideoMode;
-	}Video;
+	}BootMemCfg;
 }__bootinfo;
 
 typedef struct {
@@ -85,8 +86,8 @@ typedef struct {
     } \
 }
 
-#define KernalMainDef(NAME)		void __sysvabi __naked NAME##_km(__bootinfo * __restrict__ bootin, LoadedPeExecutable *This)
-typedef void __sysvabi __naked (*kernelmain)(__bootinfo * __restrict__ bootin);
+#define KernalMainDef(NAME)		void __attribute__((force_align_arg_pointer)) __sysvabi __naked __noreturn NAME##_km(__bootinfo * __restrict__ bootin, LoadedPeExecutable *This)
+typedef __attribute__((force_align_arg_pointer)) void __sysvabi (*kernelmain)(__bootinfo * __restrict__ bootin);
 __bootinfo *gatherbootinfo(EFI_HANDLE Image);
 UINT8 CreateBootEntry(EFI_GUID *BootGuid, EFI_GUID *AltGuid, CHAR16 *OutBootVarName);
 const char *EfiStatusToString(EFI_STATUS Status);
@@ -95,6 +96,3 @@ const char *EfiStatusToString(EFI_STATUS Status);
 
 #define bochs_breakpoint	__bochs_breakpoint
 extern void __bochs_breakpoint(void);
-
-bool __sysvabi __e9print(CHAR16 *str, uint64_t n);
-extern bool __sysvabi __e9printc(CHAR16 c);

@@ -1,16 +1,58 @@
 Initializing CGCC.MAKE build process...
-Skipping C:\GitHub\BlockyOS\src\kernel\kboot\kboot.c - up to date; source=2026-11-08T17:33:30.8511505Z, stored=11/08/2026 17:33:30
+Stale source detected for C:\GitHub\BlockyOS\src\kernel\kboot\kboot.c. source=2026-12-09T16:44:32.9055343Z, stored=12/09/2026 16:41:33, delta=+7606979.906 sec
+gcc -c C:/GitHub/BlockyOS/src/kernel/kboot/kboot.c -o C:/GitHub/BlockyOS/compile/cache/elf.c.kboot.o -nostdlib --std=c99 -ffreestanding -m64 -mno-red-zone -fno-stack-check -fno-stack-protector -fno-builtin -funsigned-bitfields -fvisibility=default -funsigned-char -fsso-struct=little-endian -fno-leading-underscore -fdiagnostics-color=always -fdiagnostics-urls=always -fno-diagnostics-show-highlight-colors -fomit-frame-pointer -foptimize-crc -foptimize-strlen -finline-atomics -fno-inline -O0 -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/compile/toolchain/gnu-efi-build/x86_64/include/efi/
+In file included from C:/GitHub/BlockyOS/src/kernel/kboot/kboot.h:25,
+                 from C:/GitHub/BlockyOS/src/kernel/kboot/kboot.c:1:
+C:/GitHub/BlockyOS/src/kernel/libcrt/ACPI/RSDP/DSDT.h:6:9: note: '#pragma message: DSDT contains AML Code, The Length Property details the Length of both the DSDT Hdr and AML Code'
+    6 | #pragma message "DSDT contains AML Code, The Length Property details the Length of both the DSDT Hdr and AML Code"
+      |         ^~~~~~~
+In file included from C:/GitHub/BlockyOS/src/kernel/kboot/kboot.h:28:
+C:/GitHub/BlockyOS/src/kernel/libcrt/ACPI/RSDP/SSDT.h:6:9: note: '#pragma message: SSDT contains AML Code, The Length Property details the Length of both the SSDT Hdr and AML Code'
+    6 | #pragma message "SSDT contains AML Code, The Length Property details the Length of both the SSDT Hdr and AML Code"
+      |         ^~~~~~~
+In file included from C:/GitHub/BlockyOS/src/kernel/kboot/kboot.h:34:
+C:/GitHub/BlockyOS/src/kernel/libcrt/ACPI/XSDP/DSDT.h:6:9: note: '#pragma message: DSDT contains AML Code, The Length Property details the Length of both the DSDT Hdr and AML Code'
+    6 | #pragma message "DSDT contains AML Code, The Length Property details the Length of both the DSDT Hdr and AML Code"
+      |         ^~~~~~~
+In file included from C:/GitHub/BlockyOS/src/kernel/kboot/kboot.h:37:
+C:/GitHub/BlockyOS/src/kernel/libcrt/ACPI/XSDP/SSDT.h:6:9: note: '#pragma message: SSDT contains AML Code, The Length Property details the Length of both the SSDT Hdr and AML Code'
+    6 | #pragma message "SSDT contains AML Code, The Length Property details the Length of both the SSDT Hdr and AML Code"
+      |         ^~~~~~~
+In file included from C:/GitHub/BlockyOS/src/kernel/services/IO/service.h:14,
+                 from C:/GitHub/BlockyOS/src/kernel/kboot/kboot.h:42:
+C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:120:1: warning: 'packed' attribute ignored [-Wattributes]
+  120 | typedef uint128_t NVMeAdminCommandStruct(DirectiveRecieve, PTR);
+      | ^~~~~~~
+C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:131:1: warning: 'packed' attribute ignored [-Wattributes]
+  131 | typedef uint128_t NVMeAdminCommandStruct(DirectiveSend, PTR);
+      | ^~~~~~~
+C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:142:1: warning: 'packed' attribute ignored [-Wattributes]
+  142 | typedef uint128_t NVMeAdminCommandStruct(GetFeatures, PTR);
+      | ^~~~~~~
+C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:199:1: warning: 'packed' attribute ignored [-Wattributes]
+  199 | typedef uint128_t NVMeAdminCommandStruct(GetLogPage, PTR);
+      | ^~~~~~~
+C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:291:1: warning: 'packed' attribute ignored [-Wattributes]
+  291 | typedef uint32_t NVMeLogStruct(ChangedNamespaceList); // 4096 bytes
+      | ^~~~~~~
+C:/GitHub/BlockyOS/src/kernel/kboot/kboot.c: In function '__main':
+C:/GitHub/BlockyOS/src/kernel/kboot/kboot.c:166:49: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  166 |                 .Device = 0, .Device = 0, .DS = GetStorageDS(0), .Mtx = &Mtx, .NVMe = {.Out = {0}}, .Priviledge = 0};
+      |                                                 ^~~~~~~~~~~~
+Compiled and updated timestamp for C:\GitHub\BlockyOS\src\kernel\kboot\kboot.c
 Skipping C:\GitHub\BlockyOS\src\kernel\kboot\kboot.asm - up to date; source=2026-11-06T16:55:37.7764946Z, stored=11/06/2026 16:55:37
-Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\CoreBootstrap.dll. source=2026-11-09T00:06:38.2883804Z, stored=11/09/2026 00:04:44, delta=+5101314.288 sec
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\CoreBootstrap.dll. source=2026-12-09T16:45:56.7593494Z, stored=12/09/2026 16:41:57, delta=+7607039.759 sec
 Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\CoreBootstrap.dll
-Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-11-09T00:06:40.1223767Z, stored=11/09/2026 00:06:40
-Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibIO.dll. source=2026-11-09T00:06:42.2207888Z, stored=11/09/2026 00:04:49, delta=+5101313.221 sec
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-09T16:45:51.9874659Z, stored=12/09/2026 16:45:51
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibIO.dll. source=2026-12-09T16:45:59.5437011Z, stored=12/09/2026 16:42:00, delta=+7607039.544 sec
 Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibIO.dll
-Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibVideo.dll. source=2026-11-09T00:06:43.1267892Z, stored=11/09/2026 00:04:50, delta=+5101313.127 sec
-Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibVideo.dll
-gcc compile/cache/elf.c.kboot.o compile/cache/elf.asm.kboot.o Build/Build-nodate/root-part/CoreBootstrap.dll Build/Build-nodate/root-part/LibCrt.dll Build/Build-nodate/root-part/services/LibIO.dll Build/Build-nodate/root-part/services/LibVideo.dll -Wl,-nostdlib -Wl,--disable-runtime-pseudo-reloc -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,-e,kboot_km -Wl,-pie -Wl,--image-base,0x0 -Wl,-Bsymbolic -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/kboot.exe
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll. source=2026-12-09T16:46:01.2626999Z, stored=12/09/2026 16:42:04, delta=+7607037.263 sec
+Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll
+gcc compile/cache/elf.c.kboot.o compile/cache/elf.asm.kboot.o Build/Build-nodate/root-part/CoreBootstrap.dll Build/Build-nodate/root-part/LibCrt.dll Build/Build-nodate/root-part/services/LibIO.dll Build/Build-nodate/root-part/services/LibMedia.dll -Wl,-nostdlib -Wl,--enable-reloc-section -Wl,--disable-runtime-pseudo-reloc -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,-e,kboot_km -Wl,-pie -Wl,--image-base,0x0 -Wl,-Bsymbolic -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/kboot.exe
 Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/kboot.exe
 C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.dmp.log
+
+[SHELL]	FONTUTIL.MAKE
 
 [SHELL]	FSFRAT.MAKE
 [SHELL]	FSFRAT.MOUNT
@@ -23,7 +65,7 @@ C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
-[SHELL OUT]:	0000016518e35edb:fc	0000016518e35ee1:SYSD/	0000016518e35eea:kboot.exe	
+[SHELL OUT]:	00000203f3465eeb:fc	00000203f3465ef1:SYSD/	00000203f3465efa:kboot.exe	
 [SHELL OUT]:	[	SYSD/kboot.exe]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN

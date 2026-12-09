@@ -6,11 +6,21 @@ size_t strlen(const char *str){
 	while(*str++){len++;}
 	return len;
 }
+size_t strlen16(const char16_t *str){
+	size_t len = 0;
+	while(*str++){len++;}
+	return len;
+}
+size_t strlen32(const char32_t *str){
+	size_t len = 0;
+	while(*str++){len++;}
+	return len;
+}
 
 char *strdup(const char *src){
-	const register uint64_t tmp = strlen(src);
-	char *out = mcalloc(tmp + 1, sizeof(char));
-	memcpy(out, src, tmp + 1);
+	const uint64_t tmp = strlen(src);
+	char *out = (char *)mcalloc(tmp + 1, sizeof(char));
+	memcpy(out, src, tmp);
 	return out;
 }
 
@@ -126,7 +136,7 @@ static bool match_rec(const char *p, const char *s){
 bool pattmatch(const char *pattern, const char *str){
     // Preprocess pattern to handle escapes
     uint64_t len = strlen(pattern);
-    char *proc = mcalloc(1, len + 1);
+    char *proc = (char *)mcalloc(1, len + 1);
     uint64_t i = 0, j = 0;
     while(pattern[i]){
         if(pattern[i] == '\\' && pattern[i+1]){

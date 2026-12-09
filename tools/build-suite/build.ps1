@@ -817,20 +817,7 @@ function FRAT-RUNTIME-START{
 	$psi.UseShellExecute = $false
 	$psi.CreateNoWindow = $true
 	$FSCONTROLLER.StartInfo = $psi
-	# Register-ObjectEvent -InputObject $FSCONTROLLER -EventName "OutputDataReceived" -Debug -Action {
-	# 	if($EventArgs.Data){
-	# 		# if($EventArgs.Data -match 'FRATSYNC'){$script:FRAT_SYNC_RECEIVED = $false}else{$script:FRAT_SYNC_RECEIVED = $true}
-	# 		# Write-Log -MSG "[SHELL OUT]: $($EventArgs.Data)" -COLOR Cyan
-	# 		if($EventArgs.Data -match "__FRATSYNC__"){$script:FRAT_SYNC_RECEIVED = $true}else{
-	# 			$cleanedData = $EventArgs.Data -replace '__FRATSYNC__', ''
-	# 			if(-not [string]::IsNullOrWhiteSpace($cleanedData)){Write-Log "[SHELL OUT]: $cleanedData" -COLOR Cyan}
-	# 		}
-	# 	}else{$script:FRAT_SYNC_RECEIVED = $true}} | Out-Null
-	# Register-ObjectEvent -InputObject $FSCONTROLLER -EventName "ErrorDataReceived" -Debug -Action {
-	# 	if($EventArgs.Data){Write-Log -MSG "[SHELL ERR]: $($EventArgs.Data)" -COLOR Red}} | Out-Null
 	$FSCONTROLLER.Start() | Out-Null
-	# $FSCONTROLLER.BeginOutputReadLine()
-	# $FSCONTROLLER.BeginErrorReadLine()
 	Write-Log -MSG "[SHELL]`tFSFRAT.MOUNT" -COLOR Blue
 	FRAT-RUNTIME-PASS-COMMAND $MOUNTCMD
 	$script:FSSET = $true
@@ -934,6 +921,26 @@ function FUN-FRAT{
 	return $false
 }
 
+function FUN-FONTUTILS{
+	param([AstCommand[]]$COMMANDS)
+	foreach($COMMAND in $COMMANDS){
+        $FUArgs = @{}
+		if($COMMAND.Flags["-font"]){$FUArgs += @{FontName = $COMMAND.Flags["-font"]}}
+		if($COMMAND.Flags["-alias"]){$FUArgs += @{Alias = $COMMAND.Flags["-alias"]}}
+		if($COMMAND.Flags["-dim"]){$FUArgs += @{DimensionLength = $COMMAND.Flags["-dim"]}}
+		if($COMMAND.Flags["-i"]){$FUArgs += @{IncludeFiles = $COMMAND.Flags["-i"]}}
+		if($COMMAND.Flags["-o"]){$FUArgs += @{OutputFile = $COMMAND.Flags["-o"]}}
+		if($COMMAND.Flags["-scale"]){$FUArgs += @{FontSize = $COMMAND.Flags["-scale"]}}
+		if($COMMAND.Flags["-first"]){$FUArgs += @{FirstChar = $COMMAND.Flags["-first"]}}
+		if($COMMAND.Flags["-last"]){$FUArgs += @{LastChar = $COMMAND.Flags["-last"]}}
+		if($COMMAND.Flags["-vstride"]){$FUArgs += @{VerticalStride = $COMMAND.Flags["-vstride"]}}
+		if($COMMAND.Flags["-hstride"]){$FUArgs += {HorizontalStride = $COMMAND.Flags["-hstride"]}}
+        # Single execution call using splatting
+        $OUT = (& (Join-Path $TOOLSDIR '\build-suite\FontUtils.ps1') @FUArgs)
+        Write-Log ($OUT -join "`n")
+	}
+}
+
 if($HELP){
 	(Show-Help)
 	return 0
@@ -952,12 +959,6 @@ Register-Command "CGCC.MAKE" 3 4 @{
 	"-o" = @{Required = $true; Type="string"}
 	"-l" = @{Required = $true; Type="list"}
 }
-# Register-Command "CASM.MAKE" 3 4 @{
-# 	"-c" = @{Required = $true; Type="list"}
-# 	"-f" = @{Required = $false; Type="list"}
-# 	"-o" = @{Required = $true; Type="string"}
-# 	"-l" = @{Required = $true; Type="list"}
-# }
 
 Register-Command "SHELL.REBUILD" 0 0 @{}
 Register-Command "SHELL.EXECUTE" 1 1 @{
@@ -1013,6 +1014,19 @@ Register-Command "FSFRAT.WRITE" 4 4 @{
 	"-ia" = @{Required=$true; Type="string"}
 	"-p" = @{Required=$true; Type="int"}
 	"-n" = @{Required=$true; Type="int"}
+}
+
+Register-Command "FONTUTIL.MAKE" 0 4 @{
+	"-font" = @{Required = $false; Type="string"}
+	"-alias" = @{Required = $false; Type="string"}
+	"-dim" = @{Required = $false; Type="int"}
+	"-i" = @{Required = $false; Type="list"}
+	"-o" = @{Required = $false; Type="string"}
+	"-scale" = @{Required = $false; Type="int"}
+	"-first" = @{Required = $false; Type="int"}
+	"-last" = @{Required = $false; Type="int"}
+	"-vstride" = @{Required = $false; Type="int"}
+	"-hstride" = @{Required = $false; Type="int"}
 }
 
 
@@ -1073,6 +1087,9 @@ foreach($Group in $GroupedCommands){# .Group contains the array of commands belo
 			continue
         } '^CGCC\..+$' {
             FUN-CGCC -COMMANDS $CMDPERLINE
+			continue
+        }'^FONTUTIL\..+$' {
+        	FUN-FONTUTILS -COMMANDS $CMDPERLINE
 			continue
         }  '^CASM\..+$' {
             FUN-CASM -COMMANDS $CMDPERLINE

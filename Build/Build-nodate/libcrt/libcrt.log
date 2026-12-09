@@ -1,63 +1,47 @@
 Initializing CGCC.MAKE build process...
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\SimpleOutput\SimpleOutput.c - up to date; source=2026-11-07T21:48:27.7251875Z, stored=11/07/2026 21:48:27
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\std.asm - up to date; source=2026-11-08T00:07:44.2682579Z, stored=11/08/2026 00:07:44
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\SimpleOutput\SimpleOutput.c - up to date; source=2026-12-06T23:26:59.0875799Z, stored=12/06/2026 23:26:59
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\std.asm - up to date; source=2026-11-29T13:24:05.9450303Z, stored=11/29/2026 13:24:05
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\math\float.asm - up to date; source=2026-10-07T16:34:14.6332960Z, stored=10/07/2026 16:34:14
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\RNG\RNG.asm - up to date; source=2026-10-07T16:34:14.6442712Z, stored=10/07/2026 16:34:14
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\RNG\RNG.c - up to date; source=2026-10-08T17:10:04.9158927Z, stored=10/08/2026 17:10:04
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\GDT\GDT.asm - up to date; source=2026-10-15T16:34:54.1532807Z, stored=10/15/2026 16:34:54
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\GDT\GDT.c - up to date; source=2026-10-15T16:08:42.0909240Z, stored=10/15/2026 16:08:42
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\paging\paging.asm - up to date; source=2026-10-20T23:35:38.3692019Z, stored=10/20/2026 23:35:38
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\paging\paging.c - up to date; source=2026-11-02T00:14:05.6536756Z, stored=11/02/2026 00:14:05
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\SSE\SSE.asm - up to date; source=2026-11-07T23:48:37.3656152Z, stored=11/07/2026 23:48:37
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\SSE\SSE.c - up to date; source=2026-11-08T00:57:06.4340238Z, stored=11/08/2026 00:57:06
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\memory\memory.c - up to date; source=2026-11-05T21:01:35.5322537Z, stored=11/05/2026 21:01:35
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\memory\string.c - up to date; source=2026-10-08T17:16:06.3353562Z, stored=10/08/2026 17:16:06
-Stale source detected for C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\paging\palloc.c. source=2026-11-09T00:06:29.1739392Z, stored=11/09/2026 00:04:10, delta=+5101339.174 sec
-gcc -c C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/paging/palloc.c -o C:/GitHub/BlockyOS/compile/cache/elf.c.palloc.o -nostdlib -O0 --std=c99 -ffreestanding -m64 -mno-red-zone -fno-stack-check -fno-stack-protector -fno-builtin -funsigned-bitfields -fvisibility=default -funsigned-char -fsso-struct=little-endian -fno-leading-underscore -fdiagnostics-color=always -fdiagnostics-urls=always -fno-diagnostics-show-highlight-colors -fomit-frame-pointer -foptimize-crc -foptimize-strlen -finline-atomics -fno-inline -fPIC -mno-stack-arg-probe -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -mcmodel=small -fno-stack-protector -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -nostdinc -fno-unwind-tables -fno-asynchronous-unwind-tables
-C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/paging/palloc.c: In function 'QueryFreeMemory':
-C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/paging/palloc.c:927:81: warning: comparison between pointer and integer
-  927 |                                         (((uint64_t)Omission[cc__].PhysicalBase >= out[Ctr].PhysicalBase) && ((uint64_t)Omission[cc__].PhysicalBase < out[Ctr].PhysicalLimit))){
-      |                                                                                 ^~
-C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/paging/palloc.c:933:51: warning: comparison between pointer and integer
-  933 |                         if(out[Ctr].PhysicalLimit > out[Ctr].PhysicalBase){
-      |                                                   ^
-C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/paging/palloc.c: In function '_AppendSingleAllocationTableEntry':
-C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/paging/palloc.c:1011:71: warning: passing argument 2 of 'memcpy' discards 'volatile' qualifier from pointer target type [-Wdiscarded-qualifiers]
- 1011 |                         memcpy((void *)Tmp[cc], IState->SubDescriptors[cc], IState->TotalSubDescriptors / IState->TotalSubDescriptorPools);
-      |                                                 ~~~~~~~~~~~~~~~~~~~~~~^~~~
-In file included from C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/paging/palloc.c:2:
-C:/GitHub/BlockyOS/src/kernel/libcrt/memory/memory.h:8:66: note: expected 'const void * restrict' but argument is of type 'volatile MemoryRangeSubDescriptor *'
-    8 | LibAPI void *memcpy(void *__restrict dst, const void *__restrict src, uint64_t len);
-      |                                           ~~~~~~~~~~~~~~~~~~~~~~~^~~
-C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/paging/palloc.c: At top level:
-C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/paging/palloc.c:516:22: warning: 'always_inline' function might not be inlinable unless also declared 'inline' [-Wattributes]
-  516 | static __inline void InitialiseTemporaryPageTable(uint64_t TotalMemorySize){
-      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Compiled and updated timestamp for C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\paging\palloc.c
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\memory\allocator\palloc.c - up to date; source=2026-11-02T00:07:57.7018076Z, stored=11/02/2026 00:07:57
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\memory\allocator\mmalloc.c - up to date; source=2026-11-02T00:13:27.7997084Z, stored=11/02/2026 00:13:27
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\math\math.c - up to date; source=2026-10-26T11:16:32.9465450Z, stored=10/26/2026 11:16:32
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\RNG\RNG.asm - up to date; source=2026-11-11T18:51:43.0617907Z, stored=11/11/2026 18:51:43
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\RNG\RNG.c - up to date; source=2026-12-07T22:24:37.8591550Z, stored=12/07/2026 22:24:37
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\GDT\GDT.asm - up to date; source=2026-11-19T22:58:11.1141532Z, stored=11/19/2026 22:58:11
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\GDT\GDT.c - up to date; source=2026-11-26T16:57:50.1292686Z, stored=11/26/2026 16:57:50
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\paging\paging.asm - up to date; source=2026-11-12T19:39:15.1578385Z, stored=11/12/2026 19:39:15
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\paging\paging.c - up to date; source=2026-12-05T00:43:38.1715456Z, stored=12/05/2026 00:43:38
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\SSE\SSE.asm - up to date; source=2026-11-21T02:05:15.8827485Z, stored=11/21/2026 02:05:15
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\SSE\SSE.c - up to date; source=2026-12-02T20:25:53.6715440Z, stored=12/02/2026 20:25:53
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\memory\memory.c - up to date; source=2026-11-26T16:57:49.7411581Z, stored=11/26/2026 16:57:49
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\memory\string.c - up to date; source=2026-12-08T00:52:35.2956245Z, stored=12/08/2026 00:52:35
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\paging\palloc.c - up to date; source=2026-12-07T21:49:46.5721765Z, stored=12/07/2026 21:49:46
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\memory\allocator\palloc.c - up to date; source=2026-12-03T15:15:18.2520760Z, stored=12/03/2026 15:15:18
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\memory\allocator\mmalloc.c - up to date; source=2026-12-08T00:48:04.5827705Z, stored=12/08/2026 00:48:04
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\math\math.c - up to date; source=2026-11-25T00:08:50.3628031Z, stored=11/25/2026 00:08:50
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IO\IO.asm - up to date; source=2026-10-07T16:34:14.6442712Z, stored=10/07/2026 16:34:14
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\IDT.c - up to date; source=2026-10-09T21:10:25.1048108Z, stored=10/09/2026 21:10:25
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\IDT.asm - up to date; source=2026-10-22T13:50:22.5519815Z, stored=10/22/2026 13:50:22
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\ISR.asm - up to date; source=2026-11-05T20:57:57.2669210Z, stored=11/05/2026 20:57:57
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\ISR.c - up to date; source=2026-11-08T00:25:10.0497721Z, stored=11/08/2026 00:25:10
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\ACPI\ACPI.c - up to date; source=2026-10-21T21:50:01.9519771Z, stored=10/21/2026 21:50:01
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\IDT.c - up to date; source=2026-11-26T16:57:49.8671577Z, stored=11/26/2026 16:57:49
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\IDT.asm - up to date; source=2026-11-16T17:30:57.9655173Z, stored=11/16/2026 17:30:57
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\ISR.asm - up to date; source=2026-11-26T17:16:28.4420857Z, stored=11/26/2026 17:16:28
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\ISR.c - up to date; source=2026-12-08T22:24:14.7292621Z, stored=12/08/2026 22:24:14
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\ACPI\ACPI.c - up to date; source=2026-12-03T15:12:52.8740201Z, stored=12/03/2026 15:12:52
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\APIC\APIC.c - up to date; source=2026-08-31T17:22:17.1088393Z, stored=08/31/2026 17:22:17
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\APIC\IOAPIC.c - up to date; source=2026-10-30T10:55:00.5150237Z, stored=10/30/2026 10:55:00
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\APIC\LocalAPIC.c - up to date; source=2026-11-02T19:22:38.8680278Z, stored=11/02/2026 19:22:38
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\APIC\LocalAPICTimer.c - up to date; source=2026-10-11T22:44:39.2077434Z, stored=10/11/2026 22:44:39
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\hardware.c - up to date; source=2026-11-02T21:59:39.3547905Z, stored=11/02/2026 21:59:39
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\APIC\IOAPIC.c - up to date; source=2026-12-03T15:12:52.3607412Z, stored=12/03/2026 15:12:52
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\APIC\LAPIC.c - up to date; source=2026-11-30T23:07:13.1790552Z, stored=11/30/2026 23:07:13
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\IDT\APIC\LAPICTimer.c - up to date; source=2026-12-07T20:35:32.1123684Z, stored=12/07/2026 20:35:32
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\PIT\PIT.c - up to date; source=2026-11-29T23:32:23.8190598Z, stored=11/29/2026 23:32:23
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\HPET\HPET.c - up to date; source=2026-12-03T23:21:10.8402633Z, stored=12/03/2026 23:21:10
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\RTC\RTC.c - up to date; source=2026-12-08T22:11:52.0886489Z, stored=12/08/2026 22:11:52
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\hardware.c - up to date; source=2026-12-08T22:03:11.8598205Z, stored=12/08/2026 22:03:11
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\BLAKE2\blake2b-ref.c - up to date; source=2026-08-31T20:05:16.6578387Z, stored=08/31/2026 20:05:16
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\BLAKE2\blake2bp-ref.c - up to date; source=2026-08-31T20:05:20.6816175Z, stored=08/31/2026 20:05:20
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\BLAKE2\blake2s-ref.c - up to date; source=2026-08-31T20:05:24.7027041Z, stored=08/31/2026 20:05:24
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\BLAKE2\blake2sp-ref.c - up to date; source=2026-08-31T20:05:27.6610089Z, stored=08/31/2026 20:05:27
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\BLAKE2\blake2xb-ref.c - up to date; source=2026-09-01T14:03:25.3444410Z, stored=09/01/2026 14:03:25
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\BLAKE2\blake2xs-ref.c - up to date; source=2026-08-31T17:22:17.0728377Z, stored=08/31/2026 17:22:17
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\PCIe\PCIe.c - up to date; source=2026-10-21T18:37:59.3384171Z, stored=10/21/2026 18:37:59
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\ACPI\AML\AML.c - up to date; source=2026-11-26T22:13:19.4872845Z, stored=11/26/2026 22:13:19
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\ACPI\AML\AMLHelpers.c - up to date; source=2026-11-26T22:13:18.0427523Z, stored=11/26/2026 22:13:18
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\PCIe\PCI.c - up to date; source=2026-12-03T19:01:45.5031597Z, stored=12/03/2026 19:01:45
 Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\hardware\SSE\UTILS.asm - up to date; source=2026-11-07T22:01:08.9989629Z, stored=11/07/2026 22:01:08
-Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\libcrt.def - up to date; source=2026-11-08T00:07:54.6482694Z, stored=11/08/2026 00:07:54
-gcc compile/cache/elf.c.SimpleOutput.o compile/cache/elf.asm.std.o compile/cache/elf.asm.float.o compile/cache/elf.asm.RNG.o compile/cache/elf.c.RNG.o compile/cache/elf.asm.GDT.o compile/cache/elf.c.GDT.o compile/cache/elf.asm.paging.o compile/cache/elf.c.paging.o compile/cache/elf.asm.SSE.o compile/cache/elf.c.SSE.o compile/cache/elf.c.memory.o compile/cache/elf.c.string.o compile/cache/elf.c.palloc.o compile/cache/c.palloc(1).o compile/cache/elf.c.mmalloc.o compile/cache/elf.c.math.o compile/cache/elf.asm.IO.o compile/cache/elf.c.IDT.o compile/cache/elf.asm.IDT.o compile/cache/elf.asm.ISR.o compile/cache/elf.c.ISR.o compile/cache/elf.c.ACPI.o compile/cache/elf.c.APIC.o compile/cache/elf.c.IOAPIC.o compile/cache/elf.c.LocalAPIC.o compile/cache/elf.c.LocalAPICTimer.o compile/cache/elf.c.hardware.o compile/cache/elf.c.blake2b-ref.o compile/cache/elf.c.blake2bp-ref.o compile/cache/elf.c.blake2s-ref.o compile/cache/elf.c.blake2sp-ref.o compile/cache/elf.c.blake2xb-ref.o compile/cache/elf.c.blake2xs-ref.o compile/cache/elf.c.PCIe.o compile/cache/elf.asm.UTILS.o src/kernel/libcrt/libcrt.def -Wl,-nostdlib -Wl,--image-base,0x0 -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,-shared -Wl,-Bsymbolic -Wl,-flinker-output=dyn -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll
+Skipping C:\GitHub\BlockyOS\src\kernel\libcrt\libcrt.def - up to date; source=2026-12-07T22:21:37.2724503Z, stored=12/07/2026 22:21:37
+gcc compile/cache/elf.c.SimpleOutput.o compile/cache/elf.asm.std.o compile/cache/elf.asm.float.o compile/cache/elf.asm.RNG.o compile/cache/elf.c.RNG.o compile/cache/elf.asm.GDT.o compile/cache/elf.c.GDT.o compile/cache/elf.asm.paging.o compile/cache/elf.c.paging.o compile/cache/elf.asm.SSE.o compile/cache/elf.c.SSE.o compile/cache/elf.c.memory.o compile/cache/elf.c.string.o compile/cache/elf.c.palloc.o compile/cache/c.palloc(1).o compile/cache/elf.c.mmalloc.o compile/cache/elf.c.math.o compile/cache/elf.asm.IO.o compile/cache/elf.c.IDT.o compile/cache/elf.asm.IDT.o compile/cache/elf.asm.ISR.o compile/cache/elf.c.ISR.o compile/cache/elf.c.ACPI.o compile/cache/elf.c.APIC.o compile/cache/elf.c.IOAPIC.o compile/cache/elf.c.LAPIC.o compile/cache/elf.c.LAPICTimer.o compile/cache/elf.c.PIT.o compile/cache/elf.c.HPET.o compile/cache/elf.c.RTC.o compile/cache/elf.c.hardware.o compile/cache/elf.c.blake2b-ref.o compile/cache/elf.c.blake2bp-ref.o compile/cache/elf.c.blake2s-ref.o compile/cache/elf.c.blake2sp-ref.o compile/cache/elf.c.blake2xb-ref.o compile/cache/elf.c.blake2xs-ref.o compile/cache/elf.c.AML.o compile/cache/elf.c.AMLHelpers.o compile/cache/elf.c.PCI.o compile/cache/elf.asm.UTILS.o src/kernel/libcrt/libcrt.def -Wl,-nostdlib -Wl,--enable-reloc-section -Wl,--image-base,0x0 -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,-shared -Wl,-Bsymbolic -Wl,-flinker-output=dyn -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll
 Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll
 C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.dmp.log
 
@@ -72,7 +56,7 @@ C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
-[SHELL OUT]:	0000028a31785edb:fc	0000028a31785ee1:SYSD/	0000028a31785eea:LibCrt.dll	
+[SHELL OUT]:	0000026f177c5eeb:fc	0000026f177c5ef1:SYSD/	0000026f177c5efa:LibCrt.dll	
 [SHELL OUT]:	[	SYSD/LibCrt.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN

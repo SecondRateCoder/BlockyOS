@@ -1,0 +1,23 @@
+LIBRARY LibMedia
+EXPORTS
+	InitaliseVMA
+	AllocateVideoMemory
+	PreflushVideoMemory
+	FreeVideoMemory
+	VideoPrintf
+	SelectVideoContext
+	TextCopyF
+	PrintGlyph
+	PrintText8ByGlyph
+	PlacePixel8Bpp
+	GetWeightedPixel8Bpp
+	ScaleImage
+	GlyphToImage
+	va_VideoPrintf
+	INFOPrintf
+	ERRORPrintf
+	DEBUGPrintf
+	SetINFOSeverity
+	SetERRORSeverity
+	SetDEBUGSeverity
+	VMGetCurrentCtx

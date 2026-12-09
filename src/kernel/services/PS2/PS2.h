@@ -1,11 +1,13 @@
-#include "kernel/services/peripheral/service.h"
+// #include "kernel/services/PS2/PS2.h"
+#include "kernel/libcrt/def.h"
+#include "kernel/libcrt/math/int.h"
 
 #define PS2DataPort		0x60
 #define PS2Status		0x64
 #define PS2Command		0x64
 
 #define PS2CommandOpcodeReadByte(N)	((uint8_t)(N) & 0x1F)	
-enumdef(uint8_t, PS2CommandOpcode){
+enumdef(uint8_t, PS2CommandOpcode_e){
 	//	Returns Controller Configuration Byte
 	ReadControllerConfigurationByte = 0x20, 
 	WriteControllerConfigurationByte = 0x60, 
@@ -53,7 +55,7 @@ typedef struct{
 	uint8_t		VendorSpecific1	: 1;
 	uint8_t		TimeoutError	: 1;
 	uint8_t		ParityError		: 1;
-}__packed PS2StatusRegister_t;
+}__packed PS2Status_r;
 
 typedef struct{
 	uint8_t		PS2Port1InterruptEnable		: 1;

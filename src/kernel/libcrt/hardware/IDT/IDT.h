@@ -3,25 +3,22 @@
 #include "kernel/libcrt/math/int.h"
 #include "kernel/libcrt/def.h"
 
-#define IDTLength		256
-#define IDTFirstFreeVector	0x21
+#define IDTLength			256
+#define IDTFirstFreeVector	0x20
 
 typedef struct{
 	uint16_t	Limit;
 	uint64_t	Base;
 }__packed IDTR64;
 
-#define IDT64InterruptGateType		(0xE)
-#define IDT64TrapGateType			(0xF)
-
-typedef union{
-	uint16_t	Raw;
-	struct{
-		uint16_t	PriviledgeLevel	: 2;
-		uint16_t	LocalDescriptor	: 1;
-		uint16_t	Segment			: 13;
-	};
-}__packed IDTEntrySegmentSelector64;
+// typedef union{
+// 	uint16_t	Raw;
+// 	struct{
+// 		uint16_t	PriviledgeLevel	: 2;
+// 		uint16_t	LocalDescriptor	: 1;
+// 		uint16_t	Segment			: 13;
+// 	};
+// }__packed IDTEntrySegmentSelector64;
 
 #define _64BitInterruptGate		(0xE)
 #define _64BitTrapGate			(0xF)
@@ -65,24 +62,9 @@ typedef volatile struct{
 	uint64_t	Reserved3					: 32;
 }__packed IDTEntry64, IDTTable64[IDTLength];
 
-typedef volatile struct{
-	uint64_t	OffsetLow					: 16;
-	uint64_t	SegmentSelector				: 16;
-	uint64_t	InterruptStackTableOffset	: 3;
-	uint64_t	Reserved1					: 5;
-	uint64_t	GateType					: 4;
-	uint64_t	Reserved2					: 1;
-	uint64_t	DescriptorPrivilegeLevel	: 2;
-	uint64_t	PresentEntry				: 1;
-	uint64_t	OffsetHigh					: 16;
-}__packed IDTEntry32, IDTTable32[IDTLength];
-LibAPI extern void __cli(void);
-LibAPI extern void __sti(void);
 LibAPI extern bool __sysvabi LoadIDTR(IDTR64 *Register);
 LibAPI extern bool __sysvabi ReadIDTR(IDTR64 *Register);
 LibAPI extern bool __sysvabi _LoadIDTR(IDTR64 *Register);
 LibAPI extern bool __sysvabi _ReadIDTR(IDTR64 *Register);
-void SetIDTe(IDTTable64 Table, uint32_t N, uint64_t hndlr, 
-	IDTEntrySegmentSelector64 sselector, uint8_t ist, 
-	uint8_t gatetype, bool enable
-);
+LibAPI void SetIDTe(IDTEntry64 *Table, uint32_t N, uint64_t hndlr, 
+	uint16_t Segment, uint8_t Priv, uint8_t ist, uint8_t gatetype, bool enable);

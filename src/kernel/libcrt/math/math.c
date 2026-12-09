@@ -10,7 +10,7 @@ float __noinline bits_float(uint32_t u){ union{uint32_t u; float f;}c; c.u=u; re
 float fast_log1p(float z){
 	/* Use a 5-term Taylor / minimax-ish series for decent accuracy on [0,1) */
 	// xmmRegister r0, r1;
-	// AllocateSSERegister(&r0);	AllocateSSERegister(&r1);
+	// AllocateSIMDRegister(&r0);	AllocateSIMDRegister(&r1);
 	// StoreUAlignedFloats(r0, (void *)((float[4]){z, z * z, z * z * z, z * z * z * z}));
 	// StoreUAlignedFloats(r1)
 	float z2 = z * z;

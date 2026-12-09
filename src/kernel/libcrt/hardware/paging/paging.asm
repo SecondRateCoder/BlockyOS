@@ -74,6 +74,23 @@ LoadPageTree:
 	mov rax, 1
 	retfq
 
+global InvalidateTLB
+InvalidateTLB:
+	; Assuming you are in 64-bit mode and using RAX as a scratch register
+
+    ; Step 1: Read CR4, toggle the PGE bit (Bit 7), and write it back 
+    ; This flushes global TLB entries.
+    mov rax, cr4
+    btc rax, 7          ; Bit Test and Complement (toggles bit 7)
+    mov cr4, rax
+    btc rax, 7          ; Toggle it back to its original state
+    mov cr4, rax
+
+    ; Step 2: Reload CR3 with its own current value
+    ; This flushes all non-global TLB entries.
+    mov rax, cr3
+    mov cr3, rax
+
 ; extern MapPTVirtual
 global GetPageTable
 ;	rax(Pointer)GetPageTable(rdi(bool *), rsi(Mode), rdx(PageTableVirtual *))

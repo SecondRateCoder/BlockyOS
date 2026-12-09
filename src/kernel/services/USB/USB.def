@@ -1,0 +1,9 @@
+LIBRARY LibUSB
+EXPORTS
+	GetEHCICapabilitiesBase
+	GetEHCIBase
+	EHCIReadU32
+	EHCIWriteU32
+	EHCIReadVOIDPTR
+	EHCIWriteVOIDPTR
+	

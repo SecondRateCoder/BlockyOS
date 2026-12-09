@@ -59,8 +59,8 @@ int blake2xb_init_key( blake2xb_state *S, const UINT64 outlen, const void *key, 
 
 	if (keylen > 0) {
 		UINT8 block[BLAKE2B_BLOCKBYTES];
-		__memset(block, 0, BLAKE2B_BLOCKBYTES);
-		__memcpy(block, key, keylen);
+		__memset((void *)block, 0, BLAKE2B_BLOCKBYTES);
+		__memcpy((void *)block, (void *)key, keylen);
 		blake2b_update(S->S, block, BLAKE2B_BLOCKBYTES);
 		secure_zero_memory(block, BLAKE2B_BLOCKBYTES);
 	}

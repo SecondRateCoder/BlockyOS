@@ -16,21 +16,22 @@
 		"EXECUTABLE": [
 			{
 				"OUTPUT": "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/kboot.exe", 
-				"CARGS": "-mcmodel=small -fPIE -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/compile/toolchain/gnu-efi-build/x86_64/include/efi/", 
-				"LARGS": "--disable-runtime-pseudo-reloc --section-alignment 4096 --file-alignment 4096 -e kboot_km -pie --image-base 0x0 -Bsymbolic", 
+				"CARGS": "-O0 -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/compile/toolchain/gnu-efi-build/x86_64/include/efi/", 
+				"LARGS": "--enable-reloc-section --disable-runtime-pseudo-reloc --section-alignment 4096 --file-alignment 4096 -e kboot_km -pie --image-base 0x0 -Bsymbolic", 
 				"FILES": [
 					"C:/GitHub/BlockyOS/src/kernel/kboot/kboot.c", 
 					"C:/GitHub/BlockyOS/src/kernel/kboot/kboot.asm", 
 					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/CoreBootstrap.dll", 
 					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll", 
 					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll", 
-					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibVideo.dll", 
+					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll", 
 				]
 			}
 		]
 	}
 }
 
+FONTUTIL.MAKE -alias "ASCII" -o "C:/GitHub/BlockyOS/src/kernel/kboot/ASCII.h"
 FSFRAT.MAKE -p "SYSD/" -n "kboot.exe" -la "fc"
 FSFRAT.OPEN -p "SYSD/kboot.exe" -a "KBOOT" -la "f"
 FSFRAT.WRITE -pp "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/kboot.exe" -ia "%KBOOT%" -p 0 -n 0

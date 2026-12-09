@@ -194,11 +194,9 @@ StoreSSEState:
 	ret
 .checkRoundedMemory:
 	;	Check for rounded Memory
-	mov rdx, 0
-	mov rax, rdi
-	mov rcx, 16
-	div rcx
-	cmp rdx, 0
+	mov al, dil
+	and al, 0x0F
+	cmp al, 0
 	je .alignedMemory
 	lea rax, StoreSSEStateAlignedMemoryError
 	ret
@@ -223,11 +221,9 @@ LoadSSEState:
 	ret
 .checkRoundedMemory:
 	;	Check for rounded Memory
-	mov rdx, 0
-	mov rax, rdi
-	mov rcx, 16
-	div rcx
-	cmp rdx, 0
+	mov al, dil
+	and al, 0x0F
+	cmp al, 0
 	je .alignedMemory
 	lea rax, StoreSSEStateAlignedMemoryError
 	ret

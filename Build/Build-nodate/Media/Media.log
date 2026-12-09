@@ -1,0 +1,38 @@
+Initializing CGCC.MAKE build process...
+Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\controllers\MediaCRT.c - up to date; source=2026-12-07T18:55:05.6557798Z, stored=12/07/2026 18:55:05
+Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\Media.c - up to date; source=2026-12-06T01:33:26.1628842Z, stored=12/06/2026 01:33:26
+Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\controllers\Image.c - up to date; source=2026-11-27T23:22:13.6803178Z, stored=11/27/2026 23:22:13
+Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\controllers\Font.c - up to date; source=2026-11-26T16:57:49.7271199Z, stored=11/26/2026 16:57:49
+Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\controllers\Text.c - up to date; source=2026-11-29T01:27:36.8978029Z, stored=11/29/2026 01:27:36
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-09T16:45:51.9874659Z, stored=12/09/2026 16:45:51
+Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\Media.def - up to date; source=2026-12-06T01:28:17.4809834Z, stored=12/06/2026 01:28:17
+gcc compile/cache/elf.c.MediaCRT.o compile/cache/elf.c.Media.o compile/cache/elf.c.Image.o compile/cache/elf.c.Font.o compile/cache/elf.c.Text.o Build/Build-nodate/root-part/LibCrt.dll src/kernel/services/Media/Media.def -Wl,-nostdlib -Wl,--enable-reloc-section -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=dyn -Wl,-Bsymbolic -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\Media\Media.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll
+Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll
+C:\GitHub\BlockyOS\Build\Build-nodate\Media\Media.dmp.log
+
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 2048 -lb 32 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n LibMedia.dll
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000020782ba5eeb:fc	0000020782ba5ef1:SYSD/	0000020782ba5efa:LibMedia.dll	
+[SHELL OUT]:	[	SYSD/LibMedia.dll]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/LibMedia.dll -a Media -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll -ia %Media% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""

@@ -1,9 +1,5 @@
 LIBRARY LibIO
 EXPORTS
-	AllocateMassStorageQueue
-	FreeMassStorageQueue
-	MassStorageRead
-	MassStorageWrite
 	OpenRawHandle
 	WriteRawHandleBlocks
 	WriteRawHandleBytes
@@ -33,3 +29,4 @@ EXPORTS
 	__dirr_init
 	__dirr
 	__dirr_free
+	GetStorageDS

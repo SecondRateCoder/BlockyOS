@@ -540,6 +540,169 @@ False
 C:\GitHub\BlockyOS\Build\Build-nodate\services.log
 0
 [SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
 False
 False
@@ -1780,11 +1943,38 @@ C:\GitHub\BlockyOS\Build\Build-nodate\services.log
 0
 [SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
 False
 False
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
 False
 0
 [SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
 False
 False
@@ -1843,11 +2033,24 @@ C:\GitHub\BlockyOS\Build\Build-nodate\services.log
 0
 [SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
 False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
 False
 False
 0
 [SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
 False
 False
@@ -2116,11 +2319,37 @@ C:\GitHub\BlockyOS\Build\Build-nodate\services.log
 0
 [SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
 False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
 False
 False
 0
 [SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
 False
 False
@@ -2343,7 +2572,14 @@ False
 False
 0
 [SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
 [SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
 [SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
 False
@@ -2466,11 +2702,18 @@ C:\GitHub\BlockyOS\Build\Build-nodate\services.log
 0
 [SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
 False
 False
 False
 0
 [SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
 False
 False
@@ -2493,11 +2736,25 @@ False
 0
 [SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
 False
 False
 False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
 0
 [SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
 [SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
 False
@@ -2989,6 +3246,7873 @@ False
 0
 [SHELL]	SHELL.EXECUTE
 C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000022911535eeb:fc	0000022911535ef1:SYSD/	0000022911535efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001cae0b15eeb:fc	000001cae0b15ef1:SYSD/	000001cae0b15efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000257aee25eeb:fc	00000257aee25ef1:SYSD/	00000257aee25efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000173e8e45eeb:fc	00000173e8e45ef1:SYSD/	00000173e8e45efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000259b23e5f0b:fc	00000259b23e5f11:SYSD/	00000259b23e5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000029d9c0b5f0b:fc	0000029d9c0b5f11:SYSD/	0000029d9c0b5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000175089e5f0b:fc	00000175089e5f11:SYSD/	00000175089e5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001eb16695f0b:fc	000001eb16695f11:SYSD/	000001eb16695f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000026f92095f0b:fc	0000026f92095f11:SYSD/	0000026f92095f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000020f787d5f0b:fc	0000020f787d5f11:SYSD/	0000020f787d5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001c234d65f0b:fc	000001c234d65f11:SYSD/	000001c234d65f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002c4c5895f0b:fc	000002c4c5895f11:SYSD/	000002c4c5895f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000026d40a05f0b:fc	0000026d40a05f11:SYSD/	0000026d40a05f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000289ad8a5f0b:fc	00000289ad8a5f11:SYSD/	00000289ad8a5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001dfe4b25f0b:fc	000001dfe4b25f11:SYSD/	000001dfe4b25f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002770df05f0b:fc	000002770df05f11:SYSD/	000002770df05f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000020014c45f0b:fc	0000020014c45f11:SYSD/	0000020014c45f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000224d7785f0b:fc	00000224d7785f11:SYSD/	00000224d7785f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001ce60b55f0b:fc	000001ce60b55f11:SYSD/	000001ce60b55f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001d3e9805f0b:fc	000001d3e9805f11:SYSD/	000001d3e9805f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001b499255f0b:fc	000001b499255f11:SYSD/	000001b499255f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002b30a9c5f0b:fc	000002b30a9c5f11:SYSD/	000002b30a9c5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000014c6fe05f0b:fc	0000014c6fe05f11:SYSD/	0000014c6fe05f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001d1ae685f0b:fc	000001d1ae685f11:SYSD/	000001d1ae685f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000017402145eeb:fc	0000017402145ef1:SYSD/	0000017402145efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001d5634f5eeb:fc	000001d5634f5ef1:SYSD/	000001d5634f5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002488bc85eeb:fc	000002488bc85ef1:SYSD/	000002488bc85efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000118947d5eeb:fc	00000118947d5ef1:SYSD/	00000118947d5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000013e580e5eeb:fc	0000013e580e5ef1:SYSD/	0000013e580e5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000022acb9f5eeb:fc	0000022acb9f5ef1:SYSD/	0000022acb9f5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000021ab1115eeb:fc	0000021ab1115ef1:SYSD/	0000021ab1115efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000021de3985eeb:fc	0000021de3985ef1:SYSD/	0000021de3985efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001cfcd335eeb:fc	000001cfcd335ef1:SYSD/	000001cfcd335efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000021117705eeb:fc	0000021117705ef1:SYSD/	0000021117705efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000023159195eeb:fc	0000023159195ef1:SYSD/	0000023159195efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000029d31725eeb:fc	0000029d31725ef1:SYSD/	0000029d31725efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000020a27325eeb:fc	0000020a27325ef1:SYSD/	0000020a27325efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000226c1b75eeb:fc	00000226c1b75ef1:SYSD/	00000226c1b75efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001cca8725eeb:fc	000001cca8725ef1:SYSD/	000001cca8725efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001d2210f5eeb:fc	000001d2210f5ef1:SYSD/	000001d2210f5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001b166bc5eeb:fc	000001b166bc5ef1:SYSD/	000001b166bc5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000020bb8de5eeb:fc	0000020bb8de5ef1:SYSD/	0000020bb8de5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000014e910f5eeb:fc	0000014e910f5ef1:SYSD/	0000014e910f5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001fc392a5eeb:fc	000001fc392a5ef1:SYSD/	000001fc392a5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002337fe85eeb:fc	000002337fe85ef1:SYSD/	000002337fe85efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000016172e35eeb:fc	0000016172e35ef1:SYSD/	0000016172e35efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000029cf2075eeb:fc	0000029cf2075ef1:SYSD/	0000029cf2075efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000169f1e55eeb:fc	00000169f1e55ef1:SYSD/	00000169f1e55efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001d6cced5eeb:fc	000001d6cced5ef1:SYSD/	000001d6cced5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000023ff7515eeb:fc	0000023ff7515ef1:SYSD/	0000023ff7515efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000024bfe425eeb:fc	0000024bfe425ef1:SYSD/	0000024bfe425efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000020be1cd5eeb:fc	0000020be1cd5ef1:SYSD/	0000020be1cd5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001a0e2835eeb:fc	000001a0e2835ef1:SYSD/	000001a0e2835efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000021586735eeb:fc	0000021586735ef1:SYSD/	0000021586735efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002571a865eeb:fc	000002571a865ef1:SYSD/	000002571a865efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000019e3ea05eeb:fc	0000019e3ea05ef1:SYSD/	0000019e3ea05efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002202ca15eeb:fc	000002202ca15ef1:SYSD/	000002202ca15efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000025276345eeb:fc	0000025276345ef1:SYSD/	0000025276345efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000028cac5c5eeb:fc	0000028cac5c5ef1:SYSD/	0000028cac5c5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000262f56f5eeb:fc	00000262f56f5ef1:SYSD/	00000262f56f5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001e845955eeb:fc	000001e845955ef1:SYSD/	000001e845955efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
 False
 False
 False

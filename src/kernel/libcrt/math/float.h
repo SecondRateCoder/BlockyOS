@@ -9,6 +9,7 @@
 #if defined(__FLT16_MAX__)
 typedef _Float16 float16_t;
 #else
+#pragma message "No Float16_t Native"
 typedef uint16_t float16_t; // Fallback storage container if hardware lacks float16
 #endif
 typedef float float32_t;
@@ -18,7 +19,8 @@ typedef long double ldouble_t;
 #if defined(__FLOAT128__) || defined(__SIZEOF_FLOAT128__)
 typedef __float128 float128_t;
 #else
-typedef struct { uint64_t low; uint64_t high; } float128_t; // Storage fallback
+#pragma message "No Float128_t Native"
+typedef struct { ldouble_t low; ldouble_t high; } float128_t; // Storage fallback
 #endif
 
 #define INFINITY	(__builtin_inff ())

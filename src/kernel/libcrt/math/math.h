@@ -19,17 +19,24 @@ typedef union ldzi{
 }ldzi;
 
 
+#ifdef abs
+	#undef abs
+#endif
 #define abs absf
+#ifdef __min
+	#undef __min
+#endif
 #define __min(a, b)			((a) > (b)? (b): (a))
+#ifdef __max
+	#undef __max
+#endif
 #define __max(a, b)			((b) > (a)? (b): (a))
 #define __clamp(a, b, n)	((n) > (a)? ((n) < (b)? (n): (b)): (a))
-#define __set(a, f)			((a) &= (f))
+#define __set(a, f)			((a) |= (f))
 #define __uset(a, f)		((a) &= ~(f))
 #define __check(a, f)		(((a) & (f)) == (f))
 #define __roundupt(a, i)	((((a) + ((i) - 1)) / (i)) * (i))
-#define __rounddownt(a, i)	((((a) - (i)) + 1 / (i)) * (i))
 #define __roundup(a, i)		((((volatile __typeof(a))(a) + ((volatile __typeof(a))(i) - 1)) / (volatile __typeof(a))(i)) * (volatile __typeof(a))(i))
-#define __rounddown(a, i)	((((volatile __typeof(a))(a) - (volatile __typeof(a))((i) + 1)) / (volatile __typeof(a))(i)) * (volatile __typeof(a))(i))
 
 LibAPI uint32_t __noinline float_bits(float f);
 LibAPI float __noinline bits_float(uint32_t u);

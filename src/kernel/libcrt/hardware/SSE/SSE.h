@@ -81,7 +81,7 @@ typedef bool __sysvabi(*SIMDFuncPtr)(void *ptr);
 typedef bool __sysvabi(*SIMDVoidFuncPtr)(void);
 
 // ---- Public register-indexed wrappers (SSE.c) -------------------------------
-// These take the xmmRegister returned by AllocateSSERegister. The previous header
+// These take the xmmRegister returned by AllocateSIMDRegister. The previous header
 // declared them WITHOUT the xmmRegister parameter, which did not match the definitions,
 // and re-used the macro names that SSE.c #defines (macro redefinition).
 #define SSE_PROTO_SUITE(TypePlural, Op)				bool Op##TypePlural(xmmRegister reg, void *ptr);
@@ -133,5 +133,5 @@ LibAPI extern char * __sysvabi LoadSSEState(void *ptr, size_t size);
 LibAPI bool pushStore(uint32_t *N);							// save live state into a new store and make it current
 LibAPI bool popStore(uint32_t N);							// restore N's saved state and release N
 LibAPI bool switchCurrentStore(uint32_t N, uint32_t *Previous);	// save live -> old current, load N, N becomes current
-LibAPI bool AllocateSSERegister(xmmRegister *out);			// allocates from the current store
-LibAPI bool FreeSSERegister(xmmRegister In);
+LibAPI bool AllocateSIMDRegister(xmmRegister *out);			// allocates from the current store
+LibAPI bool FreeSIMDRegister(xmmRegister In);

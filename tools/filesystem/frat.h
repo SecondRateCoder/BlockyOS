@@ -27,7 +27,7 @@
 #define __CLUSTERMAPSECTORS_CALC(PARTFIRST, PARTLAST, nLogSectors) ( ((PARTLAST) - ((PARTFIRST) + (nLogSectors))) * (uint64_t)sizeof(fsblock) )
 #define CLUSTERMAPSECTORS_CALC(PARTFIRST, PARTLAST, nLogSectors, confSectorSize) (__safediv(__CLUSTERMAPSECTORS_CALC(PARTFIRST, PARTLAST, nLogSectors) + ((confSectorSize) - 1), (confSectorSize)))
 
-enumdef(uint8_t, fsattribute){
+enumdef(uint8_t, fsattribute_e){
 	__fsfile =						0x0000,
 	__fsdirectory =					0x0001,
 	__fsreadonly =					0x0002,
@@ -36,7 +36,7 @@ enumdef(uint8_t, fsattribute){
 	__fsextensionallocatedcluster =	0x0010,
 };
 
-enumdef(uint16_t, logoperation){
+enumdef(uint16_t, logoperation_e){
 	log__mov,
 	log__delete,
 	log__copy,
@@ -45,7 +45,7 @@ enumdef(uint16_t, logoperation){
 
 typedef struct fslogitem{
 	uint64_t sourcefcode	: 48;
-	logoperation logop;
+	logoperation_e logop;
 	uint64_t destfcode		: 48;
 }__attribute__((packed)) fslogitem;
 
@@ -170,7 +170,7 @@ uint64_t __fsize(fhandle *fh);
 uint64_t __dsize(dirhandle *dh);
 
 bool checkdisk(char *path);
-partdim queryparttablefs(miniGPT *gpt, rawenv re);
+partdim queryparttablefs(DiskGPT_t *gpt, rawenv re);
 bool queryfs(rawenv re, LBA base);
 conf_fsroot *fmount(char *path);
 partdim loadpart(char *path, GPTeNSTR name);
