@@ -488,7 +488,7 @@ uint64_t _fwrite(rawenv re, fhandle *handle, uint64_t nbytes, const void *data){
     uint64_t left    = nbytes;
     uint64_t written = 0x00;
     __fupdatetstamp(re, handle->root, handle->file, true);
-	_DebugPrintf("\nFWRITE: 0x%0z of %z", h->progress / (re->RealBlockSize * re->CalcBlocks), nbytes);
+	_DebugPrintf("\nFWRITE: 0x%0z of %z", handle->progress / (re->RealBlockSize * re->CalcBlocks), nbytes);
     if(__check((__ffindh(handle->root, (uint64_t[2]){handle->file->fcodelow, handle->file->fcodehigh}))->attributes, __fsreadonly)){return 0x00;}
     while(left > 0x00){
         uint64_t blkIndex   = __safediv(pos, blkSize);

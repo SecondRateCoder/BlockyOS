@@ -3,17 +3,9 @@
 #include "kernel/libcrt/hardware/RNG/RNG.h"
 #include "kernel/libcrt/SimpleOutput/SimpleOutput.h"
 
-//  Non-Overwritable Memory:    
-//      EfiRuntimeServicesCode, EfiRuntimeServicesData, 
-//      EfiACPIReclaimMemory(Reclaim after Parsing ACPI Tables)
-//      EfiACPIMemoryNVS(Hardware-Reserved Non-Volatile Storage)
-//      EfiUnusableMemory(Unstable/Unusable Physical Memory)
-//      EfiMemoryMappedIO, EfiMemoryMappedIOPortSpace
-//      EfiLoaderData, 
-//  Reclaimable Memory:
-//      EfiLoaderCode, 
-//      EfiBootServicesCode, EfiBootServicesData, 
-//      EfiConventionalMemory
+#include "src/Boot/UEFI/standard.h"
+#include "src/Boot/UEFI/tools/tools.h"
+#include "src/Boot/UEFI/guid.h"
 
 IDTTable64 __linkersection(.bss) __align(PAGE_SIZE) InterruptTable;
 static volatile __linkersection(.bss) __align(PAGE_SIZE) GDTSystemSegmentDescriptor64 GDTTable[(GDTTableDefaultLength / 2)] = {0};
@@ -169,14 +161,39 @@ __attribute__((force_align_arg_pointer)) __noreturn void __sysvabi __main(__boot
 	conf_fsroot *root = re? fmount(re, *(GUID_t *)&bootin->BootMisc.GUID, *(GUID_t *)&bootin->BootMisc.AGUID): NULL;
 	if(!root){ERRORPrintf(UINT32_MAX, GetTrueRandomRange64(UINT16_MAX, UINT64_MAX), 1, "Failed to Mount FRAT Root"); while(true){;}}
 
-	fhandle *f = floadh(re, root, "SYSD/tmp.txt", "f");
-	// VideoPrintf(GetTrueRandomRange64(UINT16_MAX, UINT64_MAX), 1, "\nFHANDLE Out: 0x%0z", f);
-	void *fdata = NULL;		if(!_fread(re, f, __fsize(f), &fdata) || !fdata){
-		ERRORPrintf(UINT32_MAX, GetTrueRandomRange64(UINT16_MAX, UINT64_MAX), 1, "Failed to Read kboot.exe\tOut is: 0x%0z", fdata); while(true){;}}
-	// const uint64_t _sqrt = sqrti(512);
-	// for(uint64_t cc = 0; cc < (512); ++cc){if(!(cc % _sqrt)){_DebugPrintf("\n");}	_DebugPrintf("%0z ", ((uint8_t *)fdata)[cc]);}
-	// VideoPrintf(GetTrueRandomRange64(UINT16_MAX, UINT64_MAX), 1, fdata);
-	_DebugPrintf("\n%s", fdata);
+	USBHostController controller = {0};
+	if(USBInitializeEHCI(0, &controller) == USBStatusSuccess){_DebugPrintf("\nEHCI USB Controller");}else 
+	if(USBInitializeOHCI(0, &controller) == USBStatusSuccess){_DebugPrintf("\nOHCI USB Controller");}else 
+	if(USBInitializeUHCI(0, &controller) == USBStatusSuccess){_DebugPrintf("\nUHCI USB Controller");}else{_DebugPrintf("\nNo USB Controller");}
+	if(controller.ops.SubmitPacket){
+		
+		for(uint32_t cc = 0; cc < 128; ++cc){
+			USBEndpointConfig endpoint = {
+				.deviceAddress = cc, .endpointAddress = 0x00,  // Endpoint 2, OUT
+				.transferType = USBTransferControl, 
+				.speed = USBDeviceHighSpeed, 
+				.maxPacketSize = sizeof(USBDeviceDescriptor_t), .interval = 0};
+			USBSetupPacketData_t stp = {
+				.RequestType = 0x80, .Request = GetDescriptorRequest, 
+				.Value = (GetDeviceRequest << 8), .Index = 0, .DataStageLength = sizeof(USBDeviceDescriptor_t)};
+			USBPipe pipe = {0};				uint32_t Transferred = 0;
+			USBDeviceDescriptor_t DD = {0};	USBStatus_e sts = 0;
+			if((sts = USBSetupPipe(&controller, &pipe, &endpoint)) != USBStatusSuccess){
+				_DebugPrintf("\tPipe Setup Failure\t%z\tsts: %0z", (uint64_t)cc, (uint64_t)sts);}
+			if((sts = USBControlTransfer(&pipe, &stp, &DD, sizeof(DD), 1, &Transferred)) != USBStatusSuccess){
+				_DebugPrintf("\nControl Transfer Failure\t%z\tsts: %0z", (uint64_t)cc, (uint64_t)sts);}
+			_DebugPrintf("\n[%z]:\t{.L: %z, .T: 0x%0z, .Spec: %0z, .Code: {%0z:%0z:%0z}, .E0MaxPck: %z, .ID: {%0z:%0z}, .Release: %0z, .ManIdx: 0x%0z, .PrdIdx: 0x%0z, .DevSerialIdx: 0x%0z, .MaxCfg: %z}", cc, 
+				(uint64_t)DD.Len, (uint64_t)DD.Type, (uint64_t)DD.SpecReleaseNumber, (uint64_t)DD.ClassCode, (uint64_t)DD.SubClassCode, (uint64_t)DD.ProtocolCode, (uint64_t)DD.EndPoint0MaxPacketSize, 
+				(uint64_t)DD.VendorID, (uint64_t)DD.ProductID, (uint64_t)DD.DeviceReleaseNumber, (uint64_t)DD.ManufacturerStringDescriptorIndex, (uint64_t)DD.ProductStringDescriptorIndex, 
+				(uint64_t)DD.DeviceSerialStringDescriptorIndex, (uint64_t)DD.TotalPossibleConfigurations);
+		}
+	
+	
+		// uint8_t payload[] = {0x01, 0x02, 0x03};
+		// uint32_t sent = 0;
+		// USBStatus_e status = PassPacket(&pipe, payload, sizeof(payload), 100, &sent);
+		// USBClosePipe(&pipe);
+	}
 
 	while(true){;}
 	//* Take Over the Page Tables(Virtual Memory)

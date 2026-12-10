@@ -327,7 +327,7 @@ Disassembly of section .text:
     54e9:	8b 55 18             	mov    0x18(%rbp),%edx
     54ec:	89 14 24             	mov    %edx,(%rsp)
     54ef:	48 89 c1             	mov    %rax,%rcx
-    54f2:	ba 5d 00 00 00       	mov    $0x5d,%edx
+    54f2:	ba 5f 00 00 00       	mov    $0x5f,%edx
     54f7:	b8 00 00 00 00       	mov    $0x0,%eax
     54fc:	e8 9f 43 02 00       	call   298a0 <Print>
     5501:	bf 00 10 00 00       	mov    $0x1000,%edi
@@ -378,7 +378,7 @@ Disassembly of section .text:
     55b5:	89 7c 24 10          	mov    %edi,0x10(%rsp)
     55b9:	4c 89 44 24 08       	mov    %r8,0x8(%rsp)
     55be:	48 89 34 24          	mov    %rsi,(%rsp)
-    55c2:	41 b8 5d 00 00 00    	mov    $0x5d,%r8d
+    55c2:	41 b8 5f 00 00 00    	mov    $0x5f,%r8d
     55c8:	be 00 10 00 00       	mov    $0x1000,%esi
     55cd:	48 89 c7             	mov    %rax,%rdi
     55d0:	b8 00 00 00 00       	mov    $0x0,%eax
@@ -699,7 +699,7 @@ Disassembly of section .text:
     5a62:	45 89 d9             	mov    %r11d,%r9d
     5a65:	45 89 d0             	mov    %r10d,%r8d
     5a68:	48 89 c1             	mov    %rax,%rcx
-    5a6b:	ba ae 00 00 00       	mov    $0xae,%edx
+    5a6b:	ba b0 00 00 00       	mov    $0xb0,%edx
     5a70:	b8 00 00 00 00       	mov    $0x0,%eax
     5a75:	e8 26 3e 02 00       	call   298a0 <Print>
     5a7a:	bf 00 10 00 00       	mov    $0x1000,%edi
@@ -730,7 +730,7 @@ Disassembly of section .text:
     5ae5:	89 7c 24 08          	mov    %edi,0x8(%rsp)
     5ae9:	89 34 24             	mov    %esi,(%rsp)
     5aec:	49 89 d9             	mov    %rbx,%r9
-    5aef:	41 b8 ae 00 00 00    	mov    $0xae,%r8d
+    5aef:	41 b8 b0 00 00 00    	mov    $0xb0,%r8d
     5af5:	be 00 10 00 00       	mov    $0x1000,%esi
     5afa:	48 89 c7             	mov    %rax,%rdi
     5afd:	b8 00 00 00 00       	mov    $0x0,%eax
@@ -826,7 +826,7 @@ Disassembly of section .text:
     5c72:	49 89 c9             	mov    %rcx,%r9
     5c75:	49 89 d0             	mov    %rdx,%r8
     5c78:	48 89 c1             	mov    %rax,%rcx
-    5c7b:	ba c1 00 00 00       	mov    $0xc1,%edx
+    5c7b:	ba c3 00 00 00       	mov    $0xc3,%edx
     5c80:	b8 00 00 00 00       	mov    $0x0,%eax
     5c85:	e8 16 3c 02 00       	call   298a0 <Print>
     5c8a:	bf 00 10 00 00       	mov    $0x1000,%edi
@@ -844,7 +844,7 @@ Disassembly of section .text:
     5cc0:	48 89 7c 24 08       	mov    %rdi,0x8(%rsp)
     5cc5:	48 89 34 24          	mov    %rsi,(%rsp)
     5cc9:	4d 89 c1             	mov    %r8,%r9
-    5ccc:	41 b8 c1 00 00 00    	mov    $0xc1,%r8d
+    5ccc:	41 b8 c3 00 00 00    	mov    $0xc3,%r8d
     5cd2:	be 00 10 00 00       	mov    $0x1000,%esi
     5cd7:	48 89 c7             	mov    %rax,%rdi
     5cda:	b8 00 00 00 00       	mov    $0x0,%eax

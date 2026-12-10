@@ -25,6 +25,8 @@
 					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll", 
 					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll", 
 					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll", 
+					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibExec.dll", 
+					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibUSB.dll", 
 				]
 			}
 		]
@@ -32,6 +34,7 @@
 }
 
 FONTUTIL.MAKE -alias "ASCII" -o "C:/GitHub/BlockyOS/src/kernel/kboot/ASCII.h"
+
 FSFRAT.MAKE -p "SYSD/" -n "kboot.exe" -la "fc"
 FSFRAT.OPEN -p "SYSD/kboot.exe" -a "KBOOT" -la "f"
 FSFRAT.WRITE -pp "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/kboot.exe" -ia "%KBOOT%" -p 0 -n 0

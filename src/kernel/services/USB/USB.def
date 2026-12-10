@@ -1,9 +1,12 @@
 LIBRARY LibUSB
 EXPORTS
-	GetEHCICapabilitiesBase
-	GetEHCIBase
-	EHCIReadU32
-	EHCIWriteU32
-	EHCIReadVOIDPTR
-	EHCIWriteVOIDPTR
-	
+	USBSetupPipe
+	USBClosePipe
+	PassPacket
+	ReceivePacket
+	USBControlTransfer
+	USBAllocateDMA
+	USBFreeDMA
+	USBInitializeUHCI
+	USBInitializeOHCI
+	USBInitializeEHCI

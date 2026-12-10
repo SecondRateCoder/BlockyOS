@@ -75,12 +75,11 @@ $args_qemu = @(
 	'-debugcon', "file:$($debuggerlog)", '-global', 'isa-debugcon.iobase=0xe9', 
 
 	'-device', 'ahci,id=ahci_', '-device', 'ide-hd,drive=maindrive,bus=ahci_.0', 
-	# '-device', 'virtio-blk-pci,drive=maindrive',
 	'-device', $(if($IsLinux){'virtio-gpu-pci,hostmem=256M,blob=true'}else{'virtio-gpu-pci'}), 
 	'-device', 'pcie-root-port,id=rp1,slot=1,chassis=1', 
-	# '-device', 'virtio-net-pci,bus=rp1', 
 
-	'-usb', '-usbdevice', 'keyboard', '-usbdevice', 'mouse',
+	'-usb', '-device', 'usb-ehci,id=ehci_', 
+	'-device', 'usb-kbd,bus=ehci_.0', '-device', 'usb-mouse,bus=ehci_.0', 
 	'-display', 'sdl,gl=on'
 )
 if($enablevars){$args_qemu += '-drive', "if=pflash,format=raw,file=$($ovmfvars)"}

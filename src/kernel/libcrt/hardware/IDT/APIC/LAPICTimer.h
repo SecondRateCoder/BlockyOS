@@ -1,3 +1,5 @@
+#pragma once
+
 #include "LAPIC.h"
 #include "kernel/libcrt/hardware/GDT/GDT.h"
 #include "kernel/libcrt/hardware/IDT/ISR.h"

@@ -2,33 +2,8 @@ Initializing CGCC.MAKE build process...
 Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\controllers\AHCI.c - up to date; source=2026-12-09T00:41:42.9051224Z, stored=12/09/2026 00:41:42
 Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\controllers\NVMe.c - up to date; source=2026-12-08T21:37:52.3032901Z, stored=12/08/2026 21:37:52
 Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\IO.c - up to date; source=2026-12-09T00:41:16.5566337Z, stored=12/09/2026 00:41:16
-Stale source detected for C:\GitHub\BlockyOS\src\kernel\services\IO\hostfs\controllers\frat\frat.c. source=2026-12-09T16:45:41.4245152Z, stored=12/09/2026 16:39:04, delta=+7607197.425 sec
-gcc -c C:/GitHub/BlockyOS/src/kernel/services/IO/hostfs/controllers/frat/frat.c -o C:/GitHub/BlockyOS/compile/cache/elf.c.frat.o -nostdlib --std=c99 -ffreestanding -m64 -mno-red-zone -fno-stack-check -fno-stack-protector -fno-builtin -funsigned-bitfields -fvisibility=default -funsigned-char -fsso-struct=little-endian -fno-leading-underscore -fdiagnostics-color=always -fdiagnostics-urls=always -fno-diagnostics-show-highlight-colors -fomit-frame-pointer -foptimize-crc -foptimize-strlen -finline-atomics -fno-inline -O0 -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -nostdinc -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/src/kernel/services/hostfs/controllers/frat
-In file included from C:/GitHub/BlockyOS/src/kernel/services/IO/service.h:14,
-                 from C:/GitHub/BlockyOS/src/kernel/services/IO/hostfs/controllers/frat/frat.h:12,
-                 from C:/GitHub/BlockyOS/src/kernel/services/IO/hostfs/controllers/frat/frat.c:1:
-C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:120:1: warning: 'packed' attribute ignored [-Wattributes]
-  120 | typedef uint128_t NVMeAdminCommandStruct(DirectiveRecieve, PTR);
-      | ^~~~~~~
-C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:131:1: warning: 'packed' attribute ignored [-Wattributes]
-  131 | typedef uint128_t NVMeAdminCommandStruct(DirectiveSend, PTR);
-      | ^~~~~~~
-C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:142:1: warning: 'packed' attribute ignored [-Wattributes]
-  142 | typedef uint128_t NVMeAdminCommandStruct(GetFeatures, PTR);
-      | ^~~~~~~
-C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:199:1: warning: 'packed' attribute ignored [-Wattributes]
-  199 | typedef uint128_t NVMeAdminCommandStruct(GetLogPage, PTR);
-      | ^~~~~~~
-C:/GitHub/BlockyOS/src/kernel/services/IO/controllers/NVMe.h:291:1: warning: 'packed' attribute ignored [-Wattributes]
-  291 | typedef uint32_t NVMeLogStruct(ChangedNamespaceList); // 4096 bytes
-      | ^~~~~~~
-C:/GitHub/BlockyOS/src/kernel/services/IO/hostfs/controllers/frat/frat.c: In function '_fwrite':
-C:/GitHub/BlockyOS/src/kernel/services/IO/hostfs/controllers/frat/frat.c:491:47: error: 'h' undeclared (first use in this function)
-  491 |         _DebugPrintf("\nFWRITE: 0x%0z of %z", h->progress / (re->RealBlockSize * re->CalcBlocks), nbytes);
-      |                                               ^
-C:/GitHub/BlockyOS/src/kernel/services/IO/hostfs/controllers/frat/frat.c:491:47: note: each undeclared identifier is reported only once for each function it appears in
-Compiled and updated timestamp for C:\GitHub\BlockyOS\src\kernel\services\IO\hostfs\controllers\frat\frat.c
-Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll. source=2026-12-09T16:45:51.9874659Z, stored=12/09/2026 16:41:51, delta=+7607040.987 sec
+Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\hostfs\controllers\frat\frat.c - up to date; source=2026-12-09T16:49:57.1967464Z, stored=12/09/2026 16:49:57
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll. source=2026-12-09T23:51:32.9469422Z, stored=12/09/2026 23:50:13, delta=+7606879.947 sec
 Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll
 Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\IO.def - up to date; source=2026-12-07T23:32:15.5092777Z, stored=12/07/2026 23:32:15
 gcc compile/cache/elf.c.AHCI.o compile/cache/elf.c.NVMe.o compile/cache/elf.c.IO.o compile/cache/elf.c.frat.o Build/Build-nodate/root-part/LibCrt.dll src/kernel/services/IO/IO.def -Wl,-nostdlib -Wl,--enable-reloc-section -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=dyn -Wl,-Bsymbolic -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\IO\IO.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll
@@ -46,7 +21,7 @@ C:\GitHub\BlockyOS\Build\Build-nodate\IO\IO.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
-[SHELL OUT]:	00000205be3b5eeb:fc	00000205be3b5ef1:SYSD/	00000205be3b5efa:LibIO.dll	
+[SHELL OUT]:	000001539b595f0b:fc	000001539b595f11:SYSD/	000001539b595f1a:LibIO.dll	
 [SHELL OUT]:	[	SYSD/LibIO.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN

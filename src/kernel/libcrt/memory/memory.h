@@ -1,5 +1,6 @@
 #pragma once
 
+#include "kernel/libcrt/math/int.h"
 #include "kernel/libcrt/math/math.h"
 #include "kernel/libcrt/def.h"
 

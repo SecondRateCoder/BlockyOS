@@ -1,0 +1,11 @@
+LIBRARY LibExec
+EXPORTS
+	ReadPeExecutableHeader
+	LoadExecutable
+	ExpandPeExecutableFormat
+	RvaToFileOffsetPe
+	ReadAtRVAFromSectionPe
+	ReadSectionPe
+	LoadSectionPe
+	GetExport
+	PrintPeExecutableFormat

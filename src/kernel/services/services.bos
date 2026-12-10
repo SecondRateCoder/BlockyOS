@@ -17,3 +17,5 @@
 
 SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/services/IO/IO.bos"
 SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/services/Media/Media.bos"
+SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/services/Exec/Exec.bos"
+SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/services/USB/USB.bos"

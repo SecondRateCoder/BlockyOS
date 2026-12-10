@@ -4,13 +4,13 @@
 
 {
 	"LOG": "C:/GitHub/BlockyOS/Build/Build-nodate/USB/USB.log", 
-	"SCRIPT.VERSUSBN": 999, 
+	"SCRIPT.VERSION": 999, 
 	"FS.IMAGE": "C:/GitHub/BlockyOS/Build/Build-nodate/disk.img", 
 	"FS.FORMAT": {
-		"TARGET.PARTITUSBN": "ROOT", 
+		"TARGET.PARTITION": "ROOT", 
 		"TARGET.BLOCK.SIZE": 2048, 
 		"TARGET.LOG.BLOCKS": 32, 
-		"TARGET.VERSUSBN": "1:0"
+		"TARGET.VERSION": "1:0"
 	}, 
 	"INPUT": {
         "EXECUTABLE": [
@@ -19,6 +19,7 @@
 				"CARGS": "-fPIC -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -nostdinc -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/src/kernel/services/hostfs/controllers/frat", 
 				"LARGS": "--section-alignment 4096 --file-alignment 4096 --image-base 0x0 -shared -flinker-output=dyn -Bsymbolic --out-implib C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibUSB.dll.a", 
 				"FILES": [
+					"C:/GitHub/BlockyOS/src/kernel/services/USB/USB.c",
 					"C:/GitHub/BlockyOS/src/kernel/services/USB/controllers/EHCI.c", 
 					"C:/GitHub/BlockyOS/src/kernel/services/USB/controllers/OHCI.c", 
 					"C:/GitHub/BlockyOS/src/kernel/services/USB/controllers/UHCI.c", 

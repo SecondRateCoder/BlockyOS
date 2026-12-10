@@ -1,6 +1,8 @@
 #include "src/Boot/UEFI/tools/tools.h"
 #include "frat.h"
 
+BOOLEAN strcheck(char *s, char c);
+
 LBA getloc(conf_fsroot *root, fsblock *fb){
 	// DEBUGPRINT(L" l: %llu", DATAFIRST(root) + __safediv(((UINT64)fb - (UINT64)root->clusterbuffer.clusterMap), sizeof(fsblock)));
 	return DATAFIRST(root) + __safediv(((UINT64)fb - (UINT64)root->clusterbuffer.clusterMap), sizeof(fsblock));

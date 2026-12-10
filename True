@@ -11126,3 +11126,1930 @@ False
 False
 False
 0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000019d482d5eeb:fc	0000019d482d5ef1:SYSD/	0000019d482d5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000191f1fc5eeb:fc	00000191f1fc5ef1:SYSD/	00000191f1fc5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000019132f45eeb:fc	0000019132f45ef1:SYSD/	0000019132f45efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000021445105eeb:fc	0000021445105ef1:SYSD/	0000021445105efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002c62e1e5eeb:fc	000002c62e1e5ef1:SYSD/	000002c62e1e5efa:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000026140d25f0b:fc	0000026140d25f11:SYSD/	0000026140d25f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001e186995f0b:fc	000001e186995f11:SYSD/	000001e186995f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000283ba275f0b:fc	00000283ba275f11:SYSD/	00000283ba275f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001d699a85f0b:fc	000001d699a85f11:SYSD/	000001d699a85f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000226c1095f0b:fc	00000226c1095f11:SYSD/	00000226c1095f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000016b1fd05f0b:fc	0000016b1fd05f11:SYSD/	0000016b1fd05f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000017fb0635f0b:fc	0000017fb0635f11:SYSD/	0000017fb0635f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000181e6ba5f0b:fc	00000181e6ba5f11:SYSD/	00000181e6ba5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000027ea5ee5f0b:fc	0000027ea5ee5f11:SYSD/	0000027ea5ee5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001df52b55f0b:fc	000001df52b55f11:SYSD/	000001df52b55f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001b364235f0b:fc	000001b364235f11:SYSD/	000001b364235f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001b4ee1e5f0b:fc	000001b4ee1e5f11:SYSD/	000001b4ee1e5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001e49f705f0b:fc	000001e49f705f11:SYSD/	000001e49f705f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000026718ca5f0b:fc	0000026718ca5f11:SYSD/	0000026718ca5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000028d16135f0b:fc	0000028d16135f11:SYSD/	0000028d16135f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001795b985f0b:fc	000001795b985f11:SYSD/	000001795b985f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000020c12c05f0b:fc	0000020c12c05f11:SYSD/	0000020c12c05f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001c742465f0b:fc	000001c742465f11:SYSD/	000001c742465f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000016aa3d55f0b:fc	0000016aa3d55f11:SYSD/	0000016aa3d55f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001cfa6295f0b:fc	000001cfa6295f11:SYSD/	000001cfa6295f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000159a2165f0b:fc	00000159a2165f11:SYSD/	00000159a2165f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000271b48b5f0b:fc	00000271b48b5f11:SYSD/	00000271b48b5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000019b2f245f0b:fc	0000019b2f245f11:SYSD/	0000019b2f245f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	0000016321995f0b:fc	0000016321995f11:SYSD/	0000016321995f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000202c64d5f0b:fc	00000202c64d5f11:SYSD/	00000202c64d5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002192ee25f0b:fc	000002192ee25f11:SYSD/	000002192ee25f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001d1d3c65f0b:fc	000001d1d3c65f11:SYSD/	000001d1d3c65f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000196c9975f0b:fc	00000196c9975f11:SYSD/	00000196c9975f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001f37a345f0b:fc	000001f37a345f11:SYSD/	000001f37a345f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001bdf7e45f0b:fc	000001bdf7e45f11:SYSD/	000001bdf7e45f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000167a9db5f0b:fc	00000167a9db5f11:SYSD/	00000167a9db5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000215ece35f0b:fc	00000215ece35f11:SYSD/	00000215ece35f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002b3e3215f0b:fc	000002b3e3215f11:SYSD/	000002b3e3215f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	00000203c96f5f0b:fc	00000203c96f5f11:SYSD/	00000203c96f5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002c94f3b5f0b:fc	000002c94f3b5f11:SYSD/	000002c94f3b5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001bbe6ea5f0b:fc	000001bbe6ea5f11:SYSD/	000001bbe6ea5f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 1024 -lb 10 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n tmp.txt
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001529ce35f0b:fc	000001529ce35f11:SYSD/	000001529ce35f1a:tmp.txt	
+[SHELL OUT]:	[	SYSD/tmp.txt]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/tmp.txt -a TMPTXT -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/compile/disk-config.json -ia %TMPTXT% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.log
+False
+False
+False
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\services.log
+0
+[SHELL]	SHELL.EXECUTE
+C:\GitHub\BlockyOS\Build\Build-nodate\kboot\kboot.log
+False
+False
+False
+0

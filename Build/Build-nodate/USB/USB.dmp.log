@@ -1,0 +1,3486 @@
+
+C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibUSB.dll:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001000 <USBAllocateDMA>:
+    1000:	48 83 ec 48          	sub    $0x48,%rsp
+    1004:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    1009:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    100e:	48 83 7c 24 50 00    	cmpq   $0x0,0x50(%rsp)
+    1014:	74 08                	je     101e <USBAllocateDMA+0x1e>
+    1016:	48 83 7c 24 58 00    	cmpq   $0x0,0x58(%rsp)
+    101c:	75 0a                	jne    1028 <USBAllocateDMA+0x28>
+    101e:	b8 00 00 00 00       	mov    $0x0,%eax
+    1023:	e9 b5 00 00 00       	jmp    10dd <USBAllocateDMA+0xdd>
+    1028:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    102d:	48 c7 44 24 28 14 00 	movq   $0x14,0x28(%rsp)
+    1034:	00 00 
+    1036:	48 8d 15 f3 4f 00 00 	lea    0x4ff3(%rip),%rdx        # 6030 <TypeMask1>
+    103d:	48 89 54 24 20       	mov    %rdx,0x20(%rsp)
+    1042:	41 b9 00 00 00 00    	mov    $0x0,%r9d
+    1048:	41 b8 35 00 ff ff    	mov    $0xffff0035,%r8d
+    104e:	48 89 c2             	mov    %rax,%rdx
+    1051:	48 c7 c1 ff ff ff ff 	mov    $0xffffffffffffffff,%rcx
+    1058:	e8 fb 32 00 00       	call   4358 <AllocatePages>
+    105d:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    1062:	48 83 7c 24 38 00    	cmpq   $0x0,0x38(%rsp)
+    1068:	74 08                	je     1072 <USBAllocateDMA+0x72>
+    106a:	48 83 7c 24 38 ff    	cmpq   $0xffffffffffffffff,0x38(%rsp)
+    1070:	75 07                	jne    1079 <USBAllocateDMA+0x79>
+    1072:	b8 00 00 00 00       	mov    $0x0,%eax
+    1077:	eb 64                	jmp    10dd <USBAllocateDMA+0xdd>
+    1079:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    107e:	48 89 c1             	mov    %rax,%rcx
+    1081:	e8 f2 32 00 00       	call   4378 <MapPhysical>
+    1086:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    108b:	48 83 7c 24 30 ff    	cmpq   $0xffffffffffffffff,0x30(%rsp)
+    1091:	74 24                	je     10b7 <USBAllocateDMA+0xb7>
+    1093:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+    1098:	48 3b 44 24 30       	cmp    0x30(%rsp),%rax
+    109d:	72 18                	jb     10b7 <USBAllocateDMA+0xb7>
+    109f:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    10a4:	48 83 e8 01          	sub    $0x1,%rax
+    10a8:	ba ff ff ff ff       	mov    $0xffffffff,%edx
+    10ad:	48 2b 54 24 30       	sub    0x30(%rsp),%rdx
+    10b2:	48 39 c2             	cmp    %rax,%rdx
+    10b5:	73 14                	jae    10cb <USBAllocateDMA+0xcb>
+    10b7:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    10bc:	48 89 c1             	mov    %rax,%rcx
+    10bf:	e8 9c 32 00 00       	call   4360 <FreePages>
+    10c4:	b8 00 00 00 00       	mov    $0x0,%eax
+    10c9:	eb 12                	jmp    10dd <USBAllocateDMA+0xdd>
+    10cb:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    10d0:	48 8b 54 24 30       	mov    0x30(%rsp),%rdx
+    10d5:	48 89 10             	mov    %rdx,(%rax)
+    10d8:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    10dd:	48 83 c4 48          	add    $0x48,%rsp
+    10e1:	c3                   	ret
+
+00000000000010e2 <USBFreeDMA>:
+    10e2:	48 83 ec 28          	sub    $0x28,%rsp
+    10e6:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    10eb:	48 83 7c 24 30 00    	cmpq   $0x0,0x30(%rsp)
+    10f1:	74 15                	je     1108 <USBFreeDMA+0x26>
+    10f3:	48 83 7c 24 30 ff    	cmpq   $0xffffffffffffffff,0x30(%rsp)
+    10f9:	74 0d                	je     1108 <USBFreeDMA+0x26>
+    10fb:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    1100:	48 89 c1             	mov    %rax,%rcx
+    1103:	e8 58 32 00 00       	call   4360 <FreePages>
+    1108:	90                   	nop
+    1109:	48 83 c4 28          	add    $0x28,%rsp
+    110d:	c3                   	ret
+
+000000000000110e <USBValidPipe>:
+    110e:	48 89 4c 24 08       	mov    %rcx,0x8(%rsp)
+    1113:	48 83 7c 24 08 00    	cmpq   $0x0,0x8(%rsp)
+    1119:	74 32                	je     114d <USBValidPipe+0x3f>
+    111b:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    1120:	0f b6 40 19          	movzbl 0x19(%rax),%eax
+    1124:	84 c0                	test   %al,%al
+    1126:	74 25                	je     114d <USBValidPipe+0x3f>
+    1128:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    112d:	48 8b 00             	mov    (%rax),%rax
+    1130:	48 85 c0             	test   %rax,%rax
+    1133:	74 18                	je     114d <USBValidPipe+0x3f>
+    1135:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    113a:	48 8b 00             	mov    (%rax),%rax
+    113d:	48 8b 40 08          	mov    0x8(%rax),%rax
+    1141:	48 85 c0             	test   %rax,%rax
+    1144:	74 07                	je     114d <USBValidPipe+0x3f>
+    1146:	b8 01 00 00 00       	mov    $0x1,%eax
+    114b:	eb 05                	jmp    1152 <USBValidPipe+0x44>
+    114d:	b8 00 00 00 00       	mov    $0x0,%eax
+    1152:	83 e0 01             	and    $0x1,%eax
+    1155:	c3                   	ret
+
+0000000000001156 <USBSubmit>:
+    1156:	48 83 ec 38          	sub    $0x38,%rsp
+    115a:	48 89 4c 24 40       	mov    %rcx,0x40(%rsp)
+    115f:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+    1164:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1169:	48 89 c1             	mov    %rax,%rcx
+    116c:	e8 9d ff ff ff       	call   110e <USBValidPipe>
+    1171:	83 f0 01             	xor    $0x1,%eax
+    1174:	84 c0                	test   %al,%al
+    1176:	75 08                	jne    1180 <USBSubmit+0x2a>
+    1178:	48 83 7c 24 48 00    	cmpq   $0x0,0x48(%rsp)
+    117e:	75 07                	jne    1187 <USBSubmit+0x31>
+    1180:	b8 01 00 00 00       	mov    $0x1,%eax
+    1185:	eb 7a                	jmp    1201 <USBSubmit+0xab>
+    1187:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    118c:	c7 40 0c 00 00 00 00 	movl   $0x0,0xc(%rax)
+    1193:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1198:	48 8b 00             	mov    (%rax),%rax
+    119b:	4c 8b 48 08          	mov    0x8(%rax),%r9
+    119f:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    11a4:	48 8b 00             	mov    (%rax),%rax
+    11a7:	48 8b 4c 24 48       	mov    0x48(%rsp),%rcx
+    11ac:	48 8b 54 24 40       	mov    0x40(%rsp),%rdx
+    11b1:	49 89 c8             	mov    %rcx,%r8
+    11b4:	48 89 c1             	mov    %rax,%rcx
+    11b7:	41 ff d1             	call   *%r9
+    11ba:	89 44 24 2c          	mov    %eax,0x2c(%rsp)
+    11be:	83 7c 24 2c 00       	cmpl   $0x0,0x2c(%rsp)
+    11c3:	75 38                	jne    11fd <USBSubmit+0xa7>
+    11c5:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    11ca:	8b 40 0c             	mov    0xc(%rax),%eax
+    11cd:	48 8b 54 24 48       	mov    0x48(%rsp),%rdx
+    11d2:	8b 52 08             	mov    0x8(%rdx),%edx
+    11d5:	39 c2                	cmp    %eax,%edx
+    11d7:	73 24                	jae    11fd <USBSubmit+0xa7>
+    11d9:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    11de:	8b 50 0c             	mov    0xc(%rax),%edx
+    11e1:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    11e5:	48 8d 0d 98 4f 00 00 	lea    0x4f98(%rip),%rcx        # 6184 <XSDT_NSupported+0x4>
+    11ec:	41 89 d0             	mov    %edx,%r8d
+    11ef:	89 c2                	mov    %eax,%edx
+    11f1:	e8 b2 31 00 00       	call   43a8 <_DebugPrintf>
+    11f6:	b8 09 00 00 00       	mov    $0x9,%eax
+    11fb:	eb 04                	jmp    1201 <USBSubmit+0xab>
+    11fd:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    1201:	48 83 c4 38          	add    $0x38,%rsp
+    1205:	c3                   	ret
+
+0000000000001206 <USBSetupPipe>:
+    1206:	48 83 ec 38          	sub    $0x38,%rsp
+    120a:	48 89 4c 24 40       	mov    %rcx,0x40(%rsp)
+    120f:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+    1214:	4c 89 44 24 50       	mov    %r8,0x50(%rsp)
+    1219:	48 83 7c 24 40 00    	cmpq   $0x0,0x40(%rsp)
+    121f:	74 72                	je     1293 <USBSetupPipe+0x8d>
+    1221:	48 83 7c 24 48 00    	cmpq   $0x0,0x48(%rsp)
+    1227:	74 6a                	je     1293 <USBSetupPipe+0x8d>
+    1229:	48 83 7c 24 50 00    	cmpq   $0x0,0x50(%rsp)
+    122f:	74 62                	je     1293 <USBSetupPipe+0x8d>
+    1231:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1236:	48 8b 00             	mov    (%rax),%rax
+    1239:	48 85 c0             	test   %rax,%rax
+    123c:	74 55                	je     1293 <USBSetupPipe+0x8d>
+    123e:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1243:	48 8b 40 08          	mov    0x8(%rax),%rax
+    1247:	48 85 c0             	test   %rax,%rax
+    124a:	74 47                	je     1293 <USBSetupPipe+0x8d>
+    124c:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    1251:	0f b7 40 04          	movzwl 0x4(%rax),%eax
+    1255:	66 85 c0             	test   %ax,%ax
+    1258:	74 39                	je     1293 <USBSetupPipe+0x8d>
+    125a:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    125f:	0f b6 00             	movzbl (%rax),%eax
+    1262:	84 c0                	test   %al,%al
+    1264:	78 2d                	js     1293 <USBSetupPipe+0x8d>
+    1266:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    126b:	0f b6 40 01          	movzbl 0x1(%rax),%eax
+    126f:	0f b6 c0             	movzbl %al,%eax
+    1272:	83 e0 70             	and    $0x70,%eax
+    1275:	85 c0                	test   %eax,%eax
+    1277:	75 1a                	jne    1293 <USBSetupPipe+0x8d>
+    1279:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    127e:	0f b6 40 02          	movzbl 0x2(%rax),%eax
+    1282:	3c 03                	cmp    $0x3,%al
+    1284:	77 0d                	ja     1293 <USBSetupPipe+0x8d>
+    1286:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    128b:	0f b6 40 03          	movzbl 0x3(%rax),%eax
+    128f:	3c 02                	cmp    $0x2,%al
+    1291:	76 0a                	jbe    129d <USBSetupPipe+0x97>
+    1293:	b8 01 00 00 00       	mov    $0x1,%eax
+    1298:	e9 94 00 00 00       	jmp    1331 <USBSetupPipe+0x12b>
+    129d:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    12a2:	41 b8 20 00 00 00    	mov    $0x20,%r8d
+    12a8:	ba 00 00 00 00       	mov    $0x0,%edx
+    12ad:	48 89 c1             	mov    %rax,%rcx
+    12b0:	e8 2b 31 00 00       	call   43e0 <memset>
+    12b5:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    12ba:	48 8b 54 24 40       	mov    0x40(%rsp),%rdx
+    12bf:	48 89 10             	mov    %rdx,(%rax)
+    12c2:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    12c7:	48 8b 54 24 50       	mov    0x50(%rsp),%rdx
+    12cc:	48 8b 12             	mov    (%rdx),%rdx
+    12cf:	48 89 50 08          	mov    %rdx,0x8(%rax)
+    12d3:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    12d8:	4c 8b 00             	mov    (%rax),%r8
+    12db:	48 8b 54 24 48       	mov    0x48(%rsp),%rdx
+    12e0:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    12e5:	48 89 c1             	mov    %rax,%rcx
+    12e8:	41 ff d0             	call   *%r8
+    12eb:	89 44 24 2c          	mov    %eax,0x2c(%rsp)
+    12ef:	83 7c 24 2c 00       	cmpl   $0x0,0x2c(%rsp)
+    12f4:	74 2d                	je     1323 <USBSetupPipe+0x11d>
+    12f6:	48 8d 05 a3 4e 00 00 	lea    0x4ea3(%rip),%rax        # 61a0 <XSDT_NSupported+0x20>
+    12fd:	48 89 c1             	mov    %rax,%rcx
+    1300:	e8 a3 30 00 00       	call   43a8 <_DebugPrintf>
+    1305:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    130a:	41 b8 20 00 00 00    	mov    $0x20,%r8d
+    1310:	ba 00 00 00 00       	mov    $0x0,%edx
+    1315:	48 89 c1             	mov    %rax,%rcx
+    1318:	e8 c3 30 00 00       	call   43e0 <memset>
+    131d:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    1321:	eb 0e                	jmp    1331 <USBSetupPipe+0x12b>
+    1323:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    1328:	c6 40 19 01          	movb   $0x1,0x19(%rax)
+    132c:	b8 00 00 00 00       	mov    $0x0,%eax
+    1331:	48 83 c4 38          	add    $0x38,%rsp
+    1335:	c3                   	ret
+
+0000000000001336 <USBClosePipe>:
+    1336:	48 83 ec 28          	sub    $0x28,%rsp
+    133a:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    133f:	48 83 7c 24 30 00    	cmpq   $0x0,0x30(%rsp)
+    1345:	74 64                	je     13ab <USBClosePipe+0x75>
+    1347:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    134c:	0f b6 40 19          	movzbl 0x19(%rax),%eax
+    1350:	84 c0                	test   %al,%al
+    1352:	74 3d                	je     1391 <USBClosePipe+0x5b>
+    1354:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    1359:	48 8b 00             	mov    (%rax),%rax
+    135c:	48 85 c0             	test   %rax,%rax
+    135f:	74 30                	je     1391 <USBClosePipe+0x5b>
+    1361:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    1366:	48 8b 00             	mov    (%rax),%rax
+    1369:	48 8b 40 10          	mov    0x10(%rax),%rax
+    136d:	48 85 c0             	test   %rax,%rax
+    1370:	74 1f                	je     1391 <USBClosePipe+0x5b>
+    1372:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    1377:	48 8b 00             	mov    (%rax),%rax
+    137a:	4c 8b 40 10          	mov    0x10(%rax),%r8
+    137e:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    1383:	48 8b 00             	mov    (%rax),%rax
+    1386:	48 8b 54 24 30       	mov    0x30(%rsp),%rdx
+    138b:	48 89 c1             	mov    %rax,%rcx
+    138e:	41 ff d0             	call   *%r8
+    1391:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    1396:	41 b8 20 00 00 00    	mov    $0x20,%r8d
+    139c:	ba 00 00 00 00       	mov    $0x0,%edx
+    13a1:	48 89 c1             	mov    %rax,%rcx
+    13a4:	e8 37 30 00 00       	call   43e0 <memset>
+    13a9:	eb 01                	jmp    13ac <USBClosePipe+0x76>
+    13ab:	90                   	nop
+    13ac:	48 83 c4 28          	add    $0x28,%rsp
+    13b0:	c3                   	ret
+
+00000000000013b1 <PassPacket>:
+    13b1:	48 83 ec 58          	sub    $0x58,%rsp
+    13b5:	48 89 4c 24 60       	mov    %rcx,0x60(%rsp)
+    13ba:	48 89 54 24 68       	mov    %rdx,0x68(%rsp)
+    13bf:	44 89 44 24 70       	mov    %r8d,0x70(%rsp)
+    13c4:	44 89 4c 24 78       	mov    %r9d,0x78(%rsp)
+    13c9:	48 83 bc 24 80 00 00 	cmpq   $0x0,0x80(%rsp)
+    13d0:	00 00 
+    13d2:	74 0e                	je     13e2 <PassPacket+0x31>
+    13d4:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    13db:	00 
+    13dc:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+    13e2:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    13e7:	48 89 c1             	mov    %rax,%rcx
+    13ea:	e8 1f fd ff ff       	call   110e <USBValidPipe>
+    13ef:	83 f0 01             	xor    $0x1,%eax
+    13f2:	84 c0                	test   %al,%al
+    13f4:	75 48                	jne    143e <PassPacket+0x8d>
+    13f6:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    13fb:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    13ff:	84 c0                	test   %al,%al
+    1401:	74 3b                	je     143e <PassPacket+0x8d>
+    1403:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1408:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    140c:	3c 01                	cmp    $0x1,%al
+    140e:	74 2e                	je     143e <PassPacket+0x8d>
+    1410:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1415:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    1419:	84 c0                	test   %al,%al
+    141b:	78 21                	js     143e <PassPacket+0x8d>
+    141d:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1422:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    1426:	0f b7 c0             	movzwl %ax,%eax
+    1429:	3b 44 24 70          	cmp    0x70(%rsp),%eax
+    142d:	72 0f                	jb     143e <PassPacket+0x8d>
+    142f:	83 7c 24 70 00       	cmpl   $0x0,0x70(%rsp)
+    1434:	74 12                	je     1448 <PassPacket+0x97>
+    1436:	48 83 7c 24 68 00    	cmpq   $0x0,0x68(%rsp)
+    143c:	75 0a                	jne    1448 <PassPacket+0x97>
+    143e:	b8 01 00 00 00       	mov    $0x1,%eax
+    1443:	e9 9f 00 00 00       	jmp    14e7 <PassPacket+0x136>
+    1448:	48 c7 44 24 28 00 00 	movq   $0x0,0x28(%rsp)
+    144f:	00 00 
+    1451:	48 c7 44 24 30 00 00 	movq   $0x0,0x30(%rsp)
+    1458:	00 00 
+    145a:	48 c7 44 24 38 00 00 	movq   $0x0,0x38(%rsp)
+    1461:	00 00 
+    1463:	48 c7 44 24 40 00 00 	movq   $0x0,0x40(%rsp)
+    146a:	00 00 
+    146c:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    1471:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    1476:	8b 44 24 70          	mov    0x70(%rsp),%eax
+    147a:	89 44 24 30          	mov    %eax,0x30(%rsp)
+    147e:	8b 44 24 78          	mov    0x78(%rsp),%eax
+    1482:	89 44 24 38          	mov    %eax,0x38(%rsp)
+    1486:	48 8d 54 24 28       	lea    0x28(%rsp),%rdx
+    148b:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1490:	48 89 c1             	mov    %rax,%rcx
+    1493:	e8 be fc ff ff       	call   1156 <USBSubmit>
+    1498:	89 44 24 4c          	mov    %eax,0x4c(%rsp)
+    149c:	83 7c 24 4c 00       	cmpl   $0x0,0x4c(%rsp)
+    14a1:	75 27                	jne    14ca <PassPacket+0x119>
+    14a3:	8b 44 24 34          	mov    0x34(%rsp),%eax
+    14a7:	39 44 24 70          	cmp    %eax,0x70(%rsp)
+    14ab:	74 07                	je     14b4 <PassPacket+0x103>
+    14ad:	b8 09 00 00 00       	mov    $0x9,%eax
+    14b2:	eb 33                	jmp    14e7 <PassPacket+0x136>
+    14b4:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    14b9:	0f b6 40 18          	movzbl 0x18(%rax),%eax
+    14bd:	83 f0 01             	xor    $0x1,%eax
+    14c0:	89 c2                	mov    %eax,%edx
+    14c2:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    14c7:	88 50 18             	mov    %dl,0x18(%rax)
+    14ca:	48 83 bc 24 80 00 00 	cmpq   $0x0,0x80(%rsp)
+    14d1:	00 00 
+    14d3:	74 0e                	je     14e3 <PassPacket+0x132>
+    14d5:	8b 54 24 34          	mov    0x34(%rsp),%edx
+    14d9:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    14e0:	00 
+    14e1:	89 10                	mov    %edx,(%rax)
+    14e3:	8b 44 24 4c          	mov    0x4c(%rsp),%eax
+    14e7:	48 83 c4 58          	add    $0x58,%rsp
+    14eb:	c3                   	ret
+
+00000000000014ec <ReceivePacket>:
+    14ec:	48 83 ec 58          	sub    $0x58,%rsp
+    14f0:	48 89 4c 24 60       	mov    %rcx,0x60(%rsp)
+    14f5:	48 89 54 24 68       	mov    %rdx,0x68(%rsp)
+    14fa:	44 89 44 24 70       	mov    %r8d,0x70(%rsp)
+    14ff:	44 89 4c 24 78       	mov    %r9d,0x78(%rsp)
+    1504:	48 83 bc 24 80 00 00 	cmpq   $0x0,0x80(%rsp)
+    150b:	00 00 
+    150d:	74 0e                	je     151d <ReceivePacket+0x31>
+    150f:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    1516:	00 
+    1517:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+    151d:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1522:	48 89 c1             	mov    %rax,%rcx
+    1525:	e8 e4 fb ff ff       	call   110e <USBValidPipe>
+    152a:	83 f0 01             	xor    $0x1,%eax
+    152d:	84 c0                	test   %al,%al
+    152f:	75 48                	jne    1579 <ReceivePacket+0x8d>
+    1531:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1536:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    153a:	84 c0                	test   %al,%al
+    153c:	74 3b                	je     1579 <ReceivePacket+0x8d>
+    153e:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1543:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    1547:	3c 01                	cmp    $0x1,%al
+    1549:	74 2e                	je     1579 <ReceivePacket+0x8d>
+    154b:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1550:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    1554:	84 c0                	test   %al,%al
+    1556:	79 21                	jns    1579 <ReceivePacket+0x8d>
+    1558:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    155d:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    1561:	0f b7 c0             	movzwl %ax,%eax
+    1564:	3b 44 24 70          	cmp    0x70(%rsp),%eax
+    1568:	72 0f                	jb     1579 <ReceivePacket+0x8d>
+    156a:	83 7c 24 70 00       	cmpl   $0x0,0x70(%rsp)
+    156f:	74 12                	je     1583 <ReceivePacket+0x97>
+    1571:	48 83 7c 24 68 00    	cmpq   $0x0,0x68(%rsp)
+    1577:	75 0a                	jne    1583 <ReceivePacket+0x97>
+    1579:	b8 01 00 00 00       	mov    $0x1,%eax
+    157e:	e9 8e 00 00 00       	jmp    1611 <ReceivePacket+0x125>
+    1583:	48 c7 44 24 28 00 00 	movq   $0x0,0x28(%rsp)
+    158a:	00 00 
+    158c:	48 c7 44 24 30 00 00 	movq   $0x0,0x30(%rsp)
+    1593:	00 00 
+    1595:	48 c7 44 24 38 00 00 	movq   $0x0,0x38(%rsp)
+    159c:	00 00 
+    159e:	48 c7 44 24 40 00 00 	movq   $0x0,0x40(%rsp)
+    15a5:	00 00 
+    15a7:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    15ac:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    15b1:	8b 44 24 70          	mov    0x70(%rsp),%eax
+    15b5:	89 44 24 30          	mov    %eax,0x30(%rsp)
+    15b9:	8b 44 24 78          	mov    0x78(%rsp),%eax
+    15bd:	89 44 24 38          	mov    %eax,0x38(%rsp)
+    15c1:	48 8d 54 24 28       	lea    0x28(%rsp),%rdx
+    15c6:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    15cb:	48 89 c1             	mov    %rax,%rcx
+    15ce:	e8 83 fb ff ff       	call   1156 <USBSubmit>
+    15d3:	89 44 24 4c          	mov    %eax,0x4c(%rsp)
+    15d7:	83 7c 24 4c 00       	cmpl   $0x0,0x4c(%rsp)
+    15dc:	75 16                	jne    15f4 <ReceivePacket+0x108>
+    15de:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    15e3:	0f b6 40 18          	movzbl 0x18(%rax),%eax
+    15e7:	83 f0 01             	xor    $0x1,%eax
+    15ea:	89 c2                	mov    %eax,%edx
+    15ec:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    15f1:	88 50 18             	mov    %dl,0x18(%rax)
+    15f4:	48 83 bc 24 80 00 00 	cmpq   $0x0,0x80(%rsp)
+    15fb:	00 00 
+    15fd:	74 0e                	je     160d <ReceivePacket+0x121>
+    15ff:	8b 54 24 34          	mov    0x34(%rsp),%edx
+    1603:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    160a:	00 
+    160b:	89 10                	mov    %edx,(%rax)
+    160d:	8b 44 24 4c          	mov    0x4c(%rsp),%eax
+    1611:	48 83 c4 58          	add    $0x58,%rsp
+    1615:	c3                   	ret
+
+0000000000001616 <USBControlTransfer>:
+    1616:	48 83 ec 58          	sub    $0x58,%rsp
+    161a:	48 89 4c 24 60       	mov    %rcx,0x60(%rsp)
+    161f:	48 89 54 24 68       	mov    %rdx,0x68(%rsp)
+    1624:	4c 89 44 24 70       	mov    %r8,0x70(%rsp)
+    1629:	44 89 4c 24 78       	mov    %r9d,0x78(%rsp)
+    162e:	48 83 bc 24 88 00 00 	cmpq   $0x0,0x88(%rsp)
+    1635:	00 00 
+    1637:	74 0e                	je     1647 <USBControlTransfer+0x31>
+    1639:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    1640:	00 
+    1641:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+    1647:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    164c:	48 89 c1             	mov    %rax,%rcx
+    164f:	e8 ba fa ff ff       	call   110e <USBValidPipe>
+    1654:	83 f0 01             	xor    $0x1,%eax
+    1657:	84 c0                	test   %al,%al
+    1659:	75 49                	jne    16a4 <USBControlTransfer+0x8e>
+    165b:	48 83 7c 24 68 00    	cmpq   $0x0,0x68(%rsp)
+    1661:	74 41                	je     16a4 <USBControlTransfer+0x8e>
+    1663:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1668:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    166c:	84 c0                	test   %al,%al
+    166e:	75 34                	jne    16a4 <USBControlTransfer+0x8e>
+    1670:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    1675:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    1679:	0f b6 c0             	movzbl %al,%eax
+    167c:	83 e0 0f             	and    $0xf,%eax
+    167f:	85 c0                	test   %eax,%eax
+    1681:	75 21                	jne    16a4 <USBControlTransfer+0x8e>
+    1683:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    1688:	0f b7 40 06          	movzwl 0x6(%rax),%eax
+    168c:	0f b7 c0             	movzwl %ax,%eax
+    168f:	39 44 24 78          	cmp    %eax,0x78(%rsp)
+    1693:	75 0f                	jne    16a4 <USBControlTransfer+0x8e>
+    1695:	83 7c 24 78 00       	cmpl   $0x0,0x78(%rsp)
+    169a:	74 12                	je     16ae <USBControlTransfer+0x98>
+    169c:	48 83 7c 24 70 00    	cmpq   $0x0,0x70(%rsp)
+    16a2:	75 0a                	jne    16ae <USBControlTransfer+0x98>
+    16a4:	b8 01 00 00 00       	mov    $0x1,%eax
+    16a9:	e9 86 00 00 00       	jmp    1734 <USBControlTransfer+0x11e>
+    16ae:	48 c7 44 24 28 00 00 	movq   $0x0,0x28(%rsp)
+    16b5:	00 00 
+    16b7:	48 c7 44 24 30 00 00 	movq   $0x0,0x30(%rsp)
+    16be:	00 00 
+    16c0:	48 c7 44 24 38 00 00 	movq   $0x0,0x38(%rsp)
+    16c7:	00 00 
+    16c9:	48 c7 44 24 40 00 00 	movq   $0x0,0x40(%rsp)
+    16d0:	00 00 
+    16d2:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    16d7:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    16dc:	8b 44 24 78          	mov    0x78(%rsp),%eax
+    16e0:	89 44 24 30          	mov    %eax,0x30(%rsp)
+    16e4:	8b 84 24 80 00 00 00 	mov    0x80(%rsp),%eax
+    16eb:	89 44 24 38          	mov    %eax,0x38(%rsp)
+    16ef:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    16f4:	48 8b 00             	mov    (%rax),%rax
+    16f7:	48 89 44 24 3c       	mov    %rax,0x3c(%rsp)
+    16fc:	c6 44 24 44 01       	movb   $0x1,0x44(%rsp)
+    1701:	48 8d 54 24 28       	lea    0x28(%rsp),%rdx
+    1706:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    170b:	48 89 c1             	mov    %rax,%rcx
+    170e:	e8 43 fa ff ff       	call   1156 <USBSubmit>
+    1713:	89 44 24 4c          	mov    %eax,0x4c(%rsp)
+    1717:	48 83 bc 24 88 00 00 	cmpq   $0x0,0x88(%rsp)
+    171e:	00 00 
+    1720:	74 0e                	je     1730 <USBControlTransfer+0x11a>
+    1722:	8b 54 24 34          	mov    0x34(%rsp),%edx
+    1726:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    172d:	00 
+    172e:	89 10                	mov    %edx,(%rax)
+    1730:	8b 44 24 4c          	mov    0x4c(%rsp),%eax
+    1734:	48 83 c4 58          	add    $0x58,%rsp
+    1738:	c3                   	ret
+    1739:	90                   	nop
+    173a:	90                   	nop
+    173b:	90                   	nop
+    173c:	90                   	nop
+    173d:	90                   	nop
+    173e:	90                   	nop
+    173f:	90                   	nop
+
+0000000000001740 <GetEHCIBase>:
+    1740:	41 57                	push   %r15
+    1742:	41 56                	push   %r14
+    1744:	41 55                	push   %r13
+    1746:	41 54                	push   %r12
+    1748:	55                   	push   %rbp
+    1749:	57                   	push   %rdi
+    174a:	56                   	push   %rsi
+    174b:	53                   	push   %rbx
+    174c:	48 81 ec 58 01 00 00 	sub    $0x158,%rsp
+    1753:	89 8c 24 a0 01 00 00 	mov    %ecx,0x1a0(%rsp)
+    175a:	81 bc 24 a0 01 00 00 	cmpl   $0xfe,0x1a0(%rsp)
+    1761:	fe 00 00 00 
+    1765:	76 0a                	jbe    1771 <GetEHCIBase+0x31>
+    1767:	b8 00 00 00 00       	mov    $0x0,%eax
+    176c:	e9 1c 07 00 00       	jmp    1e8d <GetEHCIBase+0x74d>
+    1771:	8b 84 24 a0 01 00 00 	mov    0x1a0(%rsp),%eax
+    1778:	48 8d 14 c5 00 00 00 	lea    0x0(,%rax,8),%rdx
+    177f:	00 
+    1780:	48 8d 05 79 58 00 00 	lea    0x5879(%rip),%rax        # 7000 <__bss_start__>
+    1787:	48 8b 04 02          	mov    (%rdx,%rax,1),%rax
+    178b:	48 85 c0             	test   %rax,%rax
+    178e:	74 1f                	je     17af <GetEHCIBase+0x6f>
+    1790:	8b 84 24 a0 01 00 00 	mov    0x1a0(%rsp),%eax
+    1797:	48 8d 14 c5 00 00 00 	lea    0x0(,%rax,8),%rdx
+    179e:	00 
+    179f:	48 8d 05 5a 58 00 00 	lea    0x585a(%rip),%rax        # 7000 <__bss_start__>
+    17a6:	48 8b 04 02          	mov    (%rdx,%rax,1),%rax
+    17aa:	e9 de 06 00 00       	jmp    1e8d <GetEHCIBase+0x74d>
+    17af:	8b 05 e3 3c 00 00    	mov    0x3ce3(%rip),%eax        # 5498 <Defaults+0x1f8>
+    17b5:	89 84 24 1c 01 00 00 	mov    %eax,0x11c(%rsp)
+    17bc:	c6 84 24 1b 01 00 00 	movb   $0x0,0x11b(%rsp)
+    17c3:	00 
+    17c4:	c6 84 24 1a 01 00 00 	movb   $0x0,0x11a(%rsp)
+    17cb:	00 
+    17cc:	66 c7 84 24 18 01 00 	movw   $0x0,0x118(%rsp)
+    17d3:	00 00 00 
+    17d6:	66 c7 84 24 16 01 00 	movw   $0x0,0x116(%rsp)
+    17dd:	00 00 00 
+    17e0:	66 c7 84 24 14 01 00 	movw   $0x0,0x114(%rsp)
+    17e7:	00 00 00 
+    17ea:	48 c7 84 24 d0 00 00 	movq   $0x0,0xd0(%rsp)
+    17f1:	00 00 00 00 00 
+    17f6:	48 c7 84 24 d8 00 00 	movq   $0x0,0xd8(%rsp)
+    17fd:	00 00 00 00 00 
+    1802:	48 c7 84 24 e0 00 00 	movq   $0x0,0xe0(%rsp)
+    1809:	00 00 00 00 00 
+    180e:	48 c7 84 24 e8 00 00 	movq   $0x0,0xe8(%rsp)
+    1815:	00 00 00 00 00 
+    181a:	48 c7 84 24 f0 00 00 	movq   $0x0,0xf0(%rsp)
+    1821:	00 00 00 00 00 
+    1826:	48 c7 84 24 f8 00 00 	movq   $0x0,0xf8(%rsp)
+    182d:	00 00 00 00 00 
+    1832:	48 c7 84 24 00 01 00 	movq   $0x0,0x100(%rsp)
+    1839:	00 00 00 00 00 
+    183e:	48 c7 84 24 08 01 00 	movq   $0x0,0x108(%rsp)
+    1845:	00 00 00 00 00 
+    184a:	48 8d 84 24 d0 00 00 	lea    0xd0(%rsp),%rax
+    1851:	00 
+    1852:	48 89 84 24 c8 00 00 	mov    %rax,0xc8(%rsp)
+    1859:	00 
+    185a:	4c 8d 8c 24 16 01 00 	lea    0x116(%rsp),%r9
+    1861:	00 
+    1862:	4c 8d 84 24 18 01 00 	lea    0x118(%rsp),%r8
+    1869:	00 
+    186a:	8b 94 24 a0 01 00 00 	mov    0x1a0(%rsp),%edx
+    1871:	48 8d 84 24 1c 01 00 	lea    0x11c(%rsp),%rax
+    1878:	00 
+    1879:	48 8d 8c 24 c8 00 00 	lea    0xc8(%rsp),%rcx
+    1880:	00 
+    1881:	48 89 4c 24 28       	mov    %rcx,0x28(%rsp)
+    1886:	48 8d 8c 24 14 01 00 	lea    0x114(%rsp),%rcx
+    188d:	00 
+    188e:	48 89 4c 24 20       	mov    %rcx,0x20(%rsp)
+    1893:	48 89 c1             	mov    %rax,%rcx
+    1896:	e8 fd 2a 00 00       	call   4398 <PCIePCIGetDevice>
+    189b:	84 c0                	test   %al,%al
+    189d:	0f 84 1b 01 00 00    	je     19be <GetEHCIBase+0x27e>
+    18a3:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    18aa:	00 
+    18ab:	48 85 c0             	test   %rax,%rax
+    18ae:	75 19                	jne    18c9 <GetEHCIBase+0x189>
+    18b0:	48 8d 05 8d 4a 00 00 	lea    0x4a8d(%rip),%rax        # 6344 <XSDT_NSupported+0x4>
+    18b7:	48 89 c1             	mov    %rax,%rcx
+    18ba:	e8 e9 2a 00 00       	call   43a8 <_DebugPrintf>
+    18bf:	b8 00 00 00 00       	mov    $0x0,%eax
+    18c4:	e9 c4 05 00 00       	jmp    1e8d <GetEHCIBase+0x74d>
+    18c9:	0f b7 8c 24 14 01 00 	movzwl 0x114(%rsp),%ecx
+    18d0:	00 
+    18d1:	44 0f b7 8c 24 16 01 	movzwl 0x116(%rsp),%r9d
+    18d8:	00 00 
+    18da:	44 0f b7 84 24 18 01 	movzwl 0x118(%rsp),%r8d
+    18e1:	00 00 
+    18e3:	44 8b 9c 24 a0 01 00 	mov    0x1a0(%rsp),%r11d
+    18ea:	00 
+    18eb:	4c 8d 94 24 1a 01 00 	lea    0x11a(%rsp),%r10
+    18f2:	00 
+    18f3:	48 8d 94 24 1b 01 00 	lea    0x11b(%rsp),%rdx
+    18fa:	00 
+    18fb:	48 8d 84 24 1c 01 00 	lea    0x11c(%rsp),%rax
+    1902:	00 
+    1903:	c7 44 24 38 10 00 00 	movl   $0x10,0x38(%rsp)
+    190a:	00 
+    190b:	0f b7 c9             	movzwl %cx,%ecx
+    190e:	89 4c 24 30          	mov    %ecx,0x30(%rsp)
+    1912:	41 0f b7 c9          	movzwl %r9w,%ecx
+    1916:	89 4c 24 28          	mov    %ecx,0x28(%rsp)
+    191a:	41 0f b7 c8          	movzwl %r8w,%ecx
+    191e:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+    1922:	45 89 d9             	mov    %r11d,%r9d
+    1925:	4d 89 d0             	mov    %r10,%r8
+    1928:	48 89 c1             	mov    %rax,%rcx
+    192b:	e8 58 2a 00 00       	call   4388 <PCIReadBAR>
+    1930:	48 89 84 24 38 01 00 	mov    %rax,0x138(%rsp)
+    1937:	00 
+    1938:	48 8b 84 24 38 01 00 	mov    0x138(%rsp),%rax
+    193f:	00 
+    1940:	48 8d 0d 14 4a 00 00 	lea    0x4a14(%rip),%rcx        # 635b <XSDT_NSupported+0x1b>
+    1947:	48 89 c2             	mov    %rax,%rdx
+    194a:	e8 59 2a 00 00       	call   43a8 <_DebugPrintf>
+    194f:	0f b6 84 24 1a 01 00 	movzbl 0x11a(%rsp),%eax
+    1956:	00 
+    1957:	83 f0 01             	xor    $0x1,%eax
+    195a:	84 c0                	test   %al,%al
+    195c:	75 0b                	jne    1969 <GetEHCIBase+0x229>
+    195e:	48 83 bc 24 38 01 00 	cmpq   $0x0,0x138(%rsp)
+    1965:	00 00 
+    1967:	75 0a                	jne    1973 <GetEHCIBase+0x233>
+    1969:	b8 00 00 00 00       	mov    $0x0,%eax
+    196e:	e9 1a 05 00 00       	jmp    1e8d <GetEHCIBase+0x74d>
+    1973:	48 8b 84 24 38 01 00 	mov    0x138(%rsp),%rax
+    197a:	00 
+    197b:	41 b9 00 00 00 00    	mov    $0x0,%r9d
+    1981:	41 b8 05 00 00 00    	mov    $0x5,%r8d
+    1987:	ba 00 10 00 00       	mov    $0x1000,%edx
+    198c:	48 89 c1             	mov    %rax,%rcx
+    198f:	e8 bc 29 00 00       	call   4350 <AllocNonMapped>
+    1994:	48 89 84 24 30 01 00 	mov    %rax,0x130(%rsp)
+    199b:	00 
+    199c:	48 8b 84 24 30 01 00 	mov    0x130(%rsp),%rax
+    19a3:	00 
+    19a4:	8b 94 24 a0 01 00 00 	mov    0x1a0(%rsp),%edx
+    19ab:	48 8d 0c d5 00 00 00 	lea    0x0(,%rdx,8),%rcx
+    19b2:	00 
+    19b3:	48 8d 15 46 56 00 00 	lea    0x5646(%rip),%rdx        # 7000 <__bss_start__>
+    19ba:	48 89 04 11          	mov    %rax,(%rcx,%rdx,1)
+    19be:	8b 84 24 a0 01 00 00 	mov    0x1a0(%rsp),%eax
+    19c5:	48 8d 14 c5 00 00 00 	lea    0x0(,%rax,8),%rdx
+    19cc:	00 
+    19cd:	48 8d 05 2c 56 00 00 	lea    0x562c(%rip),%rax        # 7000 <__bss_start__>
+    19d4:	48 8b 04 02          	mov    (%rdx,%rax,1),%rax
+    19d8:	48 89 84 24 28 01 00 	mov    %rax,0x128(%rsp)
+    19df:	00 
+    19e0:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    19e7:	00 
+    19e8:	8b 40 08             	mov    0x8(%rax),%eax
+    19eb:	41 89 c0             	mov    %eax,%r8d
+    19ee:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    19f5:	00 
+    19f6:	8b 40 04             	mov    0x4(%rax),%eax
+    19f9:	41 89 c1             	mov    %eax,%r9d
+    19fc:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    1a03:	00 
+    1a04:	0f b7 40 02          	movzwl 0x2(%rax),%eax
+    1a08:	0f b7 d0             	movzwl %ax,%edx
+    1a0b:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    1a12:	00 
+    1a13:	0f b6 00             	movzbl (%rax),%eax
+    1a16:	0f b6 c0             	movzbl %al,%eax
+    1a19:	48 8d 0d 48 49 00 00 	lea    0x4948(%rip),%rcx        # 6368 <XSDT_NSupported+0x28>
+    1a20:	4c 89 44 24 20       	mov    %r8,0x20(%rsp)
+    1a25:	49 89 d0             	mov    %rdx,%r8
+    1a28:	48 89 c2             	mov    %rax,%rdx
+    1a2b:	e8 78 29 00 00       	call   43a8 <_DebugPrintf>
+    1a30:	48 c7 84 24 48 01 00 	movq   $0x0,0x148(%rsp)
+    1a37:	00 00 00 00 00 
+    1a3c:	eb 39                	jmp    1a77 <GetEHCIBase+0x337>
+    1a3e:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    1a45:	00 
+    1a46:	48 8b 94 24 48 01 00 	mov    0x148(%rsp),%rdx
+    1a4d:	00 
+    1a4e:	8b 44 90 0c          	mov    0xc(%rax,%rdx,4),%eax
+    1a52:	89 c2                	mov    %eax,%edx
+    1a54:	48 8b 84 24 48 01 00 	mov    0x148(%rsp),%rax
+    1a5b:	00 
+    1a5c:	48 8d 0d 48 49 00 00 	lea    0x4948(%rip),%rcx        # 63ab <XSDT_NSupported+0x6b>
+    1a63:	49 89 d0             	mov    %rdx,%r8
+    1a66:	48 89 c2             	mov    %rax,%rdx
+    1a69:	e8 3a 29 00 00       	call   43a8 <_DebugPrintf>
+    1a6e:	48 83 84 24 48 01 00 	addq   $0x1,0x148(%rsp)
+    1a75:	00 01 
+    1a77:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    1a7e:	00 
+    1a7f:	0f b6 00             	movzbl (%rax),%eax
+    1a82:	0f b6 c0             	movzbl %al,%eax
+    1a85:	48 83 e8 0c          	sub    $0xc,%rax
+    1a89:	48 c1 e8 02          	shr    $0x2,%rax
+    1a8d:	48 39 84 24 48 01 00 	cmp    %rax,0x148(%rsp)
+    1a94:	00 
+    1a95:	72 a7                	jb     1a3e <GetEHCIBase+0x2fe>
+    1a97:	8b 84 24 a0 01 00 00 	mov    0x1a0(%rsp),%eax
+    1a9e:	48 8d 14 c5 00 00 00 	lea    0x0(,%rax,8),%rdx
+    1aa5:	00 
+    1aa6:	48 8d 05 53 55 00 00 	lea    0x5553(%rip),%rax        # 7000 <__bss_start__>
+    1aad:	48 8b 14 02          	mov    (%rdx,%rax,1),%rdx
+    1ab1:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    1ab8:	00 
+    1ab9:	0f b6 00             	movzbl (%rax),%eax
+    1abc:	0f b6 c0             	movzbl %al,%eax
+    1abf:	48 01 d0             	add    %rdx,%rax
+    1ac2:	48 89 84 24 20 01 00 	mov    %rax,0x120(%rsp)
+    1ac9:	00 
+    1aca:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1ad1:	00 
+    1ad2:	44 8b 50 40          	mov    0x40(%rax),%r10d
+    1ad6:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1add:	00 
+    1ade:	44 8b 48 14          	mov    0x14(%rax),%r9d
+    1ae2:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1ae9:	00 
+    1aea:	44 8b 40 10          	mov    0x10(%rax),%r8d
+    1aee:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1af5:	00 
+    1af6:	8b 50 0c             	mov    0xc(%rax),%edx
+    1af9:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1b00:	00 
+    1b01:	48 83 c0 08          	add    $0x8,%rax
+    1b05:	48 8b 18             	mov    (%rax),%rbx
+    1b08:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1b0f:	00 
+    1b10:	48 83 c0 04          	add    $0x4,%rax
+    1b14:	4c 8b 18             	mov    (%rax),%r11
+    1b17:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1b1e:	00 
+    1b1f:	48 8b 00             	mov    (%rax),%rax
+    1b22:	48 8d 0d 97 48 00 00 	lea    0x4897(%rip),%rcx        # 63c0 <XSDT_NSupported+0x80>
+    1b29:	44 89 54 24 38       	mov    %r10d,0x38(%rsp)
+    1b2e:	44 89 4c 24 30       	mov    %r9d,0x30(%rsp)
+    1b33:	44 89 44 24 28       	mov    %r8d,0x28(%rsp)
+    1b38:	89 54 24 20          	mov    %edx,0x20(%rsp)
+    1b3c:	49 89 d9             	mov    %rbx,%r9
+    1b3f:	4d 89 d8             	mov    %r11,%r8
+    1b42:	48 89 c2             	mov    %rax,%rdx
+    1b45:	e8 5e 28 00 00       	call   43a8 <_DebugPrintf>
+    1b4a:	48 c7 84 24 40 01 00 	movq   $0x1,0x140(%rsp)
+    1b51:	00 01 00 00 00 
+    1b56:	e9 f4 02 00 00       	jmp    1e4f <GetEHCIBase+0x70f>
+    1b5b:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1b62:	00 
+    1b63:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1b6a:	00 
+    1b6b:	48 83 c2 10          	add    $0x10,%rdx
+    1b6f:	0f b6 44 90 06       	movzbl 0x6(%rax,%rdx,4),%eax
+    1b74:	c0 e8 06             	shr    $0x6,%al
+    1b77:	83 e0 01             	and    $0x1,%eax
+    1b7a:	44 0f b6 c8          	movzbl %al,%r9d
+    1b7e:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1b85:	00 
+    1b86:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1b8d:	00 
+    1b8e:	48 83 c2 10          	add    $0x10,%rdx
+    1b92:	0f b6 44 90 06       	movzbl 0x6(%rax,%rdx,4),%eax
+    1b97:	c0 e8 05             	shr    $0x5,%al
+    1b9a:	83 e0 01             	and    $0x1,%eax
+    1b9d:	44 0f b6 d8          	movzbl %al,%r11d
+    1ba1:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1ba8:	00 
+    1ba9:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1bb0:	00 
+    1bb1:	48 83 c2 10          	add    $0x10,%rdx
+    1bb5:	0f b6 44 90 06       	movzbl 0x6(%rax,%rdx,4),%eax
+    1bba:	c0 e8 04             	shr    $0x4,%al
+    1bbd:	83 e0 01             	and    $0x1,%eax
+    1bc0:	0f b6 d8             	movzbl %al,%ebx
+    1bc3:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1bca:	00 
+    1bcb:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1bd2:	00 
+    1bd3:	48 83 c2 10          	add    $0x10,%rdx
+    1bd7:	0f b6 44 90 06       	movzbl 0x6(%rax,%rdx,4),%eax
+    1bdc:	83 e0 0f             	and    $0xf,%eax
+    1bdf:	0f b6 c0             	movzbl %al,%eax
+    1be2:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    1be9:	00 
+    1bea:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1bf1:	00 
+    1bf2:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1bf9:	00 
+    1bfa:	48 83 c2 10          	add    $0x10,%rdx
+    1bfe:	0f b6 44 90 05       	movzbl 0x5(%rax,%rdx,4),%eax
+    1c03:	c0 e8 06             	shr    $0x6,%al
+    1c06:	0f b6 f0             	movzbl %al,%esi
+    1c09:	48 89 b4 24 a8 00 00 	mov    %rsi,0xa8(%rsp)
+    1c10:	00 
+    1c11:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1c18:	00 
+    1c19:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1c20:	00 
+    1c21:	48 83 c2 10          	add    $0x10,%rdx
+    1c25:	0f b6 44 90 05       	movzbl 0x5(%rax,%rdx,4),%eax
+    1c2a:	c0 e8 05             	shr    $0x5,%al
+    1c2d:	83 e0 01             	and    $0x1,%eax
+    1c30:	0f b6 f8             	movzbl %al,%edi
+    1c33:	48 89 bc 24 b0 00 00 	mov    %rdi,0xb0(%rsp)
+    1c3a:	00 
+    1c3b:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1c42:	00 
+    1c43:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1c4a:	00 
+    1c4b:	48 83 c2 10          	add    $0x10,%rdx
+    1c4f:	0f b6 44 90 05       	movzbl 0x5(%rax,%rdx,4),%eax
+    1c54:	c0 e8 04             	shr    $0x4,%al
+    1c57:	83 e0 01             	and    $0x1,%eax
+    1c5a:	0f b6 c8             	movzbl %al,%ecx
+    1c5d:	48 89 8c 24 b8 00 00 	mov    %rcx,0xb8(%rsp)
+    1c64:	00 
+    1c65:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1c6c:	00 
+    1c6d:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1c74:	00 
+    1c75:	48 83 c2 10          	add    $0x10,%rdx
+    1c79:	0f b6 44 90 05       	movzbl 0x5(%rax,%rdx,4),%eax
+    1c7e:	c0 e8 02             	shr    $0x2,%al
+    1c81:	83 e0 03             	and    $0x3,%eax
+    1c84:	44 0f b6 f8          	movzbl %al,%r15d
+    1c88:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1c8f:	00 
+    1c90:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1c97:	00 
+    1c98:	48 83 c2 10          	add    $0x10,%rdx
+    1c9c:	0f b6 44 90 05       	movzbl 0x5(%rax,%rdx,4),%eax
+    1ca1:	83 e0 01             	and    $0x1,%eax
+    1ca4:	44 0f b6 f0          	movzbl %al,%r14d
+    1ca8:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1caf:	00 
+    1cb0:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1cb7:	00 
+    1cb8:	48 83 c2 10          	add    $0x10,%rdx
+    1cbc:	0f b6 44 90 04       	movzbl 0x4(%rax,%rdx,4),%eax
+    1cc1:	c0 e8 07             	shr    $0x7,%al
+    1cc4:	44 0f b6 e8          	movzbl %al,%r13d
+    1cc8:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1ccf:	00 
+    1cd0:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1cd7:	00 
+    1cd8:	48 83 c2 10          	add    $0x10,%rdx
+    1cdc:	0f b6 44 90 04       	movzbl 0x4(%rax,%rdx,4),%eax
+    1ce1:	c0 e8 06             	shr    $0x6,%al
+    1ce4:	83 e0 01             	and    $0x1,%eax
+    1ce7:	44 0f b6 e0          	movzbl %al,%r12d
+    1ceb:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1cf2:	00 
+    1cf3:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1cfa:	00 
+    1cfb:	48 83 c2 10          	add    $0x10,%rdx
+    1cff:	0f b6 44 90 04       	movzbl 0x4(%rax,%rdx,4),%eax
+    1d04:	c0 e8 05             	shr    $0x5,%al
+    1d07:	83 e0 01             	and    $0x1,%eax
+    1d0a:	0f b6 e8             	movzbl %al,%ebp
+    1d0d:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1d14:	00 
+    1d15:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1d1c:	00 
+    1d1d:	48 83 c2 10          	add    $0x10,%rdx
+    1d21:	0f b6 44 90 04       	movzbl 0x4(%rax,%rdx,4),%eax
+    1d26:	c0 e8 04             	shr    $0x4,%al
+    1d29:	83 e0 01             	and    $0x1,%eax
+    1d2c:	0f b6 f8             	movzbl %al,%edi
+    1d2f:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    1d36:	00 
+    1d37:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1d3e:	00 
+    1d3f:	48 83 c2 10          	add    $0x10,%rdx
+    1d43:	0f b6 44 90 04       	movzbl 0x4(%rax,%rdx,4),%eax
+    1d48:	c0 e8 03             	shr    $0x3,%al
+    1d4b:	83 e0 01             	and    $0x1,%eax
+    1d4e:	0f b6 f0             	movzbl %al,%esi
+    1d51:	48 8b 94 24 20 01 00 	mov    0x120(%rsp),%rdx
+    1d58:	00 
+    1d59:	48 8b 84 24 40 01 00 	mov    0x140(%rsp),%rax
+    1d60:	00 
+    1d61:	48 83 c0 10          	add    $0x10,%rax
+    1d65:	0f b6 44 82 04       	movzbl 0x4(%rdx,%rax,4),%eax
+    1d6a:	c0 e8 02             	shr    $0x2,%al
+    1d6d:	83 e0 01             	and    $0x1,%eax
+    1d70:	44 0f b6 d0          	movzbl %al,%r10d
+    1d74:	48 8b 94 24 20 01 00 	mov    0x120(%rsp),%rdx
+    1d7b:	00 
+    1d7c:	48 8b 84 24 40 01 00 	mov    0x140(%rsp),%rax
+    1d83:	00 
+    1d84:	48 83 c0 10          	add    $0x10,%rax
+    1d88:	0f b6 44 82 04       	movzbl 0x4(%rdx,%rax,4),%eax
+    1d8d:	d0 e8                	shr    $1,%al
+    1d8f:	83 e0 01             	and    $0x1,%eax
+    1d92:	44 0f b6 c0          	movzbl %al,%r8d
+    1d96:	48 8b 94 24 20 01 00 	mov    0x120(%rsp),%rdx
+    1d9d:	00 
+    1d9e:	48 8b 84 24 40 01 00 	mov    0x140(%rsp),%rax
+    1da5:	00 
+    1da6:	48 83 c0 10          	add    $0x10,%rax
+    1daa:	0f b6 44 82 04       	movzbl 0x4(%rdx,%rax,4),%eax
+    1daf:	83 e0 01             	and    $0x1,%eax
+    1db2:	0f b6 c8             	movzbl %al,%ecx
+    1db5:	48 8b 94 24 40 01 00 	mov    0x140(%rsp),%rdx
+    1dbc:	00 
+    1dbd:	48 8d 05 5c 46 00 00 	lea    0x465c(%rip),%rax        # 6420 <XSDT_NSupported+0xe0>
+    1dc4:	4c 89 8c 24 90 00 00 	mov    %r9,0x90(%rsp)
+    1dcb:	00 
+    1dcc:	4c 89 9c 24 88 00 00 	mov    %r11,0x88(%rsp)
+    1dd3:	00 
+    1dd4:	48 89 9c 24 80 00 00 	mov    %rbx,0x80(%rsp)
+    1ddb:	00 
+    1ddc:	48 8b 9c 24 a0 00 00 	mov    0xa0(%rsp),%rbx
+    1de3:	00 
+    1de4:	48 89 5c 24 78       	mov    %rbx,0x78(%rsp)
+    1de9:	48 8b 9c 24 a8 00 00 	mov    0xa8(%rsp),%rbx
+    1df0:	00 
+    1df1:	48 89 5c 24 70       	mov    %rbx,0x70(%rsp)
+    1df6:	48 8b 9c 24 b0 00 00 	mov    0xb0(%rsp),%rbx
+    1dfd:	00 
+    1dfe:	48 89 5c 24 68       	mov    %rbx,0x68(%rsp)
+    1e03:	48 8b 9c 24 b8 00 00 	mov    0xb8(%rsp),%rbx
+    1e0a:	00 
+    1e0b:	48 89 5c 24 60       	mov    %rbx,0x60(%rsp)
+    1e10:	4c 89 7c 24 58       	mov    %r15,0x58(%rsp)
+    1e15:	4c 89 74 24 50       	mov    %r14,0x50(%rsp)
+    1e1a:	4c 89 6c 24 48       	mov    %r13,0x48(%rsp)
+    1e1f:	4c 89 64 24 40       	mov    %r12,0x40(%rsp)
+    1e24:	48 89 6c 24 38       	mov    %rbp,0x38(%rsp)
+    1e29:	48 89 7c 24 30       	mov    %rdi,0x30(%rsp)
+    1e2e:	48 89 74 24 28       	mov    %rsi,0x28(%rsp)
+    1e33:	4c 89 54 24 20       	mov    %r10,0x20(%rsp)
+    1e38:	4d 89 c1             	mov    %r8,%r9
+    1e3b:	49 89 c8             	mov    %rcx,%r8
+    1e3e:	48 89 c1             	mov    %rax,%rcx
+    1e41:	e8 62 25 00 00       	call   43a8 <_DebugPrintf>
+    1e46:	48 83 84 24 40 01 00 	addq   $0x1,0x140(%rsp)
+    1e4d:	00 01 
+    1e4f:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    1e56:	00 
+    1e57:	0f b6 00             	movzbl (%rax),%eax
+    1e5a:	0f b6 c0             	movzbl %al,%eax
+    1e5d:	48 83 e8 0c          	sub    $0xc,%rax
+    1e61:	48 c1 e8 02          	shr    $0x2,%rax
+    1e65:	48 39 84 24 40 01 00 	cmp    %rax,0x140(%rsp)
+    1e6c:	00 
+    1e6d:	0f 82 e8 fc ff ff    	jb     1b5b <GetEHCIBase+0x41b>
+    1e73:	8b 84 24 a0 01 00 00 	mov    0x1a0(%rsp),%eax
+    1e7a:	48 8d 14 c5 00 00 00 	lea    0x0(,%rax,8),%rdx
+    1e81:	00 
+    1e82:	48 8d 05 77 51 00 00 	lea    0x5177(%rip),%rax        # 7000 <__bss_start__>
+    1e89:	48 8b 04 02          	mov    (%rdx,%rax,1),%rax
+    1e8d:	48 81 c4 58 01 00 00 	add    $0x158,%rsp
+    1e94:	5b                   	pop    %rbx
+    1e95:	5e                   	pop    %rsi
+    1e96:	5f                   	pop    %rdi
+    1e97:	5d                   	pop    %rbp
+    1e98:	41 5c                	pop    %r12
+    1e9a:	41 5d                	pop    %r13
+    1e9c:	41 5e                	pop    %r14
+    1e9e:	41 5f                	pop    %r15
+    1ea0:	c3                   	ret
+
+0000000000001ea1 <EHCIPipeSetup>:
+    1ea1:	48 83 ec 38          	sub    $0x38,%rsp
+    1ea5:	48 89 4c 24 40       	mov    %rcx,0x40(%rsp)
+    1eaa:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+    1eaf:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    1eb4:	48 8b 40 18          	mov    0x18(%rax),%rax
+    1eb8:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    1ebd:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    1ec2:	0f b6 40 0b          	movzbl 0xb(%rax),%eax
+    1ec6:	3c 02                	cmp    $0x2,%al
+    1ec8:	75 0f                	jne    1ed9 <EHCIPipeSetup+0x38>
+    1eca:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    1ecf:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    1ed3:	66 3d ff 07          	cmp    $0x7ff,%ax
+    1ed7:	76 0a                	jbe    1ee3 <EHCIPipeSetup+0x42>
+    1ed9:	b8 02 00 00 00       	mov    $0x2,%eax
+    1ede:	e9 fe 01 00 00       	jmp    20e1 <EHCIPipeSetup+0x240>
+    1ee3:	ba 38 00 00 00       	mov    $0x38,%edx
+    1ee8:	b9 01 00 00 00       	mov    $0x1,%ecx
+    1eed:	e8 de 24 00 00       	call   43d0 <mcalloc>
+    1ef2:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    1ef7:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    1efd:	75 0a                	jne    1f09 <EHCIPipeSetup+0x68>
+    1eff:	b8 03 00 00 00       	mov    $0x3,%eax
+    1f04:	e9 d8 01 00 00       	jmp    20e1 <EHCIPipeSetup+0x240>
+    1f09:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1f0e:	48 83 c0 08          	add    $0x8,%rax
+    1f12:	48 89 c2             	mov    %rax,%rdx
+    1f15:	b9 40 00 00 00       	mov    $0x40,%ecx
+    1f1a:	e8 e1 f0 ff ff       	call   1000 <USBAllocateDMA>
+    1f1f:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    1f24:	48 89 02             	mov    %rax,(%rdx)
+    1f27:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1f2c:	48 83 c0 18          	add    $0x18,%rax
+    1f30:	48 89 c2             	mov    %rax,%rdx
+    1f33:	b9 20 00 00 00       	mov    $0x20,%ecx
+    1f38:	e8 c3 f0 ff ff       	call   1000 <USBAllocateDMA>
+    1f3d:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    1f42:	48 89 42 10          	mov    %rax,0x10(%rdx)
+    1f46:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    1f4b:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    1f4f:	0f b7 d0             	movzwl %ax,%edx
+    1f52:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1f57:	89 50 30             	mov    %edx,0x30(%rax)
+    1f5a:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1f5f:	48 83 c0 28          	add    $0x28,%rax
+    1f63:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    1f68:	8b 52 30             	mov    0x30(%rdx),%edx
+    1f6b:	89 d1                	mov    %edx,%ecx
+    1f6d:	48 89 c2             	mov    %rax,%rdx
+    1f70:	e8 8b f0 ff ff       	call   1000 <USBAllocateDMA>
+    1f75:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    1f7a:	48 89 42 20          	mov    %rax,0x20(%rdx)
+    1f7e:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1f83:	48 8b 00             	mov    (%rax),%rax
+    1f86:	48 85 c0             	test   %rax,%rax
+    1f89:	74 1c                	je     1fa7 <EHCIPipeSetup+0x106>
+    1f8b:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1f90:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1f94:	48 85 c0             	test   %rax,%rax
+    1f97:	74 0e                	je     1fa7 <EHCIPipeSetup+0x106>
+    1f99:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1f9e:	48 8b 40 20          	mov    0x20(%rax),%rax
+    1fa2:	48 85 c0             	test   %rax,%rax
+    1fa5:	75 49                	jne    1ff0 <EHCIPipeSetup+0x14f>
+    1fa7:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1fac:	48 8b 00             	mov    (%rax),%rax
+    1faf:	48 89 c1             	mov    %rax,%rcx
+    1fb2:	e8 2b f1 ff ff       	call   10e2 <USBFreeDMA>
+    1fb7:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1fbc:	48 8b 40 10          	mov    0x10(%rax),%rax
+    1fc0:	48 89 c1             	mov    %rax,%rcx
+    1fc3:	e8 1a f1 ff ff       	call   10e2 <USBFreeDMA>
+    1fc8:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1fcd:	48 8b 40 20          	mov    0x20(%rax),%rax
+    1fd1:	48 89 c1             	mov    %rax,%rcx
+    1fd4:	e8 09 f1 ff ff       	call   10e2 <USBFreeDMA>
+    1fd9:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1fde:	48 89 c1             	mov    %rax,%rcx
+    1fe1:	e8 02 24 00 00       	call   43e8 <mfree>
+    1fe6:	b8 03 00 00 00       	mov    $0x3,%eax
+    1feb:	e9 f1 00 00 00       	jmp    20e1 <EHCIPipeSetup+0x240>
+    1ff0:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    1ff5:	48 8b 50 08          	mov    0x8(%rax),%rdx
+    1ff9:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    1ffe:	48 8b 00             	mov    (%rax),%rax
+    2001:	8b 12                	mov    (%rdx),%edx
+    2003:	89 10                	mov    %edx,(%rax)
+    2005:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    200a:	0f b6 40 08          	movzbl 0x8(%rax),%eax
+    200e:	0f b6 c0             	movzbl %al,%eax
+    2011:	83 e0 7f             	and    $0x7f,%eax
+    2014:	89 c2                	mov    %eax,%edx
+    2016:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    201b:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    201f:	0f b6 c0             	movzbl %al,%eax
+    2022:	c1 e0 08             	shl    $0x8,%eax
+    2025:	25 00 0f 00 00       	and    $0xf00,%eax
+    202a:	09 c2                	or     %eax,%edx
+    202c:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2031:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    2035:	0f b7 c0             	movzwl %ax,%eax
+    2038:	c1 e0 10             	shl    $0x10,%eax
+    203b:	09 c2                	or     %eax,%edx
+    203d:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2042:	48 8b 00             	mov    (%rax),%rax
+    2045:	81 ca 00 60 00 40    	or     $0x40006000,%edx
+    204b:	89 50 04             	mov    %edx,0x4(%rax)
+    204e:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2053:	48 8b 00             	mov    (%rax),%rax
+    2056:	c7 40 08 00 00 00 00 	movl   $0x0,0x8(%rax)
+    205d:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2062:	48 8b 00             	mov    (%rax),%rax
+    2065:	c7 40 10 01 00 00 00 	movl   $0x1,0x10(%rax)
+    206c:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2071:	48 8b 00             	mov    (%rax),%rax
+    2074:	c7 40 14 01 00 00 00 	movl   $0x1,0x14(%rax)
+    207b:	48 8b 05 76 57 00 00 	mov    0x5776(%rip),%rax        # 77f8 <EHCIMutex>
+    2082:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    2088:	74 f1                	je     207b <EHCIPipeSetup+0x1da>
+    208a:	48 c7 05 63 57 00 00 	movq   $0xa1,0x5763(%rip)        # 77f8 <EHCIMutex>
+    2091:	a1 00 00 00 
+    2095:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    209a:	48 8b 50 08          	mov    0x8(%rax),%rdx
+    209e:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    20a3:	48 8b 00             	mov    (%rax),%rax
+    20a6:	8b 12                	mov    (%rdx),%edx
+    20a8:	89 10                	mov    %edx,(%rax)
+    20aa:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    20af:	48 8b 40 08          	mov    0x8(%rax),%rax
+    20b3:	89 c2                	mov    %eax,%edx
+    20b5:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    20ba:	48 8b 40 08          	mov    0x8(%rax),%rax
+    20be:	83 ca 02             	or     $0x2,%edx
+    20c1:	89 10                	mov    %edx,(%rax)
+    20c3:	48 c7 05 2a 57 00 00 	movq   $0x0,0x572a(%rip)        # 77f8 <EHCIMutex>
+    20ca:	00 00 00 00 
+    20ce:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    20d3:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    20d8:	48 89 50 10          	mov    %rdx,0x10(%rax)
+    20dc:	b8 00 00 00 00       	mov    $0x0,%eax
+    20e1:	48 83 c4 38          	add    $0x38,%rsp
+    20e5:	c3                   	ret
+
+00000000000020e6 <EHCIPipeDestroy>:
+    20e6:	48 83 ec 48          	sub    $0x48,%rsp
+    20ea:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    20ef:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    20f4:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    20f9:	48 8b 40 18          	mov    0x18(%rax),%rax
+    20fd:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    2102:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2107:	48 8b 40 10          	mov    0x10(%rax),%rax
+    210b:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    2110:	48 83 7c 24 28 00    	cmpq   $0x0,0x28(%rsp)
+    2116:	0f 84 e6 00 00 00    	je     2202 <EHCIPipeDestroy+0x11c>
+    211c:	48 8b 05 d5 56 00 00 	mov    0x56d5(%rip),%rax        # 77f8 <EHCIMutex>
+    2123:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    2129:	74 f1                	je     211c <EHCIPipeDestroy+0x36>
+    212b:	48 c7 05 c2 56 00 00 	movq   $0xa1,0x56c2(%rip)        # 77f8 <EHCIMutex>
+    2132:	a1 00 00 00 
+    2136:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    213b:	48 8b 40 08          	mov    0x8(%rax),%rax
+    213f:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    2144:	eb 55                	jmp    219b <EHCIPipeDestroy+0xb5>
+    2146:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    214b:	8b 00                	mov    (%rax),%eax
+    214d:	89 c0                	mov    %eax,%eax
+    214f:	83 e0 e0             	and    $0xffffffe0,%eax
+    2152:	48 89 c1             	mov    %rax,%rcx
+    2155:	e8 26 22 00 00       	call   4380 <MapVirtual>
+    215a:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    215f:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    2165:	74 42                	je     21a9 <EHCIPipeDestroy+0xc3>
+    2167:	48 83 7c 24 20 ff    	cmpq   $0xffffffffffffffff,0x20(%rsp)
+    216d:	74 3a                	je     21a9 <EHCIPipeDestroy+0xc3>
+    216f:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2174:	48 8b 00             	mov    (%rax),%rax
+    2177:	48 39 44 24 20       	cmp    %rax,0x20(%rsp)
+    217c:	75 13                	jne    2191 <EHCIPipeDestroy+0xab>
+    217e:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2183:	48 8b 00             	mov    (%rax),%rax
+    2186:	8b 10                	mov    (%rax),%edx
+    2188:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    218d:	89 10                	mov    %edx,(%rax)
+    218f:	eb 18                	jmp    21a9 <EHCIPipeDestroy+0xc3>
+    2191:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2196:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    219b:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    21a0:	8b 00                	mov    (%rax),%eax
+    21a2:	83 e0 01             	and    $0x1,%eax
+    21a5:	85 c0                	test   %eax,%eax
+    21a7:	74 9d                	je     2146 <EHCIPipeDestroy+0x60>
+    21a9:	48 c7 05 44 56 00 00 	movq   $0x0,0x5644(%rip)        # 77f8 <EHCIMutex>
+    21b0:	00 00 00 00 
+    21b4:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    21b9:	48 8b 00             	mov    (%rax),%rax
+    21bc:	48 89 c1             	mov    %rax,%rcx
+    21bf:	e8 1e ef ff ff       	call   10e2 <USBFreeDMA>
+    21c4:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    21c9:	48 8b 40 10          	mov    0x10(%rax),%rax
+    21cd:	48 89 c1             	mov    %rax,%rcx
+    21d0:	e8 0d ef ff ff       	call   10e2 <USBFreeDMA>
+    21d5:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    21da:	48 8b 40 20          	mov    0x20(%rax),%rax
+    21de:	48 89 c1             	mov    %rax,%rcx
+    21e1:	e8 fc ee ff ff       	call   10e2 <USBFreeDMA>
+    21e6:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    21eb:	48 89 c1             	mov    %rax,%rcx
+    21ee:	e8 f5 21 00 00       	call   43e8 <mfree>
+    21f3:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    21f8:	48 c7 40 10 00 00 00 	movq   $0x0,0x10(%rax)
+    21ff:	00 
+    2200:	eb 01                	jmp    2203 <EHCIPipeDestroy+0x11d>
+    2202:	90                   	nop
+    2203:	48 83 c4 48          	add    $0x48,%rsp
+    2207:	c3                   	ret
+
+0000000000002208 <EHCISubmitPacket>:
+    2208:	48 83 ec 48          	sub    $0x48,%rsp
+    220c:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    2211:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    2216:	4c 89 44 24 60       	mov    %r8,0x60(%rsp)
+    221b:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2220:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2224:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    2229:	48 83 7c 24 30 00    	cmpq   $0x0,0x30(%rsp)
+    222f:	74 3b                	je     226c <EHCISubmitPacket+0x64>
+    2231:	48 83 7c 24 60 00    	cmpq   $0x0,0x60(%rsp)
+    2237:	74 33                	je     226c <EHCISubmitPacket+0x64>
+    2239:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    223e:	0f b6 40 1c          	movzbl 0x1c(%rax),%eax
+    2242:	83 f0 01             	xor    $0x1,%eax
+    2245:	84 c0                	test   %al,%al
+    2247:	75 23                	jne    226c <EHCISubmitPacket+0x64>
+    2249:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    224e:	8b 40 08             	mov    0x8(%rax),%eax
+    2251:	48 8b 54 24 30       	mov    0x30(%rsp),%rdx
+    2256:	8b 52 30             	mov    0x30(%rdx),%edx
+    2259:	39 c2                	cmp    %eax,%edx
+    225b:	72 0f                	jb     226c <EHCISubmitPacket+0x64>
+    225d:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2262:	8b 40 08             	mov    0x8(%rax),%eax
+    2265:	3d ff 7f 00 00       	cmp    $0x7fff,%eax
+    226a:	76 0a                	jbe    2276 <EHCISubmitPacket+0x6e>
+    226c:	b8 02 00 00 00       	mov    $0x2,%eax
+    2271:	e9 aa 02 00 00       	jmp    2520 <EHCISubmitPacket+0x318>
+    2276:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    227b:	8b 40 08             	mov    0x8(%rax),%eax
+    227e:	85 c0                	test   %eax,%eax
+    2280:	74 33                	je     22b5 <EHCISubmitPacket+0xad>
+    2282:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2287:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    228b:	84 c0                	test   %al,%al
+    228d:	78 26                	js     22b5 <EHCISubmitPacket+0xad>
+    228f:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2294:	8b 40 08             	mov    0x8(%rax),%eax
+    2297:	89 c1                	mov    %eax,%ecx
+    2299:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    229e:	48 8b 10             	mov    (%rax),%rdx
+    22a1:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    22a6:	48 8b 40 20          	mov    0x20(%rax),%rax
+    22aa:	49 89 c8             	mov    %rcx,%r8
+    22ad:	48 89 c1             	mov    %rax,%rcx
+    22b0:	e8 23 21 00 00       	call   43d8 <memcpy>
+    22b5:	48 8b 05 3c 55 00 00 	mov    0x553c(%rip),%rax        # 77f8 <EHCIMutex>
+    22bc:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    22c2:	74 f1                	je     22b5 <EHCISubmitPacket+0xad>
+    22c4:	48 c7 05 29 55 00 00 	movq   $0xa1,0x5529(%rip)        # 77f8 <EHCIMutex>
+    22cb:	a1 00 00 00 
+    22cf:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    22d4:	48 8b 40 10          	mov    0x10(%rax),%rax
+    22d8:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+    22de:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    22e3:	48 8b 40 10          	mov    0x10(%rax),%rax
+    22e7:	c7 40 04 01 00 00 00 	movl   $0x1,0x4(%rax)
+    22ee:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    22f3:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    22f7:	0f be c0             	movsbl %al,%eax
+    22fa:	25 00 01 00 00       	and    $0x100,%eax
+    22ff:	89 c2                	mov    %eax,%edx
+    2301:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2306:	8b 40 08             	mov    0x8(%rax),%eax
+    2309:	c1 e0 10             	shl    $0x10,%eax
+    230c:	09 c2                	or     %eax,%edx
+    230e:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2313:	0f b6 40 18          	movzbl 0x18(%rax),%eax
+    2317:	0f b6 c0             	movzbl %al,%eax
+    231a:	c1 e0 1f             	shl    $0x1f,%eax
+    231d:	09 c2                	or     %eax,%edx
+    231f:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2324:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2328:	81 ca 80 8c 00 00    	or     $0x8c80,%edx
+    232e:	89 50 08             	mov    %edx,0x8(%rax)
+    2331:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2336:	48 8b 50 28          	mov    0x28(%rax),%rdx
+    233a:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    233f:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2343:	89 50 0c             	mov    %edx,0xc(%rax)
+    2346:	c7 44 24 3c 01 00 00 	movl   $0x1,0x3c(%rsp)
+    234d:	00 
+    234e:	eb 1a                	jmp    236a <EHCISubmitPacket+0x162>
+    2350:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2355:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2359:	8b 54 24 3c          	mov    0x3c(%rsp),%edx
+    235d:	c7 44 90 0c 00 00 00 	movl   $0x0,0xc(%rax,%rdx,4)
+    2364:	00 
+    2365:	83 44 24 3c 01       	addl   $0x1,0x3c(%rsp)
+    236a:	83 7c 24 3c 04       	cmpl   $0x4,0x3c(%rsp)
+    236f:	76 df                	jbe    2350 <EHCISubmitPacket+0x148>
+    2371:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2376:	48 8b 00             	mov    (%rax),%rax
+    2379:	c7 40 0c 00 00 00 00 	movl   $0x0,0xc(%rax)
+    2380:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2385:	48 8b 00             	mov    (%rax),%rax
+    2388:	c7 40 14 01 00 00 00 	movl   $0x1,0x14(%rax)
+    238f:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2394:	48 8b 00             	mov    (%rax),%rax
+    2397:	c7 40 18 00 00 00 00 	movl   $0x0,0x18(%rax)
+    239e:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    23a3:	48 8b 50 18          	mov    0x18(%rax),%rdx
+    23a7:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    23ac:	48 8b 00             	mov    (%rax),%rax
+    23af:	89 50 10             	mov    %edx,0x10(%rax)
+    23b2:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    23b7:	8b 40 10             	mov    0x10(%rax),%eax
+    23ba:	85 c0                	test   %eax,%eax
+    23bc:	74 14                	je     23d2 <EHCISubmitPacket+0x1ca>
+    23be:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    23c3:	8b 40 10             	mov    0x10(%rax),%eax
+    23c6:	69 c0 a0 86 01 00    	imul   $0x186a0,%eax,%eax
+    23cc:	89 44 24 38          	mov    %eax,0x38(%rsp)
+    23d0:	eb 08                	jmp    23da <EHCISubmitPacket+0x1d2>
+    23d2:	c7 44 24 38 40 42 0f 	movl   $0xf4240,0x38(%rsp)
+    23d9:	00 
+    23da:	48 8d 05 18 41 00 00 	lea    0x4118(%rip),%rax        # 64f9 <XSDT_NSupported+0x1b9>
+    23e1:	48 89 c1             	mov    %rax,%rcx
+    23e4:	e8 bf 1f 00 00       	call   43a8 <_DebugPrintf>
+    23e9:	eb 1f                	jmp    240a <EHCISubmitPacket+0x202>
+    23eb:	e8 80 1f 00 00       	call   4370 <HPETIsPresent>
+    23f0:	84 c0                	test   %al,%al
+    23f2:	74 0c                	je     2400 <EHCISubmitPacket+0x1f8>
+    23f4:	b9 01 00 00 00       	mov    $0x1,%ecx
+    23f9:	e8 6a 1f 00 00       	call   4368 <HPETDelayMS>
+    23fe:	eb 0a                	jmp    240a <EHCISubmitPacket+0x202>
+    2400:	b9 01 00 00 00       	mov    $0x1,%ecx
+    2405:	e8 96 1f 00 00       	call   43a0 <SleepMS>
+    240a:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    240f:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2413:	8b 40 08             	mov    0x8(%rax),%eax
+    2416:	25 80 00 00 00       	and    $0x80,%eax
+    241b:	85 c0                	test   %eax,%eax
+    241d:	74 0f                	je     242e <EHCISubmitPacket+0x226>
+    241f:	8b 44 24 38          	mov    0x38(%rsp),%eax
+    2423:	8d 50 ff             	lea    -0x1(%rax),%edx
+    2426:	89 54 24 38          	mov    %edx,0x38(%rsp)
+    242a:	85 c0                	test   %eax,%eax
+    242c:	75 bd                	jne    23eb <EHCISubmitPacket+0x1e3>
+    242e:	83 7c 24 38 00       	cmpl   $0x0,0x38(%rsp)
+    2433:	75 0f                	jne    2444 <EHCISubmitPacket+0x23c>
+    2435:	48 8d 05 c3 40 00 00 	lea    0x40c3(%rip),%rax        # 64ff <XSDT_NSupported+0x1bf>
+    243c:	48 89 c1             	mov    %rax,%rcx
+    243f:	e8 64 1f 00 00       	call   43a8 <_DebugPrintf>
+    2444:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2449:	48 8b 00             	mov    (%rax),%rax
+    244c:	c7 40 10 01 00 00 00 	movl   $0x1,0x10(%rax)
+    2453:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2458:	48 8b 40 10          	mov    0x10(%rax),%rax
+    245c:	8b 40 08             	mov    0x8(%rax),%eax
+    245f:	89 44 24 2c          	mov    %eax,0x2c(%rsp)
+    2463:	48 c7 05 8a 53 00 00 	movq   $0x0,0x538a(%rip)        # 77f8 <EHCIMutex>
+    246a:	00 00 00 00 
+    246e:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    2472:	25 80 00 00 00       	and    $0x80,%eax
+    2477:	85 c0                	test   %eax,%eax
+    2479:	74 0a                	je     2485 <EHCISubmitPacket+0x27d>
+    247b:	b8 04 00 00 00       	mov    $0x4,%eax
+    2480:	e9 9b 00 00 00       	jmp    2520 <EHCISubmitPacket+0x318>
+    2485:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    2489:	83 e0 40             	and    $0x40,%eax
+    248c:	85 c0                	test   %eax,%eax
+    248e:	74 0a                	je     249a <EHCISubmitPacket+0x292>
+    2490:	b8 05 00 00 00       	mov    $0x5,%eax
+    2495:	e9 86 00 00 00       	jmp    2520 <EHCISubmitPacket+0x318>
+    249a:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    249e:	83 e0 10             	and    $0x10,%eax
+    24a1:	85 c0                	test   %eax,%eax
+    24a3:	74 07                	je     24ac <EHCISubmitPacket+0x2a4>
+    24a5:	b8 08 00 00 00       	mov    $0x8,%eax
+    24aa:	eb 74                	jmp    2520 <EHCISubmitPacket+0x318>
+    24ac:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    24b0:	83 e0 28             	and    $0x28,%eax
+    24b3:	85 c0                	test   %eax,%eax
+    24b5:	74 07                	je     24be <EHCISubmitPacket+0x2b6>
+    24b7:	b8 07 00 00 00       	mov    $0x7,%eax
+    24bc:	eb 62                	jmp    2520 <EHCISubmitPacket+0x318>
+    24be:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    24c3:	8b 50 08             	mov    0x8(%rax),%edx
+    24c6:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    24ca:	c1 e8 10             	shr    $0x10,%eax
+    24cd:	25 ff 7f 00 00       	and    $0x7fff,%eax
+    24d2:	29 c2                	sub    %eax,%edx
+    24d4:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    24d9:	89 50 0c             	mov    %edx,0xc(%rax)
+    24dc:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    24e1:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    24e5:	84 c0                	test   %al,%al
+    24e7:	79 32                	jns    251b <EHCISubmitPacket+0x313>
+    24e9:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    24ee:	8b 40 0c             	mov    0xc(%rax),%eax
+    24f1:	85 c0                	test   %eax,%eax
+    24f3:	74 26                	je     251b <EHCISubmitPacket+0x313>
+    24f5:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    24fa:	8b 40 0c             	mov    0xc(%rax),%eax
+    24fd:	89 c1                	mov    %eax,%ecx
+    24ff:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2504:	48 8b 50 20          	mov    0x20(%rax),%rdx
+    2508:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    250d:	48 8b 00             	mov    (%rax),%rax
+    2510:	49 89 c8             	mov    %rcx,%r8
+    2513:	48 89 c1             	mov    %rax,%rcx
+    2516:	e8 bd 1e 00 00       	call   43d8 <memcpy>
+    251b:	b8 00 00 00 00       	mov    $0x0,%eax
+    2520:	48 83 c4 48          	add    $0x48,%rsp
+    2524:	c3                   	ret
+
+0000000000002525 <USBInitializeEHCI>:
+    2525:	48 83 ec 78          	sub    $0x78,%rsp
+    2529:	89 8c 24 80 00 00 00 	mov    %ecx,0x80(%rsp)
+    2530:	48 89 94 24 88 00 00 	mov    %rdx,0x88(%rsp)
+    2537:	00 
+    2538:	48 83 bc 24 88 00 00 	cmpq   $0x0,0x88(%rsp)
+    253f:	00 00 
+    2541:	75 0a                	jne    254d <USBInitializeEHCI+0x28>
+    2543:	b8 01 00 00 00       	mov    $0x1,%eax
+    2548:	e9 1f 03 00 00       	jmp    286c <USBInitializeEHCI+0x347>
+    254d:	8b 84 24 80 00 00 00 	mov    0x80(%rsp),%eax
+    2554:	89 c1                	mov    %eax,%ecx
+    2556:	e8 e5 f1 ff ff       	call   1740 <GetEHCIBase>
+    255b:	48 89 44 24 60       	mov    %rax,0x60(%rsp)
+    2560:	48 83 7c 24 60 00    	cmpq   $0x0,0x60(%rsp)
+    2566:	75 0a                	jne    2572 <USBInitializeEHCI+0x4d>
+    2568:	b8 02 00 00 00       	mov    $0x2,%eax
+    256d:	e9 fa 02 00 00       	jmp    286c <USBInitializeEHCI+0x347>
+    2572:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2577:	0f b6 00             	movzbl (%rax),%eax
+    257a:	88 44 24 5f          	mov    %al,0x5f(%rsp)
+    257e:	80 7c 24 5f 0b       	cmpb   $0xb,0x5f(%rsp)
+    2583:	77 0a                	ja     258f <USBInitializeEHCI+0x6a>
+    2585:	b8 09 00 00 00       	mov    $0x9,%eax
+    258a:	e9 dd 02 00 00       	jmp    286c <USBInitializeEHCI+0x347>
+    258f:	ba 18 00 00 00       	mov    $0x18,%edx
+    2594:	b9 01 00 00 00       	mov    $0x1,%ecx
+    2599:	e8 32 1e 00 00       	call   43d0 <mcalloc>
+    259e:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    25a3:	48 83 7c 24 50 00    	cmpq   $0x0,0x50(%rsp)
+    25a9:	75 0a                	jne    25b5 <USBInitializeEHCI+0x90>
+    25ab:	b8 03 00 00 00       	mov    $0x3,%eax
+    25b0:	e9 b7 02 00 00       	jmp    286c <USBInitializeEHCI+0x347>
+    25b5:	0f b6 54 24 5f       	movzbl 0x5f(%rsp),%edx
+    25ba:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    25bf:	48 01 c2             	add    %rax,%rdx
+    25c2:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    25c7:	48 89 10             	mov    %rdx,(%rax)
+    25ca:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    25cf:	48 83 c0 10          	add    $0x10,%rax
+    25d3:	48 89 c2             	mov    %rax,%rdx
+    25d6:	b9 40 00 00 00       	mov    $0x40,%ecx
+    25db:	e8 20 ea ff ff       	call   1000 <USBAllocateDMA>
+    25e0:	48 8b 54 24 50       	mov    0x50(%rsp),%rdx
+    25e5:	48 89 42 08          	mov    %rax,0x8(%rdx)
+    25e9:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    25ee:	48 8b 40 08          	mov    0x8(%rax),%rax
+    25f2:	48 85 c0             	test   %rax,%rax
+    25f5:	75 17                	jne    260e <USBInitializeEHCI+0xe9>
+    25f7:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    25fc:	48 89 c1             	mov    %rax,%rcx
+    25ff:	e8 e4 1d 00 00       	call   43e8 <mfree>
+    2604:	b8 03 00 00 00       	mov    $0x3,%eax
+    2609:	e9 5e 02 00 00       	jmp    286c <USBInitializeEHCI+0x347>
+    260e:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    2613:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2617:	89 c2                	mov    %eax,%edx
+    2619:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    261e:	48 8b 40 08          	mov    0x8(%rax),%rax
+    2622:	83 ca 02             	or     $0x2,%edx
+    2625:	89 10                	mov    %edx,(%rax)
+    2627:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    262c:	48 8b 40 08          	mov    0x8(%rax),%rax
+    2630:	c7 40 04 00 80 40 00 	movl   $0x408000,0x4(%rax)
+    2637:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    263c:	48 8b 40 08          	mov    0x8(%rax),%rax
+    2640:	c7 40 08 00 00 00 00 	movl   $0x0,0x8(%rax)
+    2647:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    264c:	48 8b 40 08          	mov    0x8(%rax),%rax
+    2650:	c7 40 10 01 00 00 00 	movl   $0x1,0x10(%rax)
+    2657:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    265c:	48 8b 00             	mov    (%rax),%rax
+    265f:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    2664:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2669:	8b 00                	mov    (%rax),%eax
+    266b:	83 e0 fe             	and    $0xfffffffe,%eax
+    266e:	89 c2                	mov    %eax,%edx
+    2670:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2675:	89 10                	mov    %edx,(%rax)
+    2677:	c7 44 24 6c 40 42 0f 	movl   $0xf4240,0x6c(%rsp)
+    267e:	00 
+    267f:	48 8d 05 82 3e 00 00 	lea    0x3e82(%rip),%rax        # 6508 <XSDT_NSupported+0x1c8>
+    2686:	48 89 c1             	mov    %rax,%rcx
+    2689:	e8 1a 1d 00 00       	call   43a8 <_DebugPrintf>
+    268e:	eb 54                	jmp    26e4 <USBInitializeEHCI+0x1bf>
+    2690:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2695:	48 83 c0 04          	add    $0x4,%rax
+    2699:	8b 00                	mov    (%rax),%eax
+    269b:	25 00 10 00 00       	and    $0x1000,%eax
+    26a0:	85 c0                	test   %eax,%eax
+    26a2:	75 49                	jne    26ed <USBInitializeEHCI+0x1c8>
+    26a4:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    26a9:	48 83 c0 04          	add    $0x4,%rax
+    26ad:	8b 00                	mov    (%rax),%eax
+    26af:	89 c2                	mov    %eax,%edx
+    26b1:	48 8d 05 52 3e 00 00 	lea    0x3e52(%rip),%rax        # 650a <XSDT_NSupported+0x1ca>
+    26b8:	48 89 c1             	mov    %rax,%rcx
+    26bb:	e8 e8 1c 00 00       	call   43a8 <_DebugPrintf>
+    26c0:	e8 ab 1c 00 00       	call   4370 <HPETIsPresent>
+    26c5:	84 c0                	test   %al,%al
+    26c7:	74 0c                	je     26d5 <USBInitializeEHCI+0x1b0>
+    26c9:	b9 01 00 00 00       	mov    $0x1,%ecx
+    26ce:	e8 95 1c 00 00       	call   4368 <HPETDelayMS>
+    26d3:	eb 0a                	jmp    26df <USBInitializeEHCI+0x1ba>
+    26d5:	b9 01 00 00 00       	mov    $0x1,%ecx
+    26da:	e8 c1 1c 00 00       	call   43a0 <SleepMS>
+    26df:	83 6c 24 6c 01       	subl   $0x1,0x6c(%rsp)
+    26e4:	83 7c 24 6c 00       	cmpl   $0x0,0x6c(%rsp)
+    26e9:	75 a5                	jne    2690 <USBInitializeEHCI+0x16b>
+    26eb:	eb 01                	jmp    26ee <USBInitializeEHCI+0x1c9>
+    26ed:	90                   	nop
+    26ee:	83 7c 24 6c 00       	cmpl   $0x0,0x6c(%rsp)
+    26f3:	75 28                	jne    271d <USBInitializeEHCI+0x1f8>
+    26f5:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    26fa:	48 8b 40 08          	mov    0x8(%rax),%rax
+    26fe:	48 89 c1             	mov    %rax,%rcx
+    2701:	e8 dc e9 ff ff       	call   10e2 <USBFreeDMA>
+    2706:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    270b:	48 89 c1             	mov    %rax,%rcx
+    270e:	e8 d5 1c 00 00       	call   43e8 <mfree>
+    2713:	b8 09 00 00 00       	mov    $0x9,%eax
+    2718:	e9 4f 01 00 00       	jmp    286c <USBInitializeEHCI+0x347>
+    271d:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2722:	8b 00                	mov    (%rax),%eax
+    2724:	83 c8 02             	or     $0x2,%eax
+    2727:	89 c2                	mov    %eax,%edx
+    2729:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    272e:	89 10                	mov    %edx,(%rax)
+    2730:	c7 44 24 6c 40 42 0f 	movl   $0xf4240,0x6c(%rsp)
+    2737:	00 
+    2738:	48 8d 05 c9 3d 00 00 	lea    0x3dc9(%rip),%rax        # 6508 <XSDT_NSupported+0x1c8>
+    273f:	48 89 c1             	mov    %rax,%rcx
+    2742:	e8 61 1c 00 00       	call   43a8 <_DebugPrintf>
+    2747:	eb 41                	jmp    278a <USBInitializeEHCI+0x265>
+    2749:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    274e:	8b 00                	mov    (%rax),%eax
+    2750:	83 e0 02             	and    $0x2,%eax
+    2753:	85 c0                	test   %eax,%eax
+    2755:	74 3c                	je     2793 <USBInitializeEHCI+0x26e>
+    2757:	48 8d 05 ac 3d 00 00 	lea    0x3dac(%rip),%rax        # 650a <XSDT_NSupported+0x1ca>
+    275e:	48 89 c1             	mov    %rax,%rcx
+    2761:	e8 42 1c 00 00       	call   43a8 <_DebugPrintf>
+    2766:	e8 05 1c 00 00       	call   4370 <HPETIsPresent>
+    276b:	84 c0                	test   %al,%al
+    276d:	74 0c                	je     277b <USBInitializeEHCI+0x256>
+    276f:	b9 01 00 00 00       	mov    $0x1,%ecx
+    2774:	e8 ef 1b 00 00       	call   4368 <HPETDelayMS>
+    2779:	eb 0a                	jmp    2785 <USBInitializeEHCI+0x260>
+    277b:	b9 01 00 00 00       	mov    $0x1,%ecx
+    2780:	e8 1b 1c 00 00       	call   43a0 <SleepMS>
+    2785:	83 6c 24 6c 01       	subl   $0x1,0x6c(%rsp)
+    278a:	83 7c 24 6c 00       	cmpl   $0x0,0x6c(%rsp)
+    278f:	75 b8                	jne    2749 <USBInitializeEHCI+0x224>
+    2791:	eb 01                	jmp    2794 <USBInitializeEHCI+0x26f>
+    2793:	90                   	nop
+    2794:	83 7c 24 6c 00       	cmpl   $0x0,0x6c(%rsp)
+    2799:	75 28                	jne    27c3 <USBInitializeEHCI+0x29e>
+    279b:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    27a0:	48 8b 40 08          	mov    0x8(%rax),%rax
+    27a4:	48 89 c1             	mov    %rax,%rcx
+    27a7:	e8 36 e9 ff ff       	call   10e2 <USBFreeDMA>
+    27ac:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    27b1:	48 89 c1             	mov    %rax,%rcx
+    27b4:	e8 2f 1c 00 00       	call   43e8 <mfree>
+    27b9:	b8 09 00 00 00       	mov    $0x9,%eax
+    27be:	e9 a9 00 00 00       	jmp    286c <USBInitializeEHCI+0x347>
+    27c3:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    27c8:	48 83 c0 10          	add    $0x10,%rax
+    27cc:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+    27d2:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    27d7:	48 8b 50 10          	mov    0x10(%rax),%rdx
+    27db:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    27e0:	48 83 c0 18          	add    $0x18,%rax
+    27e4:	89 10                	mov    %edx,(%rax)
+    27e6:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    27eb:	48 83 c0 08          	add    $0x8,%rax
+    27ef:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+    27f5:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    27fa:	48 83 c0 40          	add    $0x40,%rax
+    27fe:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+    2804:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2809:	c7 00 21 00 00 00    	movl   $0x21,(%rax)
+    280f:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    2816:	00 
+    2817:	48 8d 15 83 f6 ff ff 	lea    -0x97d(%rip),%rdx        # 1ea1 <EHCIPipeSetup>
+    281e:	48 89 10             	mov    %rdx,(%rax)
+    2821:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    2828:	00 
+    2829:	48 8d 15 d8 f9 ff ff 	lea    -0x628(%rip),%rdx        # 2208 <EHCISubmitPacket>
+    2830:	48 89 50 08          	mov    %rdx,0x8(%rax)
+    2834:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    283b:	00 
+    283c:	48 8d 15 a3 f8 ff ff 	lea    -0x75d(%rip),%rdx        # 20e6 <EHCIPipeDestroy>
+    2843:	48 89 50 10          	mov    %rdx,0x10(%rax)
+    2847:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    284e:	00 
+    284f:	48 8b 54 24 50       	mov    0x50(%rsp),%rdx
+    2854:	48 89 50 18          	mov    %rdx,0x18(%rax)
+    2858:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    285f:	00 
+    2860:	c7 40 20 02 00 00 00 	movl   $0x2,0x20(%rax)
+    2867:	b8 00 00 00 00       	mov    $0x0,%eax
+    286c:	48 83 c4 78          	add    $0x78,%rsp
+    2870:	c3                   	ret
+    2871:	90                   	nop
+    2872:	90                   	nop
+    2873:	90                   	nop
+    2874:	90                   	nop
+    2875:	90                   	nop
+    2876:	90                   	nop
+    2877:	90                   	nop
+    2878:	90                   	nop
+    2879:	90                   	nop
+    287a:	90                   	nop
+    287b:	90                   	nop
+    287c:	90                   	nop
+    287d:	90                   	nop
+    287e:	90                   	nop
+    287f:	90                   	nop
+
+0000000000002880 <OHCIPipeSetup>:
+    2880:	48 83 ec 38          	sub    $0x38,%rsp
+    2884:	48 89 4c 24 40       	mov    %rcx,0x40(%rsp)
+    2889:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+    288e:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    2893:	48 8b 40 18          	mov    0x18(%rax),%rax
+    2897:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    289c:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    28a1:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    28a5:	3c 02                	cmp    $0x2,%al
+    28a7:	75 29                	jne    28d2 <OHCIPipeSetup+0x52>
+    28a9:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    28ae:	0f b6 40 0b          	movzbl 0xb(%rax),%eax
+    28b2:	3c 02                	cmp    $0x2,%al
+    28b4:	74 1c                	je     28d2 <OHCIPipeSetup+0x52>
+    28b6:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    28bb:	0f b6 40 0b          	movzbl 0xb(%rax),%eax
+    28bf:	84 c0                	test   %al,%al
+    28c1:	74 0f                	je     28d2 <OHCIPipeSetup+0x52>
+    28c3:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    28c8:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    28cc:	66 83 f8 40          	cmp    $0x40,%ax
+    28d0:	76 0a                	jbe    28dc <OHCIPipeSetup+0x5c>
+    28d2:	b8 02 00 00 00       	mov    $0x2,%eax
+    28d7:	e9 53 02 00 00       	jmp    2b2f <OHCIPipeSetup+0x2af>
+    28dc:	ba 48 00 00 00       	mov    $0x48,%edx
+    28e1:	b9 01 00 00 00       	mov    $0x1,%ecx
+    28e6:	e8 e5 1a 00 00       	call   43d0 <mcalloc>
+    28eb:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    28f0:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    28f6:	75 0a                	jne    2902 <OHCIPipeSetup+0x82>
+    28f8:	b8 03 00 00 00       	mov    $0x3,%eax
+    28fd:	e9 2d 02 00 00       	jmp    2b2f <OHCIPipeSetup+0x2af>
+    2902:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2907:	48 83 c0 08          	add    $0x8,%rax
+    290b:	48 89 c2             	mov    %rax,%rdx
+    290e:	b9 10 00 00 00       	mov    $0x10,%ecx
+    2913:	e8 e8 e6 ff ff       	call   1000 <USBAllocateDMA>
+    2918:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    291d:	48 89 02             	mov    %rax,(%rdx)
+    2920:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2925:	48 83 c0 18          	add    $0x18,%rax
+    2929:	48 89 c2             	mov    %rax,%rdx
+    292c:	b9 10 00 00 00       	mov    $0x10,%ecx
+    2931:	e8 ca e6 ff ff       	call   1000 <USBAllocateDMA>
+    2936:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    293b:	48 89 42 10          	mov    %rax,0x10(%rdx)
+    293f:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2944:	48 83 c0 28          	add    $0x28,%rax
+    2948:	48 89 c2             	mov    %rax,%rdx
+    294b:	b9 10 00 00 00       	mov    $0x10,%ecx
+    2950:	e8 ab e6 ff ff       	call   1000 <USBAllocateDMA>
+    2955:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    295a:	48 89 42 20          	mov    %rax,0x20(%rdx)
+    295e:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2963:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    2967:	0f b7 d0             	movzwl %ax,%edx
+    296a:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    296f:	89 50 40             	mov    %edx,0x40(%rax)
+    2972:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2977:	48 83 c0 38          	add    $0x38,%rax
+    297b:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    2980:	8b 52 40             	mov    0x40(%rdx),%edx
+    2983:	89 d1                	mov    %edx,%ecx
+    2985:	48 89 c2             	mov    %rax,%rdx
+    2988:	e8 73 e6 ff ff       	call   1000 <USBAllocateDMA>
+    298d:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    2992:	48 89 42 30          	mov    %rax,0x30(%rdx)
+    2996:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    299b:	48 8b 00             	mov    (%rax),%rax
+    299e:	48 85 c0             	test   %rax,%rax
+    29a1:	74 2a                	je     29cd <OHCIPipeSetup+0x14d>
+    29a3:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    29a8:	48 8b 40 10          	mov    0x10(%rax),%rax
+    29ac:	48 85 c0             	test   %rax,%rax
+    29af:	74 1c                	je     29cd <OHCIPipeSetup+0x14d>
+    29b1:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    29b6:	48 8b 40 20          	mov    0x20(%rax),%rax
+    29ba:	48 85 c0             	test   %rax,%rax
+    29bd:	74 0e                	je     29cd <OHCIPipeSetup+0x14d>
+    29bf:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    29c4:	48 8b 40 30          	mov    0x30(%rax),%rax
+    29c8:	48 85 c0             	test   %rax,%rax
+    29cb:	75 5a                	jne    2a27 <OHCIPipeSetup+0x1a7>
+    29cd:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    29d2:	48 8b 00             	mov    (%rax),%rax
+    29d5:	48 89 c1             	mov    %rax,%rcx
+    29d8:	e8 05 e7 ff ff       	call   10e2 <USBFreeDMA>
+    29dd:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    29e2:	48 8b 40 10          	mov    0x10(%rax),%rax
+    29e6:	48 89 c1             	mov    %rax,%rcx
+    29e9:	e8 f4 e6 ff ff       	call   10e2 <USBFreeDMA>
+    29ee:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    29f3:	48 8b 40 20          	mov    0x20(%rax),%rax
+    29f7:	48 89 c1             	mov    %rax,%rcx
+    29fa:	e8 e3 e6 ff ff       	call   10e2 <USBFreeDMA>
+    29ff:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2a04:	48 8b 40 30          	mov    0x30(%rax),%rax
+    2a08:	48 89 c1             	mov    %rax,%rcx
+    2a0b:	e8 d2 e6 ff ff       	call   10e2 <USBFreeDMA>
+    2a10:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2a15:	48 89 c1             	mov    %rax,%rcx
+    2a18:	e8 cb 19 00 00       	call   43e8 <mfree>
+    2a1d:	b8 03 00 00 00       	mov    $0x3,%eax
+    2a22:	e9 08 01 00 00       	jmp    2b2f <OHCIPipeSetup+0x2af>
+    2a27:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2a2c:	0f b6 40 08          	movzbl 0x8(%rax),%eax
+    2a30:	0f b6 c0             	movzbl %al,%eax
+    2a33:	83 e0 7f             	and    $0x7f,%eax
+    2a36:	89 c2                	mov    %eax,%edx
+    2a38:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2a3d:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    2a41:	0f b6 c0             	movzbl %al,%eax
+    2a44:	c1 e0 07             	shl    $0x7,%eax
+    2a47:	25 80 07 00 00       	and    $0x780,%eax
+    2a4c:	09 c2                	or     %eax,%edx
+    2a4e:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2a53:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    2a57:	84 c0                	test   %al,%al
+    2a59:	79 07                	jns    2a62 <OHCIPipeSetup+0x1e2>
+    2a5b:	b8 00 10 00 00       	mov    $0x1000,%eax
+    2a60:	eb 05                	jmp    2a67 <OHCIPipeSetup+0x1e7>
+    2a62:	b8 00 08 00 00       	mov    $0x800,%eax
+    2a67:	09 c2                	or     %eax,%edx
+    2a69:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2a6e:	0f b6 40 0b          	movzbl 0xb(%rax),%eax
+    2a72:	84 c0                	test   %al,%al
+    2a74:	75 07                	jne    2a7d <OHCIPipeSetup+0x1fd>
+    2a76:	b8 00 20 00 00       	mov    $0x2000,%eax
+    2a7b:	eb 05                	jmp    2a82 <OHCIPipeSetup+0x202>
+    2a7d:	b8 00 00 00 00       	mov    $0x0,%eax
+    2a82:	09 d0                	or     %edx,%eax
+    2a84:	89 c1                	mov    %eax,%ecx
+    2a86:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2a8b:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    2a8f:	0f b7 c0             	movzwl %ax,%eax
+    2a92:	c1 e0 10             	shl    $0x10,%eax
+    2a95:	89 c2                	mov    %eax,%edx
+    2a97:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2a9c:	48 8b 00             	mov    (%rax),%rax
+    2a9f:	09 ca                	or     %ecx,%edx
+    2aa1:	89 10                	mov    %edx,(%rax)
+    2aa3:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2aa8:	48 8b 50 28          	mov    0x28(%rax),%rdx
+    2aac:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2ab1:	48 8b 00             	mov    (%rax),%rax
+    2ab4:	89 50 04             	mov    %edx,0x4(%rax)
+    2ab7:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2abc:	48 8b 50 28          	mov    0x28(%rax),%rdx
+    2ac0:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2ac5:	48 8b 00             	mov    (%rax),%rax
+    2ac8:	89 50 08             	mov    %edx,0x8(%rax)
+    2acb:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    2ad0:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    2ad5:	48 89 50 10          	mov    %rdx,0x10(%rax)
+    2ad9:	48 8b 05 20 4d 00 00 	mov    0x4d20(%rip),%rax        # 7800 <OHCIMutex>
+    2ae0:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    2ae6:	74 f1                	je     2ad9 <OHCIPipeSetup+0x259>
+    2ae8:	48 c7 05 0d 4d 00 00 	movq   $0xa1,0x4d0d(%rip)        # 7800 <OHCIMutex>
+    2aef:	a1 00 00 00 
+    2af3:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2af8:	48 8b 50 18          	mov    0x18(%rax),%rdx
+    2afc:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2b01:	48 8b 00             	mov    (%rax),%rax
+    2b04:	8b 52 0c             	mov    0xc(%rdx),%edx
+    2b07:	89 50 0c             	mov    %edx,0xc(%rax)
+    2b0a:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2b0f:	48 8b 50 08          	mov    0x8(%rax),%rdx
+    2b13:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2b18:	48 8b 40 18          	mov    0x18(%rax),%rax
+    2b1c:	89 50 0c             	mov    %edx,0xc(%rax)
+    2b1f:	48 c7 05 d6 4c 00 00 	movq   $0x0,0x4cd6(%rip)        # 7800 <OHCIMutex>
+    2b26:	00 00 00 00 
+    2b2a:	b8 00 00 00 00       	mov    $0x0,%eax
+    2b2f:	48 83 c4 38          	add    $0x38,%rsp
+    2b33:	c3                   	ret
+
+0000000000002b34 <OHCIPipeDestroy>:
+    2b34:	48 83 ec 48          	sub    $0x48,%rsp
+    2b38:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    2b3d:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    2b42:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    2b47:	48 8b 40 18          	mov    0x18(%rax),%rax
+    2b4b:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    2b50:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2b55:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2b59:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    2b5e:	48 83 7c 24 28 00    	cmpq   $0x0,0x28(%rsp)
+    2b64:	0f 84 f8 00 00 00    	je     2c62 <OHCIPipeDestroy+0x12e>
+    2b6a:	48 8b 05 8f 4c 00 00 	mov    0x4c8f(%rip),%rax        # 7800 <OHCIMutex>
+    2b71:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    2b77:	74 f1                	je     2b6a <OHCIPipeDestroy+0x36>
+    2b79:	48 c7 05 7c 4c 00 00 	movq   $0xa1,0x4c7c(%rip)        # 7800 <OHCIMutex>
+    2b80:	a1 00 00 00 
+    2b84:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    2b89:	48 8b 40 18          	mov    0x18(%rax),%rax
+    2b8d:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    2b92:	eb 58                	jmp    2bec <OHCIPipeDestroy+0xb8>
+    2b94:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    2b99:	8b 40 0c             	mov    0xc(%rax),%eax
+    2b9c:	89 c0                	mov    %eax,%eax
+    2b9e:	83 e0 f0             	and    $0xfffffff0,%eax
+    2ba1:	48 89 c1             	mov    %rax,%rcx
+    2ba4:	e8 d7 17 00 00       	call   4380 <MapVirtual>
+    2ba9:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    2bae:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    2bb4:	74 42                	je     2bf8 <OHCIPipeDestroy+0xc4>
+    2bb6:	48 83 7c 24 20 ff    	cmpq   $0xffffffffffffffff,0x20(%rsp)
+    2bbc:	74 3a                	je     2bf8 <OHCIPipeDestroy+0xc4>
+    2bbe:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2bc3:	48 8b 00             	mov    (%rax),%rax
+    2bc6:	48 39 44 24 20       	cmp    %rax,0x20(%rsp)
+    2bcb:	75 15                	jne    2be2 <OHCIPipeDestroy+0xae>
+    2bcd:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2bd2:	48 8b 00             	mov    (%rax),%rax
+    2bd5:	8b 50 0c             	mov    0xc(%rax),%edx
+    2bd8:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    2bdd:	89 50 0c             	mov    %edx,0xc(%rax)
+    2be0:	eb 16                	jmp    2bf8 <OHCIPipeDestroy+0xc4>
+    2be2:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2be7:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    2bec:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    2bf1:	8b 40 0c             	mov    0xc(%rax),%eax
+    2bf4:	85 c0                	test   %eax,%eax
+    2bf6:	75 9c                	jne    2b94 <OHCIPipeDestroy+0x60>
+    2bf8:	48 c7 05 fd 4b 00 00 	movq   $0x0,0x4bfd(%rip)        # 7800 <OHCIMutex>
+    2bff:	00 00 00 00 
+    2c03:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2c08:	48 8b 00             	mov    (%rax),%rax
+    2c0b:	48 89 c1             	mov    %rax,%rcx
+    2c0e:	e8 cf e4 ff ff       	call   10e2 <USBFreeDMA>
+    2c13:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2c18:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2c1c:	48 89 c1             	mov    %rax,%rcx
+    2c1f:	e8 be e4 ff ff       	call   10e2 <USBFreeDMA>
+    2c24:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2c29:	48 8b 40 20          	mov    0x20(%rax),%rax
+    2c2d:	48 89 c1             	mov    %rax,%rcx
+    2c30:	e8 ad e4 ff ff       	call   10e2 <USBFreeDMA>
+    2c35:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2c3a:	48 8b 40 30          	mov    0x30(%rax),%rax
+    2c3e:	48 89 c1             	mov    %rax,%rcx
+    2c41:	e8 9c e4 ff ff       	call   10e2 <USBFreeDMA>
+    2c46:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2c4b:	48 89 c1             	mov    %rax,%rcx
+    2c4e:	e8 95 17 00 00       	call   43e8 <mfree>
+    2c53:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2c58:	48 c7 40 10 00 00 00 	movq   $0x0,0x10(%rax)
+    2c5f:	00 
+    2c60:	eb 01                	jmp    2c63 <OHCIPipeDestroy+0x12f>
+    2c62:	90                   	nop
+    2c63:	48 83 c4 48          	add    $0x48,%rsp
+    2c67:	c3                   	ret
+
+0000000000002c68 <OHCISubmitPacket>:
+    2c68:	48 83 ec 48          	sub    $0x48,%rsp
+    2c6c:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    2c71:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    2c76:	4c 89 44 24 60       	mov    %r8,0x60(%rsp)
+    2c7b:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    2c80:	48 8b 40 18          	mov    0x18(%rax),%rax
+    2c84:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    2c89:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2c8e:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2c92:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    2c97:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    2c9d:	74 29                	je     2cc8 <OHCISubmitPacket+0x60>
+    2c9f:	48 83 7c 24 60 00    	cmpq   $0x0,0x60(%rsp)
+    2ca5:	74 21                	je     2cc8 <OHCISubmitPacket+0x60>
+    2ca7:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2cac:	0f b6 40 1c          	movzbl 0x1c(%rax),%eax
+    2cb0:	84 c0                	test   %al,%al
+    2cb2:	75 14                	jne    2cc8 <OHCISubmitPacket+0x60>
+    2cb4:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2cb9:	8b 40 08             	mov    0x8(%rax),%eax
+    2cbc:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    2cc1:	8b 52 40             	mov    0x40(%rdx),%edx
+    2cc4:	39 c2                	cmp    %eax,%edx
+    2cc6:	73 0a                	jae    2cd2 <OHCISubmitPacket+0x6a>
+    2cc8:	b8 02 00 00 00       	mov    $0x2,%eax
+    2ccd:	e9 f9 02 00 00       	jmp    2fcb <OHCISubmitPacket+0x363>
+    2cd2:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2cd7:	8b 40 08             	mov    0x8(%rax),%eax
+    2cda:	85 c0                	test   %eax,%eax
+    2cdc:	74 33                	je     2d11 <OHCISubmitPacket+0xa9>
+    2cde:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2ce3:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    2ce7:	84 c0                	test   %al,%al
+    2ce9:	78 26                	js     2d11 <OHCISubmitPacket+0xa9>
+    2ceb:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2cf0:	8b 40 08             	mov    0x8(%rax),%eax
+    2cf3:	89 c1                	mov    %eax,%ecx
+    2cf5:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2cfa:	48 8b 10             	mov    (%rax),%rdx
+    2cfd:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2d02:	48 8b 40 30          	mov    0x30(%rax),%rax
+    2d06:	49 89 c8             	mov    %rcx,%r8
+    2d09:	48 89 c1             	mov    %rax,%rcx
+    2d0c:	e8 c7 16 00 00       	call   43d8 <memcpy>
+    2d11:	48 8b 05 e8 4a 00 00 	mov    0x4ae8(%rip),%rax        # 7800 <OHCIMutex>
+    2d18:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    2d1e:	74 f1                	je     2d11 <OHCISubmitPacket+0xa9>
+    2d20:	48 c7 05 d5 4a 00 00 	movq   $0xa1,0x4ad5(%rip)        # 7800 <OHCIMutex>
+    2d27:	a1 00 00 00 
+    2d2b:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2d30:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2d34:	41 b8 10 00 00 00    	mov    $0x10,%r8d
+    2d3a:	ba 00 00 00 00       	mov    $0x0,%edx
+    2d3f:	48 89 c1             	mov    %rax,%rcx
+    2d42:	e8 99 16 00 00       	call   43e0 <memset>
+    2d47:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2d4c:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    2d50:	84 c0                	test   %al,%al
+    2d52:	79 07                	jns    2d5b <OHCISubmitPacket+0xf3>
+    2d54:	b9 00 00 14 f0       	mov    $0xf0140000,%ecx
+    2d59:	eb 05                	jmp    2d60 <OHCISubmitPacket+0xf8>
+    2d5b:	b9 00 00 0c f0       	mov    $0xf00c0000,%ecx
+    2d60:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2d65:	0f b6 40 18          	movzbl 0x18(%rax),%eax
+    2d69:	0f b6 c0             	movzbl %al,%eax
+    2d6c:	83 e0 01             	and    $0x1,%eax
+    2d6f:	85 c0                	test   %eax,%eax
+    2d71:	74 07                	je     2d7a <OHCISubmitPacket+0x112>
+    2d73:	ba 00 00 00 03       	mov    $0x3000000,%edx
+    2d78:	eb 05                	jmp    2d7f <OHCISubmitPacket+0x117>
+    2d7a:	ba 00 00 00 02       	mov    $0x2000000,%edx
+    2d7f:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2d84:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2d88:	09 ca                	or     %ecx,%edx
+    2d8a:	89 10                	mov    %edx,(%rax)
+    2d8c:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2d91:	48 8b 50 38          	mov    0x38(%rax),%rdx
+    2d95:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2d9a:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2d9e:	89 50 04             	mov    %edx,0x4(%rax)
+    2da1:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2da6:	48 8b 50 28          	mov    0x28(%rax),%rdx
+    2daa:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2daf:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2db3:	89 50 08             	mov    %edx,0x8(%rax)
+    2db6:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2dbb:	8b 40 08             	mov    0x8(%rax),%eax
+    2dbe:	85 c0                	test   %eax,%eax
+    2dc0:	74 1a                	je     2ddc <OHCISubmitPacket+0x174>
+    2dc2:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2dc7:	48 8b 40 38          	mov    0x38(%rax),%rax
+    2dcb:	89 c2                	mov    %eax,%edx
+    2dcd:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2dd2:	8b 40 08             	mov    0x8(%rax),%eax
+    2dd5:	01 d0                	add    %edx,%eax
+    2dd7:	8d 50 ff             	lea    -0x1(%rax),%edx
+    2dda:	eb 0b                	jmp    2de7 <OHCISubmitPacket+0x17f>
+    2ddc:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2de1:	48 8b 40 38          	mov    0x38(%rax),%rax
+    2de5:	89 c2                	mov    %eax,%edx
+    2de7:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2dec:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2df0:	89 50 0c             	mov    %edx,0xc(%rax)
+    2df3:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2df8:	48 8b 40 20          	mov    0x20(%rax),%rax
+    2dfc:	c7 00 00 00 00 f0    	movl   $0xf0000000,(%rax)
+    2e02:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2e07:	48 8b 40 20          	mov    0x20(%rax),%rax
+    2e0b:	c7 40 08 00 00 00 00 	movl   $0x0,0x8(%rax)
+    2e12:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2e17:	48 8b 50 28          	mov    0x28(%rax),%rdx
+    2e1b:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2e20:	48 8b 00             	mov    (%rax),%rax
+    2e23:	89 50 04             	mov    %edx,0x4(%rax)
+    2e26:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2e2b:	48 8b 50 18          	mov    0x18(%rax),%rdx
+    2e2f:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2e34:	48 8b 00             	mov    (%rax),%rax
+    2e37:	89 50 08             	mov    %edx,0x8(%rax)
+    2e3a:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    2e3f:	48 8b 00             	mov    (%rax),%rax
+    2e42:	48 83 c0 08          	add    $0x8,%rax
+    2e46:	c7 00 04 00 00 00    	movl   $0x4,(%rax)
+    2e4c:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2e51:	8b 40 10             	mov    0x10(%rax),%eax
+    2e54:	85 c0                	test   %eax,%eax
+    2e56:	74 14                	je     2e6c <OHCISubmitPacket+0x204>
+    2e58:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2e5d:	8b 40 10             	mov    0x10(%rax),%eax
+    2e60:	69 c0 a0 86 01 00    	imul   $0x186a0,%eax,%eax
+    2e66:	89 44 24 3c          	mov    %eax,0x3c(%rsp)
+    2e6a:	eb 08                	jmp    2e74 <OHCISubmitPacket+0x20c>
+    2e6c:	c7 44 24 3c 40 42 0f 	movl   $0xf4240,0x3c(%rsp)
+    2e73:	00 
+    2e74:	c7 44 24 38 0f 00 00 	movl   $0xf,0x38(%rsp)
+    2e7b:	00 
+    2e7c:	eb 1b                	jmp    2e99 <OHCISubmitPacket+0x231>
+    2e7e:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2e83:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2e87:	8b 00                	mov    (%rax),%eax
+    2e89:	c1 e8 1c             	shr    $0x1c,%eax
+    2e8c:	89 44 24 38          	mov    %eax,0x38(%rsp)
+    2e90:	83 7c 24 38 0f       	cmpl   $0xf,0x38(%rsp)
+    2e95:	75 13                	jne    2eaa <OHCISubmitPacket+0x242>
+    2e97:	f3 90                	pause
+    2e99:	8b 44 24 3c          	mov    0x3c(%rsp),%eax
+    2e9d:	8d 50 ff             	lea    -0x1(%rax),%edx
+    2ea0:	89 54 24 3c          	mov    %edx,0x3c(%rsp)
+    2ea4:	85 c0                	test   %eax,%eax
+    2ea6:	75 d6                	jne    2e7e <OHCISubmitPacket+0x216>
+    2ea8:	eb 01                	jmp    2eab <OHCISubmitPacket+0x243>
+    2eaa:	90                   	nop
+    2eab:	48 c7 05 4a 49 00 00 	movq   $0x0,0x494a(%rip)        # 7800 <OHCIMutex>
+    2eb2:	00 00 00 00 
+    2eb6:	83 7c 24 38 0f       	cmpl   $0xf,0x38(%rsp)
+    2ebb:	75 0a                	jne    2ec7 <OHCISubmitPacket+0x25f>
+    2ebd:	b8 04 00 00 00       	mov    $0x4,%eax
+    2ec2:	e9 04 01 00 00       	jmp    2fcb <OHCISubmitPacket+0x363>
+    2ec7:	83 7c 24 38 00       	cmpl   $0x0,0x38(%rsp)
+    2ecc:	0f 85 c3 00 00 00    	jne    2f95 <OHCISubmitPacket+0x32d>
+    2ed2:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2ed7:	8b 40 08             	mov    0x8(%rax),%eax
+    2eda:	89 44 24 34          	mov    %eax,0x34(%rsp)
+    2ede:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2ee3:	8b 40 08             	mov    0x8(%rax),%eax
+    2ee6:	85 c0                	test   %eax,%eax
+    2ee8:	74 64                	je     2f4e <OHCISubmitPacket+0x2e6>
+    2eea:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2eef:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2ef3:	8b 40 04             	mov    0x4(%rax),%eax
+    2ef6:	89 c2                	mov    %eax,%edx
+    2ef8:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2efd:	48 8b 40 38          	mov    0x38(%rax),%rax
+    2f01:	48 39 c2             	cmp    %rax,%rdx
+    2f04:	72 48                	jb     2f4e <OHCISubmitPacket+0x2e6>
+    2f06:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2f0b:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2f0f:	8b 40 04             	mov    0x4(%rax),%eax
+    2f12:	89 c1                	mov    %eax,%ecx
+    2f14:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2f19:	48 8b 50 38          	mov    0x38(%rax),%rdx
+    2f1d:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2f22:	8b 40 08             	mov    0x8(%rax),%eax
+    2f25:	89 c0                	mov    %eax,%eax
+    2f27:	48 01 d0             	add    %rdx,%rax
+    2f2a:	48 39 c8             	cmp    %rcx,%rax
+    2f2d:	72 1f                	jb     2f4e <OHCISubmitPacket+0x2e6>
+    2f2f:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2f34:	48 8b 40 10          	mov    0x10(%rax),%rax
+    2f38:	8b 50 04             	mov    0x4(%rax),%edx
+    2f3b:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2f40:	48 8b 40 38          	mov    0x38(%rax),%rax
+    2f44:	89 c1                	mov    %eax,%ecx
+    2f46:	89 d0                	mov    %edx,%eax
+    2f48:	29 c8                	sub    %ecx,%eax
+    2f4a:	89 44 24 34          	mov    %eax,0x34(%rsp)
+    2f4e:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2f53:	8b 54 24 34          	mov    0x34(%rsp),%edx
+    2f57:	89 50 0c             	mov    %edx,0xc(%rax)
+    2f5a:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    2f5f:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    2f63:	84 c0                	test   %al,%al
+    2f65:	79 27                	jns    2f8e <OHCISubmitPacket+0x326>
+    2f67:	83 7c 24 34 00       	cmpl   $0x0,0x34(%rsp)
+    2f6c:	74 20                	je     2f8e <OHCISubmitPacket+0x326>
+    2f6e:	8b 4c 24 34          	mov    0x34(%rsp),%ecx
+    2f72:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    2f77:	48 8b 50 30          	mov    0x30(%rax),%rdx
+    2f7b:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    2f80:	48 8b 00             	mov    (%rax),%rax
+    2f83:	49 89 c8             	mov    %rcx,%r8
+    2f86:	48 89 c1             	mov    %rax,%rcx
+    2f89:	e8 4a 14 00 00       	call   43d8 <memcpy>
+    2f8e:	b8 00 00 00 00       	mov    $0x0,%eax
+    2f93:	eb 36                	jmp    2fcb <OHCISubmitPacket+0x363>
+    2f95:	83 7c 24 38 04       	cmpl   $0x4,0x38(%rsp)
+    2f9a:	75 07                	jne    2fa3 <OHCISubmitPacket+0x33b>
+    2f9c:	b8 05 00 00 00       	mov    $0x5,%eax
+    2fa1:	eb 28                	jmp    2fcb <OHCISubmitPacket+0x363>
+    2fa3:	83 7c 24 38 08       	cmpl   $0x8,0x38(%rsp)
+    2fa8:	74 07                	je     2fb1 <OHCISubmitPacket+0x349>
+    2faa:	83 7c 24 38 09       	cmpl   $0x9,0x38(%rsp)
+    2faf:	75 07                	jne    2fb8 <OHCISubmitPacket+0x350>
+    2fb1:	b8 08 00 00 00       	mov    $0x8,%eax
+    2fb6:	eb 13                	jmp    2fcb <OHCISubmitPacket+0x363>
+    2fb8:	83 7c 24 38 05       	cmpl   $0x5,0x38(%rsp)
+    2fbd:	75 07                	jne    2fc6 <OHCISubmitPacket+0x35e>
+    2fbf:	b8 04 00 00 00       	mov    $0x4,%eax
+    2fc4:	eb 05                	jmp    2fcb <OHCISubmitPacket+0x363>
+    2fc6:	b8 09 00 00 00       	mov    $0x9,%eax
+    2fcb:	48 83 c4 48          	add    $0x48,%rsp
+    2fcf:	c3                   	ret
+
+0000000000002fd0 <USBInitializeOHCI>:
+    2fd0:	48 81 ec f8 00 00 00 	sub    $0xf8,%rsp
+    2fd7:	89 8c 24 00 01 00 00 	mov    %ecx,0x100(%rsp)
+    2fde:	48 89 94 24 08 01 00 	mov    %rdx,0x108(%rsp)
+    2fe5:	00 
+    2fe6:	48 83 bc 24 08 01 00 	cmpq   $0x0,0x108(%rsp)
+    2fed:	00 00 
+    2fef:	75 0a                	jne    2ffb <USBInitializeOHCI+0x2b>
+    2ff1:	b8 01 00 00 00       	mov    $0x1,%eax
+    2ff6:	e9 22 05 00 00       	jmp    351d <USBInitializeOHCI+0x54d>
+    2ffb:	8b 05 33 27 00 00    	mov    0x2733(%rip),%eax        # 5734 <Defaults+0x1f4>
+    3001:	89 84 24 cc 00 00 00 	mov    %eax,0xcc(%rsp)
+    3008:	66 c7 84 24 ca 00 00 	movw   $0x0,0xca(%rsp)
+    300f:	00 00 00 
+    3012:	66 c7 84 24 c8 00 00 	movw   $0x0,0xc8(%rsp)
+    3019:	00 00 00 
+    301c:	66 c7 84 24 c6 00 00 	movw   $0x0,0xc6(%rsp)
+    3023:	00 00 00 
+    3026:	48 c7 84 24 80 00 00 	movq   $0x0,0x80(%rsp)
+    302d:	00 00 00 00 00 
+    3032:	48 c7 84 24 88 00 00 	movq   $0x0,0x88(%rsp)
+    3039:	00 00 00 00 00 
+    303e:	48 c7 84 24 90 00 00 	movq   $0x0,0x90(%rsp)
+    3045:	00 00 00 00 00 
+    304a:	48 c7 84 24 98 00 00 	movq   $0x0,0x98(%rsp)
+    3051:	00 00 00 00 00 
+    3056:	48 c7 84 24 a0 00 00 	movq   $0x0,0xa0(%rsp)
+    305d:	00 00 00 00 00 
+    3062:	48 c7 84 24 a8 00 00 	movq   $0x0,0xa8(%rsp)
+    3069:	00 00 00 00 00 
+    306e:	48 c7 84 24 b0 00 00 	movq   $0x0,0xb0(%rsp)
+    3075:	00 00 00 00 00 
+    307a:	48 c7 84 24 b8 00 00 	movq   $0x0,0xb8(%rsp)
+    3081:	00 00 00 00 00 
+    3086:	48 8d 84 24 80 00 00 	lea    0x80(%rsp),%rax
+    308d:	00 
+    308e:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    3093:	4c 8d 8c 24 c8 00 00 	lea    0xc8(%rsp),%r9
+    309a:	00 
+    309b:	4c 8d 84 24 ca 00 00 	lea    0xca(%rsp),%r8
+    30a2:	00 
+    30a3:	8b 94 24 00 01 00 00 	mov    0x100(%rsp),%edx
+    30aa:	48 8d 84 24 cc 00 00 	lea    0xcc(%rsp),%rax
+    30b1:	00 
+    30b2:	48 8d 4c 24 78       	lea    0x78(%rsp),%rcx
+    30b7:	48 89 4c 24 28       	mov    %rcx,0x28(%rsp)
+    30bc:	48 8d 8c 24 c6 00 00 	lea    0xc6(%rsp),%rcx
+    30c3:	00 
+    30c4:	48 89 4c 24 20       	mov    %rcx,0x20(%rsp)
+    30c9:	48 89 c1             	mov    %rax,%rcx
+    30cc:	e8 c7 12 00 00       	call   4398 <PCIePCIGetDevice>
+    30d1:	83 f0 01             	xor    $0x1,%eax
+    30d4:	84 c0                	test   %al,%al
+    30d6:	75 0a                	jne    30e2 <USBInitializeOHCI+0x112>
+    30d8:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    30dd:	48 85 c0             	test   %rax,%rax
+    30e0:	75 0a                	jne    30ec <USBInitializeOHCI+0x11c>
+    30e2:	b8 02 00 00 00       	mov    $0x2,%eax
+    30e7:	e9 31 04 00 00       	jmp    351d <USBInitializeOHCI+0x54d>
+    30ec:	c6 44 24 77 00       	movb   $0x0,0x77(%rsp)
+    30f1:	c6 44 24 76 00       	movb   $0x0,0x76(%rsp)
+    30f6:	0f b7 8c 24 c6 00 00 	movzwl 0xc6(%rsp),%ecx
+    30fd:	00 
+    30fe:	44 0f b7 8c 24 c8 00 	movzwl 0xc8(%rsp),%r9d
+    3105:	00 00 
+    3107:	44 0f b7 84 24 ca 00 	movzwl 0xca(%rsp),%r8d
+    310e:	00 00 
+    3110:	44 8b 9c 24 00 01 00 	mov    0x100(%rsp),%r11d
+    3117:	00 
+    3118:	4c 8d 54 24 76       	lea    0x76(%rsp),%r10
+    311d:	48 8d 54 24 77       	lea    0x77(%rsp),%rdx
+    3122:	48 8d 84 24 cc 00 00 	lea    0xcc(%rsp),%rax
+    3129:	00 
+    312a:	c7 44 24 38 10 00 00 	movl   $0x10,0x38(%rsp)
+    3131:	00 
+    3132:	0f b7 c9             	movzwl %cx,%ecx
+    3135:	89 4c 24 30          	mov    %ecx,0x30(%rsp)
+    3139:	41 0f b7 c9          	movzwl %r9w,%ecx
+    313d:	89 4c 24 28          	mov    %ecx,0x28(%rsp)
+    3141:	41 0f b7 c8          	movzwl %r8w,%ecx
+    3145:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+    3149:	45 89 d9             	mov    %r11d,%r9d
+    314c:	4d 89 d0             	mov    %r10,%r8
+    314f:	48 89 c1             	mov    %rax,%rcx
+    3152:	e8 31 12 00 00       	call   4388 <PCIReadBAR>
+    3157:	48 89 84 24 e0 00 00 	mov    %rax,0xe0(%rsp)
+    315e:	00 
+    315f:	0f b6 44 24 76       	movzbl 0x76(%rsp),%eax
+    3164:	83 f0 01             	xor    $0x1,%eax
+    3167:	84 c0                	test   %al,%al
+    3169:	75 0b                	jne    3176 <USBInitializeOHCI+0x1a6>
+    316b:	48 83 bc 24 e0 00 00 	cmpq   $0x0,0xe0(%rsp)
+    3172:	00 00 
+    3174:	75 0a                	jne    3180 <USBInitializeOHCI+0x1b0>
+    3176:	b8 02 00 00 00       	mov    $0x2,%eax
+    317b:	e9 9d 03 00 00       	jmp    351d <USBInitializeOHCI+0x54d>
+    3180:	ba 28 00 00 00       	mov    $0x28,%edx
+    3185:	b9 01 00 00 00       	mov    $0x1,%ecx
+    318a:	e8 41 12 00 00       	call   43d0 <mcalloc>
+    318f:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    3196:	00 
+    3197:	48 83 bc 24 d8 00 00 	cmpq   $0x0,0xd8(%rsp)
+    319e:	00 00 
+    31a0:	75 0a                	jne    31ac <USBInitializeOHCI+0x1dc>
+    31a2:	b8 03 00 00 00       	mov    $0x3,%eax
+    31a7:	e9 71 03 00 00       	jmp    351d <USBInitializeOHCI+0x54d>
+    31ac:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    31b3:	00 
+    31b4:	41 b9 00 00 00 00    	mov    $0x0,%r9d
+    31ba:	41 b8 15 00 00 00    	mov    $0x15,%r8d
+    31c0:	ba 01 00 00 00       	mov    $0x1,%edx
+    31c5:	48 89 c1             	mov    %rax,%rcx
+    31c8:	e8 83 11 00 00       	call   4350 <AllocNonMapped>
+    31cd:	48 8b 94 24 d8 00 00 	mov    0xd8(%rsp),%rdx
+    31d4:	00 
+    31d5:	48 89 02             	mov    %rax,(%rdx)
+    31d8:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    31df:	00 
+    31e0:	48 83 c0 10          	add    $0x10,%rax
+    31e4:	48 89 c2             	mov    %rax,%rdx
+    31e7:	b9 00 10 00 00       	mov    $0x1000,%ecx
+    31ec:	e8 0f de ff ff       	call   1000 <USBAllocateDMA>
+    31f1:	48 8b 94 24 d8 00 00 	mov    0xd8(%rsp),%rdx
+    31f8:	00 
+    31f9:	48 89 42 08          	mov    %rax,0x8(%rdx)
+    31fd:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3204:	00 
+    3205:	48 83 c0 20          	add    $0x20,%rax
+    3209:	48 89 c2             	mov    %rax,%rdx
+    320c:	b9 10 00 00 00       	mov    $0x10,%ecx
+    3211:	e8 ea dd ff ff       	call   1000 <USBAllocateDMA>
+    3216:	48 8b 94 24 d8 00 00 	mov    0xd8(%rsp),%rdx
+    321d:	00 
+    321e:	48 89 42 18          	mov    %rax,0x18(%rdx)
+    3222:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3229:	00 
+    322a:	48 8b 00             	mov    (%rax),%rax
+    322d:	48 85 c0             	test   %rax,%rax
+    3230:	74 22                	je     3254 <USBInitializeOHCI+0x284>
+    3232:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3239:	00 
+    323a:	48 8b 40 08          	mov    0x8(%rax),%rax
+    323e:	48 85 c0             	test   %rax,%rax
+    3241:	74 11                	je     3254 <USBInitializeOHCI+0x284>
+    3243:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    324a:	00 
+    324b:	48 8b 40 18          	mov    0x18(%rax),%rax
+    324f:	48 85 c0             	test   %rax,%rax
+    3252:	75 42                	jne    3296 <USBInitializeOHCI+0x2c6>
+    3254:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    325b:	00 
+    325c:	48 8b 40 08          	mov    0x8(%rax),%rax
+    3260:	48 89 c1             	mov    %rax,%rcx
+    3263:	e8 7a de ff ff       	call   10e2 <USBFreeDMA>
+    3268:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    326f:	00 
+    3270:	48 8b 40 18          	mov    0x18(%rax),%rax
+    3274:	48 89 c1             	mov    %rax,%rcx
+    3277:	e8 66 de ff ff       	call   10e2 <USBFreeDMA>
+    327c:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3283:	00 
+    3284:	48 89 c1             	mov    %rax,%rcx
+    3287:	e8 5c 11 00 00       	call   43e8 <mfree>
+    328c:	b8 03 00 00 00       	mov    $0x3,%eax
+    3291:	e9 87 02 00 00       	jmp    351d <USBInitializeOHCI+0x54d>
+    3296:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    329d:	00 
+    329e:	48 8b 40 18          	mov    0x18(%rax),%rax
+    32a2:	c7 00 00 40 00 00    	movl   $0x4000,(%rax)
+    32a8:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    32ad:	48 89 84 24 d0 00 00 	mov    %rax,0xd0(%rsp)
+    32b4:	00 
+    32b5:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    32bc:	00 
+    32bd:	0f b7 50 04          	movzwl 0x4(%rax),%edx
+    32c1:	83 ca 02             	or     $0x2,%edx
+    32c4:	66 89 50 04          	mov    %dx,0x4(%rax)
+    32c8:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    32cf:	00 
+    32d0:	0f b7 50 04          	movzwl 0x4(%rax),%edx
+    32d4:	83 ca 04             	or     $0x4,%edx
+    32d7:	66 89 50 04          	mov    %dx,0x4(%rax)
+    32db:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    32e2:	00 
+    32e3:	8b 40 04             	mov    0x4(%rax),%eax
+    32e6:	d1 e8                	shr    $1,%eax
+    32e8:	83 e0 01             	and    $0x1,%eax
+    32eb:	0f b6 d0             	movzbl %al,%edx
+    32ee:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    32f5:	00 
+    32f6:	8b 40 04             	mov    0x4(%rax),%eax
+    32f9:	c1 e8 02             	shr    $0x2,%eax
+    32fc:	83 e0 01             	and    $0x1,%eax
+    32ff:	0f b6 c0             	movzbl %al,%eax
+    3302:	c1 e0 02             	shl    $0x2,%eax
+    3305:	09 d0                	or     %edx,%eax
+    3307:	89 44 24 70          	mov    %eax,0x70(%rsp)
+    330b:	0f b7 84 24 c6 00 00 	movzwl 0xc6(%rsp),%eax
+    3312:	00 
+    3313:	0f b7 c8             	movzwl %ax,%ecx
+    3316:	0f b7 84 24 c8 00 00 	movzwl 0xc8(%rsp),%eax
+    331d:	00 
+    331e:	44 0f b7 c8          	movzwl %ax,%r9d
+    3322:	0f b7 84 24 ca 00 00 	movzwl 0xca(%rsp),%eax
+    3329:	00 
+    332a:	44 0f b7 d0          	movzwl %ax,%r10d
+    332e:	8b 94 24 00 01 00 00 	mov    0x100(%rsp),%edx
+    3335:	48 8d 84 24 cc 00 00 	lea    0xcc(%rsp),%rax
+    333c:	00 
+    333d:	c7 44 24 38 01 00 00 	movl   $0x1,0x38(%rsp)
+    3344:	00 
+    3345:	4c 8d 44 24 70       	lea    0x70(%rsp),%r8
+    334a:	4c 89 44 24 30       	mov    %r8,0x30(%rsp)
+    334f:	c7 44 24 28 04 00 00 	movl   $0x4,0x28(%rsp)
+    3356:	00 
+    3357:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+    335b:	45 89 d0             	mov    %r10d,%r8d
+    335e:	48 89 c1             	mov    %rax,%rcx
+    3361:	e8 2a 10 00 00       	call   4390 <PCIWriteVOIDPTR>
+    3366:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    336d:	00 
+    336e:	48 8b 00             	mov    (%rax),%rax
+    3371:	48 83 c0 14          	add    $0x14,%rax
+    3375:	c7 00 ff ff ff ff    	movl   $0xffffffff,(%rax)
+    337b:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3382:	00 
+    3383:	48 8b 00             	mov    (%rax),%rax
+    3386:	48 83 c0 08          	add    $0x8,%rax
+    338a:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+    3390:	c7 84 24 ec 00 00 00 	movl   $0xf4240,0xec(%rsp)
+    3397:	40 42 0f 00 
+    339b:	eb 4e                	jmp    33eb <USBInitializeOHCI+0x41b>
+    339d:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    33a4:	00 
+    33a5:	48 8b 00             	mov    (%rax),%rax
+    33a8:	48 83 c0 08          	add    $0x8,%rax
+    33ac:	8b 00                	mov    (%rax),%eax
+    33ae:	83 e0 01             	and    $0x1,%eax
+    33b1:	85 c0                	test   %eax,%eax
+    33b3:	74 42                	je     33f7 <USBInitializeOHCI+0x427>
+    33b5:	48 8d 05 e8 32 00 00 	lea    0x32e8(%rip),%rax        # 66a4 <XSDT_NSupported+0x4>
+    33bc:	48 89 c1             	mov    %rax,%rcx
+    33bf:	e8 e4 0f 00 00       	call   43a8 <_DebugPrintf>
+    33c4:	e8 a7 0f 00 00       	call   4370 <HPETIsPresent>
+    33c9:	84 c0                	test   %al,%al
+    33cb:	74 0c                	je     33d9 <USBInitializeOHCI+0x409>
+    33cd:	b9 01 00 00 00       	mov    $0x1,%ecx
+    33d2:	e8 91 0f 00 00       	call   4368 <HPETDelayMS>
+    33d7:	eb 0a                	jmp    33e3 <USBInitializeOHCI+0x413>
+    33d9:	b9 01 00 00 00       	mov    $0x1,%ecx
+    33de:	e8 bd 0f 00 00       	call   43a0 <SleepMS>
+    33e3:	83 ac 24 ec 00 00 00 	subl   $0x1,0xec(%rsp)
+    33ea:	01 
+    33eb:	83 bc 24 ec 00 00 00 	cmpl   $0x0,0xec(%rsp)
+    33f2:	00 
+    33f3:	75 a8                	jne    339d <USBInitializeOHCI+0x3cd>
+    33f5:	eb 01                	jmp    33f8 <USBInitializeOHCI+0x428>
+    33f7:	90                   	nop
+    33f8:	83 bc 24 ec 00 00 00 	cmpl   $0x0,0xec(%rsp)
+    33ff:	00 
+    3400:	75 42                	jne    3444 <USBInitializeOHCI+0x474>
+    3402:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3409:	00 
+    340a:	48 8b 40 08          	mov    0x8(%rax),%rax
+    340e:	48 89 c1             	mov    %rax,%rcx
+    3411:	e8 cc dc ff ff       	call   10e2 <USBFreeDMA>
+    3416:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    341d:	00 
+    341e:	48 8b 40 18          	mov    0x18(%rax),%rax
+    3422:	48 89 c1             	mov    %rax,%rcx
+    3425:	e8 b8 dc ff ff       	call   10e2 <USBFreeDMA>
+    342a:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3431:	00 
+    3432:	48 89 c1             	mov    %rax,%rcx
+    3435:	e8 ae 0f 00 00       	call   43e8 <mfree>
+    343a:	b8 09 00 00 00       	mov    $0x9,%eax
+    343f:	e9 d9 00 00 00       	jmp    351d <USBInitializeOHCI+0x54d>
+    3444:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    344b:	00 
+    344c:	48 8b 50 10          	mov    0x10(%rax),%rdx
+    3450:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3457:	00 
+    3458:	48 8b 00             	mov    (%rax),%rax
+    345b:	48 83 c0 18          	add    $0x18,%rax
+    345f:	89 10                	mov    %edx,(%rax)
+    3461:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3468:	00 
+    3469:	48 8b 50 20          	mov    0x20(%rax),%rdx
+    346d:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3474:	00 
+    3475:	48 8b 00             	mov    (%rax),%rax
+    3478:	48 83 c0 28          	add    $0x28,%rax
+    347c:	89 10                	mov    %edx,(%rax)
+    347e:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3485:	00 
+    3486:	48 8b 00             	mov    (%rax),%rax
+    3489:	48 83 c0 34          	add    $0x34,%rax
+    348d:	c7 00 df 2e 00 00    	movl   $0x2edf,(%rax)
+    3493:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    349a:	00 
+    349b:	48 8b 00             	mov    (%rax),%rax
+    349e:	48 83 c0 40          	add    $0x40,%rax
+    34a2:	c7 00 2f 2a 00 00    	movl   $0x2a2f,(%rax)
+    34a8:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    34af:	00 
+    34b0:	48 8b 00             	mov    (%rax),%rax
+    34b3:	48 83 c0 04          	add    $0x4,%rax
+    34b7:	c7 00 a0 00 00 00    	movl   $0xa0,(%rax)
+    34bd:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    34c4:	00 
+    34c5:	48 8d 15 b4 f3 ff ff 	lea    -0xc4c(%rip),%rdx        # 2880 <OHCIPipeSetup>
+    34cc:	48 89 10             	mov    %rdx,(%rax)
+    34cf:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    34d6:	00 
+    34d7:	48 8d 15 8a f7 ff ff 	lea    -0x876(%rip),%rdx        # 2c68 <OHCISubmitPacket>
+    34de:	48 89 50 08          	mov    %rdx,0x8(%rax)
+    34e2:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    34e9:	00 
+    34ea:	48 8d 15 43 f6 ff ff 	lea    -0x9bd(%rip),%rdx        # 2b34 <OHCIPipeDestroy>
+    34f1:	48 89 50 10          	mov    %rdx,0x10(%rax)
+    34f5:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    34fc:	00 
+    34fd:	48 8b 94 24 d8 00 00 	mov    0xd8(%rsp),%rdx
+    3504:	00 
+    3505:	48 89 50 18          	mov    %rdx,0x18(%rax)
+    3509:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    3510:	00 
+    3511:	c7 40 20 01 00 00 00 	movl   $0x1,0x20(%rax)
+    3518:	b8 00 00 00 00       	mov    $0x0,%eax
+    351d:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    3524:	c3                   	ret
+    3525:	90                   	nop
+    3526:	90                   	nop
+    3527:	90                   	nop
+    3528:	90                   	nop
+    3529:	90                   	nop
+    352a:	90                   	nop
+    352b:	90                   	nop
+    352c:	90                   	nop
+    352d:	90                   	nop
+    352e:	90                   	nop
+    352f:	90                   	nop
+
+0000000000003530 <UHCISetCommand>:
+    3530:	57                   	push   %rdi
+    3531:	56                   	push   %rsi
+    3532:	48 83 ec 08          	sub    $0x8,%rsp
+    3536:	48 89 4c 24 20       	mov    %rcx,0x20(%rsp)
+    353b:	66 89 54 24 28       	mov    %dx,0x28(%rsp)
+    3540:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    3545:	0f b7 00             	movzwl (%rax),%eax
+    3548:	0f b7 54 24 28       	movzwl 0x28(%rsp),%edx
+    354d:	0f b7 c0             	movzwl %ax,%eax
+    3550:	89 d6                	mov    %edx,%esi
+    3552:	89 c7                	mov    %eax,%edi
+    3554:	e8 6f 0e 00 00       	call   43c8 <__outw>
+    3559:	90                   	nop
+    355a:	48 83 c4 08          	add    $0x8,%rsp
+    355e:	5e                   	pop    %rsi
+    355f:	5f                   	pop    %rdi
+    3560:	c3                   	ret
+
+0000000000003561 <UHCIWaitBits>:
+    3561:	57                   	push   %rdi
+    3562:	56                   	push   %rsi
+    3563:	48 83 ec 18          	sub    $0x18,%rsp
+    3567:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    356c:	66 89 54 24 38       	mov    %dx,0x38(%rsp)
+    3571:	44 88 44 24 40       	mov    %r8b,0x40(%rsp)
+    3576:	c7 44 24 0c 00 00 00 	movl   $0x0,0xc(%rsp)
+    357d:	00 
+    357e:	eb 3b                	jmp    35bb <UHCIWaitBits+0x5a>
+    3580:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3585:	0f b7 00             	movzwl (%rax),%eax
+    3588:	83 c0 02             	add    $0x2,%eax
+    358b:	0f b7 c0             	movzwl %ax,%eax
+    358e:	89 c7                	mov    %eax,%edi
+    3590:	e8 1b 0e 00 00       	call   43b0 <__inw>
+    3595:	66 23 44 24 38       	and    0x38(%rsp),%ax
+    359a:	66 85 c0             	test   %ax,%ax
+    359d:	0f 95 c0             	setne  %al
+    35a0:	88 44 24 0b          	mov    %al,0xb(%rsp)
+    35a4:	0f b6 44 24 0b       	movzbl 0xb(%rsp),%eax
+    35a9:	3a 44 24 40          	cmp    0x40(%rsp),%al
+    35ad:	75 07                	jne    35b6 <UHCIWaitBits+0x55>
+    35af:	b8 01 00 00 00       	mov    $0x1,%eax
+    35b4:	eb 14                	jmp    35ca <UHCIWaitBits+0x69>
+    35b6:	83 44 24 0c 01       	addl   $0x1,0xc(%rsp)
+    35bb:	81 7c 24 0c 3f 42 0f 	cmpl   $0xf423f,0xc(%rsp)
+    35c2:	00 
+    35c3:	76 bb                	jbe    3580 <UHCIWaitBits+0x1f>
+    35c5:	b8 00 00 00 00       	mov    $0x0,%eax
+    35ca:	48 83 c4 18          	add    $0x18,%rsp
+    35ce:	5e                   	pop    %rsi
+    35cf:	5f                   	pop    %rdi
+    35d0:	c3                   	ret
+
+00000000000035d1 <UHCIPipeSetup>:
+    35d1:	48 83 ec 48          	sub    $0x48,%rsp
+    35d5:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    35da:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    35df:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    35e4:	48 8b 40 18          	mov    0x18(%rax),%rax
+    35e8:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    35ed:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    35f2:	0f b6 40 0b          	movzbl 0xb(%rax),%eax
+    35f6:	3c 02                	cmp    $0x2,%al
+    35f8:	74 43                	je     363d <UHCIPipeSetup+0x6c>
+    35fa:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    35ff:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    3603:	3c 02                	cmp    $0x2,%al
+    3605:	74 0d                	je     3614 <UHCIPipeSetup+0x43>
+    3607:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    360c:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    3610:	3c 03                	cmp    $0x3,%al
+    3612:	75 29                	jne    363d <UHCIPipeSetup+0x6c>
+    3614:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    3619:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    361d:	3c 03                	cmp    $0x3,%al
+    361f:	75 0d                	jne    362e <UHCIPipeSetup+0x5d>
+    3621:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    3626:	0f b6 40 0e          	movzbl 0xe(%rax),%eax
+    362a:	3c 01                	cmp    $0x1,%al
+    362c:	75 0f                	jne    363d <UHCIPipeSetup+0x6c>
+    362e:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    3633:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    3637:	66 83 f8 40          	cmp    $0x40,%ax
+    363b:	76 0a                	jbe    3647 <UHCIPipeSetup+0x76>
+    363d:	b8 02 00 00 00       	mov    $0x2,%eax
+    3642:	e9 05 02 00 00       	jmp    384c <UHCIPipeSetup+0x27b>
+    3647:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    364c:	0f b6 40 0b          	movzbl 0xb(%rax),%eax
+    3650:	84 c0                	test   %al,%al
+    3652:	75 17                	jne    366b <UHCIPipeSetup+0x9a>
+    3654:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    3659:	0f b6 40 0a          	movzbl 0xa(%rax),%eax
+    365d:	3c 02                	cmp    $0x2,%al
+    365f:	75 0a                	jne    366b <UHCIPipeSetup+0x9a>
+    3661:	b8 02 00 00 00       	mov    $0x2,%eax
+    3666:	e9 e1 01 00 00       	jmp    384c <UHCIPipeSetup+0x27b>
+    366b:	ba 38 00 00 00       	mov    $0x38,%edx
+    3670:	b9 01 00 00 00       	mov    $0x1,%ecx
+    3675:	e8 56 0d 00 00       	call   43d0 <mcalloc>
+    367a:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    367f:	48 83 7c 24 28 00    	cmpq   $0x0,0x28(%rsp)
+    3685:	75 0a                	jne    3691 <UHCIPipeSetup+0xc0>
+    3687:	b8 03 00 00 00       	mov    $0x3,%eax
+    368c:	e9 bb 01 00 00       	jmp    384c <UHCIPipeSetup+0x27b>
+    3691:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3696:	48 83 c0 08          	add    $0x8,%rax
+    369a:	48 89 c2             	mov    %rax,%rdx
+    369d:	b9 08 00 00 00       	mov    $0x8,%ecx
+    36a2:	e8 59 d9 ff ff       	call   1000 <USBAllocateDMA>
+    36a7:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+    36ac:	48 89 02             	mov    %rax,(%rdx)
+    36af:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    36b4:	48 83 c0 18          	add    $0x18,%rax
+    36b8:	48 89 c2             	mov    %rax,%rdx
+    36bb:	b9 10 00 00 00       	mov    $0x10,%ecx
+    36c0:	e8 3b d9 ff ff       	call   1000 <USBAllocateDMA>
+    36c5:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+    36ca:	48 89 42 10          	mov    %rax,0x10(%rdx)
+    36ce:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    36d3:	0f b7 40 0c          	movzwl 0xc(%rax),%eax
+    36d7:	0f b7 d0             	movzwl %ax,%edx
+    36da:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    36df:	89 50 30             	mov    %edx,0x30(%rax)
+    36e2:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    36e7:	48 83 c0 28          	add    $0x28,%rax
+    36eb:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+    36f0:	8b 52 30             	mov    0x30(%rdx),%edx
+    36f3:	89 d1                	mov    %edx,%ecx
+    36f5:	48 89 c2             	mov    %rax,%rdx
+    36f8:	e8 03 d9 ff ff       	call   1000 <USBAllocateDMA>
+    36fd:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+    3702:	48 89 42 20          	mov    %rax,0x20(%rdx)
+    3706:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    370b:	48 8b 00             	mov    (%rax),%rax
+    370e:	48 85 c0             	test   %rax,%rax
+    3711:	74 1c                	je     372f <UHCIPipeSetup+0x15e>
+    3713:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3718:	48 8b 40 10          	mov    0x10(%rax),%rax
+    371c:	48 85 c0             	test   %rax,%rax
+    371f:	74 0e                	je     372f <UHCIPipeSetup+0x15e>
+    3721:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3726:	48 8b 40 20          	mov    0x20(%rax),%rax
+    372a:	48 85 c0             	test   %rax,%rax
+    372d:	75 49                	jne    3778 <UHCIPipeSetup+0x1a7>
+    372f:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3734:	48 8b 00             	mov    (%rax),%rax
+    3737:	48 89 c1             	mov    %rax,%rcx
+    373a:	e8 a3 d9 ff ff       	call   10e2 <USBFreeDMA>
+    373f:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3744:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3748:	48 89 c1             	mov    %rax,%rcx
+    374b:	e8 92 d9 ff ff       	call   10e2 <USBFreeDMA>
+    3750:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3755:	48 8b 40 20          	mov    0x20(%rax),%rax
+    3759:	48 89 c1             	mov    %rax,%rcx
+    375c:	e8 81 d9 ff ff       	call   10e2 <USBFreeDMA>
+    3761:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3766:	48 89 c1             	mov    %rax,%rcx
+    3769:	e8 7a 0c 00 00       	call   43e8 <mfree>
+    376e:	b8 03 00 00 00       	mov    $0x3,%eax
+    3773:	e9 d4 00 00 00       	jmp    384c <UHCIPipeSetup+0x27b>
+    3778:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    377d:	48 8b 00             	mov    (%rax),%rax
+    3780:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+    3786:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    378b:	48 8b 00             	mov    (%rax),%rax
+    378e:	c7 40 04 01 00 00 00 	movl   $0x1,0x4(%rax)
+    3795:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    379a:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+    379f:	48 89 50 10          	mov    %rdx,0x10(%rax)
+    37a3:	48 8b 05 66 40 00 00 	mov    0x4066(%rip),%rax        # 7810 <UHCIMutex>
+    37aa:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    37b0:	74 f1                	je     37a3 <UHCIPipeSetup+0x1d2>
+    37b2:	48 c7 05 53 40 00 00 	movq   $0xa1,0x4053(%rip)        # 7810 <UHCIMutex>
+    37b9:	a1 00 00 00 
+    37bd:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    37c2:	48 8b 40 18          	mov    0x18(%rax),%rax
+    37c6:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    37cb:	eb 3b                	jmp    3808 <UHCIPipeSetup+0x237>
+    37cd:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    37d2:	8b 00                	mov    (%rax),%eax
+    37d4:	89 c0                	mov    %eax,%eax
+    37d6:	83 e0 f0             	and    $0xfffffff0,%eax
+    37d9:	48 89 c1             	mov    %rax,%rcx
+    37dc:	e8 9f 0b 00 00       	call   4380 <MapVirtual>
+    37e1:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    37e6:	48 83 7c 24 38 00    	cmpq   $0x0,0x38(%rsp)
+    37ec:	74 08                	je     37f6 <UHCIPipeSetup+0x225>
+    37ee:	48 83 7c 24 38 ff    	cmpq   $0xffffffffffffffff,0x38(%rsp)
+    37f4:	75 12                	jne    3808 <UHCIPipeSetup+0x237>
+    37f6:	48 c7 05 0f 40 00 00 	movq   $0x0,0x400f(%rip)        # 7810 <UHCIMutex>
+    37fd:	00 00 00 00 
+    3801:	b8 09 00 00 00       	mov    $0x9,%eax
+    3806:	eb 44                	jmp    384c <UHCIPipeSetup+0x27b>
+    3808:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    380d:	8b 00                	mov    (%rax),%eax
+    380f:	83 e0 01             	and    $0x1,%eax
+    3812:	85 c0                	test   %eax,%eax
+    3814:	74 b7                	je     37cd <UHCIPipeSetup+0x1fc>
+    3816:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    381b:	48 8b 00             	mov    (%rax),%rax
+    381e:	48 8b 54 24 38       	mov    0x38(%rsp),%rdx
+    3823:	8b 12                	mov    (%rdx),%edx
+    3825:	89 10                	mov    %edx,(%rax)
+    3827:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    382c:	48 8b 40 08          	mov    0x8(%rax),%rax
+    3830:	83 c8 02             	or     $0x2,%eax
+    3833:	89 c2                	mov    %eax,%edx
+    3835:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    383a:	89 10                	mov    %edx,(%rax)
+    383c:	48 c7 05 c9 3f 00 00 	movq   $0x0,0x3fc9(%rip)        # 7810 <UHCIMutex>
+    3843:	00 00 00 00 
+    3847:	b8 00 00 00 00       	mov    $0x0,%eax
+    384c:	48 83 c4 48          	add    $0x48,%rsp
+    3850:	c3                   	ret
+
+0000000000003851 <UHCIPipeDestroy>:
+    3851:	48 83 ec 48          	sub    $0x48,%rsp
+    3855:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    385a:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+    385f:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    3864:	48 8b 40 18          	mov    0x18(%rax),%rax
+    3868:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    386d:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    3872:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3876:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    387b:	48 83 7c 24 28 00    	cmpq   $0x0,0x28(%rsp)
+    3881:	0f 84 e6 00 00 00    	je     396d <UHCIPipeDestroy+0x11c>
+    3887:	48 8b 05 82 3f 00 00 	mov    0x3f82(%rip),%rax        # 7810 <UHCIMutex>
+    388e:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    3894:	74 f1                	je     3887 <UHCIPipeDestroy+0x36>
+    3896:	48 c7 05 6f 3f 00 00 	movq   $0xa1,0x3f6f(%rip)        # 7810 <UHCIMutex>
+    389d:	a1 00 00 00 
+    38a1:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    38a6:	48 8b 40 18          	mov    0x18(%rax),%rax
+    38aa:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    38af:	eb 55                	jmp    3906 <UHCIPipeDestroy+0xb5>
+    38b1:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    38b6:	8b 00                	mov    (%rax),%eax
+    38b8:	89 c0                	mov    %eax,%eax
+    38ba:	83 e0 f0             	and    $0xfffffff0,%eax
+    38bd:	48 89 c1             	mov    %rax,%rcx
+    38c0:	e8 bb 0a 00 00       	call   4380 <MapVirtual>
+    38c5:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    38ca:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    38d0:	74 42                	je     3914 <UHCIPipeDestroy+0xc3>
+    38d2:	48 83 7c 24 20 ff    	cmpq   $0xffffffffffffffff,0x20(%rsp)
+    38d8:	74 3a                	je     3914 <UHCIPipeDestroy+0xc3>
+    38da:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    38df:	48 8b 00             	mov    (%rax),%rax
+    38e2:	48 39 44 24 20       	cmp    %rax,0x20(%rsp)
+    38e7:	75 13                	jne    38fc <UHCIPipeDestroy+0xab>
+    38e9:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    38ee:	48 8b 00             	mov    (%rax),%rax
+    38f1:	8b 10                	mov    (%rax),%edx
+    38f3:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    38f8:	89 10                	mov    %edx,(%rax)
+    38fa:	eb 18                	jmp    3914 <UHCIPipeDestroy+0xc3>
+    38fc:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    3901:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    3906:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    390b:	8b 00                	mov    (%rax),%eax
+    390d:	83 e0 01             	and    $0x1,%eax
+    3910:	85 c0                	test   %eax,%eax
+    3912:	74 9d                	je     38b1 <UHCIPipeDestroy+0x60>
+    3914:	48 c7 05 f1 3e 00 00 	movq   $0x0,0x3ef1(%rip)        # 7810 <UHCIMutex>
+    391b:	00 00 00 00 
+    391f:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3924:	48 8b 00             	mov    (%rax),%rax
+    3927:	48 89 c1             	mov    %rax,%rcx
+    392a:	e8 b3 d7 ff ff       	call   10e2 <USBFreeDMA>
+    392f:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3934:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3938:	48 89 c1             	mov    %rax,%rcx
+    393b:	e8 a2 d7 ff ff       	call   10e2 <USBFreeDMA>
+    3940:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3945:	48 8b 40 20          	mov    0x20(%rax),%rax
+    3949:	48 89 c1             	mov    %rax,%rcx
+    394c:	e8 91 d7 ff ff       	call   10e2 <USBFreeDMA>
+    3951:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3956:	48 89 c1             	mov    %rax,%rcx
+    3959:	e8 8a 0a 00 00       	call   43e8 <mfree>
+    395e:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    3963:	48 c7 40 10 00 00 00 	movq   $0x0,0x10(%rax)
+    396a:	00 
+    396b:	eb 01                	jmp    396e <UHCIPipeDestroy+0x11d>
+    396d:	90                   	nop
+    396e:	48 83 c4 48          	add    $0x48,%rsp
+    3972:	c3                   	ret
+
+0000000000003973 <UHCISubmitPacket>:
+    3973:	48 83 ec 58          	sub    $0x58,%rsp
+    3977:	48 89 4c 24 60       	mov    %rcx,0x60(%rsp)
+    397c:	48 89 54 24 68       	mov    %rdx,0x68(%rsp)
+    3981:	4c 89 44 24 70       	mov    %r8,0x70(%rsp)
+    3986:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    398b:	48 8b 40 18          	mov    0x18(%rax),%rax
+    398f:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    3994:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    3999:	48 8b 40 10          	mov    0x10(%rax),%rax
+    399d:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    39a2:	48 83 7c 24 30 00    	cmpq   $0x0,0x30(%rsp)
+    39a8:	74 29                	je     39d3 <UHCISubmitPacket+0x60>
+    39aa:	48 83 7c 24 70 00    	cmpq   $0x0,0x70(%rsp)
+    39b0:	74 21                	je     39d3 <UHCISubmitPacket+0x60>
+    39b2:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    39b7:	0f b6 40 1c          	movzbl 0x1c(%rax),%eax
+    39bb:	84 c0                	test   %al,%al
+    39bd:	75 14                	jne    39d3 <UHCISubmitPacket+0x60>
+    39bf:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    39c4:	8b 40 08             	mov    0x8(%rax),%eax
+    39c7:	48 8b 54 24 30       	mov    0x30(%rsp),%rdx
+    39cc:	8b 52 30             	mov    0x30(%rdx),%edx
+    39cf:	39 c2                	cmp    %eax,%edx
+    39d1:	73 0a                	jae    39dd <UHCISubmitPacket+0x6a>
+    39d3:	b8 02 00 00 00       	mov    $0x2,%eax
+    39d8:	e9 c9 02 00 00       	jmp    3ca6 <UHCISubmitPacket+0x333>
+    39dd:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    39e2:	8b 40 08             	mov    0x8(%rax),%eax
+    39e5:	85 c0                	test   %eax,%eax
+    39e7:	74 33                	je     3a1c <UHCISubmitPacket+0xa9>
+    39e9:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    39ee:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    39f2:	84 c0                	test   %al,%al
+    39f4:	78 26                	js     3a1c <UHCISubmitPacket+0xa9>
+    39f6:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    39fb:	8b 40 08             	mov    0x8(%rax),%eax
+    39fe:	89 c1                	mov    %eax,%ecx
+    3a00:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3a05:	48 8b 10             	mov    (%rax),%rdx
+    3a08:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3a0d:	48 8b 40 20          	mov    0x20(%rax),%rax
+    3a11:	49 89 c8             	mov    %rcx,%r8
+    3a14:	48 89 c1             	mov    %rax,%rcx
+    3a17:	e8 bc 09 00 00       	call   43d8 <memcpy>
+    3a1c:	48 8b 05 ed 3d 00 00 	mov    0x3ded(%rip),%rax        # 7810 <UHCIMutex>
+    3a23:	48 3d a1 00 00 00    	cmp    $0xa1,%rax
+    3a29:	74 f1                	je     3a1c <UHCISubmitPacket+0xa9>
+    3a2b:	48 c7 05 da 3d 00 00 	movq   $0xa1,0x3dda(%rip)        # 7810 <UHCIMutex>
+    3a32:	a1 00 00 00 
+    3a36:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    3a3b:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    3a3f:	84 c0                	test   %al,%al
+    3a41:	79 07                	jns    3a4a <UHCISubmitPacket+0xd7>
+    3a43:	c6 44 24 4f 69       	movb   $0x69,0x4f(%rsp)
+    3a48:	eb 05                	jmp    3a4f <UHCISubmitPacket+0xdc>
+    3a4a:	c6 44 24 4f e1       	movb   $0xe1,0x4f(%rsp)
+    3a4f:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3a54:	8b 40 08             	mov    0x8(%rax),%eax
+    3a57:	85 c0                	test   %eax,%eax
+    3a59:	74 11                	je     3a6c <UHCISubmitPacket+0xf9>
+    3a5b:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3a60:	8b 40 08             	mov    0x8(%rax),%eax
+    3a63:	83 e8 01             	sub    $0x1,%eax
+    3a66:	89 44 24 48          	mov    %eax,0x48(%rsp)
+    3a6a:	eb 08                	jmp    3a74 <UHCISubmitPacket+0x101>
+    3a6c:	c7 44 24 48 ff 07 00 	movl   $0x7ff,0x48(%rsp)
+    3a73:	00 
+    3a74:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3a79:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3a7d:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+    3a83:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3a88:	48 8b 50 28          	mov    0x28(%rax),%rdx
+    3a8c:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3a91:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3a95:	89 50 0c             	mov    %edx,0xc(%rax)
+    3a98:	0f b6 54 24 4f       	movzbl 0x4f(%rsp),%edx
+    3a9d:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    3aa2:	0f b6 40 08          	movzbl 0x8(%rax),%eax
+    3aa6:	0f b6 c0             	movzbl %al,%eax
+    3aa9:	c1 e0 08             	shl    $0x8,%eax
+    3aac:	09 c2                	or     %eax,%edx
+    3aae:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    3ab3:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    3ab7:	0f b6 c0             	movzbl %al,%eax
+    3aba:	c1 e0 0f             	shl    $0xf,%eax
+    3abd:	25 00 80 07 00       	and    $0x78000,%eax
+    3ac2:	09 c2                	or     %eax,%edx
+    3ac4:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    3ac9:	0f b6 40 18          	movzbl 0x18(%rax),%eax
+    3acd:	0f b6 c0             	movzbl %al,%eax
+    3ad0:	c1 e0 13             	shl    $0x13,%eax
+    3ad3:	25 00 00 08 00       	and    $0x80000,%eax
+    3ad8:	89 d1                	mov    %edx,%ecx
+    3ada:	09 c1                	or     %eax,%ecx
+    3adc:	8b 44 24 48          	mov    0x48(%rsp),%eax
+    3ae0:	c1 e0 15             	shl    $0x15,%eax
+    3ae3:	89 c2                	mov    %eax,%edx
+    3ae5:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3aea:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3aee:	09 ca                	or     %ecx,%edx
+    3af0:	89 50 08             	mov    %edx,0x8(%rax)
+    3af3:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    3af8:	0f b6 40 0b          	movzbl 0xb(%rax),%eax
+    3afc:	84 c0                	test   %al,%al
+    3afe:	75 07                	jne    3b07 <UHCISubmitPacket+0x194>
+    3b00:	ba 00 00 80 1d       	mov    $0x1d800000,%edx
+    3b05:	eb 05                	jmp    3b0c <UHCISubmitPacket+0x199>
+    3b07:	ba 00 00 80 19       	mov    $0x19800000,%edx
+    3b0c:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3b11:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3b15:	89 50 04             	mov    %edx,0x4(%rax)
+    3b18:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3b1d:	48 8b 50 18          	mov    0x18(%rax),%rdx
+    3b21:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3b26:	48 8b 00             	mov    (%rax),%rax
+    3b29:	89 50 04             	mov    %edx,0x4(%rax)
+    3b2c:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3b31:	8b 40 10             	mov    0x10(%rax),%eax
+    3b34:	85 c0                	test   %eax,%eax
+    3b36:	74 14                	je     3b4c <UHCISubmitPacket+0x1d9>
+    3b38:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3b3d:	8b 40 10             	mov    0x10(%rax),%eax
+    3b40:	69 c0 a0 86 01 00    	imul   $0x186a0,%eax,%eax
+    3b46:	89 44 24 44          	mov    %eax,0x44(%rsp)
+    3b4a:	eb 0c                	jmp    3b58 <UHCISubmitPacket+0x1e5>
+    3b4c:	c7 44 24 44 40 42 0f 	movl   $0xf4240,0x44(%rsp)
+    3b53:	00 
+    3b54:	eb 02                	jmp    3b58 <UHCISubmitPacket+0x1e5>
+    3b56:	f3 90                	pause
+    3b58:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3b5d:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3b61:	8b 40 04             	mov    0x4(%rax),%eax
+    3b64:	25 00 00 80 00       	and    $0x800000,%eax
+    3b69:	85 c0                	test   %eax,%eax
+    3b6b:	74 0f                	je     3b7c <UHCISubmitPacket+0x209>
+    3b6d:	8b 44 24 44          	mov    0x44(%rsp),%eax
+    3b71:	8d 50 ff             	lea    -0x1(%rax),%edx
+    3b74:	89 54 24 44          	mov    %edx,0x44(%rsp)
+    3b78:	85 c0                	test   %eax,%eax
+    3b7a:	75 da                	jne    3b56 <UHCISubmitPacket+0x1e3>
+    3b7c:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3b81:	48 8b 00             	mov    (%rax),%rax
+    3b84:	c7 40 04 01 00 00 00 	movl   $0x1,0x4(%rax)
+    3b8b:	48 c7 05 7a 3c 00 00 	movq   $0x0,0x3c7a(%rip)        # 7810 <UHCIMutex>
+    3b92:	00 00 00 00 
+    3b96:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3b9b:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3b9f:	8b 40 04             	mov    0x4(%rax),%eax
+    3ba2:	25 00 00 80 00       	and    $0x800000,%eax
+    3ba7:	85 c0                	test   %eax,%eax
+    3ba9:	74 0a                	je     3bb5 <UHCISubmitPacket+0x242>
+    3bab:	b8 04 00 00 00       	mov    $0x4,%eax
+    3bb0:	e9 f1 00 00 00       	jmp    3ca6 <UHCISubmitPacket+0x333>
+    3bb5:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3bba:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3bbe:	8b 40 04             	mov    0x4(%rax),%eax
+    3bc1:	25 00 00 40 00       	and    $0x400000,%eax
+    3bc6:	85 c0                	test   %eax,%eax
+    3bc8:	74 0a                	je     3bd4 <UHCISubmitPacket+0x261>
+    3bca:	b8 05 00 00 00       	mov    $0x5,%eax
+    3bcf:	e9 d2 00 00 00       	jmp    3ca6 <UHCISubmitPacket+0x333>
+    3bd4:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3bd9:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3bdd:	8b 40 04             	mov    0x4(%rax),%eax
+    3be0:	25 00 00 10 00       	and    $0x100000,%eax
+    3be5:	85 c0                	test   %eax,%eax
+    3be7:	74 0a                	je     3bf3 <UHCISubmitPacket+0x280>
+    3be9:	b8 08 00 00 00       	mov    $0x8,%eax
+    3bee:	e9 b3 00 00 00       	jmp    3ca6 <UHCISubmitPacket+0x333>
+    3bf3:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3bf8:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3bfc:	8b 40 04             	mov    0x4(%rax),%eax
+    3bff:	25 00 00 26 00       	and    $0x260000,%eax
+    3c04:	85 c0                	test   %eax,%eax
+    3c06:	74 0a                	je     3c12 <UHCISubmitPacket+0x29f>
+    3c08:	b8 07 00 00 00       	mov    $0x7,%eax
+    3c0d:	e9 94 00 00 00       	jmp    3ca6 <UHCISubmitPacket+0x333>
+    3c12:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3c17:	48 8b 40 10          	mov    0x10(%rax),%rax
+    3c1b:	8b 40 04             	mov    0x4(%rax),%eax
+    3c1e:	25 ff 07 00 00       	and    $0x7ff,%eax
+    3c23:	89 44 24 2c          	mov    %eax,0x2c(%rsp)
+    3c27:	81 7c 24 2c ff 07 00 	cmpl   $0x7ff,0x2c(%rsp)
+    3c2e:	00 
+    3c2f:	74 09                	je     3c3a <UHCISubmitPacket+0x2c7>
+    3c31:	8b 44 24 2c          	mov    0x2c(%rsp),%eax
+    3c35:	8d 50 01             	lea    0x1(%rax),%edx
+    3c38:	eb 05                	jmp    3c3f <UHCISubmitPacket+0x2cc>
+    3c3a:	ba 00 00 00 00       	mov    $0x0,%edx
+    3c3f:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3c44:	89 50 0c             	mov    %edx,0xc(%rax)
+    3c47:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3c4c:	8b 40 0c             	mov    0xc(%rax),%eax
+    3c4f:	48 8b 54 24 70       	mov    0x70(%rsp),%rdx
+    3c54:	8b 52 08             	mov    0x8(%rdx),%edx
+    3c57:	39 c2                	cmp    %eax,%edx
+    3c59:	73 07                	jae    3c62 <UHCISubmitPacket+0x2ef>
+    3c5b:	b8 09 00 00 00       	mov    $0x9,%eax
+    3c60:	eb 44                	jmp    3ca6 <UHCISubmitPacket+0x333>
+    3c62:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    3c67:	0f b6 40 09          	movzbl 0x9(%rax),%eax
+    3c6b:	84 c0                	test   %al,%al
+    3c6d:	79 32                	jns    3ca1 <UHCISubmitPacket+0x32e>
+    3c6f:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3c74:	8b 40 0c             	mov    0xc(%rax),%eax
+    3c77:	85 c0                	test   %eax,%eax
+    3c79:	74 26                	je     3ca1 <UHCISubmitPacket+0x32e>
+    3c7b:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3c80:	8b 40 0c             	mov    0xc(%rax),%eax
+    3c83:	89 c1                	mov    %eax,%ecx
+    3c85:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3c8a:	48 8b 50 20          	mov    0x20(%rax),%rdx
+    3c8e:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    3c93:	48 8b 00             	mov    (%rax),%rax
+    3c96:	49 89 c8             	mov    %rcx,%r8
+    3c99:	48 89 c1             	mov    %rax,%rcx
+    3c9c:	e8 37 07 00 00       	call   43d8 <memcpy>
+    3ca1:	b8 00 00 00 00       	mov    $0x0,%eax
+    3ca6:	48 83 c4 58          	add    $0x58,%rsp
+    3caa:	c3                   	ret
+
+0000000000003cab <USBInitializeUHCI>:
+    3cab:	57                   	push   %rdi
+    3cac:	56                   	push   %rsi
+    3cad:	48 81 ec 08 01 00 00 	sub    $0x108,%rsp
+    3cb4:	89 8c 24 20 01 00 00 	mov    %ecx,0x120(%rsp)
+    3cbb:	48 89 94 24 28 01 00 	mov    %rdx,0x128(%rsp)
+    3cc2:	00 
+    3cc3:	48 83 bc 24 28 01 00 	cmpq   $0x0,0x128(%rsp)
+    3cca:	00 00 
+    3ccc:	75 0a                	jne    3cd8 <USBInitializeUHCI+0x2d>
+    3cce:	b8 01 00 00 00       	mov    $0x1,%eax
+    3cd3:	e9 6d 06 00 00       	jmp    4345 <USBInitializeUHCI+0x69a>
+    3cd8:	8b 05 f2 1c 00 00    	mov    0x1cf2(%rip),%eax        # 59d0 <Defaults+0x1f0>
+    3cde:	89 84 24 d4 00 00 00 	mov    %eax,0xd4(%rsp)
+    3ce5:	66 c7 84 24 d2 00 00 	movw   $0x0,0xd2(%rsp)
+    3cec:	00 00 00 
+    3cef:	66 c7 84 24 d0 00 00 	movw   $0x0,0xd0(%rsp)
+    3cf6:	00 00 00 
+    3cf9:	66 c7 84 24 ce 00 00 	movw   $0x0,0xce(%rsp)
+    3d00:	00 00 00 
+    3d03:	48 c7 84 24 80 00 00 	movq   $0x0,0x80(%rsp)
+    3d0a:	00 00 00 00 00 
+    3d0f:	48 c7 84 24 88 00 00 	movq   $0x0,0x88(%rsp)
+    3d16:	00 00 00 00 00 
+    3d1b:	48 c7 84 24 90 00 00 	movq   $0x0,0x90(%rsp)
+    3d22:	00 00 00 00 00 
+    3d27:	48 c7 84 24 98 00 00 	movq   $0x0,0x98(%rsp)
+    3d2e:	00 00 00 00 00 
+    3d33:	48 c7 84 24 a0 00 00 	movq   $0x0,0xa0(%rsp)
+    3d3a:	00 00 00 00 00 
+    3d3f:	48 c7 84 24 a8 00 00 	movq   $0x0,0xa8(%rsp)
+    3d46:	00 00 00 00 00 
+    3d4b:	48 c7 84 24 b0 00 00 	movq   $0x0,0xb0(%rsp)
+    3d52:	00 00 00 00 00 
+    3d57:	48 c7 84 24 b8 00 00 	movq   $0x0,0xb8(%rsp)
+    3d5e:	00 00 00 00 00 
+    3d63:	48 8d 84 24 80 00 00 	lea    0x80(%rsp),%rax
+    3d6a:	00 
+    3d6b:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    3d70:	4c 8d 8c 24 d0 00 00 	lea    0xd0(%rsp),%r9
+    3d77:	00 
+    3d78:	4c 8d 84 24 d2 00 00 	lea    0xd2(%rsp),%r8
+    3d7f:	00 
+    3d80:	8b 94 24 20 01 00 00 	mov    0x120(%rsp),%edx
+    3d87:	48 8d 84 24 d4 00 00 	lea    0xd4(%rsp),%rax
+    3d8e:	00 
+    3d8f:	48 8d 4c 24 78       	lea    0x78(%rsp),%rcx
+    3d94:	48 89 4c 24 28       	mov    %rcx,0x28(%rsp)
+    3d99:	48 8d 8c 24 ce 00 00 	lea    0xce(%rsp),%rcx
+    3da0:	00 
+    3da1:	48 89 4c 24 20       	mov    %rcx,0x20(%rsp)
+    3da6:	48 89 c1             	mov    %rax,%rcx
+    3da9:	e8 ea 05 00 00       	call   4398 <PCIePCIGetDevice>
+    3dae:	83 f0 01             	xor    $0x1,%eax
+    3db1:	84 c0                	test   %al,%al
+    3db3:	75 0a                	jne    3dbf <USBInitializeUHCI+0x114>
+    3db5:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    3dba:	48 85 c0             	test   %rax,%rax
+    3dbd:	75 0a                	jne    3dc9 <USBInitializeUHCI+0x11e>
+    3dbf:	b8 02 00 00 00       	mov    $0x2,%eax
+    3dc4:	e9 7c 05 00 00       	jmp    4345 <USBInitializeUHCI+0x69a>
+    3dc9:	c6 44 24 77 00       	movb   $0x0,0x77(%rsp)
+    3dce:	c6 44 24 76 00       	movb   $0x0,0x76(%rsp)
+    3dd3:	0f b7 8c 24 ce 00 00 	movzwl 0xce(%rsp),%ecx
+    3dda:	00 
+    3ddb:	44 0f b7 8c 24 d0 00 	movzwl 0xd0(%rsp),%r9d
+    3de2:	00 00 
+    3de4:	44 0f b7 84 24 d2 00 	movzwl 0xd2(%rsp),%r8d
+    3deb:	00 00 
+    3ded:	44 8b 9c 24 20 01 00 	mov    0x120(%rsp),%r11d
+    3df4:	00 
+    3df5:	4c 8d 54 24 76       	lea    0x76(%rsp),%r10
+    3dfa:	48 8d 54 24 77       	lea    0x77(%rsp),%rdx
+    3dff:	48 8d 84 24 d4 00 00 	lea    0xd4(%rsp),%rax
+    3e06:	00 
+    3e07:	c7 44 24 38 20 00 00 	movl   $0x20,0x38(%rsp)
+    3e0e:	00 
+    3e0f:	0f b7 c9             	movzwl %cx,%ecx
+    3e12:	89 4c 24 30          	mov    %ecx,0x30(%rsp)
+    3e16:	41 0f b7 c9          	movzwl %r9w,%ecx
+    3e1a:	89 4c 24 28          	mov    %ecx,0x28(%rsp)
+    3e1e:	41 0f b7 c8          	movzwl %r8w,%ecx
+    3e22:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+    3e26:	45 89 d9             	mov    %r11d,%r9d
+    3e29:	4d 89 d0             	mov    %r10,%r8
+    3e2c:	48 89 c1             	mov    %rax,%rcx
+    3e2f:	e8 54 05 00 00       	call   4388 <PCIReadBAR>
+    3e34:	48 89 84 24 e8 00 00 	mov    %rax,0xe8(%rsp)
+    3e3b:	00 
+    3e3c:	0f b6 44 24 76       	movzbl 0x76(%rsp),%eax
+    3e41:	84 c0                	test   %al,%al
+    3e43:	75 19                	jne    3e5e <USBInitializeUHCI+0x1b3>
+    3e45:	48 83 bc 24 e8 00 00 	cmpq   $0x0,0xe8(%rsp)
+    3e4c:	00 00 
+    3e4e:	74 0e                	je     3e5e <USBInitializeUHCI+0x1b3>
+    3e50:	48 81 bc 24 e8 00 00 	cmpq   $0xffdf,0xe8(%rsp)
+    3e57:	00 df ff 00 00 
+    3e5c:	76 0a                	jbe    3e68 <USBInitializeUHCI+0x1bd>
+    3e5e:	b8 02 00 00 00       	mov    $0x2,%eax
+    3e63:	e9 dd 04 00 00       	jmp    4345 <USBInitializeUHCI+0x69a>
+    3e68:	ba 30 00 00 00       	mov    $0x30,%edx
+    3e6d:	b9 01 00 00 00       	mov    $0x1,%ecx
+    3e72:	e8 59 05 00 00       	call   43d0 <mcalloc>
+    3e77:	48 89 84 24 e0 00 00 	mov    %rax,0xe0(%rsp)
+    3e7e:	00 
+    3e7f:	48 83 bc 24 e0 00 00 	cmpq   $0x0,0xe0(%rsp)
+    3e86:	00 00 
+    3e88:	75 0a                	jne    3e94 <USBInitializeUHCI+0x1e9>
+    3e8a:	b8 03 00 00 00       	mov    $0x3,%eax
+    3e8f:	e9 b1 04 00 00       	jmp    4345 <USBInitializeUHCI+0x69a>
+    3e94:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    3e9b:	00 
+    3e9c:	89 c2                	mov    %eax,%edx
+    3e9e:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3ea5:	00 
+    3ea6:	66 89 10             	mov    %dx,(%rax)
+    3ea9:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3eb0:	00 
+    3eb1:	48 83 c0 10          	add    $0x10,%rax
+    3eb5:	48 89 c2             	mov    %rax,%rdx
+    3eb8:	b9 00 10 00 00       	mov    $0x1000,%ecx
+    3ebd:	e8 3e d1 ff ff       	call   1000 <USBAllocateDMA>
+    3ec2:	48 8b 94 24 e0 00 00 	mov    0xe0(%rsp),%rdx
+    3ec9:	00 
+    3eca:	48 89 42 08          	mov    %rax,0x8(%rdx)
+    3ece:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3ed5:	00 
+    3ed6:	48 83 c0 20          	add    $0x20,%rax
+    3eda:	48 89 c2             	mov    %rax,%rdx
+    3edd:	b9 08 00 00 00       	mov    $0x8,%ecx
+    3ee2:	e8 19 d1 ff ff       	call   1000 <USBAllocateDMA>
+    3ee7:	48 8b 94 24 e0 00 00 	mov    0xe0(%rsp),%rdx
+    3eee:	00 
+    3eef:	48 89 42 18          	mov    %rax,0x18(%rdx)
+    3ef3:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3efa:	00 
+    3efb:	48 8b 40 08          	mov    0x8(%rax),%rax
+    3eff:	48 85 c0             	test   %rax,%rax
+    3f02:	74 11                	je     3f15 <USBInitializeUHCI+0x26a>
+    3f04:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3f0b:	00 
+    3f0c:	48 8b 40 18          	mov    0x18(%rax),%rax
+    3f10:	48 85 c0             	test   %rax,%rax
+    3f13:	75 42                	jne    3f57 <USBInitializeUHCI+0x2ac>
+    3f15:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3f1c:	00 
+    3f1d:	48 8b 40 08          	mov    0x8(%rax),%rax
+    3f21:	48 89 c1             	mov    %rax,%rcx
+    3f24:	e8 b9 d1 ff ff       	call   10e2 <USBFreeDMA>
+    3f29:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3f30:	00 
+    3f31:	48 8b 40 18          	mov    0x18(%rax),%rax
+    3f35:	48 89 c1             	mov    %rax,%rcx
+    3f38:	e8 a5 d1 ff ff       	call   10e2 <USBFreeDMA>
+    3f3d:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3f44:	00 
+    3f45:	48 89 c1             	mov    %rax,%rcx
+    3f48:	e8 9b 04 00 00       	call   43e8 <mfree>
+    3f4d:	b8 03 00 00 00       	mov    $0x3,%eax
+    3f52:	e9 ee 03 00 00       	jmp    4345 <USBInitializeUHCI+0x69a>
+    3f57:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3f5e:	00 
+    3f5f:	48 8b 40 18          	mov    0x18(%rax),%rax
+    3f63:	c7 00 01 00 00 00    	movl   $0x1,(%rax)
+    3f69:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3f70:	00 
+    3f71:	48 8b 40 18          	mov    0x18(%rax),%rax
+    3f75:	c7 40 04 01 00 00 00 	movl   $0x1,0x4(%rax)
+    3f7c:	c7 84 24 fc 00 00 00 	movl   $0x0,0xfc(%rsp)
+    3f83:	00 00 00 00 
+    3f87:	eb 37                	jmp    3fc0 <USBInitializeUHCI+0x315>
+    3f89:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3f90:	00 
+    3f91:	48 8b 40 20          	mov    0x20(%rax),%rax
+    3f95:	89 c1                	mov    %eax,%ecx
+    3f97:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    3f9e:	00 
+    3f9f:	48 8b 40 08          	mov    0x8(%rax),%rax
+    3fa3:	8b 94 24 fc 00 00 00 	mov    0xfc(%rsp),%edx
+    3faa:	48 c1 e2 02          	shl    $0x2,%rdx
+    3fae:	48 01 d0             	add    %rdx,%rax
+    3fb1:	83 c9 02             	or     $0x2,%ecx
+    3fb4:	89 ca                	mov    %ecx,%edx
+    3fb6:	89 10                	mov    %edx,(%rax)
+    3fb8:	83 84 24 fc 00 00 00 	addl   $0x1,0xfc(%rsp)
+    3fbf:	01 
+    3fc0:	81 bc 24 fc 00 00 00 	cmpl   $0x3ff,0xfc(%rsp)
+    3fc7:	ff 03 00 00 
+    3fcb:	76 bc                	jbe    3f89 <USBInitializeUHCI+0x2de>
+    3fcd:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    3fd2:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    3fd9:	00 
+    3fda:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3fe1:	00 
+    3fe2:	0f b7 50 04          	movzwl 0x4(%rax),%edx
+    3fe6:	83 ca 01             	or     $0x1,%edx
+    3fe9:	66 89 50 04          	mov    %dx,0x4(%rax)
+    3fed:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    3ff4:	00 
+    3ff5:	0f b7 50 04          	movzwl 0x4(%rax),%edx
+    3ff9:	83 ca 04             	or     $0x4,%edx
+    3ffc:	66 89 50 04          	mov    %dx,0x4(%rax)
+    4000:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    4007:	00 
+    4008:	8b 40 04             	mov    0x4(%rax),%eax
+    400b:	83 e0 01             	and    $0x1,%eax
+    400e:	0f b6 d0             	movzbl %al,%edx
+    4011:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    4018:	00 
+    4019:	8b 40 04             	mov    0x4(%rax),%eax
+    401c:	c1 e8 02             	shr    $0x2,%eax
+    401f:	83 e0 01             	and    $0x1,%eax
+    4022:	0f b6 c0             	movzbl %al,%eax
+    4025:	c1 e0 02             	shl    $0x2,%eax
+    4028:	09 d0                	or     %edx,%eax
+    402a:	89 44 24 70          	mov    %eax,0x70(%rsp)
+    402e:	0f b7 84 24 ce 00 00 	movzwl 0xce(%rsp),%eax
+    4035:	00 
+    4036:	0f b7 c8             	movzwl %ax,%ecx
+    4039:	0f b7 84 24 d0 00 00 	movzwl 0xd0(%rsp),%eax
+    4040:	00 
+    4041:	44 0f b7 c8          	movzwl %ax,%r9d
+    4045:	0f b7 84 24 d2 00 00 	movzwl 0xd2(%rsp),%eax
+    404c:	00 
+    404d:	44 0f b7 d0          	movzwl %ax,%r10d
+    4051:	8b 94 24 20 01 00 00 	mov    0x120(%rsp),%edx
+    4058:	48 8d 84 24 d4 00 00 	lea    0xd4(%rsp),%rax
+    405f:	00 
+    4060:	c7 44 24 38 01 00 00 	movl   $0x1,0x38(%rsp)
+    4067:	00 
+    4068:	4c 8d 44 24 70       	lea    0x70(%rsp),%r8
+    406d:	4c 89 44 24 30       	mov    %r8,0x30(%rsp)
+    4072:	c7 44 24 28 04 00 00 	movl   $0x4,0x28(%rsp)
+    4079:	00 
+    407a:	89 4c 24 20          	mov    %ecx,0x20(%rsp)
+    407e:	45 89 d0             	mov    %r10d,%r8d
+    4081:	48 89 c1             	mov    %rax,%rcx
+    4084:	e8 07 03 00 00       	call   4390 <PCIWriteVOIDPTR>
+    4089:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    4090:	00 
+    4091:	0f b7 00             	movzwl (%rax),%eax
+    4094:	0f b7 c0             	movzwl %ax,%eax
+    4097:	be 00 00 00 00       	mov    $0x0,%esi
+    409c:	89 c7                	mov    %eax,%edi
+    409e:	e8 25 03 00 00       	call   43c8 <__outw>
+    40a3:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    40aa:	00 
+    40ab:	0f b7 00             	movzwl (%rax),%eax
+    40ae:	0f b7 c0             	movzwl %ax,%eax
+    40b1:	be 04 00 00 00       	mov    $0x4,%esi
+    40b6:	89 c7                	mov    %eax,%edi
+    40b8:	e8 0b 03 00 00       	call   43c8 <__outw>
+    40bd:	c7 84 24 f8 00 00 00 	movl   $0x0,0xf8(%rsp)
+    40c4:	00 00 00 00 
+    40c8:	eb 0a                	jmp    40d4 <USBInitializeUHCI+0x429>
+    40ca:	f3 90                	pause
+    40cc:	83 84 24 f8 00 00 00 	addl   $0x1,0xf8(%rsp)
+    40d3:	01 
+    40d4:	81 bc 24 f8 00 00 00 	cmpl   $0xf423f,0xf8(%rsp)
+    40db:	3f 42 0f 00 
+    40df:	76 e9                	jbe    40ca <USBInitializeUHCI+0x41f>
+    40e1:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    40e8:	00 
+    40e9:	0f b7 00             	movzwl (%rax),%eax
+    40ec:	0f b7 c0             	movzwl %ax,%eax
+    40ef:	be 00 00 00 00       	mov    $0x0,%esi
+    40f4:	89 c7                	mov    %eax,%edi
+    40f6:	e8 cd 02 00 00       	call   43c8 <__outw>
+    40fb:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    4102:	00 
+    4103:	0f b7 00             	movzwl (%rax),%eax
+    4106:	0f b7 c0             	movzwl %ax,%eax
+    4109:	be 02 00 00 00       	mov    $0x2,%esi
+    410e:	89 c7                	mov    %eax,%edi
+    4110:	e8 b3 02 00 00       	call   43c8 <__outw>
+    4115:	c7 84 24 f4 00 00 00 	movl   $0x0,0xf4(%rsp)
+    411c:	00 00 00 00 
+    4120:	eb 0a                	jmp    412c <USBInitializeUHCI+0x481>
+    4122:	f3 90                	pause
+    4124:	83 84 24 f4 00 00 00 	addl   $0x1,0xf4(%rsp)
+    412b:	01 
+    412c:	81 bc 24 f4 00 00 00 	cmpl   $0xf423f,0xf4(%rsp)
+    4133:	3f 42 0f 00 
+    4137:	77 1f                	ja     4158 <USBInitializeUHCI+0x4ad>
+    4139:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    4140:	00 
+    4141:	0f b7 00             	movzwl (%rax),%eax
+    4144:	0f b7 c0             	movzwl %ax,%eax
+    4147:	89 c7                	mov    %eax,%edi
+    4149:	e8 62 02 00 00       	call   43b0 <__inw>
+    414e:	0f b7 c0             	movzwl %ax,%eax
+    4151:	83 e0 02             	and    $0x2,%eax
+    4154:	85 c0                	test   %eax,%eax
+    4156:	75 ca                	jne    4122 <USBInitializeUHCI+0x477>
+    4158:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    415f:	00 
+    4160:	0f b7 00             	movzwl (%rax),%eax
+    4163:	0f b7 c0             	movzwl %ax,%eax
+    4166:	89 c7                	mov    %eax,%edi
+    4168:	e8 43 02 00 00       	call   43b0 <__inw>
+    416d:	0f b7 c0             	movzwl %ax,%eax
+    4170:	83 e0 02             	and    $0x2,%eax
+    4173:	85 c0                	test   %eax,%eax
+    4175:	74 42                	je     41b9 <USBInitializeUHCI+0x50e>
+    4177:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    417e:	00 
+    417f:	48 8b 40 08          	mov    0x8(%rax),%rax
+    4183:	48 89 c1             	mov    %rax,%rcx
+    4186:	e8 57 cf ff ff       	call   10e2 <USBFreeDMA>
+    418b:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    4192:	00 
+    4193:	48 8b 40 18          	mov    0x18(%rax),%rax
+    4197:	48 89 c1             	mov    %rax,%rcx
+    419a:	e8 43 cf ff ff       	call   10e2 <USBFreeDMA>
+    419f:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    41a6:	00 
+    41a7:	48 89 c1             	mov    %rax,%rcx
+    41aa:	e8 39 02 00 00       	call   43e8 <mfree>
+    41af:	b8 09 00 00 00       	mov    $0x9,%eax
+    41b4:	e9 8c 01 00 00       	jmp    4345 <USBInitializeUHCI+0x69a>
+    41b9:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    41c0:	00 
+    41c1:	0f b7 00             	movzwl (%rax),%eax
+    41c4:	0f b7 c0             	movzwl %ax,%eax
+    41c7:	be 00 00 00 00       	mov    $0x0,%esi
+    41cc:	89 c7                	mov    %eax,%edi
+    41ce:	e8 f5 01 00 00       	call   43c8 <__outw>
+    41d3:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    41da:	00 
+    41db:	0f b7 00             	movzwl (%rax),%eax
+    41de:	83 c0 02             	add    $0x2,%eax
+    41e1:	0f b7 c0             	movzwl %ax,%eax
+    41e4:	be 3f 00 00 00       	mov    $0x3f,%esi
+    41e9:	89 c7                	mov    %eax,%edi
+    41eb:	e8 d8 01 00 00       	call   43c8 <__outw>
+    41f0:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    41f7:	00 
+    41f8:	0f b7 00             	movzwl (%rax),%eax
+    41fb:	83 c0 04             	add    $0x4,%eax
+    41fe:	0f b7 c0             	movzwl %ax,%eax
+    4201:	be 00 00 00 00       	mov    $0x0,%esi
+    4206:	89 c7                	mov    %eax,%edi
+    4208:	e8 bb 01 00 00       	call   43c8 <__outw>
+    420d:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    4214:	00 
+    4215:	0f b7 00             	movzwl (%rax),%eax
+    4218:	83 c0 06             	add    $0x6,%eax
+    421b:	0f b7 c0             	movzwl %ax,%eax
+    421e:	be 00 00 00 00       	mov    $0x0,%esi
+    4223:	89 c7                	mov    %eax,%edi
+    4225:	e8 9e 01 00 00       	call   43c8 <__outw>
+    422a:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    4231:	00 
+    4232:	48 8b 40 10          	mov    0x10(%rax),%rax
+    4236:	89 c2                	mov    %eax,%edx
+    4238:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    423f:	00 
+    4240:	0f b7 00             	movzwl (%rax),%eax
+    4243:	83 c0 08             	add    $0x8,%eax
+    4246:	0f b7 c0             	movzwl %ax,%eax
+    4249:	89 d6                	mov    %edx,%esi
+    424b:	89 c7                	mov    %eax,%edi
+    424d:	e8 6e 01 00 00       	call   43c0 <__outl>
+    4252:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    4259:	00 
+    425a:	0f b7 00             	movzwl (%rax),%eax
+    425d:	83 c0 0c             	add    $0xc,%eax
+    4260:	0f b7 c0             	movzwl %ax,%eax
+    4263:	be 40 00 00 00       	mov    $0x40,%esi
+    4268:	89 c7                	mov    %eax,%edi
+    426a:	e8 49 01 00 00       	call   43b8 <__outb>
+    426f:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    4276:	00 
+    4277:	ba 41 00 00 00       	mov    $0x41,%edx
+    427c:	48 89 c1             	mov    %rax,%rcx
+    427f:	e8 ac f2 ff ff       	call   3530 <UHCISetCommand>
+    4284:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    428b:	00 
+    428c:	41 b8 00 00 00 00    	mov    $0x0,%r8d
+    4292:	ba 20 00 00 00       	mov    $0x20,%edx
+    4297:	48 89 c1             	mov    %rax,%rcx
+    429a:	e8 c2 f2 ff ff       	call   3561 <UHCIWaitBits>
+    429f:	83 f0 01             	xor    $0x1,%eax
+    42a2:	84 c0                	test   %al,%al
+    42a4:	74 3f                	je     42e5 <USBInitializeUHCI+0x63a>
+    42a6:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    42ad:	00 
+    42ae:	48 8b 40 08          	mov    0x8(%rax),%rax
+    42b2:	48 89 c1             	mov    %rax,%rcx
+    42b5:	e8 28 ce ff ff       	call   10e2 <USBFreeDMA>
+    42ba:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    42c1:	00 
+    42c2:	48 8b 40 18          	mov    0x18(%rax),%rax
+    42c6:	48 89 c1             	mov    %rax,%rcx
+    42c9:	e8 14 ce ff ff       	call   10e2 <USBFreeDMA>
+    42ce:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    42d5:	00 
+    42d6:	48 89 c1             	mov    %rax,%rcx
+    42d9:	e8 0a 01 00 00       	call   43e8 <mfree>
+    42de:	b8 09 00 00 00       	mov    $0x9,%eax
+    42e3:	eb 60                	jmp    4345 <USBInitializeUHCI+0x69a>
+    42e5:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    42ec:	00 
+    42ed:	48 8d 15 dd f2 ff ff 	lea    -0xd23(%rip),%rdx        # 35d1 <UHCIPipeSetup>
+    42f4:	48 89 10             	mov    %rdx,(%rax)
+    42f7:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    42fe:	00 
+    42ff:	48 8d 15 6d f6 ff ff 	lea    -0x993(%rip),%rdx        # 3973 <UHCISubmitPacket>
+    4306:	48 89 50 08          	mov    %rdx,0x8(%rax)
+    430a:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    4311:	00 
+    4312:	48 8d 15 38 f5 ff ff 	lea    -0xac8(%rip),%rdx        # 3851 <UHCIPipeDestroy>
+    4319:	48 89 50 10          	mov    %rdx,0x10(%rax)
+    431d:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    4324:	00 
+    4325:	48 8b 94 24 e0 00 00 	mov    0xe0(%rsp),%rdx
+    432c:	00 
+    432d:	48 89 50 18          	mov    %rdx,0x18(%rax)
+    4331:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    4338:	00 
+    4339:	c7 40 20 00 00 00 00 	movl   $0x0,0x20(%rax)
+    4340:	b8 00 00 00 00       	mov    $0x0,%eax
+    4345:	48 81 c4 08 01 00 00 	add    $0x108,%rsp
+    434c:	5e                   	pop    %rsi
+    434d:	5f                   	pop    %rdi
+    434e:	c3                   	ret
+    434f:	90                   	nop
+
+0000000000004350 <AllocNonMapped>:
+    4350:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 90d0 <__IAT_start__>
+    4356:	90                   	nop
+    4357:	90                   	nop
+
+0000000000004358 <AllocatePages>:
+    4358:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 90d8 <__imp_AllocatePages>
+    435e:	90                   	nop
+    435f:	90                   	nop
+
+0000000000004360 <FreePages>:
+    4360:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 90e0 <__imp_FreePages>
+    4366:	90                   	nop
+    4367:	90                   	nop
+
+0000000000004368 <HPETDelayMS>:
+    4368:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 90e8 <__imp_HPETDelayMS>
+    436e:	90                   	nop
+    436f:	90                   	nop
+
+0000000000004370 <HPETIsPresent>:
+    4370:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 90f0 <__imp_HPETIsPresent>
+    4376:	90                   	nop
+    4377:	90                   	nop
+
+0000000000004378 <MapPhysical>:
+    4378:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 90f8 <__imp_MapPhysical>
+    437e:	90                   	nop
+    437f:	90                   	nop
+
+0000000000004380 <MapVirtual>:
+    4380:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9100 <__imp_MapVirtual>
+    4386:	90                   	nop
+    4387:	90                   	nop
+
+0000000000004388 <PCIReadBAR>:
+    4388:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9108 <__imp_PCIReadBAR>
+    438e:	90                   	nop
+    438f:	90                   	nop
+
+0000000000004390 <PCIWriteVOIDPTR>:
+    4390:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9110 <__imp_PCIWriteVOIDPTR>
+    4396:	90                   	nop
+    4397:	90                   	nop
+
+0000000000004398 <PCIePCIGetDevice>:
+    4398:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9118 <__imp_PCIePCIGetDevice>
+    439e:	90                   	nop
+    439f:	90                   	nop
+
+00000000000043a0 <SleepMS>:
+    43a0:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9120 <__imp_SleepMS>
+    43a6:	90                   	nop
+    43a7:	90                   	nop
+
+00000000000043a8 <_DebugPrintf>:
+    43a8:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9128 <__imp__DebugPrintf>
+    43ae:	90                   	nop
+    43af:	90                   	nop
+
+00000000000043b0 <__inw>:
+    43b0:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9130 <__imp___inw>
+    43b6:	90                   	nop
+    43b7:	90                   	nop
+
+00000000000043b8 <__outb>:
+    43b8:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9138 <__imp___outb>
+    43be:	90                   	nop
+    43bf:	90                   	nop
+
+00000000000043c0 <__outl>:
+    43c0:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9140 <__imp___outl>
+    43c6:	90                   	nop
+    43c7:	90                   	nop
+
+00000000000043c8 <__outw>:
+    43c8:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9148 <__imp___outw>
+    43ce:	90                   	nop
+    43cf:	90                   	nop
+
+00000000000043d0 <mcalloc>:
+    43d0:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9150 <__imp_mcalloc>
+    43d6:	90                   	nop
+    43d7:	90                   	nop
+
+00000000000043d8 <memcpy>:
+    43d8:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9158 <__imp_memcpy>
+    43de:	90                   	nop
+    43df:	90                   	nop
+
+00000000000043e0 <memset>:
+    43e0:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9160 <__imp_memset>
+    43e6:	90                   	nop
+    43e7:	90                   	nop
+
+00000000000043e8 <mfree>:
+    43e8:	ff 25 7a 4d 00 00    	jmp    *0x4d7a(%rip)        # 9168 <__imp_mfree>
+    43ee:	90                   	nop
+    43ef:	90                   	nop

@@ -13,7 +13,10 @@
 #include "kernel/libcrt/hardware/PIT/PIT.h"
 #include "kernel/libcrt/hardware/HPET/HPET.h"
 #include "kernel/libcrt/hardware/IDT/APIC/LAPICTimer.h"
+/*
 
+
+*/
 enumdef(uint8_t,USBPacketID_e){
 	//*	Token PIDs
 	//	Host-Function Packet.
@@ -105,15 +108,119 @@ enumdef(uint8_t, USBSetupPacketRequest_e){
 	SyncFrameRequest = 0x0C
 };
 typedef struct{
-	uint8_t		Recipient			: 5;
-	uint8_t		RequestType			: 2;
-	uint8_t		D2HTransfer			: 1;
+	uint8_t		RequestType;
 	uint8_t		Request;
 	uint16_t	Value;
 	uint16_t	Index;
 	uint16_t	DataStageLength;
 }__packed USBSetupPacketData_t;
 
+enumdef(uint8_t, USBGetDescriptorRequest_e){
+	GetDeviceRequest = 0x01, GetConfigurationDescriptorRequest = 0x02
+};
+
+enumdef(uint8_t, USBTransferType_e){
+	USBTransferControl = 0,
+	USBTransferIsochronous = 1,
+	USBTransferBulk = 2,
+	USBTransferInterrupt = 3
+};
+
+enumdef(uint8_t, USBDeviceSpeed_e){
+	USBDeviceLowSpeed = 0,
+	USBDeviceFullSpeed = 1,
+	USBDeviceHighSpeed = 2
+};
+
+enumdef(uint8_t, USBDirection_e){
+	USBDirectionOut = 0,
+	USBDirectionIn = 1
+};
+
+enumdef(uint32_t, USBStatus_e){
+	USBStatusSuccess = 0,
+	USBStatusInvalidArgument,
+	USBStatusUnsupported,
+	USBStatusNoMemory,
+	USBStatusTimeout,
+	USBStatusStall,
+	USBStatusNAK,
+	USBStatusCRCError,
+	USBStatusBufferError,
+	USBStatusControllerError
+};
+
+enumdef(uint32_t, USBControllerType_e){
+	USBControllerUHCI = 0,
+	USBControllerOHCI,
+	USBControllerEHCI
+};
+
+typedef struct{
+	uint8_t		Len;
+	uint8_t		Type;
+	uint8_t		SpecReleaseNumber;
+	uint8_t		ClassCode, SubClassCode, ProtocolCode;
+	uint8_t		EndPoint0MaxPacketSize;
+	uint8_t		VendorID, ProductID;
+	uint8_t		DeviceReleaseNumber;
+	uint8_t		ManufacturerStringDescriptorIndex;
+	uint8_t		ProductStringDescriptorIndex;
+	uint8_t		DeviceSerialStringDescriptorIndex;
+	uint8_t		TotalPossibleConfigurations;
+}__packed USBDeviceDescriptor_t;
+
+typedef struct USBHostController USBHostController;
+typedef struct USBPipe USBPipe;
+
+typedef struct{
+	uint8_t		deviceAddress;
+	uint8_t		endpointAddress;
+	USBTransferType_e transferType;
+	USBDeviceSpeed_e speed;
+	uint16_t	maxPacketSize;
+	uint8_t		interval;
+}USBEndpointConfig;
+
+typedef struct{
+	void		*buffer;
+	uint32_t	length;
+	uint32_t	actualLength;
+	uint32_t	timeoutMs;
+	USBSetupPacketData_t setup;
+	bool		hasSetup;
+}USBPacket;
+
+typedef struct{
+	USBStatus_e (*SetupPipe)(USBHostController *controller, USBPipe *pipe);
+	USBStatus_e (*SubmitPacket)(USBHostController *controller, USBPipe *pipe, USBPacket *packet);
+	void (*DestroyPipe)(USBHostController *controller, USBPipe *pipe);
+}USBHostControllerOps;
+
+struct USBHostController{
+	USBHostControllerOps ops;
+	void *controllerData;
+	uint32_t controllerType;
+};
+
+struct USBPipe{
+	USBHostController *controller;
+	USBEndpointConfig endpoint;
+	void *controllerData;
+	uint8_t dataToggle;
+	bool initialized;
+};
+
+LibAPI USBStatus_e USBSetupPipe(USBHostController *controller, USBPipe *pipe, const USBEndpointConfig *endpoint);
+LibAPI void USBClosePipe(USBPipe *pipe);
+LibAPI USBStatus_e PassPacket(USBPipe *pipe, const void *data, uint32_t length, uint32_t timeoutMs, uint32_t *actualLength);
+LibAPI USBStatus_e ReceivePacket(USBPipe *pipe, void *data, uint32_t capacity, uint32_t timeoutMs, uint32_t *actualLength);
+LibAPI USBStatus_e USBControlTransfer(USBPipe *pipe, const USBSetupPacketData_t *setup, void *data, uint32_t length, uint32_t timeoutMs, uint32_t *actualLength);
+LibAPI void *USBAllocateDMA(uint64_t bytes, uint64_t *physicalAddress);
+LibAPI void USBFreeDMA(void *buffer);
+LibAPI USBStatus_e USBInitializeUHCI(uint32_t index, USBHostController *controller);
+LibAPI USBStatus_e USBInitializeOHCI(uint32_t index, USBHostController *controller);
+LibAPI USBStatus_e USBInitializeEHCI(uint32_t index, USBHostController *controller);
 
 /*
 	This Library will TRY to abstract USB to simply being Buffers, and Endpoints.

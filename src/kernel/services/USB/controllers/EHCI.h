@@ -41,7 +41,7 @@ typedef volatile struct{
 	uint32_t	Reclamation					: 1;
 	uint32_t	PeriodicScheduleStatus		: 1;
 	uint32_t	AsyncScheduleStatus			: 1;
-	uint32_t	Reserved1					: 16;
+	uint32_t	Reserved2					: 16;
 }__packed EHCIStatus_r;
 typedef struct{
 	uint32_t	USBTransferInterruptEnable		: 1;
@@ -76,7 +76,7 @@ typedef volatile struct{
 	uint32_t	WakeOnConnectEnable				: 1;
 	uint32_t	WakeOnDisconnectEnable			: 1;
 	uint32_t	WakeOnOvercurrentEnable			: 1;
-	uint32_t	Reserved1						: 9;
+	uint32_t	Reserved2						: 9;
 }__packed EHCIPortStatusControl_r;
 typedef volatile struct{
 	EHCICommand_r			Command;

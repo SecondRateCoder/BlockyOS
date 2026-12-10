@@ -138,7 +138,6 @@ typedef struct strtok_t{
 BOOLEAN isascii(char c);
 BOOLEAN isdigit(char c);
 
-BOOLEAN strcheck(char *s, char c);
 INT64 strchecki(char *s, char c);
 void *__memdup(void *mem, UINT64 s);
 UINT64 *__getfcode(char *s_);
