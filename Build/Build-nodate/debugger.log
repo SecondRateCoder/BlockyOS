@@ -95,7 +95,7 @@ Processing Import 4
 Reloc Malformed
 Processed 4 Relocations
 Un-Mounting File [4397709807136810278:123480111967653]
-Binary [kboot.exe]:  [0x7E833000:0x7E83D0C0]  3  4
+Binary [kboot.exe]:  [0x7E833000:0x7E83CF00]  3  4
 
 Video Memory: 0x80000000		PixelspScanLine: 1280	Width: 1280	Height: 800
 
@@ -282,9 +282,9 @@ Allocating Media Memory of 1280:800 Dimensions at 32:32
 Video (0x8000014078)Allocation[0]: {Base: 0x8000448000, BackBuffer: 0x0, Mutex: 0x0, Dimensions: {32-1248:32-768}, Ready: 0}
 Video Context:	{Ctx: 0x8000448000, Dimensions: {1248:768}, Stdout: 0x7dbdf0a0, GContext: 0x7e83e540, NGContext: 127}
 
-Adding Timer Event 0x7e83c2b9
+Adding Timer Event 0x7e83c0f9
 LAPICT Stack Hdr: 0x8000014008
-Added Timer Event 0x80000140a8:	{CB: 0x7e83c2b9, Ctx: 0x8000448000, Ctd: 0, InfL: 1, IFq: 8, IL: 4294967295, Nxt: 0, HPET? : 0, Sig: 0x0(0), Fq: 8, L: 4294967295}
+Added Timer Event 0x80000140a8:	{CB: 0x7e83c0f9, Ctx: 0x8000448000, Ctd: 0, InfL: 1, IFq: 8, IL: 4294967295, Nxt: 0, HPET? : 0, Sig: 0x0(0), Fq: 8, L: 4294967295}
 SearchACPITable: checking RSDT at 0x7fb7d000 for FACP
 SearchACPITable: found FACP at 0x7fb79000
 SearchACPITable: checking RSDT at 0x7fb7d000 for SSDT
@@ -320,7 +320,7 @@ Reallocated SD Table
 [_GetPageCoordinateDetails]Invalid Page	4:0b1100
 Port[0]:	{CL:[0:4669440], FIS: [0:38288384], IS: 0b0, IE: 4257218815, CSTs: 0b1100000000010111, TFD: 0b100110000, Sig: 0x101(ATA), Sts: 0x113, Ctrl: 0x300, Err: 0x0, Actv: 0x0, CIS: 0x0, Ntf: 0x0, FISBSC:  0x0: Vndr: {0:0:0:0}}
 IDENTIFY to 0x801281c000.
-GPT Exists? true...	Partition:	{0x20800:0x2207ff}.
+GPT Exists? true.	Partition:	{0x20800:0x2207ff}..
 
 root:	{.root: {.CBS: 400, .CCS: a000, NCI: 2048, .CLS: a, .Ext: {.EN: 0, .Tab: 0xffffffffffffffff, .Min: ffffffff, .Total: 0}, .Sig: "FRAT_FILESYSTEM ", .Ver: 801284101c, .Loc: 0x20800}}
 
@@ -346,56 +346,82 @@ XHCI port 3: no device (PORTSC=0x202a0)
 		INT:	{.l: 9, .t: 4, .nInt: 0, .alt: 0, .class: 1, .sclass: 3, .prtcl: 1, .iInt: 1}
 			STR:	{.l: 10, .t: 3, .s: QEMU}
 PATH:	SYSD/USB/i.1.3.1.dll
-{.name: kboot.exe, .base: 0x7e833000, .entry: 0x7e83d0c0, .nsections: 4, .ndep: 3}
-	{.name: LibCrt.dll, .base: 0x7dbf7000, .entry: 0x7dbf7000, .nsections: 3, .ndep: 0}
-	{.name: LibExec.dll, .base: 0x7e824000, .entry: 0x7e824000, .nsections: 4, .ndep: 2}
-		{.name: LibIO.dll, .base: 0x7dbe4000, .entry: 0x7dbe4000, .nsections: 4, .ndep: 0}
-		{.name: LibMedia.dll, .base: 0x7dbda000, .entry: 0x7dbda000, .nsections: 3, .ndep: 0}
-	{.name: LibXHCI.dll, .base: 0x7dbcb000, .entry: 0x7dbcb000, .nsections: 4, .ndep: 0}
 HASH:	{9a08218c21c32202:24d5ff0c427d}
 file(0x8000015038): {.fcode: {9a08218c21c32202:24d5ff0c427d}, .attr: 0b100, .path: "SYSD/USB/i.1.3.1.dll", .progress: 0x400, .root: 0x8000014828}
 Opened Binary File SYSD/USB/i.1.3.1.dll
 Seek:	0x43c
-FREAD: 0x43c of 4.
+FREAD: 0x43c of 4
 Offset:	0x80
 Seek:	0x480..
-FREAD: 0x480 of 24.
-Seek:	0x498
+FREAD: 0x480 of 24
+Seek:	0x498..
 FREAD: 0x498 of 2.
-Seek:	0x480..
-FREAD: 0x480 of 504.
-Seek:	0x5400
-FREAD: 0x5400 of 4096.
-Seek:	0x6400..
-FREAD: 0x6400 of 4096..
-Binary has no Reloc Section
-Allocated Executable SYSD/USB/i.1.3.1.dll at Address 0x8022a29000:36864	Loading Sections:	6
+Seek:	0x480...
+FREAD: 0x480 of 544
+Seek:	0x5400.
+FREAD: 0x5400 of 4096....................................................................................................................................................................
+Seek:	0x6400
+FREAD: 0x6400 of 4096........
+Seek:	0x7400
+FREAD: 0x7400 of 4096.....
+Allocated Executable SYSD/USB/i.1.3.1.dll at Address 0x8022a2e000:40960	Loading Sections:	7
 Seek:	0x1400.
-FREAD: 0x1400 of 8192......
-	[0:.text]: {.b: 0x8022a2a000, .l: 0x8022a2a880}
-Seek:	0x3400.
-FREAD: 0x3400 of 4096..
-	[1:.data]: {.b: 0x8022a2c000, .l: 0x8022a29540}
+FREAD: 0x1400 of 8192...........................................................................
+	[0:.text]: {.b: 0x8022a2f000, .l: 0x8022a2f890}
+Seek:	0x3400........................
+FREAD: 0x3400 of 4096............................................................................................
+	[1:.data]: {.b: 0x8022a31000, .l: 0x8022a2e540}
 Seek:	0x4400
 FREAD: 0x4400 of 4096..
-	[2:.rdata]: {.b: 0x8022a2d000, .l: 0x8022a29500}
-	[3:.bss]: {.b: 0x8022a2e000, .l: 0x8022a2a040}
+	[2:.rdata]: {.b: 0x8022a32000, .l: 0x8022a2e530}
+	[3:.bss]: {.b: 0x8022a33000, .l: 0x8022a2f040}
 Skipping:	.edata
 Processing Imports:	2
 	Import[0]
 Searching Binary:	LibCrt.dll	Binary:	0x7e8b2f98:LibCrt.dll
 Import	0x7e8b2f98:LibCrt.dll
 Processing Import 0
+Import[0x80000164ea:AllocatePages]:	0x7dc08cc3
+Import[0x80000164fa:FreePages]:	0x7dc092a3
+Import[0x8000016506:HPETDelayNS]:	0x7dc17300
+Import[0x8000016516:HPETIsPresent]:	0x7dc170f7
+Import[0x8000016526:HPETNow]:	0x7dc17274
+Import[0x8000016532:MapPhysical]:	0x7dbfdf2f
+Import[0x8000016542:PITInternalCount]:	0x7dc16ec7
+Import[0x8000016556:SleepNS]:	0x7dc16e85
+Import[0x8000016562:_DebugPrintf]:	0x7dbf8738
+Import[0x8000016572:mcalloc]:	0x7dc0ac81
+Import[0x800001657e:memcpy]:	0x7dbfc1ce
+Import[0x800001658a:memset]:	0x7dbfbe80
+Import[0x8000016596:mfree]:	0x7dc0b3b9
 	Import[1]
 Searching Binary:	LibXHCI.dll	Binary:	0x7e8aaf98:LibXHCI.dll
 Import	0x7e8aaf98:LibXHCI.dll
 Processing Import 1
-	[5:.idata]: {.b: 0x8022a31000, .l: 0x8022a293b4}
-Processing Relocations:	0
-No Relocations
-BIN[i.1.3.1.dll]:  [0x8022a29000:0x8022a29000]	0	5
-Unloading Handle:	0x8000015038:SYSD/USB/i.1.3.1.dll	Unloading Root	0x8000014828..
-[0]:	{2122526720-2122698752, 0x47e1}
+Import[0x800001659e:xhci_configure_endpoint]:	0x7dbcfcdf
+Import[0x80000165ba:xhci_control_transfer]:	0x7dbcf343
+Import[0x80000165d2:xhci_get_descriptor]:	0x7dbd033b
+Import[0x80000165ea:xhci_poll_events]:	0x7dbcf109
+Import[0x80000165fe:xhci_recover_endpoint]:	0x7dbcf2fe
+Import[0x8000016616:xhci_scan_ports]:	0x7dbd0679
+Import[0x800001662a:xhci_set_configuration]:	0x7dbd0404
+Import[0x8000016646:xhci_submit]:	0x7dbcf143
+Import[0x8000016656:xhci_take_completion]:	0x7dbcf243
+	[5:.idata]: {.b: 0x8022a36000, .l: 0x8022a2e3b4}
+Skipping:	.reloc
+Processing Relocations:	2
+Reloc Malformed
+Processed 2 Relocations
+BIN[i.1.3.1.dll]:  [0x8022a2e000:0x8022a2e000]	0	5
+Unloading Handle:	0x8000015038:SYSD/USB/i.1.3.1.dll	Unloading Root	0x8000014828.
+{.name: kboot.exe, .base: 0x7e833000, .entry: 0x7e83cf00, .nsections: 4, .ndep: 4}
+	{.name: LibCrt.dll, .base: 0x7dbf7000, .entry: 0x7dbf7000, .nsections: 3, .ndep: 0}
+	{.name: LibExec.dll, .base: 0x7e824000, .entry: 0x7e824000, .nsections: 4, .ndep: 2}
+		{.name: LibIO.dll, .base: 0x7dbe4000, .entry: 0x7dbe4000, .nsections: 4, .ndep: 0}
+		{.name: LibMedia.dll, .base: 0x7dbda000, .entry: 0x7dbda000, .nsections: 3, .ndep: 0}
+	{.name: LibXHCI.dll, .base: 0x7dbcb000, .entry: 0x7dbcb000, .nsections: 4, .ndep: 0}
+	{.name: i.1.3.1.dll, .base: 0x8022a2e000, .entry: 0x8022a2e000, .nsections: 5, .ndep: 0}
+[0]:	{2122526720-2122698752, 0x118a}
 Allocating IST
 GDTSSD: (Offset: 0x28)	{P: 1, Priv: 0, SS: 0, Type: 9, Base: [0:8744960:126], Gran: 0, Limit: [0:103]}
 TSS: 0x7e857000
@@ -405,13 +431,13 @@ IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisa
 Setting ISR Callback	[41]: {IST: 4, StackHeader: 0x0, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dc17fbd}	Returning
 IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 22}
 IOAPIC Interrupt Register Write:	{Delivery: 0, DestAPIC: 0, DestMode: 0, IntDisable: 0, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 41}
-IMP:	KeyboardInit:0x1
-IMP:	KeyboardCount:0x1
-IMP:	KeyboardPoll:0x1
-IMP:	KeyboardFlush:0x1
-IMP:	GetPressedKey:0x1
-IMP:	IsKeyPressed:0x1
-IMP:	WaitTillKeyPress:0x1
-IMP:	GetKeyHoldTime:0x1
-KeyboardInit:	0x8022a2b0db
-Initialising Keyboard
+Import[0xffffffffffffffff:KeyboardInit]:	0x8022a300db
+Import[0xffffffffffffffff:KeyboardCount]:	0x8022a30256
+Import[0xffffffffffffffff:KeyboardPoll]:	0x8022a302ae
+Import[0xffffffffffffffff:KeyboardFlush]:	0x8022a3052c
+Import[0xffffffffffffffff:GetPressedKey]:	0x8022a30551
+Import[0xffffffffffffffff:IsKeyPressed]:	0x8022a3067b
+Import[0xffffffffffffffff:WaitTillKeyPress]:	0x8022a30721
+Import[0xffffffffffffffff:GetKeyHoldTime]:	0x8022a306b3
+KeyboardInit:	0x7e83cf2c
+Initialising Keyboard:	0x8022a30870
