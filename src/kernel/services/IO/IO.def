@@ -16,6 +16,7 @@ EXPORTS
 	__ftest
 	fuloaddir
 	floadhdir
+	fuloadroot
 	_dreadinfo
 	_freadinfo
 	_fseek

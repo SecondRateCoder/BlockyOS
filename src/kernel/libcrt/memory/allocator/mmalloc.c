@@ -275,7 +275,7 @@ bool fusememory(
 * @remarks This Function already uses Mutex Locked Dependencies
 */
 volatile __malloc void *mrealloc(volatile void *__restrict ptr, uint64_t new){
-	_DebugPrintf("\n(ReAlloc)\t0x%0z: %z", ptr, new);
+	// _DebugPrintf("\n(ReAlloc)\t0x%0z: %z", ptr, new);
 	if(!ptr){return mmalloc(new);}
 	if(!new){mfree((void *)ptr); return NULL;}
 	allocstate_t *astate = getastate();
@@ -313,7 +313,7 @@ volatile void *mclone(void *original){
 		void *out = (void *)mmalloczero(size);
 		if(!out){return NULL;}
 		memcpy(out, original, size);
-		_DebugPrintf("\nCloning Memory 0x%0z, outputting 0x%0z of %z bytes", original, out, size);
+		// _DebugPrintf("\nCloning Memory 0x%0z, outputting 0x%0z of %z bytes", original, out, size);
 		return out;
 	}
 	return NULL;
@@ -337,7 +337,9 @@ volatile void *mclone_s(void *original, uint64_t target){
 * @remarks This Function already uses Mutex Locked Dependencies
 */
 volatile __malloc void *mmalloc(uint64_t nbytes){
-	if(!nbytes){_DebugPrintf("\n[Alloc]:\t0 Bytes");	return NULL;}
+	if(!nbytes){
+		// _DebugPrintf("\n[Alloc]:\t0 Bytes");
+		return NULL;}
 	if(nbytes > (InvalidPointer64 >> 1)){return NULL;}	// Can never be satisfied, and rounding it up could wrap.
 	nbytes = __roundupt(nbytes, allocALIGN);
 	allocstate_t *astate = getastate();
@@ -353,7 +355,7 @@ volatile __malloc void *mmalloc(uint64_t nbytes){
 				memdesc_t *md = querydescu(pool, nbytes);
 				if(md && !__check(md->flags, memdesc_e__used)){
 					__set(md->flags, memdesc_e__used);
-					_DebugPrintf("\n%z(FreeAlloc): 0x%0z", nbytes, md->ptr);
+					// _DebugPrintf("\n%z(FreeAlloc): 0x%0z", nbytes, md->ptr);
 					FlushGlobalCache();
 					GatedReturn(Mtx, md->ptr);
 				}
@@ -367,12 +369,12 @@ volatile __malloc void *mmalloc(uint64_t nbytes){
 						void *ptr = md[cc_].ptr;
 						__set(md[cc_].flags, memdesc_e__used);
 						fragmemory(pool, (md + cc_), &pool->nDescriptors, nbytes);
-						_DebugPrintf("\n%z\t(FragAlloc): 0x%0z", nbytes, ptr);
+						// _DebugPrintf("\n%z\t(FragAlloc): 0x%0z", nbytes, ptr);
 						FlushGlobalCache();
 						GatedReturn(Mtx, ptr);
 					}else if(md[cc_].nbytes >= nbytes){
 						__set(md[cc_].flags, memdesc_e__used);
-						_DebugPrintf("\n%z\t(GnricAlloc): 0x%0z", nbytes, md[cc_].ptr);
+						// _DebugPrintf("\n%z\t(GnricAlloc): 0x%0z", nbytes, md[cc_].ptr);
 						FlushGlobalCache();
 						GatedReturn(Mtx, md[cc_].ptr);
 					}else if(fusememory(pool, &pool->nDescriptors, (md + cc_), nbytes, memdesc_e__used)){
@@ -385,7 +387,7 @@ volatile __malloc void *mmalloc(uint64_t nbytes){
 				// Failed to do all other Memory Ops, Allocate Memory Descriptor
 				memdesc_t *out;
 				if((out = allocatedesc(pool, nbytes))){
-					_DebugPrintf("\n%z\t(IntAlloc): 0x%0z", nbytes, out->ptr);
+					// _DebugPrintf("\n%z\t(IntAlloc): 0x%0z", nbytes, out->ptr);
 					__set(out->flags, memdesc_e__used);
 					FlushGlobalCache();
 					GatedReturn(Mtx, out->ptr);
@@ -403,7 +405,7 @@ volatile __malloc void *mmalloc(uint64_t nbytes){
 */
 void mfree(void *__restrict ptr){
 	if(!ptr){return;}
-	_DebugPrintf("\nFreeing Ptr 0x%0z", ptr);
+	// _DebugPrintf("\nPtr Free 0x%0z", ptr);
 	allocstate_t *state = getastate();
 	if(!state->pools){initastate(dBLOCKS, dPOOLS);}else{
 		GatedExecution(Mtx, {

@@ -4,9 +4,10 @@
 #include "kernel/libcrt/math/int.h"
 #include "kernel/libcrt/memory/string.h"
 
-enumdef(uint16_t, PeOptionalHeaderType_t){Pe32Plus = 0x20b, Pe32 = 0x10b};
+#ifdef FORCE_LOCAL_EXEC
+enumdef(uint16_t, PeOptionalHeaderType){Pe32Plus = 0x20b, Pe32 = 0x10b};
 
-enumdef(uint16_t, PeMachineType_t){
+enumdef(uint16_t, PeMachineType){
 	PeMachineType_UNKNOWN = 0x0, 
 	PeMachineType_ALPHA = 0x184, PeMachineType_ALPHA64 = 0x284, 
 	PeMachineType_AM33 = 0x1D3, 
@@ -22,11 +23,11 @@ enumdef(uint16_t, PeMachineType_t){
 	PeMachineType_R3000BE = 0x160, PeMachineType_R3000 = 0x162, PeMachineType_R4000 = 0x166, PeMachineType_R10000 = 0x168, 
 	PeMachineType_RISCV32 = 0x5032, PeMachineType_RISCV64 = 0x5064, PeMachineType_RISCV128 = 0x5128, 
 	PeMachineType_SH3 = 0x1A2, PeMachineType_SH3DSP = 0x1A3, PeMachineType_SH4 = 0x1A6, PeMachineType_SH5 = 0x1A8, 
-	PeMachineType_THUMB = 0x1C2, 
+	PeMachineTypeHUMB = 0x1C2, 
 	PeMachineType_WCEMIPSV2 = 0x169
 };
 
-enumdef(uint16_t, PeCharacteristics_t){
+enumdef(uint16_t, PeCharacteristics){
 	PeCharacteristics_NRELOCS = 0X0001, PeCharacteristics_EXECUTABLE = 0X0002, 
 	PeCharacteristics_NLINENUMS = 0X0004, PeCharacteristics_NLOCALSYM = 0X0008, 
 	PeCharacteristics_WSTRIM = 0X0010, PeCharacteristics_LADDRESS = 0X0020, 
@@ -37,7 +38,7 @@ enumdef(uint16_t, PeCharacteristics_t){
 	PeCharacteristics_SYSONLY = 0X4000, PeCharacteristics_RBITS_HI = 0X8000, 
 };
 
-enumdef(uint16_t, PeSubsystem_t){
+enumdef(uint16_t, PeSubsystem){
 	PeSubsystem_UNKNOWN = 0X0, PeSubsystem_NATIVE = 0X1, 
 	PeSubsystem_WINGUI = 0X2, PeSubsystem_WINCUI = 0X3, 
 	PeSubsystem_0S2CUI = 0X5, PeSubsystem_POSIXCUI = 0X7, 
@@ -47,7 +48,7 @@ enumdef(uint16_t, PeSubsystem_t){
 	PeSubsystem_WINBOOT_APPLICATION = 0X16
 };
 
-enumdef(uint16_t, PeDllCharacteristics_t){
+enumdef(uint16_t, PeDllCharacteristics){
 	PeDllCharacteristics_HIGHENTROPY_VA = 0X0020, PeDllCharacteristics_DYNBASE = 0X0040, 
 	PeDllCharacteristics_FINTEGRITY = 0X0080, PeDllCharacteristics_NX = 	0X0100, 
 	PeDllCharacteristics_NISOLATION = 0X0200, PeDllCharacteristics_NSEH = 0X0400, 
@@ -56,7 +57,7 @@ enumdef(uint16_t, PeDllCharacteristics_t){
 	PeDllCharacteristics_TerminalServerAware = 0x8000
 };
 
-enumdef(uint32_t, PeSectionCharacteristics_t){
+enumdef(uint32_t, PeSectionCharacteristics){
 	PeSectionCharacteristics_CODE = 0X00000020, PeSectionCharacteristics_INITDATA = 0X00000040, 
 	PeSectionCharacteristics_UINITDATA = 0X00000080,PeSectionCharacteristics_LNK_OTHERS = 0X00000100, 
 	PeSectionCharacteristics_GPREL = 0X00008000, PeSectionCharacteristics_PURGABLEMEM = 0X00020000, 
@@ -68,7 +69,7 @@ enumdef(uint32_t, PeSectionCharacteristics_t){
 	PeSectionCharacteristics_MWRITABLE = 0X80000000
 };
 
-enumdef(PeSectionCharacteristics_t, DefaultSectionCharacteristics_t){
+enumdef(PeSectionCharacteristics, DefaultSectionCharacteristics){
 	dataSectionCharacteristics = (PeSectionCharacteristics_INITDATA | PeSectionCharacteristics_MWRITABLE | PeSectionCharacteristics_MREADABLE), 
 	bssSectionCharacteristics = (PeSectionCharacteristics_UINITDATA | PeSectionCharacteristics_MWRITABLE | PeSectionCharacteristics_MREADABLE), 
 	// debugDollarFSectionCharacteristics = (PeSectionCharacteristics_INITDATA | PeSectionCharacteristics_MREADABLE | PeSectionCharacteristics_DISCARDABLE), 
@@ -102,7 +103,7 @@ enumdef(PeSectionCharacteristics_t, DefaultSectionCharacteristics_t){
 	xdataSectionCharacteristics = (PeSectionCharacteristics_INITDATA | PeSectionCharacteristics_MREADABLE)
 };
 
-enumdef(uint32_t, PeDebugType_t){
+enumdef(uint32_t, PeDebugType){
 	PeDebugType_UNOKNOWN = 0, PeDebugType_COFF, PeDebugType_CODEVIEW, 
 	PeDebugType_FPO, PeDebugType_MISC, PeDebugType_EXCEPTION, PeDebugType_FIXUP, 
 	PeDebugType_OMAP_TO_SRC, PeDebugType_OMAP_FROM_SRC, PeDebugType_BORLAND, PeDebugType_CLSID, 
@@ -114,7 +115,7 @@ enumdef(uint32_t, PeDebugType_t){
 #define PE_IMPORT_BY_ORDINAL_PE32       0x80000000  // If set, import by ordinal (PE32)
 #define PE_IMPORT_BY_ORDINAL_PE32PLUS   0x8000000000000000LL  // If set, import by ordinal (PE32+)
 #define PE_IMPORT_ORDINAL_NUMBER_MASK   0x0000FFFF
-enumdef(uint16_t, PeRelocationTypes_t){
+enumdef(uint16_t, PeRelocationTypes){
 	//	The base relocation is skipped.
     PE_REL_ABSOLUTE        = 0, 
 	//	The Relocation at the Offset is 16-bits.
@@ -145,7 +146,7 @@ enumdef(uint16_t, PeRelocationTypes_t){
     // PE_REL_RESERVED5       = 15
 };
 
-enumdef(uint32_t, PeResourceType_t){
+enumdef(uint32_t, PeResourceType){
 	RT_CURSOR = 1, RT_BITMAP = 2, RT_ICON = 3,RT_MENU = 4, 
 	RT_DIALOG = 5, RT_STRING = 6, RT_FONTDIR = 7, RT_FONT = 8, 
 	RT_ACCELERATOR = 9, RT_RCDATA = 10, RT_MESSAGETABLE = 11, 
@@ -154,7 +155,7 @@ enumdef(uint32_t, PeResourceType_t){
 	RT_ANICURSOR = 21, RT_ANIICON = 22, RT_HTML = 23, RT_MANIFEST = 24
 };
 
-enumdef(uint8_t, PeUnwindOpCode_t){
+enumdef(uint8_t, PeUnwindOpCode){
 	/* Push a 64-bit integer nonvolatile register. OpInfo = reg index */
 	UWOP_PUSH_NONVOL     = 0,  
 	/* Allocate large area on stack. OpInfo = 0 (16-bit) or 1 (32-bit) */
@@ -178,7 +179,7 @@ enumdef(uint8_t, PeUnwindOpCode_t){
 	/* Push machine frame (interrupt/exception context) */
 	UWOP_PUSH_MACHFRAME  = 10  
 };
-enumdef(uint8_t, PeUnwindFlags_t){
+enumdef(uint8_t, PeUnwindFlags){
 	/* Function has no exception handler */
 	UNW_FLAG_NHANDLER  = 0x00, 
 	/* Function has an exception handler (__try / __except) */
@@ -188,7 +189,7 @@ enumdef(uint8_t, PeUnwindFlags_t){
 	/* This UNWIND_INFO structure is chained to another RUNTIME_FUNCTION */
 	UNW_FLAG_CHAININFO = 0x04  
 };
-enumdef(uint8_t, PeUnwindRegister_t){
+enumdef(uint8_t, PeUnwindRegister){
 	UNW_REG_RAX = 0, UNW_REG_RCX = 1, UNW_REG_RDX = 2, UNW_REG_RBX = 3,
     UNW_REG_RSP = 4, UNW_REG_RBP = 5,
     UNW_REG_RSI = 6, UNW_REG_RDI = 7,
@@ -196,3 +197,5 @@ enumdef(uint8_t, PeUnwindRegister_t){
     UNW_REG_R11 = 11, UNW_REG_R12 = 12, UNW_REG_R13 = 13,
     UNW_REG_R14 = 14, UNW_REG_R15 = 15
 };
+
+#endif

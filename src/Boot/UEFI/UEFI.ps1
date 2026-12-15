@@ -106,11 +106,7 @@ Get-ChildItem -Path @((Join-Path (Get-Location) "src/Boot/UEFI/")) -Include @("*
 
 
 (& 'tools\build-suite\gcc.ps1' -CacheEnabled -LogEnabled -f $SourceFiles -o $UEFIINTERMEDIATEFINAL -Prefix 'UEFI' -Toolchain 'elf' -c $CARGS -l $LARGSl -CACHEDIR $TEMPCACHE -LogFile $LOGFILE)
-# Log-Write "gcc $($LARGSU -join ' ') $($OFILES -join ' ') -o $($UEFIINTERMEDIATESRC)" -color Blue
-# $LDOUT = & $GCC -_ARGS @($LARGSU, $OFILES, '-o', $UEFIINTERMEDIATESRC)
-# Log-Write "gcc $($UEFIINTERMEDIATESRC) $($LARGSL -join ' ') -o $($UEFIINTERMEDIATEFINAL)" -color Blue
-# $LDOUT = & $GCC -_ARGS @($UEFIINTERMEDIATESRC, $LARGSL, '-o', $UEFIINTERMEDIATEFINAL)
-# Log-Write "$($LDOUT -join "`n")"
+
 if(Test-Path $UEFIINTERMEDIATEFINAL){
 	try{Log-Write "$(& $OBJCOPY '-V')"}catch{
 		Log-Write -Msg "Objcopy not found: $OBJCOPY" -color Red

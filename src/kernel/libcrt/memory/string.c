@@ -1,21 +1,11 @@
 #include "string.h"
 #include "allocator/malloc.h"
 
-size_t strlen(const char *str){
-	size_t len = 0;
-	while(*str++){len++;}
-	return len;
-}
-size_t strlen16(const char16_t *str){
-	size_t len = 0;
-	while(*str++){len++;}
-	return len;
-}
-size_t strlen32(const char32_t *str){
-	size_t len = 0;
-	while(*str++){len++;}
-	return len;
-}
+#define strlencommon(str, len)	uint64_t len = 0;	while((str)[(len)]){(len)++;}
+
+size_t strlen(const char *str){if(!str){return 0;}			strlencommon(str, len);	return len;}
+size_t strlen16(const char16_t *str){if(!str){return 0;}	strlencommon(str, len);	return len;}
+size_t strlen32(const char32_t *str){if(!str){return 0;}	strlencommon(str, len);	return len;}
 
 char *strdup(const char *src){
 	const uint64_t tmp = strlen(src);

@@ -1,0 +1,10 @@
+LIBRARY "i.1.3.1"
+EXPORTS
+	KeyboardInit
+	KeyboardCount
+	KeyboardPoll
+	KeyboardFlush
+	GetPressedKey
+	IsKeyPressed
+	WaitTillKeyPress
+	GetKeyHoldTime

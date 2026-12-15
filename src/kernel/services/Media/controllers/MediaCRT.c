@@ -12,7 +12,7 @@ LocalAPICTimerCallbackDefinition(VMAMemoryPoll){
 	
 	//  We flush a Tag per Poll.
 	VmaTag *Tag = RVMA->MemoryTags + ((RVMA->TotalAllocations - 1) % Ctr);
-	if(!Tag || !RVMA->TotalAllocations){_DebugPrintf("\nNULL Tag");	return 0;}
+	if(!Tag || !RVMA->TotalAllocations){return 0;}
 	uint64_t cc = ((RVMA->TotalAllocations - 1) % Ctr);
 	for(; cc < RVMA->TotalAllocations; ++cc){if(Tag->Ready){break;}else{Tag++;}}
 	if(cc == RVMA->TotalAllocations){return UINT32_MAX;}
@@ -32,12 +32,12 @@ LocalAPICTimerCallbackDefinition(VMAMemoryPoll){
 //  FlushVideoMemory
 RawVideoMemoryAllocator *InitialiseVideoMemoryAllocator(void *videomemory, EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *_Mode){
 	RawVideoMemoryAllocator *RVMA = (RawVideoMemoryAllocator *)VMAIState(false, NULL);
-	memset(videomemory, 0, _Mode->PixelsPerScanLine * _Mode->VerticalResolution * sizeof(Pixel_t));
-	*RVMA = (RawVideoMemoryAllocator){
+	const uint64_t Bytes = _Mode->VerticalResolution * _Mode->PixelsPerScanLine * sizeof(Pixel_t);
+	memset(videomemory, 0, Bytes);	*RVMA = (RawVideoMemoryAllocator){
 		.MemoryTags = NULL, .TotalAllocations = 0, .Mode = *_Mode, 
-		.videomemory = AllocNonMapped(videomemory, __roundup(_Mode->VerticalResolution * _Mode->PixelsPerScanLine * sizeof(Pixel_t), PAGE_SIZE) / PAGE_SIZE, 
+		.videomemory = AllocNonMapped(videomemory, __roundupt(Bytes, PAGE_SIZE) / PAGE_SIZE, 
 			(ReadWritable | SupervisorMode | PageLevelWriteThroughEnable), 0x00), .vmphys = (uint64_t)videomemory
-	};	
+	};
 	_DebugPrintf("\nInitialised RVMA:\t{VM: 0x%0z, VMPhys: 0x%0z, MTags: 0x%0z, Mode: {HRes: %z, VRes: %z, PxPScanLine: %z, PxFmt: %z, BitMask: {%0z:%0z:%0z:%0z}}}", 
 		(uint64_t)RVMA->videomemory, (uint64_t)RVMA->vmphys, (uint64_t)RVMA->MemoryTags, (uint64_t)RVMA->Mode.HorizontalResolution, 
 		(uint64_t)RVMA->Mode.VerticalResolution, (uint64_t)RVMA->Mode.PixelsPerScanLine, (uint64_t)RVMA->Mode.PixelFormat, (uint64_t)RVMA->Mode.PixelInformation.ReservedMask, 

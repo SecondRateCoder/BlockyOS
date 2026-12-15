@@ -212,7 +212,7 @@ conf_fsroot *fmount(EFI_GUID GUID, EFI_GUID altGUID){
 				.clusterMap = readblocks(re, partition.base + (CLUSTERMAPOFFSET(fsroot_->confLogSectors) * fsroot_->confBlockSize), fsroot_->confClusterSize)
 			}, .GUID = GUID, .altGUID = altGUID
 		};
-		DEBUGPRINT(L"\nroot:\t{.root: {.CBS: %llu, .CCS: %llu, .CLS: %llu, .Ext: {.EN: %llu, .Tab: 0x%llu, .Min: %llu, .Total: %llu}, .Sig: \"%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c\", .Ver: %llu, .Loc: %llu}}\n\n", 
+		DEBUGPRINT(L"\nroot:\t{.root: {.CBS: %llu, .CCS: %llu, .CLS: %llu, .Ext: {.EN: %llu, .Tab: %llu, .Min: %llu, .Total: %llu}, .Sig: \"%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c\", .Ver: %llu, .Loc: %llu}}\n\n", 
 			(uint64_t)largeroot->root->confBlockSize, (uint64_t)largeroot->root->confClusterSize, (uint64_t)largeroot->root->confLogSectors, (uint64_t)largeroot->root->extension.ExtensionEnabled, 
 			(uint64_t)largeroot->root->extension.ExtensionTable, (uint64_t)largeroot->root->extension.MinimumExtensionSupport, (uint64_t)largeroot->root->extension.TotalExtensions, 
 			(uint64_t)largeroot->root->signature[0], (uint64_t)largeroot->root->signature[1], (uint64_t)largeroot->root->signature[2], (uint64_t)largeroot->root->signature[3], 

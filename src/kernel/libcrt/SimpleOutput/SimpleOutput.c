@@ -89,11 +89,12 @@ void SimpleCopyF(char *stream, uint64_t *size, const char **f, va_list ls){
 
 static __linkersection(.bss) char stream[EFI_PAGE_SIZE] = {0};
 void va_DebugPrintf(const char *f, va_list ls){
-	uint64_t size = sizeof(stream);
-	SimpleCopyF(stream, &size, &f, ls);
-	e9print(stream, size);
-	memset(stream, 0, size + 1);
-	return;
+	GatedExecution(Mtx, {
+		uint64_t size = sizeof(stream);
+		SimpleCopyF(stream, &size, &f, ls);
+		e9print(stream, size);
+		memset(stream, 0, size + 1);
+	});
 }
 
 void _DebugPrintf(const char *f, ...){

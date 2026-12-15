@@ -7,14 +7,14 @@
 #endif
 #define STR(Tok)	#Tok
 
-#define strncmp(a, b, len) memcmp((a), (b), (len))
-#define strcmp(a, b) (strlen(a) != strlen(b)? false: memcmp((a), (b), strlen(a)))
+#define strncmp(a, b, len)		memcmp((a), (b), (len))
+#define strcmp(a, b)			memcmp((a), (b), strlen(a))
 
-#define strncpy(dest, src, len) memcpy((dest), (src), (len))
-#define strcpy(dest, src) memcpy((dest), (src), __min(strlen(dest), strlen(src)))
+#define strncpy(dest, src, len)	memcpy((dest), (src), (len))
+#define strcpy(dest, src)		memcpy((dest), (src), strlen(src))
 
-#define strnclr(str, len) memset((str), 0, (len))
-#define strclr(str) memset((str), 0, strlen(str))
+#define strnclr(str, len)		memset((str), 0, (len))
+#define strclr(str)				memset((str), 0, strlen(str))
 
 #define strcheck(str, c) memcheckb((str), (c), strlen(str))
 

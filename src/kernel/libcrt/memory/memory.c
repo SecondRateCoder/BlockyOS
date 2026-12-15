@@ -96,7 +96,7 @@ errno_t memmove_s(void *__restrict a, size_t alen, const void *__restrict b, siz
 	if(!a || !b){return NullError;}
 	if(blen > alen){return OutOfBoundsError;}
 	void *temp = AllocatePages(InvalidPointer, blen, (ReadWritable | UserMode), 0x00, TypeMask1, sizeof(TypeMask1));
-	_DebugPrintf("\nmemmove_s:\t0x%0z", temp);
+	// _DebugPrintf("\nmemmove_s:\t0x%0z", temp);
 	if(temp == InvalidPointer){return NullError;}
 	memcpy(temp, b, blen);		memcpy(a, temp, blen);
 	FreePages(temp);

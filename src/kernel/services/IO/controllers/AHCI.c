@@ -37,6 +37,7 @@ ISRCallbackDefinition(AHCIHandler){
 			if(Int->DataMap[cc].Mtx){
 				_DebugPrintf("\nAHCI Interrupt Trigger for 0x%0z", cc);	
 				{const uint32_t PIS = *(uint32_t *)&Int->DataMap[cc].Port->InterruptStatus;	*((uint32_t *)&Int->DataMap[cc].Port->InterruptStatus) = PIS;}
+				{const uint32_t GIS = Int->MS->InterruptStatus;	Int->MS->InterruptStatus = GIS;}
 				UnlockMutex(*Int->DataMap[cc].Mtx);		Int->DataMap[cc] = (AHCIInterrupt_t){0};	Int->ActiveTransferBitmap &= ~(1ULL << cc);}}
 	}
 	UnlockMutex(Int->AHCIInterruptOccurMutex);
@@ -77,8 +78,7 @@ AHCIHandle_t ConfigureAHCIController(PCIDeviceID_t *DS, uint32_t DevEnableBitmas
 				MSI->MessageVector.MessageVectorHigh = 0;
 				MSI->MessageVector.RedirectionHint = false;
 				MSI->MessageControl.Enable = true;
-				MSI->MessageControl._64BitMessage = true;
-				MSI->MessageControl.MultipleMessageCount = PCIMSIMessageVal(1);
+				MSI->MessageControl.MultipleMessageEnable = PCIMSIMessageVal(1);
 				MSI->MessageDisableBitMask = ~DevEnableBitmask;
 				MSI->MessagePendingBitMask = 0x0;
 				MSI->MessageData.Assert = false;
@@ -166,27 +166,16 @@ static uint32_t AHCIBuildPRDT(HBAPRDEntry_t *T, uint32_t Max, uint64_t Virt, uin
 		Virt += Chunk;	Bytes -= Chunk;
 	}
 	if(N){T[N - 1].DWORD3.DataByteCount = Len - 1;	T[N - 1].DWORD3.CompletionInterruptEnable = 1;}
-	for(uint64_t cc = 0; cc < N; ++cc){_DebugPrintf("\n\tPRDT[%z]:\t{0x%0z-0x%0z}", (uint64_t)cc, 
-		((uint64_t)T[cc].DataBaseHigh << 32) + T[cc].DataBaseLow, 
-		((uint64_t)T[cc].DataBaseHigh << 32) + T[cc].DataBaseLow + T[cc].DWORD3.DataByteCount);}
+	// for(uint64_t cc = 0; cc < N; ++cc){_DebugPrintf("\n\tPRDT[%z]:\t{0x%0z-0x%0z}", (uint64_t)cc, 
+	// 	((uint64_t)T[cc].DataBaseHigh << 32) + T[cc].DataBaseLow, 
+	// 	((uint64_t)T[cc].DataBaseHigh << 32) + T[cc].DataBaseLow + T[cc].DWORD3.DataByteCount);}
 	return N;
 }
 static bool AHCIGenerateCommand(const HBADevicePort_t *Port, HBACommandHeader_t *In, bool Write, bool BIST, bool Reset, uint32_t *FIS, uint32_t FISDwords, uint64_t Virt, uint64_t *Bytes){
 	const AHCIH2D_t *H2DFIS = FIS && FISDwords? (const AHCIH2D_t *)FIS: NULL;
 	const bool PacketCommand = (H2DFIS && H2DFIS->DWORD0.Command == OPTICAL_PACKET) || (Port && Port->Signature == SATA_SIG_ATAPI);
-	// {//	Make sure the Inputted Virt lies on a Page's Start, and not within it.
-	// 	const PageCoordinate _PC = U64ToPageCoordinate(Virt);
-	// 	QuickPageWalk(_PC, Page){
-	// 		switch(PageLvl){
-	// 			case 3:	{if(Virt & BitMask(PAGE_SHIFT3)){_DebugPrintf("\nL3 Page Alignment Issue");	return false;}	break;}
-	// 			case 2:	{if(Virt & BitMask(PAGE_SHIFT2)){_DebugPrintf("\nL2 Page Alignment Issue");	return false;}	break;}
-	// 			case 1:	{if(Virt & BitMask(PAGE_SHIFT)){_DebugPrintf("\nL1 Page Alignment Issue");	return false;}	break;}
-	// 			default:{_DebugPrintf("\nNon-Mapped Virtual");	return false;}
-	// 		}
-	// 	}
-	// }
-	_DebugPrintf("\nGenerating AHCI Command:\t{W: %z, BIST: %z, R: %z, FIS: 0x%0z, FISL(DW): %z, V: 0x%0z, Bytes: 0x%0z(%z)}", 
-		(uint64_t)Write, (uint64_t)BIST, (uint64_t)Reset, FIS, (uint64_t)FISDwords, Virt, Bytes, Bytes? *Bytes: 0ULL);
+	// _DebugPrintf("\nGenerating AHCI Command:\t{W: %z, BIST: %z, R: %z, FIS: 0x%0z, FISL(DW): %z, V: 0x%0z, Bytes: 0x%0z(%z)}", 
+	// 	(uint64_t)Write, (uint64_t)BIST, (uint64_t)Reset, FIS, (uint64_t)FISDwords, Virt, Bytes, Bytes? *Bytes: 0ULL);
 	In->ATAPIbit = PacketCommand;
 	In->PRDTableLength = 0;
 	In->WriteFlag = Write;
@@ -257,11 +246,6 @@ static bool AHCIGenerateCommand(const HBADevicePort_t *Port, HBACommandHeader_t 
 		In->CommandFISDWORDLength = sizeof(AHCIH2D_t) / 4;
 	}else{In->CommandFISDWORDLength = FISDwords;}
 
-	// _DebugPrintf("\nCMD.FIS{");
-	// for(uint64_t cc = 0; cc < FISDwords; ++cc){_DebugPrintf("%0z ", (uint64_t)FIS[cc]);}
-	// _DebugPrintf(", ATAPI: {%0z:%0z:%0z:%0z:%0z:%0z:%0z:%0z:%0z:%0z:%0z:%0z:%0z:%0z:%0z:%0z}", SubCmd->ATAPICommand[0], SubCmd->ATAPICommand[1], SubCmd->ATAPICommand[2], 
-	// 	SubCmd->ATAPICommand[3], SubCmd->ATAPICommand[4], SubCmd->ATAPICommand[5], SubCmd->ATAPICommand[6], SubCmd->ATAPICommand[7], SubCmd->ATAPICommand[8], SubCmd->ATAPICommand[9], 
-	// 	SubCmd->ATAPICommand[10], SubCmd->ATAPICommand[11], SubCmd->ATAPICommand[12], SubCmd->ATAPICommand[13], SubCmd->ATAPICommand[14], SubCmd->ATAPICommand[15]);
 	if(Bytes){
 		In->PRDTableLength = AHCIBuildPRDT(SubCmd->Table, UINT16_MAX, Virt, __min(*Bytes, UINT16_MAX * nMB(4)));
 		if(!In->PRDTableLength){return false;}else{*Bytes -= __min(*Bytes, (uint64_t)UINT16_MAX * nMB(4));}
@@ -301,14 +285,14 @@ static bool AHCIComReset(HBADevicePort_t *P){
 	return false;
 }
 void AHCISpinPort(HBAMemorySpace_t *MS, HBADevicePort_t *Port, HBACommandHeader_t *Cmd, bool Stop, CommonMutex_t *SpinnableMtx){
-	_DebugPrintf("\nSpinning AHCI Port");
+	// _DebugPrintf("\tAHCI_PSPIN");
 	if(!HBAStartCmd(Port)){_DebugPrintf("\nFailed to Start");	return;}
 	if(AHCITriggerCommand(MS, Port, Cmd)){
 		if(SpinnableMtx){_DebugPrintf("\nUsing AHCI Interrupt");	MutexPoll(*SpinnableMtx);}else{
 			const uint32_t Index = ((uint64_t)MapPhysical((void *)Cmd) - (((uint64_t)Port->CommandListBaseHigh << 32) + Port->CommandListBaseLow)) / sizeof(HBACommandHeader_t);
-			while((Port->CommandIssue >> Index) & true){_DebugPrintf(".");	Sleep(NS, 50);
+			while((Port->CommandIssue >> Index) & true){Sleep(NS, 100);
 				if(Port->InterruptStatus.TaskFileErrorStatus || Port->TaskFileData.TransferError){
-					_DebugPrintf("\nTask File Error:\t0b%2z", Port->TaskFileData.Raw);	break;}
+					_DebugPrintf("\nTask File Error:\t0b%2z", Port->TaskFileData.Raw);	break;}	_DebugPrintf(".");
 			}}
 		if(Stop){HBAStopCmd(Port);}
 		Cmd->CommandFISDWORDLength = 0;
@@ -396,14 +380,14 @@ uint64_t AHCIPortLBS(HBAMemorySpace_t *MS, HBADevicePort_t *Port){
 		IDCache[N].IsATA = (Port->Signature != SATA_SIG_ATAPI);}
 	const uint16_t SectorInfo = IDCache[N].IsATA? IDCache[N].ATA.physical_logical_sector_size: 0;
 	if((SectorInfo & 0xC000) == 0x4000 && (SectorInfo & 0x1000) && IDCache[N].ATA.logical_sector_size_words){
-		_DebugPrintf("\t\tLSB:\t0x%0z", IDCache[N].ATA.logical_sector_size_words * 2);
+		// _DebugPrintf("\t\tLSB:\t0x%0z", IDCache[N].ATA.logical_sector_size_words * 2);
 		return (uint64_t)IDCache[N].ATA.logical_sector_size_words * 2;}
 	return 512;
 }
 HBACommandHeader_t **AHCIPostRead(HBAMemorySpace_t *MS, HBADevicePort_t *Port, uint64_t Address, uint64_t Virtual, uint64_t DWords, uint32_t *TabCnt){
 	const uint64_t SectorSize = AHCIPortLBS(MS, Port);
 	if(((DWords * 4) % SectorSize) != 0 || Address % SectorSize){return NULL;}
-	_DebugPrintf("\nREAD from 0x%0z of %z to VA: 0x%0z", Address, DWords, Virtual);
+	// _DebugPrintf("\nREAD from 0x%0z of %z to VA: 0x%0z", Address, DWords, Virtual);
 	DWords *= 4;	DWords = __roundupt(DWords, SectorSize);
 	HBACommandHeader_t **Out = NULL;
 	while(DWords){
@@ -427,14 +411,13 @@ HBACommandHeader_t **AHCIPostRead(HBAMemorySpace_t *MS, HBADevicePort_t *Port, u
 		DWords -= PostedBytes;
 		(*TabCnt)++;
 	}
-	_DebugPrintf("\tPosted READ");
 	return Out;
 }
 
 HBACommandHeader_t **AHCIPostWrite(HBAMemorySpace_t *MS, HBADevicePort_t *Port, uint64_t Address, uint64_t Virtual, uint64_t DWords, uint32_t *TabCnt){
 	const uint64_t SectorSize = AHCIPortLBS(MS, Port);
 	if(((DWords * 4) % SectorSize) != 0 || Address % SectorSize){return NULL;}
-	_DebugPrintf("\nWRITE to 0x%0z of %z to VA: 0x%0z", Address, DWords, Virtual);
+	// _DebugPrintf("\nWRITE to 0x%0z of %z to VA: 0x%0z", Address, DWords, Virtual);
 	DWords *= 4;	DWords = __roundupt(DWords, SectorSize);
 	HBACommandHeader_t **Out = NULL;
 	while(DWords){
@@ -457,6 +440,5 @@ HBACommandHeader_t **AHCIPostWrite(HBAMemorySpace_t *MS, HBADevicePort_t *Port, 
 		DWords -= PostedBytes;
 		(*TabCnt)++;
 	}
-	_DebugPrintf("\tPosted WRITE");
 	return Out;
 }

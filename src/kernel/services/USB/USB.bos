@@ -15,15 +15,14 @@
 	"INPUT": {
         "EXECUTABLE": [
             {
-				"OUTPUT": "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibUSB.dll", 
-				"CARGS": "-fPIC -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -nostdinc -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/src/kernel/services/hostfs/controllers/frat", 
-				"LARGS": "--section-alignment 4096 --file-alignment 4096 --image-base 0x0 -shared -flinker-output=dyn -Bsymbolic --out-implib C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibUSB.dll.a", 
+				"OUTPUT": "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibXHCI.dll", 
+				"CARGS": "-fPIC -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -nostdinc -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/", 
+				"LARGS": "--section-alignment 4096 --file-alignment 4096 --image-base 0x0 -shared -flinker-output=dyn -Bsymbolic --out-implib C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibXHCI.dll.a", 
 				"FILES": [
-					"C:/GitHub/BlockyOS/src/kernel/services/USB/USB.c",
-					"C:/GitHub/BlockyOS/src/kernel/services/USB/controllers/EHCI.c", 
-					"C:/GitHub/BlockyOS/src/kernel/services/USB/controllers/OHCI.c", 
-					"C:/GitHub/BlockyOS/src/kernel/services/USB/controllers/UHCI.c", 
+					"C:/GitHub/BlockyOS/src/kernel/services/USB/xhci/xhci.c", 
+					"C:/GitHub/BlockyOS/src/kernel/services/USB/xhci/xhci_driver.c", 
 					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll", 
+					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll", 
 					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll", 
 					"C:/GitHub/BlockyOS/src/kernel/services/USB/USB.def"
 				]
@@ -32,6 +31,8 @@
     }
 }
 
-FSFRAT.MAKE -p "SYSD/" -n "LibUSB.dll" -la "fc"
-FSFRAT.OPEN -p "SYSD/LibUSB.dll" -a "USB" -la "f"
-FSFRAT.WRITE -pp "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibUSB.dll" -ia "%USB%" -p 0 -n 0
+FSFRAT.MAKE -p "SYSD/" -n "LibXHCI.dll" -la "fc"
+FSFRAT.OPEN -p "SYSD/LibXHCI.dll" -a "USB" -la "f"
+FSFRAT.WRITE -pp "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibXHCI.dll" -ia "%USB%" -p 0 -n 0
+
+SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/services/USB/drivers/kbd/kbd.bos"

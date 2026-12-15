@@ -32,7 +32,9 @@
                 "_DEBUG",
                 "UNICODE",
                 "_UNICODE",
-                "__IMPORT"
+                "__IMPORT",
+                "ENDIAN_LITTLE",
+                "FINAL"
             ],
             "compilerPath": "C:/msys64/mingw64/bin/gcc.exe",
             "compilerArgs": [
@@ -55,7 +57,8 @@
                 "${workspaceFolder}/compile/toolchain/gnu-efi-build/x86_64/include/efi",
                 "${workspaceFolder}/compile/toolchain/gnu-efi-build/x86_64/include/efi/legacy",
                 "${workspaceFolder}/compile/toolchain/gnu-efi-build/x86_64/include/efi/protocol",
-                "${workspaceFolder}/compile/toolchain/gnu-efi-build/x86_64/include/efi/x86_64"
+                "${workspaceFolder}/compile/toolchain/gnu-efi-build/x86_64/include/efi/x86_64",
+                "${workspaceFolder}/src/kernel/services/USB/xhci"
             ],
             "mergeConfigurations": true,
             "cppStandard": "c++17"

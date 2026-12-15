@@ -60,6 +60,7 @@
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/ACPI/AML/AMLHelpers.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/PCIe/PCI.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/hardware/SSE/UTILS.asm", 
+					"C:/GitHub/BlockyOS/src/kernel/libcrt/scheduler/kscheduler.c", 
 					"C:/GitHub/BlockyOS/src/kernel/libcrt/libcrt.def"
 				]
 			}

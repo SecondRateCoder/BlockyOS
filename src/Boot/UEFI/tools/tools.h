@@ -68,7 +68,9 @@ typedef cword_t GPTeNSTR[GPTeNAMELEN];
 #define flagunset(v, f) ((v) &= ~(f))
 
 #define STR_HELPER(x) #x
-#define STR(x) STR_HELPER(x)
+#ifndef STR
+	#define STR(x) STR_HELPER(x)
+#endif
 
 static inline VOID IoWrite8Inline(UINT16 Port, UINT8 Value){
     __asm__ __volatile__ (

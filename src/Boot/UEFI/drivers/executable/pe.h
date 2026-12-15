@@ -17,7 +17,7 @@
 
 #define PeChar8ToU64(Char8)		*((uint64_t *)(Char8))
 
-#define PeHeaderOffsetAddress		0x3C
+#define PeHeaderOffsetAddress		(0x3C)
 #define PeDefaultNDataDirectories	16
 #define PeHeaderMagicStr			((char[4]){'P', 'E', 0, 0})
 #define PeHeaderMagicU32			(((UINT32)0) << 24) | (((UINT32)0) << 16) | (((UINT32)'E') << 8) | ((UINT32)'P')
@@ -30,9 +30,7 @@
 	PeRVAnSize *RVAs = (void *)(PTR) + sizeof(PeHeader) + (POH->mMagic == Pe32? sizeof(Pe32OptionalHeader): sizeof(Pe32PlusOptionalHeader));\
 	PeImageSectionHeader *PISHs = (void *)(PTR) + sizeof(PeHeader) + PH->mSizeOfOptionalHeader;
 #define RDecodePeExecutableHeader(PTR)																					\
-	PH = (void *)(PTR);																											\
-	POH = (void *)(PTR) + sizeof(PeHeader);																						\
-	POHPlus = (void *)(PTR)  +sizeof(PeHeader);																					\
+	PH = (void *)(PTR);	POH = (void *)(PTR) + sizeof(PeHeader);	POHPlus = (void *)(PTR)  +sizeof(PeHeader);				\
 	RVAs = (void *)(PTR) + sizeof(PeHeader) + (POH->mMagic == Pe32? sizeof(Pe32OptionalHeader): sizeof(Pe32PlusOptionalHeader));\
 	PISHs = (void *)(PTR) + sizeof(PeHeader) + PH->mSizeOfOptionalHeader;
 

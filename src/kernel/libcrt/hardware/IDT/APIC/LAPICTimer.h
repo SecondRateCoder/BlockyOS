@@ -14,8 +14,8 @@ struct LocalAPICTimerEvent_t;
 //	@param persistent	This is data passed on Initialisation.
 //	@param call			This is data passed by the previous call's return.
 #define LocalAPICTimerCallbackDefinition(NAME)		\
-	uint32_t __sysvabi NAME(uint32_t Ctr, void *Ctx)
-typedef uint32_t __sysvabi(*LocalAPICTimerCallback)(uint32_t Ctr, void *Ctx);
+	uint32_t __sysvabi NAME(uint32_t Ctr, void *Ctx, InterruptStackFrame_t *Frame)
+typedef uint32_t __sysvabi(*LocalAPICTimerCallback)(uint32_t Ctr, void *Ctx, InterruptStackFrame_t *Frame);
 typedef struct LocalAPICTimerEvent_t{
 	void						*context;
 	//	A callback can return false, to instantly delete itself.

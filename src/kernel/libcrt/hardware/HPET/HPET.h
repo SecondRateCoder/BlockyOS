@@ -79,8 +79,8 @@ typedef struct{
 
 //	Called from the interrupt handler when a comparator fires.
 //	Keep it short; the EOI is sent after it returns.
-typedef void (*HPETTimerCallback)(uint8_t Timer, void *Context);
-#define HPETTimerCallbackDefinition(NAME)	void NAME##HPET(uint8_t Timer, void *Context)
+typedef void (*HPETTimerCallback)(uint8_t Timer, void *Context, InterruptStackFrame_t *Frame);
+#define HPETTimerCallbackDefinition(NAME)	void NAME##HPET(uint8_t Timer, void *Context, InterruptStackFrame_t *Frame)
 
 //	Locates the HPET through ACPI, maps it, disables Legacy Replacement (so the PIT keeps IRQ0), 
 //	zeroes and starts the main counter. Safe to call more than once. Returns false if there is no usable HPET.

@@ -73,7 +73,7 @@ ISRCallbackDefinition(APICTimerEventHandler){
 			if(E->InfLifetime){if(!E->_Lifetime){E->_Lifetime = E->InitialLifetime;}
 			}else if(E->_Lifetime){E->_Lifetime--;	if(!E->_Lifetime){Remove = true;}}
 			if(!Remove){//	_DebugPrintf("\nCB: 0x%0z", E->Callback);
-				uint32_t Lifetime = E->Callback(E->InitialLifetime - E->_Lifetime, E->context);
+				uint32_t Lifetime = E->Callback(E->InitialLifetime - E->_Lifetime, E->context, Frame);
 				if(!Lifetime){Remove = true;}else{E->InitialLifetime = Lifetime;}
 			}
 		}
@@ -127,9 +127,7 @@ bool InitialiseAndCalibrateAPICTimer(uint8_t Priviledge, uint32_t Hertz){
 		// _DebugPrintf("\nSleeping...");
 		bool WasLAPICEnabled = IsLAPICEnabled();
 		EnableLocalAPIC(NULL);
-		__sti();
-		if(HPETIsPresent()){HPETDelayMS(10);}else{SleepMS(10);}
-		__cli();
+		__sti();	Sleep(MS, 10);	__cli();
 		if(!WasLAPICEnabled){DisableLocalAPIC(NULL);}
 		// _DebugPrintf("\nSleeping...");
 		

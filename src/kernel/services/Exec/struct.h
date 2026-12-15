@@ -5,8 +5,12 @@
 #include "kernel/libcrt/memory/string.h"
 #include "kernel/services/IO/hostfs/controllers/frat/frat.h"
 
-#include "enum.h"
 
+#ifndef FORCE_LOCAL_EXEC
+#include "src/Boot/UEFI/drivers/executable/enum.h"
+#include "src/Boot/UEFI/drivers/executable/struct.h"
+#else
+#include "enum.h"
 #ifdef __roundup
 	#undef __roundup
 #endif
@@ -18,14 +22,14 @@
 */
 
 // Read the Offset of the PeHeader from Address 0x3C.
-typedef struct PeHeader_t{
+typedef struct PeHeader{
 	//	"PE\0\0"
 	union{
 		char	mMagic[4];
 		uint32_t mUMagic;
 	};
 	// The number that identifies the type of target machine.
-	PeMachineType_t		mMachine;
+	PeMachineType		mMachine;
 	//	The number of sections.
 	//	This indicates the size of the section table.
 	uint16_t			mNumberOfSections;
@@ -42,8 +46,8 @@ typedef struct PeHeader_t{
 	//	The size of the optional header, which is required for executable files.
 	uint16_t			mSizeOfOptionalHeader;
 	//	The flags that indicate the attributes of the file.
-	PeCharacteristics_t	mCharacteristics;
-}__packed PeHeader_t;
+	PeCharacteristics	mCharacteristics;
+}__packed PeHeader;
 
 //* Source: "https://wiki.osdev.org/PE?__cf_chl_f_tk=.T9lp0m3.pXqaiO7WEjHNnPHRi0IizT0Sdh0f8gCWoc-1783009675-1.0.1.1-2_VObqX4vqRP0wizoNJxGCEW3LE17pF155H4lNteJTw"
 // Index	Position			Contents											Section			Notes
@@ -64,12 +68,12 @@ typedef struct PeHeader_t{
 // 13		200 	216			delay import descriptor RVA & size 		
 // 14		208 	224			Common Language Runtime (CLR) header RVA & size		.cormeta 	
 // 15		216 	232			reserved 		both fields must be zero 
-typedef struct PeRVAnSize_t{
+typedef struct PeRVAnSize{
 	uint32_t RVA, Size;
-}__packed PeRVAnSize_t, PeDataDirectory_t[];
+}__packed PeRVAnSize, PeDataDirectory[];
 
-typedef struct Pe32OptionalHeader_t{
-	PeOptionalHeaderType_t	mMagic; // 0x010b - PE32
+typedef struct Pe32OptionalHeader{
+	PeOptionalHeaderType	mMagic; // 0x010b - PE32
 	uint8_t					mMajorLinkerVersion;
 	uint8_t					mMinorLinkerVersion;
 	uint32_t				mSizeOfCode;
@@ -91,17 +95,17 @@ typedef struct Pe32OptionalHeader_t{
 	uint32_t				mSizeOfImage;
 	uint32_t				mSizeOfHeaders;
 	uint32_t				mCheckSum;
-	PeSubsystem_t			mSubsystem;
-	PeDllCharacteristics_t	mDllCharacteristics;
+	PeSubsystem			mSubsystem;
+	PeDllCharacteristics	mDllCharacteristics;
 	uint32_t				mSizeOfStackReserve;
 	uint32_t				mSizeOfStackCommit;
 	uint32_t				mSizeOfHeapReserve;
 	uint32_t				mSizeOfHeapCommit;
 	uint32_t				mLoaderFlags;
 	uint32_t				mNumberOfRvaAndSizes;
-}__packed Pe32OptionalHeader_t;
+}__packed Pe32OptionalHeader;
 typedef struct Pe32PlusOptionalHeader{
-	PeOptionalHeaderType_t	mMagic; // 0x020b - PE32+ (64 bit)
+	PeOptionalHeaderType	mMagic; // 0x020b - PE32+ (64 bit)
 	uint8_t					mMajorLinkerVersion;
 	uint8_t					mMinorLinkerVersion;
 	uint32_t				mSizeOfCode;
@@ -122,20 +126,20 @@ typedef struct Pe32PlusOptionalHeader{
 	uint32_t				mSizeOfImage;
 	uint32_t				mSizeOfHeaders;
 	uint32_t				mCheckSum;
-	PeSubsystem_t			mSubsystem;
-	PeDllCharacteristics_t	mDllCharacteristics;
+	PeSubsystem			mSubsystem;
+	PeDllCharacteristics	mDllCharacteristics;
 	uint64_t				mSizeOfStackReserve;
 	uint64_t				mSizeOfStackCommit;
 	uint64_t				mSizeOfHeapReserve;
 	uint64_t				mSizeOfHeapCommit;
 	uint32_t				mLoaderFlags;
 	uint32_t				mNumberOfRvaAndSizes;
-}__packed Pe32PlusOptionalHeader_t;
+}__packed Pe32PlusOptionalHeader;
 
 
 //	There is a Chunk of The PE32(+) Format that contains an array of These(Around 16 as since the Spec defines for 16, 
 //	although since this may change then we will work with __max(n, DefaultNDataDirectories))
-typedef struct PeImageSectionHeader_t{ // size 40 bytes
+typedef struct PeImageSectionHeader{ // size 40 bytes
 	char        				mName[8];
 	uint32_t    				mVirtualSize;
 	uint32_t    				mVirtualAddress;
@@ -145,8 +149,8 @@ typedef struct PeImageSectionHeader_t{ // size 40 bytes
 	uint32_t    				mPointerToLinenumbers;
 	uint16_t    				mNumberOfRelocations;
 	uint16_t    				mNumberOfLinenumbers;
-	PeSectionCharacteristics_t	mCharacteristics;
-}__packed PeImageSectionHeader_t;
+	PeSectionCharacteristics	mCharacteristics;
+}__packed PeImageSectionHeader;
 
 // At PeDataDirectory[0]
 
@@ -156,22 +160,22 @@ typedef struct{
 	uint32_t	mHandler;
 	uint32_t	mHandlerData;
 	uint32_t	mVirtualPrologAddress;
-}__packed Pe32MIPSExceptionDataEntry_t;
+}__packed Pe32MIPSExceptionDataEntry;
 typedef struct{
 	uint32_t	mAddressRVA;
 	uint32_t	mEndRVA;
 	uint32_t	mUnwindRVA;
-}__packed Pe32PlusExceptionDataEntry_t, PeItaniumExceptionDataEntry_t;
+}__packed Pe32PlusExceptionDataEntry, PeItaniumExceptionDataEntry;
 typedef struct{
 	uint32_t	mVirtualAddress;
 	uint32_t	mPrologLength	:	8;
 	uint32_t	mFunctionLength	:	22;
 	uint32_t	mIs32Bit		:	1;
 	uint32_t	mHasHandler		:	1;
-}__packed PeARMExceptionDataEntry_t, PePowerPCExceptionDataEntry_t, PeSH3WinCEExceptionDataEntry_t, PeSH4WinCEExceptionDataEntry_t;
+}__packed PeARMExceptionDataEntry, PePowerPCExceptionDataEntry, PeSH3WinCEExceptionDataEntry, PeSH4WinCEExceptionDataEntry;
 
-typedef struct PeResourceRootDirectory_t{
-	PeResourceType_t				mCharacteristics;
+typedef struct PeResourceRootDirectory{
+	PeResourceType				mCharacteristics;
 	uint32_t						mDateTimeStamp;
 	uint16_t						mVersionMajor, mVersionMinor;
 	//	The number of directory entries immediately following the table that use strings to identify Type, 
@@ -183,8 +187,8 @@ typedef struct PeResourceRootDirectory_t{
 	//		Name, 
 	//		Language entries. 
 	uint16_t						mNIDEntres;
-}__packed PeResourceRootDirectory_t;
-typedef struct PeResourceDirectoryEntry_t{
+}__packed PeResourceRootDirectory;
+typedef struct PeResourceDirectoryEntry{
 	union{
 		//	The actual Integer ID.
 		struct {
@@ -205,9 +209,9 @@ typedef struct PeResourceDirectoryEntry_t{
 			uint32_t mIsDirectory	:	1;
 		};
 	};
-}__packed PeResourceDirectoryEntry_t;
+}__packed PeResourceDirectoryEntry;
 
-typedef struct PeResourceString_t{
+typedef struct PeResourceString{
 	uint16_t mLength;
 	//	Binary		Comments
 	//	0xxxxxxx	Only byte of a 1-byte character encoding
@@ -216,23 +220,23 @@ typedef struct PeResourceString_t{
 	//	1110xxxx	First byte of a 3-byte character encoding
 	//	11110xxx	First byte of a 4-byte character encoding
 	char string[];
-}PeResourceString_t;
-typedef struct PeResourceDataEntry_t{
+}PeResourceString;
+typedef struct PeResourceDataEntry{
 	uint32_t	mDataRVA;
 	uint32_t	mDataSize;
 	//	The code page that is used to decode code point values within the resource data.
 	//	Typically, the code page would be the Unicode code page. 
 	uint32_t	mCodePage;
-}PeResourceDataEntry_t;
+}PeResourceDataEntry;
 
-typedef struct PeExportAddressEntry_t{
+typedef struct PeExportAddressEntry{
 	uint32_t mExportRVA;
-}__packed PeExportAddressEntry_t;
+}__packed PeExportAddressEntry;
 //	The Name Pointer refers to the Exported Name for an Index, 
 //	whilst the Ordinal Pointer RVAs refers to a Biased Indices to the Actual Addresses/Pointers that are exported.
 //	Since the Indices are the Same: 
 //		Then The Index of NamePtr[Name] corresponds to Index of OrdinalPtr[Ordinal]
-typedef struct PeExportDirectoryEntry_t{
+typedef struct PeExportDirectoryEntry{
 	uint32_t 	mExportFlags;
 	uint32_t 	TimeDateStamp;
 	uint16_t 	mVersionMajor, mVersionMinor;
@@ -250,9 +254,9 @@ typedef struct PeExportDirectoryEntry_t{
 	//	Ordinals are biased by the Ordinal Base field of the export directory table.
 	//	In other words, the ordinal base must be subtracted from the ordinals to obtain true indexes into the export address table.
 	uint32_t	OrdinalPointerRVA;
-}__packed PeExportDirectoryEntry_t;
+}__packed PeExportDirectoryEntry;
 
-typedef struct PeImportDirectoryEntry_t{
+typedef struct PeImportDirectoryEntry{
 	//	The RVA of the import lookup table.
 	//	This table contains a name or ordinal for each import.
 	uint32_t	ImportLookupTableRVA;
@@ -265,7 +269,7 @@ typedef struct PeImportDirectoryEntry_t{
 	//	The RVA of the import address table.
 	//	The contents of this table are identical to the contents of the import lookup table until the image is bound. 
 	uint32_t	ImportAddressTableRVA;
-}PeImportDirectoryEntry_t;
+}PeImportDirectoryEntry;
 
 // Terminator entry (all zeros)
 #define PE_IMPORT_DIRECTORY_TERMINATOR {0, 0, 0, 0, 0}
@@ -280,7 +284,7 @@ typedef struct PeImportDirectoryEntry_t{
 //	30-0		31			Hint/Name Table RVA		A 31-bit RVA of a hint/name table entry.
 //													This field is used only if the Ordinal/Name Flag bit field is 0 (import by name).
 //													For PE32+ bits 62-31 must be zero.
-typedef union PeImportLookupEntry32_t{
+typedef union PeImportLookupEntry32{
     uint32_t Raw;
     struct{
         // Bit 0-30: RVA to the Hint/Name table entry (if ImportByOrdinal is 0)
@@ -289,7 +293,7 @@ typedef union PeImportLookupEntry32_t{
         // Bit 31: 1 if imported by ordinal, 0 if imported by name
         uint32_t ImportByOrdinal        : 1;
     }Bits;
-}__packed PeImportLookupEntry32_t;
+}__packed PeImportLookupEntry32;
 // Import Lookup Table Entry (ILT) - PE32+
 //	Bit(s)		Size		Bit-field				Description
 //	63			1			Ordinal/Name Flag		If this bit is set, import by ordinal. Otherwise, import by name.
@@ -300,7 +304,7 @@ typedef union PeImportLookupEntry32_t{
 //	30-0		31			Hint/Name Table RVA		A 31-bit RVA of a hint/name table entry.
 //													This field is used only if the Ordinal/Name Flag bit field is 0 (import by name).
 //													For PE32+ bits 62-31 must be zero.
-typedef union PeImportLookupEntry64_t{
+typedef union PeImportLookupEntry64{
     uint64_t Raw;
     struct{
         // Bit 0-62: RVA to Hint/Name table entry / Ordinal number
@@ -308,20 +312,20 @@ typedef union PeImportLookupEntry64_t{
         // Bit 63: 1 if imported by ordinal, 0 if imported by name
         uint64_t ImportByOrdinal        : 1;
     }Bits;
-}__packed PeImportLookupEntry64_t;
+}__packed PeImportLookupEntry64;
 
 // Import Name Entry (when importing by name)
-typedef struct PeImportNameEntry_t{
+typedef struct PeImportNameEntry{
     uint16_t Hint;                      // Index into Export Name Pointer table (for faster lookup)
     char Name[];                       // NULL-terminated name string (variable length)
-}__packed PeImportNameEntry_t, PeImportHintEntry_t;
+}__packed PeImportNameEntry, PeImportHintEntry;
 
 // Macros for relocation entry
 #define PE_RELOC_OFFSET(entry)          ((entry).Data & 0x0FFF)
 #define PE_RELOC_TYPE(entry)            (((entry).Data >> 12) & 0x0F)
 // Base Relocation Block Header
 // Relocation Entry (within each block)
-typedef union PeRelocationEntry_t{
+typedef union PeRelocationEntry{
 	uint16_t Raw;
 	struct{
 		//	The Offset within the Page, that this Relocation is in.
@@ -331,15 +335,15 @@ typedef union PeRelocationEntry_t{
 	}__packed;
 }__packed PeRelocationEntry_t, PeRelocationTable_t[];
 // Relocations within a 4kB Page.
-typedef struct PeBaseRelocationBlock_t{
+typedef struct PeBaseRelocationBlock{
 	//	This is the base address of the 4KB page.
 	//	All individual relocation entries inside this block are small offsets relative to this single address.
     uint32_t PageRVA;
 	// Total Size of this relocation block, Being All Relocation Entries + Relocation Base
     uint32_t BlockSize;
-}__packed PeBaseRelocationBlock_t;
+}__packed PeBaseRelocationBlock;
 
-typedef union PeUnwindCode_t{
+typedef union PeUnwindCode{
     struct {
 		/* Offset in the prolog where the operation occurs */
         uint8_t CodeOffset;     
@@ -350,7 +354,7 @@ typedef union PeUnwindCode_t{
     };
 	/* Used as raw 16-bit offset by ALLOC_LARGE, SAVE_NONVOL, etc. */
     uint16_t FrameOffset;       
-}PeUnwindCode_t;
+}PeUnwindCode;
 /*
  * Note: Variable fields follow the UnwindCode array based on alignment and flags:
  * * 1. If CountOfCodes is odd: 
@@ -361,7 +365,7 @@ typedef union PeUnwindCode_t{
  * 3. Else if (Flags & UNW_FLAG_CHAININFO):
  * 		RuntimeFunction ChainedFunction;	// Primary function bounds/unwind info
  */
-typedef struct PeUnwindInfo_t{
+typedef struct PeUnwindInfo{
 	/* Unwind info version (currently 1 or 2) */
     uint8_t Version       : 3;
 	/* Bitmask of UnwindFlags */
@@ -375,40 +379,39 @@ typedef struct PeUnwindInfo_t{
 	/* Scaled frame pointer offset: FP = RSP - (FrameOffset * 16) */
     uint8_t FrameOffset   : 4;
 	/* Variable-length array of UnwindCode entries [CountOfCodes] */
-    PeUnwindCode_t UnwindCode[];
+    PeUnwindCode UnwindCode[];
+}PeUnwindInfo;
 
-}PeUnwindInfo_t;
 
-
-typedef struct ExpandedPeExecutable_t{
+typedef struct ExpandedPeExecutable{
 	void *Raw;
 	fhandle *fh;
 	struct{
-		PeHeader_t *Header;
+		PeHeader *Header;
 		union{
-			PeOptionalHeaderType_t HeaderType;
-			Pe32OptionalHeader_t *Pe32;
-			Pe32PlusOptionalHeader_t *Pe32Plus;
+			PeOptionalHeaderType HeaderType;
+			Pe32OptionalHeader *Pe32;
+			Pe32PlusOptionalHeader *Pe32Plus;
 		}Opt;
-		PeRVAnSize_t *RVAs;
-		PeImageSectionHeader_t *SectionTable;
+		PeRVAnSize *RVAs;
+		PeImageSectionHeader *SectionTable;
 		
 		struct{
 			void *Raw;
-			PeExportDirectoryEntry_t *Export;
+			PeExportDirectoryEntry *Export;
 			uint32_t *NamePointerRVAs;
 			uint16_t *Ordinals;
-			PeExportAddressEntry_t *RawExportAddresses;
+			PeExportAddressEntry *RawExportAddresses;
 		}exp;
 
 		struct{
 			void *Raw;
-			PeImportDirectoryEntry_t *imports;
+			PeImportDirectoryEntry *imports;
 			uint32_t nImports, *nEntries;
 			struct{
 				union{
-					PeImportLookupEntry32_t **ImportLookups32;
-					PeImportLookupEntry64_t **ImportLookups64;
+					PeImportLookupEntry32 **ImportLookups32;
+					PeImportLookupEntry64 **ImportLookups64;
 				}lookups;
 			}perImport;
 		}imp;
@@ -416,44 +419,45 @@ typedef struct ExpandedPeExecutable_t{
 		struct{
 			union{
 				void *Raw;
-				PeBaseRelocationBlock_t *relocations;
+				PeBaseRelocationBlock *relocations;
 			}data;
 			uint32_t nRelocationBlocks;
 		}reloc;
 		union{
 			void *Raw;
-			Pe32MIPSExceptionDataEntry_t	*ExceptionTableMIPS;
-			Pe32PlusExceptionDataEntry_t	*ExceptionTable64;
-			PeItaniumExceptionDataEntry_t	*ExceptionTableItanium;
-			PeARMExceptionDataEntry_t		*ExceptionTableARM;
-			PePowerPCExceptionDataEntry_t	*ExceptionTablePowerPC;
-			PeSH3WinCEExceptionDataEntry_t	*ExceptionTableSH3WinCE;
-			PeSH4WinCEExceptionDataEntry_t	*ExceptionTableSH4WinCE;
+			Pe32MIPSExceptionDataEntry	*ExceptionTableMIPS;
+			Pe32PlusExceptionDataEntry	*ExceptionTable64;
+			PeItaniumExceptionDataEntry	*ExceptionTableItanium;
+			PeARMExceptionDataEntry		*ExceptionTableARM;
+			PePowerPCExceptionDataEntry	*ExceptionTablePowerPC;
+			PeSH3WinCEExceptionDataEntry	*ExceptionTableSH3WinCE;
+			PeSH4WinCEExceptionDataEntry	*ExceptionTableSH4WinCE;
 		}exception;
 		struct{
 			void *Raw;
-			PeResourceRootDirectory_t	*RootDirectory;
+			PeResourceRootDirectory	*RootDirectory;
 			struct{
 				union{
 					void *Raw;
-					PeResourceDirectoryEntry_t	*ResourceEntries;
+					PeResourceDirectoryEntry	*ResourceEntries;
 				};
 			}REntries;
 		}rsrc;
 	}Fmt;
-}ExpandedPeExecutable_t;
+}ExpandedPeExecutable;
 
-typedef struct LoadedPeSection_t{
+typedef struct LoadedPeSection{
 	char Name[8];
 	void *Base;
 	uint64_t Limit;
-}LoadedPeSection_t;
-typedef struct LoadedPeExecutable_t{
+}LoadedPeSection;
+typedef struct LoadedPeExecutable{
 	void						*Base, 
 								*EntryPoint;
 	char						*Name;
-	ExpandedPeExecutable_t		*This;
-	LoadedPeSection_t			*Sections;
+	ExpandedPeExecutable		*This;
+	LoadedPeSection			*Sections;
 	uint16_t					NSections, NDependencies;
-	struct LoadedPeExecutable_t	**Dependencies;
-}LoadedPeExecutable_t;
+	struct LoadedPeExecutable	**Dependencies;
+}LoadedPeExecutable;
+#endif

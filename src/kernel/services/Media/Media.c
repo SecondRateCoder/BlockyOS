@@ -9,10 +9,6 @@ void *RequestVideoMemory(RawVideoMemoryAllocator *HND,
 
 bool InitaliseVMA(void *videomemory, EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *Mode){
     if(((RawVideoMemoryAllocator *)VMAIState(false, NULL))->videomemory){return true;}
-	// _DebugPrintf("pre:  H=%z V=%z Mode=0x%0z vm=0x%0z size=0x%0z",
-	// 	(uint64_t)Mode->HorizontalResolution, (uint64_t)Mode->VerticalResolution,
-	// 	(uint64_t)&Mode, (uint64_t)videomemory,
-	// 	(uint64_t)(Mode->HorizontalResolution * Mode->VerticalResolution * sizeof(Pixel_t)));
 	uint64_t out = (uint64_t)(InitialiseVideoMemoryAllocator(videomemory, Mode))->videomemory;
 	SetINFOSeverity(0);	SetDEBUGSeverity(0);	SetERRORSeverity(0);
 	return out;
@@ -68,17 +64,18 @@ bool VideoPrintf(uint64_t pixel, uint32_t Scale, char *fmt, ...){
 }
 bool va_VideoPrintf(uint64_t pixel, uint32_t Scale, char *fmt, va_list ls){
 	if(!vmcontext || !GlobalGlyphs || !GlobalGlyphTableLength){return false;}
-	uint64_t streamsize = sizeof(stdout);
-	EFI_GRAPHICS_OUTPUT_MODE_INFORMATION Mode = ((RawVideoMemoryAllocator *)VMAIState(false, NULL))->Mode;
-	Mode.HorizontalResolution = vmcontextW;
-	Mode.VerticalResolution = vmcontextH;
-	Mode.PixelsPerScanLine = __min(vmcontextW, Mode.PixelsPerScanLine);
-	TextCopyF(stdout, &streamsize, (const char **)&fmt, ls);
-	PrintText8ByGlyph(vmcontext, &vmcontextMemoryX, &vmcontextMemoryY, (const FontGlyph **)GlobalGlyphs, GlobalGlyphTableLength, pixel, stdout, Scale, &Mode);
-	{va_list _ls;	va_copy(_ls, ls);	va_DebugPrintf(fmt, _ls);	va_end(_ls);}
-	//	The issue seems to be a Race Condition.
-	{InitStaticMutex(Mtx);	UnlockMutex(Mtx);	PreflushVideoMemory(vmcontext, &Mtx);	MutexPoll(Mtx);}
-	// _DebugPrintf("\nVideo Test");
+	GatedExecution(Mtx, {
+		uint64_t streamsize = sizeof(stdout);
+		EFI_GRAPHICS_OUTPUT_MODE_INFORMATION Mode = ((RawVideoMemoryAllocator *)VMAIState(false, NULL))->Mode;
+		Mode.HorizontalResolution = vmcontextW;
+		Mode.VerticalResolution = vmcontextH;
+		Mode.PixelsPerScanLine = __min(vmcontextW, Mode.PixelsPerScanLine);
+		va_TextCopyF(stdout, &streamsize, (const char **)&fmt, ls);
+		PrintText8ByGlyph(vmcontext, &vmcontextMemoryX, &vmcontextMemoryY, (const FontGlyph **)GlobalGlyphs, GlobalGlyphTableLength, pixel, stdout, Scale, &Mode);
+		{va_list _ls;	va_copy(_ls, ls);	va_DebugPrintf(fmt, _ls);	va_end(_ls);}
+		//	The issue seems to be a Race Condition.
+		{InitStaticMutex(Mtx);	UnlockMutex(Mtx);	PreflushVideoMemory(vmcontext, &Mtx);	MutexPoll(Mtx);}
+	});
 	return true;
 }
 

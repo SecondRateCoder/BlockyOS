@@ -6,7 +6,7 @@ EXPORTS
 	FreeVideoMemory
 	VideoPrintf
 	SelectVideoContext
-	TextCopyF
+	va_TextCopyF
 	PrintGlyph
 	PrintText8ByGlyph
 	PlacePixel8Bpp
@@ -21,3 +21,4 @@ EXPORTS
 	SetERRORSeverity
 	SetDEBUGSeverity
 	VMGetCurrentCtx
+	TextCopyF

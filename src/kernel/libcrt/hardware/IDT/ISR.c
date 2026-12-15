@@ -136,8 +136,7 @@ ISRCallback *ISRSetCallback(uint8_t Vector, uint8_t IST, void *StackHeader,
 			if(ReadIDTR(&IR) && ReadGDTR(&GR)){
 				GDTSystemSegmentDescriptor64 *Entry = (GDTSystemSegmentDescriptor64 *)(GR.Base + _ReadLTR());
 				TSS_t *_TSS = (TSS_t *)GDTGetAddress(*Entry);
-				if(!_TSS->IST[IST]){
-					_TSS->IST[IST] = (uint64_t)(AllocatePages(InvalidPointer, DefaultStackSize, 
+				if(!_TSS->IST[IST]){_TSS->IST[IST] = (uint64_t)(AllocatePages(InvalidPointer, DefaultStackSize, 
 						ReadWritable | SupervisorMode, 0x00, TypeMask1, sizeof(TypeMask1)) + DefaultStackSize) - (sizeof(uint64_t) * 4);
 					if(_TSS->IST[IST] == InvalidPointer64){_DebugPrintf("\nFailed to allocate TSS");	GatedReturn(Mtx, NULL);}
 				}
@@ -146,12 +145,11 @@ ISRCallback *ISRSetCallback(uint8_t Vector, uint8_t IST, void *StackHeader,
 				Tmp[1] = (uint64_t)Segment;
 				uint64_t _StackHdr = (uint64_t)StackHeader;
 				Tmp[2] = _StackHdr;
-				// _DebugPrintf("\nInterrupt Stack: 0x%0z\t{0x%0z: 0x%0z: 0x%0z}", Tmp, Tmp[0], Tmp[1], Tmp[2]);
 				SetIDTe((IDTEntry64 *)(uintptr_t)IR.Base, Vector, 0, Segment, Priv, IST + 1, TrapGate? _64BitTrapGate: _64BitInterruptGate, true);
-				// _DebugPrintf("\nISR: 0x%0z", InterruptCallbacks[Vector]);
 				//	Change TSS Busy Status before reloading GDTR
 				Entry->ABType = TSS64BitAvailable;
 				_LoadGDTR(&GR, _ReadLTR(), GDTCodeSegment, GDTDataSegment);
+				_DebugPrintf("\tReturning");
 				GatedReturn(Mtx, (ISRCallback *)(InterruptCallbacks + Vector));
 			}
 		}else{_DebugPrintf("ISR Already Set");}
@@ -185,14 +183,8 @@ void *ISRGetStackHeader(uint32_t Vector){
 		GDTR64 GR = {0};
 		if(ReadIDTR(&IR) && ReadGDTR(&GR)){
 			IDTEntry64 *E = (void *)(IR.Base + (sizeof(IDTEntry64) * Vector));
-			// _DebugPrintf("\nIDTR: 0x%0z", E);
 			GDTSystemSegmentDescriptor64 *Entry = (GDTSystemSegmentDescriptor64 *)(GR.Base + _ReadLTR());
-			// _DebugPrintf("\nGDTSS: 0x%0z", Entry);
 			TSS_t *_TSS = (TSS_t *)GDTGetAddress(*Entry);
-			// _DebugPrintf("\nTSS: 0x%0z: {0x%0z, 0x%0z, 0x%0z, 0x%0z, 0x%0z, 0x%0z}", 
-			// 	_TSS, (uint64_t)_TSS->IST[0], _TSS->IST[1], _TSS->IST[2], 
-			// 	_TSS->IST[3], _TSS->IST[4], _TSS->IST[5], _TSS->IST[6]);
-			// _DebugPrintf("\nISR Stack header: 0x%0z", ((uint64_t *)(_TSS->IST[E->InterruptStackTableOffset - 1]))[2]);
 			return (void *)((uint64_t *)(_TSS->IST[E->InterruptStackTableOffset - 1]))[2];
 		}
 	}
@@ -260,8 +252,6 @@ void DecodeGPFault(InterruptStackFrame_t *frame){
 		uint8_t ext = frame->ErrorCode & 0x1, tbl = (frame->ErrorCode >> 1) & 0x3;
 		uint16_t index = (frame->ErrorCode >> 3) & 0x1FFF;
 		const char *tblName = (tbl == 0)? "GDT" : ((tbl == 2)? "LDT": "IDT");
-		// _DebugPrintf("\nError Code: 0x%0z -> Table: %s | Index: 0x%0z (Offset: 0x%0z) | External: %z",
-		// 	frame->ErrorCode, tblName, (uint64_t)index, (uint64_t)(index * (tbl == 1 || tbl == 3 ? 16 : 8)), (uint64_t)ext);
 		GDTR64 GR = {0};
 		if(!ReadGDTR(&GR)){_DebugPrintf("\nInvalid GDTR");	return;}
 		void *GDT = (void *)GR.Base + (index * sizeof(GDTDescriptor));
@@ -343,10 +333,10 @@ ISRCallbackDefinition(GeneralProtection){if(!ErrorCountdown){_DebugPrintf("\nErr
 		case 0b10:	{Src = "LDT";	break;}
 		default:	{Src = "IDT";	break;}
 	}
-	_DebugPrintf("\n#GP at 0x%0z\t{External: %z, Source: %s, Selector:  0x%0z}", Frame->RIP, 
+	_DebugPrintf("\n#GP\t0x%0z\t{Ext: %z, Src: %s, Selector:  0x%0z}", Frame->RIP, 
 		(uint64_t)(Frame->ErrorCode & 0x1), Src, (uint64_t)(Frame->ErrorCode >> 3) & 0x1FFFULL);	DecodeGPFault(Frame);	ISRCallbackTrapReturn;}
 ISRCallbackDefinition(PageFault){if(!ErrorCountdown){_DebugPrintf("\nError Rate Unbounded, Halting CPU");	__chalt(true);}	ErrorCountdown--;
-	_DebugPrintf("\n#PF at 0x%0z(VA: 0x%0z)\t0b%2z{P: %z, W: %z, PIViolation: %z, IPTViolation: %z, ExViolation %z, PKViolation %z, SSViolation %z, SGExtViolation %z}", 
+	_DebugPrintf("\n#PF\t0x%0z(VA: 0x%0z)\t0b%2z{P: %z, W: %z, InvBits: %z, IPT: %z, Exec %z, ProtKey %z, ShadowStack %z, SoftwareGuardExt %z}", 
 		Frame->RIP, Frame->CR2, Frame->ErrorCode, (uint64_t)(Frame->ErrorCode & 0x1), (uint64_t)((Frame->ErrorCode >> 1) & 0x1), (uint64_t)((Frame->ErrorCode >> 2) & 0x1), (uint64_t)((Frame->ErrorCode >> 3) & 0x1), (uint64_t)((Frame->ErrorCode >> 4) & 0x1), 
 		(uint64_t)((Frame->ErrorCode >> 5) & 0x1), (uint64_t)((Frame->ErrorCode >> 6) & 0x1), (uint64_t)((Frame->ErrorCode >> 15) & 0x1));	PrintPage(U64ToPageCoordinate(Frame->CR2));	ISRCallbackTrapReturn;}
 ISRCallbackDefinition(x87FPUError){if(!ErrorCountdown){_DebugPrintf("\nError Rate Unbounded, Halting CPU");	__chalt(true);}	ErrorCountdown--;

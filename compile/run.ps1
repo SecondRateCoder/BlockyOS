@@ -63,12 +63,10 @@ $ovmfvars = Join-Path $firmwarefolder 'OVMF_VARS.fd'
 $args_qemu = @(
 	'-vga', 'std', 
 	'-cpu', 'Skylake-Client-v4,+pdpe1gb,pmu=off', 
-	'-m', '4G', 
-	'-d', 'int,cpu_reset', '-no-reboot', '-no-shutdown', 
+	'-m', '4G', '-no-reboot', '-no-shutdown', 
 	'-accel', "$(if($IsLinux){'kvm'}elseif($IsMacOS){'hvf'}elseif($IsWindows){'whpx'}else{'tcg'})",
 	'-machine', 'q35', '-smp', '2', 
-	'-net', 'none',
-	'-serial', 'stdio',
+	'-net', 'none', 
 	'-L', $firmwarefolder,
 	'-drive', "if=pflash,format=raw,readonly=on,file=$($ovmfcode)",
 	'-drive', "file=$($Image),format=raw,if=none,id=maindrive", 
@@ -78,9 +76,8 @@ $args_qemu = @(
 	'-device', $(if($IsLinux){'virtio-gpu-pci,hostmem=256M,blob=true'}else{'virtio-gpu-pci'}), 
 	'-device', 'pcie-root-port,id=rp1,slot=1,chassis=1', 
 
-	'-usb', '-device', 'usb-ehci,id=ehci_', 
-	'-device', 'usb-kbd,bus=ehci_.0', '-device', 'usb-mouse,bus=ehci_.0', 
-	'-display', 'sdl,gl=on'
+	'-device', 'qemu-xhci,id=xhci', '-device', 'usb-kbd,bus=xhci.0', 
+	'-display', 'sdl,gl=on', '-serial', 'none', '-monitor', 'tcp:127.0.0.1:5555,server,nowait'
 )
 if($enablevars){$args_qemu += '-drive', "if=pflash,format=raw,file=$($ovmfvars)"}
 # if($imagetype -eq 'debug'){$args_qemu += '-s', '-S'}

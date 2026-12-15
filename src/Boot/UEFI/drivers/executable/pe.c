@@ -249,7 +249,7 @@ const char *PeMachineTypeToString(PeMachineType Machine){
         case PeMachineType_SH3DSP:       return MAKESTR(PeMachineType_SH3DSP);
         case PeMachineType_SH4:          return MAKESTR(PeMachineType_SH4);
         case PeMachineType_SH5:          return MAKESTR(PeMachineType_SH5);
-        case PeMachineType_THUMB:        return MAKESTR(PeMachineType_THUMB);
+        case PeMachineTypeHUMB:        return MAKESTR(PeMachineTypeHUMB);
         case PeMachineType_WCEMIPSV2:    return MAKESTR(PeMachineType_WCEMIPSV2);
         case PeMachineType_UNKNOWN:
         default:                         return MAKESTR(PeMachineType_UNKNOWN);
@@ -369,7 +369,7 @@ void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, UINT32 DataMax){
 	if(EXE->Fmt.Opt.Pe32->mMagic == Pe32){
 		char *DllCharacteristicsString = PeDllCharacteristicsToString((UINT64)EXE->Fmt.Opt.Pe32->mDllCharacteristics), 
 			*SubsystemString = (char *)PeSubsystemToString((UINT64)EXE->Fmt.Opt.Pe32->mSubsystem);
-		Print(L"\n\tOptional(32-bit): {"
+		Print(L"\n\tOptional(32/64-bit): {"
 			"\n    .Magic\t%a"
 			"\n    .LinkerVersion\t[%llu:%llu]"
 			"\n    .SizeOfCode\t%llu"
@@ -411,7 +411,7 @@ void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, UINT32 DataMax){
 	}else if(EXE->Fmt.Opt.Pe32->mMagic == Pe32Plus){
 		char *DllCharacteristicsString = PeDllCharacteristicsToString((UINT64)EXE->Fmt.Opt.Pe32Plus->mDllCharacteristics), 
 			*SubsystemString = (char *)PeSubsystemToString((UINT64)EXE->Fmt.Opt.Pe32Plus->mSubsystem);
-		Print(L"\n\tOptional(32-bit): {"
+		Print(L"\n\tOptional(32/64-bit): {"
 			"\n    .Magic\t%a"
 			"\n    .LinkerVersion\t[%llu:%llu]"
 			"\n    .SizeOfCode\t%llu"

@@ -87,11 +87,11 @@ static bool ResolveReloc(LoadedPeExecutable *Binary){
 }
 
 
-static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t InfoMax, socket_t *drive, LoadedPeExecutable *Root){
+static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t InfoMax, socket_t *drive, LoadedPeExecutable *Install, LoadedPeExecutable *TreeRoot){
 	char *largs = "f";
 	socket_ret rt = socketfcall(drive, open, file, largs);
 	if(socketreterr(rt, sizeof(socket_t))){
-		DEBUGPRINT(L"\nFailed to Binary File %a\tError Code: %llu[%llu:%llu]", file, (UINT64)rt.errout, (UINT64)rt.data, (UINT64)rt.nData);
+		DEBUGPRINT(L"\nFailed to open Pe File %a\tError Code: %llu[%llu:%llu]", file, (UINT64)rt.errout, (UINT64)rt.data, (UINT64)rt.nData);
 		return NULL;
 	}else{DEBUGPRINT(L"\nOpened Binary File %a", file);}
 	socket_t *this = rt.data;
@@ -100,21 +100,22 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 	void *ImageBase = NULL;
 	uefi_call_wrapper(gBS->AllocatePages, 0, AllocateAnyPages, KernelBinarySpace, 
 		__roundup((Exe->Fmt.Opt.Pe32->mMagic == Pe32? Exe->Fmt.Opt.Pe32->mSizeOfImage: Exe->Fmt.Opt.Pe32Plus->mSizeOfImage), EFI_PAGE_SIZE) / EFI_PAGE_SIZE, &ImageBase);
+	DEBUGPRINT(L"\nVSize:\t%llu", __roundup((Exe->Fmt.Opt.Pe32->mMagic == Pe32? Exe->Fmt.Opt.Pe32->mSizeOfImage: Exe->Fmt.Opt.Pe32Plus->mSizeOfImage), EFI_PAGE_SIZE));
 	__memset(ImageBase, 0, __roundup((Exe->Fmt.Opt.Pe32->mMagic == Pe32? Exe->Fmt.Opt.Pe32->mSizeOfImage: Exe->Fmt.Opt.Pe32Plus->mSizeOfImage), EFI_PAGE_SIZE));
 	DEBUGPRINT(L"\nAllocated Executable %a at Address %p", file, ImageBase);
-	if((Root->NDependencies % 2) == 0){
-		if(Root->Dependencies){
-			Root->Dependencies = __realloc(Root->Dependencies, 
-				Root->NDependencies * sizeof(LoadedPeExecutable *), (Root->NDependencies + 2) * sizeof(LoadedPeExecutable *));}
-		else{Root->Dependencies = __calloc(2, sizeof(LoadedPeExecutable *));}
+	if((Install->NDependencies % 2) == 0){
+		if(Install->Dependencies){
+			Install->Dependencies = __realloc(Install->Dependencies, 
+				Install->NDependencies * sizeof(LoadedPeExecutable *), (Install->NDependencies + 2) * sizeof(LoadedPeExecutable *));}
+		else{Install->Dependencies = __calloc(2, sizeof(LoadedPeExecutable *));}
 	}
 	char *fname = NULL;		{
 		for(UINT32 cc = __strlen((char *)file); cc > 0; --cc){if((file[cc] == '\\') || (file[cc] == '/')){fname = (char *)(file + cc + 1);	break;}}
 		if(!fname){fname = (char *)file;}
 	}
-	Root->NDependencies++;
-	Root->Dependencies[Root->NDependencies - 1] = __calloc(1, sizeof(LoadedPeExecutable));		
-	*(Root->Dependencies[Root->NDependencies - 1]) = (LoadedPeExecutable){
+	Install->NDependencies++;
+	Install->Dependencies[Install->NDependencies - 1] = __calloc(1, sizeof(LoadedPeExecutable));		
+	*(Install->Dependencies[Install->NDependencies - 1]) = (LoadedPeExecutable){
 		.Dependencies = NULL, .Name = __strdup(fname), .NDependencies = 0, .NSections = 0, .Sections = NULL, .This = Exe, .Base = ImageBase, 
 		.EntryPoint = ImageBase + (Exe->Fmt.Opt.Pe32->mMagic == Pe32? Exe->Fmt.Opt.Pe32->mAddressOfEntryPoint: Exe->Fmt.Opt.Pe32Plus->mAddressOfEntryPoint)
 	};
@@ -145,7 +146,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 					Exe->Fmt.imp.imports[ImportEntry].NameRVA, PeImportSection, Exe->Fmt.imp.Raw, Exe->Raw);
 				if(!LibName){socketfcall(this, close, 0); return NULL;}
 				LoadedPeExecutable *Import = NULL;
-				if(!(Import = SearchBinary(Root, LibName))){
+				if(!(Import = SearchBinary(TreeRoot, LibName))){
 					//	Load the Dependency, Generate the Path.
 					char *tmp = __strdup((char *)file);
 					if(tmp){
@@ -158,7 +159,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 						__memcpy(fullPath, tmp, tmplen);
 						__memcpy(fullPath + tmplen, LibName, __strlen(LibName));
 
-						Import = LoadBinary(fullPath, Info, InfoMax, drive, Root->Dependencies[Root->NDependencies - 1]);
+						Import = LoadBinary(fullPath, Info, InfoMax, drive, Install->Dependencies[Install->NDependencies - 1], TreeRoot);
 						__free(fullPath);
 						__free(tmp);
 					}
@@ -209,21 +210,21 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 			}
 		}
 		if(SectionLoaded){
-			if((Root->Dependencies[Root->NDependencies - 1]->NSections % 2) == 0){
-				if(Root->Dependencies[Root->NDependencies - 1]->Sections){
-					Root->Dependencies[Root->NDependencies - 1]->Sections = __realloc(Root->Dependencies[Root->NDependencies - 1]->Sections, 
-						Root->Dependencies[Root->NDependencies - 1]->NSections * sizeof(LoadedPeSection), (Root->Dependencies[Root->NDependencies - 1]->NSections + 2) * sizeof(LoadedPeSection));}
-				else{Root->Dependencies[Root->NDependencies - 1]->Sections = __calloc(2, sizeof(LoadedPeSection));}
+			if((Install->Dependencies[Install->NDependencies - 1]->NSections % 2) == 0){
+				if(Install->Dependencies[Install->NDependencies - 1]->Sections){
+					Install->Dependencies[Install->NDependencies - 1]->Sections = __realloc(Install->Dependencies[Install->NDependencies - 1]->Sections, 
+						Install->Dependencies[Install->NDependencies - 1]->NSections * sizeof(LoadedPeSection), (Install->Dependencies[Install->NDependencies - 1]->NSections + 2) * sizeof(LoadedPeSection));}
+				else{Install->Dependencies[Install->NDependencies - 1]->Sections = __calloc(2, sizeof(LoadedPeSection));}
 			}
-			Root->Dependencies[Root->NDependencies - 1]->Sections[Root->Dependencies[Root->NDependencies - 1]->NSections] = (LoadedPeSection){
+			Install->Dependencies[Install->NDependencies - 1]->Sections[Install->Dependencies[Install->NDependencies - 1]->NSections] = (LoadedPeSection){
 				.Base = ImageBase + Exe->Fmt.SectionTable[cc].mVirtualAddress,
 				.Limit = __max(Exe->Fmt.SectionTable[cc].mSizeOfRawData, Exe->Fmt.SectionTable[cc].mVirtualSize), .Name = {0}
 			};
-			__memcpy(Root->Dependencies[Root->NDependencies - 1]->Sections[Root->Dependencies[Root->NDependencies - 1]->NSections].Name, Exe->Fmt.SectionTable[cc].mName, 8);
-			Root->Dependencies[Root->NDependencies - 1]->NSections++;
+			__memcpy(Install->Dependencies[Install->NDependencies - 1]->Sections[Install->Dependencies[Install->NDependencies - 1]->NSections].Name, Exe->Fmt.SectionTable[cc].mName, 8);
+			Install->Dependencies[Install->NDependencies - 1]->NSections++;
 		}
 	}
-	ResolveReloc(Root->Dependencies[Root->NDependencies - 1]);
+	ResolveReloc(Install->Dependencies[Install->NDependencies - 1]);
 	EFI_MEMORY_ATTRIBUTE_PROTOCOL *MemAttrProtocol = NULL;
 	EFI_GUID MemAttrGUID = {0xf4560cf6, 0x40ec, 0x4b4a, 0xa1, 0x92, 0xbf, 0x1d, 0x57, 0xd0, 0xb1, 0x89};
 	EFI_STATUS Status = uefi_call_wrapper(gBS->LocateProtocol, 0, &MemAttrGUID, NULL, (VOID **)&MemAttrProtocol);
@@ -243,16 +244,16 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 		}
 	}else{DEBUGPRINT(L"\nUnable to find MemorySetAttribute Protocol", 0);}
 	socketfcall(this, close, 0);
-	DEBUGPRINT(L"\nBinary [%a]:  [%p:%p]  %llu  %llu\n", (UINT64)Root->Dependencies[Root->NDependencies - 1]->Name, (UINT64)Root->Dependencies[Root->NDependencies - 1]->Base, 
-		(UINT64)Root->Dependencies[Root->NDependencies - 1]->EntryPoint, (UINT64)Root->Dependencies[Root->NDependencies - 1]->NDependencies, 
-		(UINT64)Root->Dependencies[Root->NDependencies - 1]->NSections);
-	return Root->Dependencies[Root->NDependencies - 1];
+	DEBUGPRINT(L"\nBinary [%a]:  [%p:%p]  %llu  %llu\n", (UINT64)Install->Dependencies[Install->NDependencies - 1]->Name, (UINT64)Install->Dependencies[Install->NDependencies - 1]->Base, 
+		(UINT64)Install->Dependencies[Install->NDependencies - 1]->EntryPoint, (UINT64)Install->Dependencies[Install->NDependencies - 1]->NDependencies, 
+		(UINT64)Install->Dependencies[Install->NDependencies - 1]->NSections);
+	return Install->Dependencies[Install->NDependencies - 1];
 }
 
 
 LoadedPeExecutable *LoadExecutable(socket_t *drive, bool Info, UINT32 InfoMax, const char *file){
 	LoadedPeExecutable Stub = {0};
-	LoadedPeExecutable *Temp = LoadBinary(file, Info, InfoMax, drive, &Stub);
+	LoadedPeExecutable *Temp = LoadBinary(file, Info, InfoMax, drive, &Stub, &Stub);
 	__free(Stub.Dependencies);
 	return Temp;
 }

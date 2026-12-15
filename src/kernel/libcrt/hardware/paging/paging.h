@@ -295,7 +295,7 @@ typedef __align(4096) PageTableEntry4KB PageTable[PagingTableLength];
 	uint64_t	L0		: 7;
 }__packed VirtualAddress;
 static const VirtualAddress VirtA_MAX = {.L1 = 0x1FF, .L2 = 0x1FF, .L3 = 0x1FF, .L4 = 0x1FF, .L5 = 0x1FF, .L0 = 0x7F, .Offset = 0xFFF};
-#define InitPageCoordinate(VA)	(PageCoordinate){	\
+#define InitPageCoordinate(VA)	(PageCoordinate_t){	\
 	.EnableL1 = true, .EnableL2 = true, .EnableL3 = true, .EnableL4 = true, .EnableL5 = IsLA57Enabled(), 	\
 	.L1 = (VA).L1, .L2 = (VA).L2, .L3 = (VA).L3, .L4 = (VA).L4, .L5 = (VA).L5}
 #define PageCoordinateToU64(PC)	((uint64_t)(\
@@ -304,7 +304,7 @@ static const VirtualAddress VirtA_MAX = {.L1 = 0x1FF, .L2 = 0x1FF, .L3 = 0x1FF, 
 	((PC).EnableL3? ((uint64_t)(PC).L3) << PAGE_SHIFT3: 0)|	\
 	((PC).EnableL4? ((uint64_t)(PC).L4) << PAGE_SHIFT4: 0)|	\
 	((PC).EnableL5? ((uint64_t)(PC).L5) << PAGE_SHIFT5: 0)))
-#define U64ToPageCoordinate(U64)(PageCoordinate){.EnableL1 = true, .EnableL2 = true, .EnableL3 = true, .EnableL4 = true, .EnableL5 = IsLA57Enabled(),	\
+#define U64ToPageCoordinate(U64)(PageCoordinate_t){.EnableL1 = true, .EnableL2 = true, .EnableL3 = true, .EnableL4 = true, .EnableL5 = IsLA57Enabled(),	\
 	.L1 = ((U64) >> PAGE_SHIFT) & PAGE_MASK, .L2 = ((U64) >> PAGE_SHIFT2) & PAGE_MASK, .L3 = ((U64) >> PAGE_SHIFT3) & PAGE_MASK, .L4 = ((U64) >> PAGE_SHIFT4) & PAGE_MASK, .L5 = ((U64) >> PAGE_SHIFT5) & PAGE_MASK}
 typedef struct{
 	uint64_t	L1			: 9,	EnableL1	: 1;
@@ -313,13 +313,13 @@ typedef struct{
 	uint64_t	L4			: 9,	EnableL4	: 1;
 	uint64_t	L5			: 9,	EnableL5	: 1;
 	uint64_t									: 0;
-}/*__packed*/ PageCoordinate;
+}/*__packed*/ PageCoordinate_t;
 #define PageCLCheck(PC1, PC2, L)	((((PC1).EnableL##L + (PC2).EnableL##L) == 2)? ((PC1).L##L == (PC1).L##L): true)
 #define PageCEq(PC1, PC2)	if(PageCLCheck(PC1, PC2, 1) && PageCLCheck(PC1, PC2, 2) && PageCLCheck(PC1, PC2, 3) && PageCLCheck(PC1, PC2, 4) && PageCLCheck(PC1, PC2, 5))
-#define PageC_MAX (PageCoordinate){.EnableL1 = true, .EnableL2 = true, .EnableL3 = true, .EnableL4 = true,	\
+#define PageC_MAX (PageCoordinate_t){.EnableL1 = true, .EnableL2 = true, .EnableL3 = true, .EnableL4 = true,	\
 	.EnableL5 = IsLA57Enabled(), .L1 = 0x1FF, .L2 = 0x1FF, .L3 = 0x1FF, .L4 = 0x1FF, .L5 = 0x1FF}
-void AddPageCoordinate(PageCoordinate *pc, uint64_t count);
-void PrintPage(PageCoordinate PC);
+void AddPageCoordinate(PageCoordinate_t *pc, uint64_t count);
+void PrintPage(PageCoordinate_t PC);
 
 enumdef(uint32_t, PageAllocationType_e){
 	PATUnfreeableRegion = 0x1, PATUntouchableRegion, PATUsedRegion = 0x4, 
@@ -372,7 +372,7 @@ typedef volatile struct{
 //		ElapsedBytes:		WalkEmulatedPageTree  ->  (uint32_t Level) eq 3? PAGE_SIZE3: (eq 2? PAGE_SIZE2: (eq 1? PAGE_SIZE: 0))
 //!	This struct is intentionally clueless and slow to maneuver around in order to dispel Page Allcoations that I may inadvertedly use.
 typedef volatile struct{
-	PageCoordinate		PC;
+	PageCoordinate_t		PC;
 	PageAllocationType_e	AllocationType;
 	//	Is this the Final Allocation within the Main Descriptor
 	uint16_t			EndOfList		: 1;
@@ -429,7 +429,7 @@ LibAPI void *WalkPageTreeByVirtual(void *Virtual, uint32_t *Level);
 LibAPI void __deprecated RepointVirtualAddress(void *VA, void *NPA, uint64_t Bytes);
 
 LibAPI void *WalkPageTreeByPhysical(void *Physical, uint32_t *Level);
-LibAPI void *WalkPageTree(uint32_t *Level, PageCoordinate Coordinate);
+LibAPI void *WalkPageTree(uint32_t *Level, PageCoordinate_t Coordinate);
 
 LibAPI extern void __sysvabi EnableLA57(void);
 LibAPI extern bool __sysvabi IsLA57Enabled(void);
@@ -438,8 +438,10 @@ LibAPI extern bool __sysvabi IsLA57Supported();
 enumdef(uint32_t, GetPageTableMode_e){_1To1MappingMode = 0x00, _StoredPageTableMode = 0x01, _UpdatePageTableMode = 0x01, _CPUStall = 0x02};
 LibAPI extern void *__sysvabi GetPageTable(bool *Level5, GetPageTableMode_e Mode, void *OptionalPageTablePhysical);
 LibAPI extern uint32_t __sysvabi LoadPageTree(void *PagingTree, uint64_t DataSegment, uint64_t CodeSegment, bool64_t Level5);
+LibAPI bool UpdatePageTable(void *Virtual, uint64_t NBytes, PageAllocationFlags_e Flags, uint8_t ProtectionKey);
 
 LibAPI uint64_t TotalMemorySize(void);
+LibAPI uint64_t TotalMemoryMax(void);
 LibAPI uint64_t TotalMappedMemory(void *ptr);
 LibAPI bool MemoryIsMapped(void *ptr);
 
@@ -459,7 +461,7 @@ LibAPI void *AllocNonMapped(void *Base, uint64_t Pages, PageAllocationFlags_e Fl
 	Essentially does a Far-more Ghost-Like Allocation than AllocNoUpdate
 */
 LibAPI void *AllocNoUpdate(void *Base, uint64_t Pages, PageAllocationFlags_e Flags, uint8_t ProtectionKey, const EFI_MEMORY_TYPE *TypeMask, uint64_t TypeMaskBufferSize);
-LibAPI void *WalkEmulatedPageTree(PageCoordinate PC, void *PT, uint32_t *Lvl);
+LibAPI void *WalkEmulatedPageTree(PageCoordinate_t PC, void *PT, uint32_t *Lvl);
 LibAPI void *AllocatePages(void *Base, uint64_t NBytes, PageAllocationFlags_e Flags, uint8_t ProtectionKey, const EFI_MEMORY_TYPE *TypeMask, uint64_t TypeMaskBufferSize);
 LibAPI bool InitialiseAllocationState(void *D_, const uint64_t StructSize, const uint64_t N, const uint64_t TotalMemory);
 

@@ -185,13 +185,14 @@ LibAPI void formatpart(
 LibAPI void __finit(rawenv re, conf_fsroot *root, fsblock *fb, char *path);
 
 
-LibAPI void fuloadh(rawenv re, fhandle *handle);
+LibAPI __noinline void fuloadh(rawenv re, fhandle *handle);
 LibAPI fhandle *floadh(rawenv re, conf_fsroot *root, char *path, char *args);
 LibAPI uint64_t _fwrite(rawenv re, fhandle *handle, uint64_t nbytes, const void *data);
 LibAPI uint64_t _fread(rawenv re, fhandle *h, uint64_t nbytes, void **dataout);
 LibAPI dirhandle *__fgetparent(rawenv re, conf_fsroot *root, char *path);
 LibAPI bool __ftest(rawenv re, fhandle *h);
-LibAPI void fuloaddir(rawenv re, dirhandle *handle);
+LibAPI void __noinline fuloaddir(rawenv re, dirhandle *handle);
+LibAPI void __noinline fuloadroot(rawenv re, conf_fsroot *root);
 LibAPI dirhandle *floadhdir(rawenv re, conf_fsroot *root, char *path, char *args);
 LibAPI meta_fsblock *_dreadinfo(rawenv re, dirhandle *handle);
 LibAPI meta_fsblock *_freadinfo(rawenv re, fhandle *handle);

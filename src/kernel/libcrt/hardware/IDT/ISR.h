@@ -7,7 +7,8 @@
 #include "IDT.h"
 
 typedef struct InterruptStackFrame_t{
-	uint64_t	CR2, R15, R14, R13, R12, R11, R10, R9, R8;
+	uint8_t		SSE[512];
+	uint64_t	CR3, CR2, R15, R14, R13, R12, R11, R10, R9, R8;
 	uint64_t	RDI, RSI, RBP, RDX, RCX, RBX, RAX;
 	
 	uint64_t	VectorNumber;

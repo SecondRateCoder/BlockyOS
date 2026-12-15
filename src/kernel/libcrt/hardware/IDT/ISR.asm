@@ -26,7 +26,6 @@ section .text
 extern LapicEOI, _DebugPrintf
 global common_isr_stub
 common_isr_stub:
-	; xchg bx, bx
 	;	Save all general-purpose registers
 	push rax
 	push rbx
@@ -45,17 +44,20 @@ common_isr_stub:
 	push r15
 	mov rax, cr2
 	push rax
+	mov rax, cr3
+	push rax
+	;	fxsave
+	sub rsp, 0x200
+	fxsave [rsp]
 
 	;	Save vector number before aligning stack
-	mov rbx, [rsp + (16 * 8)]    ; Vector number is above 15 registers (16 * 8 = 120)
+	mov rbx, [rsp + ((16 * 8) + 0x200)]    ; Vector number is above 16 registers (16 * 8 = 120)
 
 	;	Pass InterruptStackFrame_t pointer as 1st parameter (RDI) in System V ABI
 	mov rdi, rsp
 
 	;	Align RSP to 16 bytes for System V ABI compliance
 	mov rbp, rsp            ; Save unaligned RSP in RBP (RBP is preserved across C calls)
-	;	Ensure that rsp will not corrupt the Interrupt Stack. 
-	add rsp, 16
 	and rsp, -16            ; Align RSP to 16-byte boundary
 
 	cld                     ; Clear direction flag for standard C ABI
@@ -75,10 +77,16 @@ common_isr_stub:
 	;	Restore unaligned stack frame pointer
 	mov rsp, rbp
 
+	;	Pop SSE State
+	fxrstor [rsp]
+	add rsp, 0x200
+	;	Pop cr3
+	pop rax
+	mov cr3, rax
+
 	;	Pop the CR2 Register.
 	add rsp, 8
-	; call LapicEOI
-	;	Restore registers in reverse order
+	
 	pop r15
 	pop r14
 	pop r13
@@ -99,7 +107,6 @@ common_isr_stub:
 	add rsp, 16
 	;	Return from interrupt
 	iretq
-
 
 isrCallbackNoError 0
 isrCallbackNoError 1

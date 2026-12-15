@@ -124,7 +124,6 @@ bool InitLocalAPIC(void *ACPIBase, uint8_t InterruptBase, bool Enable){
 	
 	// WriteAPICRegister(Base, LAR_TriggerMode, LATM_EdgeTriggerMode);
 	if(Enable){LAPICEnabled = true;}else{LAPICEnabled = false;}
-	WriteAPICRegister(Base, LAR_ProcessorPriority, 0UL);
 	WriteAPICRegister(Base, LAR_TaskPriority, 0UL);
 
 	uint32_t Value = (uint32_t)InterruptBase | (Enable? LocalAPICEnableBit: 0);

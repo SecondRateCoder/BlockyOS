@@ -6,7 +6,8 @@
 void *GetIOAPICVirtual(void *IOAPIC, uint32_t _IOAPICN){
 	static __linkersection(.bss) uint64_t APIC[UINT8_MAX + 1];
 	if(_IOAPICN >= UINT8_MAX){return InvalidPointer;}
-	if(!APIC[_IOAPICN] && IOAPIC){APIC[_IOAPICN] = (uint64_t)AllocNonMapped(IOAPIC, 1, ReadWritable | SupervisorMode | PageLevelWriteThroughEnable | GlobalEnable, 0x00);}
+	if(!APIC[_IOAPICN] && IOAPIC){
+		APIC[_IOAPICN] = (uint64_t)AllocNonMapped(IOAPIC, 1, ReadWritable | SupervisorMode | PageLevelWriteThroughEnable | GlobalEnable, 0x00);}
 	// _DebugPrintf("\nIOAPIC: 0x%0z", APIC[_IOAPICN]);
 	return (void *)APIC[_IOAPICN];
 }

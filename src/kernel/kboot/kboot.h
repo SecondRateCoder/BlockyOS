@@ -1,7 +1,5 @@
 #pragma once
 
-#include "src/kernel/services/USB/service.h"
-
 #include "kernel/libcrt/def.h"
 #include "kernel/libcrt/hardware/HPET/HPET.h"
 #include "kernel/libcrt/hardware/IDT/APIC/APIC.h"
@@ -35,35 +33,15 @@
 #include "kernel/libcrt/ACPI/XSDP/FADT.h"
 #include "kernel/libcrt/ACPI/XSDP/FACP.h"
 
+#include "kernel/libcrt/scheduler/kscheduler.h"
+
+#include "kernel/services/USB/xhci/xhci.h"
+#include "kernel/services/USB/service.h"
+#undef FORCE_LOCAL_EXEC
+#include "kernel/services/Exec/pe.h"
 #include "kernel/services/Media/service.h"
+
 #include "kernel/services/IO/service.h"
 #include "kernel/services/IO/hostfs/controllers/frat/frat.h"
 
-#ifdef bochs_breakpoint
-	#undef bochs_breakpoint
-#endif
-#define bochs_breakpoint	__bochs
-
-// typedef LibAPI USBStatus_e (*USBControlTransfer_F)(USBPipe *pipe, const USBSetupPacketData_t *setup, void *data, uint32_t length, uint32_t timeoutMs, uint32_t *actualLength);
-// typedef LibAPI USBStatus_e (*ReceivePacket_F)(USBPipe *pipe, void *data, uint32_t capacity, uint32_t timeoutMs, uint32_t *actualLength);
-// typedef LibAPI USBStatus_e (*PassPacket_F)(USBPipe *pipe, const void *data, uint32_t length, uint32_t timeoutMs, uint32_t *actualLength);
-// typedef LibAPI void (*USBClosePipe_F)(USBPipe *pipe);
-// typedef LibAPI USBStatus_e (*USBSetupPipe_F)(USBHostController *controller, USBPipe *pipe, const USBEndpointConfig *endpoint);
-// typedef LibAPI void *(*USBAllocateDMA_F)(uint64_t bytes, uint64_t *physicalAddress);
-// typedef LibAPI void (*USBFreeDMA_F)(void *buffer);
-// typedef LibAPI USBStatus_e (*USBInitializeEHCI_F)(uint32_t index, USBHostController *controller);
-// typedef LibAPI USBStatus_e (*USBInitializeOHCI_F)(uint32_t index, USBHostController *controller);
-// typedef LibAPI USBStatus_e (*USBInitializeUHCI_F)(uint32_t index, USBHostController *controller);
-
-// static USBInitializeOHCI_F USBInitializeOHCIFPTR;
-// static USBInitializeEHCI_F USBInitializeEHCIFPTR;
-// static USBInitializeUHCI_F USBInitializeUHCIFPTR;
-// static USBFreeDMA_F USBFreeDMAFPTR;
-// static USBAllocateDMA_F USBAllocateDMAFPTR;
-// static USBSetupPipe_F USBSetupPipeFPTR;
-// static USBClosePipe_F USBClosePipeFPTR;
-// static PassPacket_F PassPacketFPTR;
-// static ReceivePacket_F ReceivePacketFPTR;
-// static USBControlTransfer_F USBControlTransferFPTR;
-
-void *ResolveLibUSBDll(rawenv re, conf_fsroot *root, const char *fname);
+#define KernelUSBDriversFolder		"SYSD/USB"

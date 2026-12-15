@@ -13,8 +13,10 @@ EXPORTS
     __outsl
     __outsw
 	__ihalt
+	TotalMemoryMax
 	QueryCandidatePool
 	AllocateCandidatePool
+	UpdatePageTable
     absf
 	PCIePCIGetDevice
 	MapPTVirtual
@@ -32,6 +34,10 @@ EXPORTS
 	FreePhysicalPages
     AllocateSystemDescriptor
 	WalkEmulatedPageTree
+	StartKScheduler
+	StopKScheduler
+	AddKShedulableProgram
+	RemoveKSchedulableProgram
     blake2
     blake2b
     blake2b_final

@@ -236,7 +236,7 @@ ISRCallbackDefinition(HPETTimerDispatch){
 			HPETWrite(HPETTimerConfig(cc), HPETRead(HPETTimerConfig(cc)) & ~HPETT_IntEnable);
 		}
 		HPETWrite(HPETR_GeneralInterruptStatus, 1ULL << cc);	//	Only matters for level-triggered, harmless for edge
-		if(Fire && CB){/*_DebugPrintf("\nHPET: 0x%0z", CB);*/	CB(cc, Ctx);}
+		if(Fire && CB){/*_DebugPrintf("\nHPET: 0x%0z", CB);*/	CB(cc, Ctx, Frame);}
 		break;
 	}
 	ISRCallbackReturn;

@@ -37,7 +37,7 @@ enumdef(UINT16, PeMachineType){
 	PeMachineType_R3000BE = 0x160, PeMachineType_R3000 = 0x162, PeMachineType_R4000 = 0x166, PeMachineType_R10000 = 0x168, 
 	PeMachineType_RISCV32 = 0x5032, PeMachineType_RISCV64 = 0x5064, PeMachineType_RISCV128 = 0x5128, 
 	PeMachineType_SH3 = 0x1A2, PeMachineType_SH3DSP = 0x1A3, PeMachineType_SH4 = 0x1A6, PeMachineType_SH5 = 0x1A8, 
-	PeMachineType_THUMB = 0x1C2, 
+	PeMachineTypeHUMB = 0x1C2, 
 	PeMachineType_WCEMIPSV2 = 0x169
 };
 

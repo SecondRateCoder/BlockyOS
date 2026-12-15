@@ -79,7 +79,7 @@ static void PrintCodepoint(Pixel_t *__restrict Memory, uint64_t *__restrict X, u
 				Advance = OffX + GW;
 
 	if((*X + Advance) > Mode->PixelsPerScanLine){*X = 0;	*Y += CellH;}	//	wrap BEFORE drawing
-	if((*Y + OffY + GH) > Mode->VerticalResolution){_DebugPrintf("\nNo Space Left");	return;}				//	no room left (scroll here if you want)
+	if((*Y + OffY + GH) > Mode->VerticalResolution){return;}				//	no room left (scroll here if you want)
 	Pixel_t *Tmp = (Pixel_t *)mcalloc(GW * GH, sizeof(Pixel_t));
 	if(!Tmp){_DebugPrintf("\nFailed to allocate Buffer");	*X += Advance;	return;}
 
@@ -102,7 +102,8 @@ void __noinline PrintText8ByGlyph(void *__restrict Memory, uint64_t *__restrict 
 	do{PrintCodepoint((Pixel_t *)Memory, X, Y, GlyphTable, TableLength, P, (uint32_t)*Text, Scale, Mode);}while(*(Text++));
 }
 
-void TextCopyF(char *stream, uint64_t *size, const char **f, va_list ls){
+void __noinline TextCopyF(char *stream, uint64_t *size, const char *f, ...){va_list ls;	va_start(ls, f);	va_TextCopyF(stream, size, &f, ls);	va_end(ls);}
+void va_TextCopyF(char *stream, uint64_t *size, const char **f, va_list ls){
 	if(!stream || !size || (*size) == 0 || !f || !*f){return;}
 	static const char sample[] = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 	uint64_t counter = 0;
@@ -150,8 +151,9 @@ void TextCopyF(char *stream, uint64_t *size, const char **f, va_list ls){
 			} case FormatString: {
 				const char *str = va_arg(ls, const char *);
 				if(!str){str = "(null)";}
-				//	Recursive calling of TextCopyF.
-				TextCopyF(stream + *size, size, &str, ls);
+				//	Recursive calling of va_TextCopyF.
+				// va_TextCopyF(stream + *size, size, &str, ls);
+				while(*str && counter < limit){stream[counter++] = *str++;}
 				continue;
 			} case FormatChar: {
 				stream[counter++] = (char)va_arg(ls, int);

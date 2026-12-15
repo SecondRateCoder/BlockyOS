@@ -16,7 +16,7 @@
         "EXECUTABLE": [
             {
 				"OUTPUT": "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibExec.dll", 
-				"CARGS": "-O0 -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -nostdinc -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/src/kernel/services/hostfs/controllers/frat", 
+				"CARGS": "-O0 -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -nostdinc -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/ -I C:/GitHub/BlockyOS/src/kernel/services/hostfs/controllers/frat -I C:/GitHub/BlockyOS/compile/toolchain/gnu-efi-build/x86_64/include/efi/ -I C:/GitHub/BlockyOS/compile/toolchain/gnu-efi-build/x86_64/include/", 
 				"LARGS": "--enable-reloc-section --section-alignment 4096 --file-alignment 4096 --image-base 0x0 -shared -flinker-output=dyn -Bsymbolic --out-implib C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibExec.dll.a", 
 				"FILES": [
 					"C:/GitHub/BlockyOS/src/kernel/services/Exec/eload.c", 

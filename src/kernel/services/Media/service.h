@@ -32,14 +32,15 @@ typedef struct{
 	uint8_t		Data[];
 }FontGlyph;
 
-enumdef(char, TextCopyFFormat_e){
+enumdef(char, va_TextCopyFFormat_e){
 	FormatStart = '%', FormatIntegerBase = '.', 
 	FormatUInteger8 = 'u', FormatUInteger16 = 'h', FormatUInteger32 = 'l', FormatUInteger64 = 'z', 
 	FormatInteger8 = 'o', FormatInteger16 = 'e', FormatInteger32 = 'r', FormatInteger64 = 'i', 
 	FormatString = 's', FormatChar = 'c', FormatHex = '0', FormatInteger = '1', FormatBinary = '2'
 };
 
-void TextCopyF(char *stream, uint64_t *size, const char **f, va_list ls);
+LibAPI void __noinline TextCopyF(char *stream, uint64_t *size, const char *f, ...);
+LibAPI void va_TextCopyF(char *stream, uint64_t *size, const char **f, va_list ls);
 LibAPI uint64_t PrintGlyph(void *__restrict Memory, const FontGlyph *__restrict Glyph, const Pixel_t P, uint32_t Scale, const EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *__restrict Mode);
 LibAPI void __noinline PrintText8ByGlyph(void *__restrict Memory, uint64_t *__restrict X, uint64_t *__restrict Y,
 	const FontGlyph **GlyphTable, const uint32_t TableLength, const Pixel_t P, char *__restrict Text,

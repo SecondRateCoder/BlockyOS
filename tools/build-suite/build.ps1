@@ -832,7 +832,7 @@ function FRAT-RUNTIME-PASS-COMMAND{
 	# $FSCONTROLLER.StandardInput.WriteLine("`n")
     # Send the command to the C program
 	Write-Log "[SHELL]`t$CMD" -COLOR Blue
-    $FSCONTROLLER.StandardInput.WriteLine("$CMD `n")
+	try{$FSCONTROLLER.StandardInput.WriteLine("$CMD `n")}catch{Write-Log "[SHELL EXIT]:`tLastExitCode = $($LASTEXITCODE)"}
     # $output = @()
     # Read output line by line until the fence token is found
     while($null -ne ($line = $FSCONTROLLER.StandardOutput.ReadLine())){
