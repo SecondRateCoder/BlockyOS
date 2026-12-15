@@ -15,18 +15,18 @@ HPETTimerCallbackDefinition(KSchedulerCallback){
 	Ticket_t Ticket = 0;
 	uint32_t currlen = TicketCount;
 	do{
-		Ticket = GetTrueRandomRange64(TICKET_MIN, TICKET_MAX);
-		_DebugPrintf("\nCurrent Ticket:\t0x%0z", (uint64_t)Ticket);
-		for(uint32_t cc = (currlen / 2); cc < TicketCount; ){
-			if(TicketCache[cc] > Ticket){cc += currlen / 2;	currlen /= 2;	continue;}
-			if(TicketCache[cc] < Ticket){cc = currlen / 2;	currlen /= 2;	continue;}
-			if(Ticket == TicketCache[cc]){
-				for(uint64_t cc_ = 0; cc_ < TicketCount; ++cc_){
-					if(Frame->RIP >= ExecutableRangeCache[cc_].base && Frame->RIP < ExecutableRangeCache[cc_].limit){
-						memcpy(StackFrameCache + cc_, Frame, sizeof(InterruptStackFrame_t));	break;}}
-				PrintIFrame(StackFrameCache[cc]);	memcpy(Frame, StackFrameCache + cc, sizeof(InterruptStackFrame_t));
-				return;
-			}
+		for(uint64_t cc_ = 0; cc_ < TicketCount; ++cc_){
+			if(Frame->RIP >= ExecutableRangeCache[cc_].base && Frame->RIP < ExecutableRangeCache[cc_].limit){
+				memcpy(StackFrameCache + cc_, Frame, sizeof(InterruptStackFrame_t));	break;}}
+		Ticket = GetTrueRandomRange64(TICKET_MIN, TICKET_MAX);	_DebugPrintf("\nCurrent Ticket:\t0x%0z", (uint64_t)Ticket);
+		uint32_t idx = 0, diff = 0;
+		for(uint32_t cc = (TicketCount / 2); cc < TicketCount; ){
+			const Ticket_t tdiff = TicketCache[cc] - Ticket;
+			//	The current Ticket is greater than the Cached Ticket, move on to the Previous Half.
+			if(TicketCache[cc] > Ticke){cc -= (currlen / 2);	currlen /= 2;}
+			//	The current Ticket is less than the Cached Ticket, move on to the next half.
+			if(TicketCache[cc] < Ticket){cc += (currlen / 2);	currlen /= 2;}
+			if(currlen < 2){memcpy(Frame, StackFrameCache + cc, sizeof(InterruptStackFrame_t));	break;}else{cc++;}
 		}
 	}while(true);
 }
@@ -36,6 +36,30 @@ __noinline bool StartKScheduler(uint8_t ioapic){
 }
 __noinline void StopKScheduler(){HPETStopTimer(KSchedulerHPETTimer);}
 
+void SortTicketBuffer(){
+	if(!TicketCount){return;}
+	GatedExecution(Mtx, {
+		bool swap = true;
+		while(swap){
+			swap = false;
+			for(uint32_t cc = 0; cc < TicketCount; ++cc){
+				for(uint32_t cc_ = cc + 1; cc_ < TicketCount; ++cc_){
+					if(Ticket[cc_] < Ticket[cc]){
+						//	Swap arr[cc_] with arr[cc]
+						Ticket_t swaptck = TicketCache[cc];
+						InterruptStackFrame_t swapfrm = StackFrameCache[cc];
+						typeof(ExecutableRangeCache[cc]) swapstrct = ExecutableRangeCache[cc];
+						TicketCache[cc] = TicketCache[cc_];						TicketCache[cc_] = swaptck;
+						StackFrameCache[cc] = StackFrameCache[cc_];				StackFrameCache[cc_] = swapfrm;
+						ExecutableRangeCache[cc] = ExecutableRangeCache[cc_];	ExecutableRangeCache[cc_] = swapstrct;
+						swap = true;
+					}
+				}
+			}
+		}
+	});
+}
+
 bool AddKShedulableProgram(LoadedPeExecutable *exec, uint8_t Tickets, KSchedulerID_t *ref){
 	if(!Tickets || !ref){return false;}
 	GatedExecution(Mtx, {
@@ -43,8 +67,7 @@ bool AddKShedulableProgram(LoadedPeExecutable *exec, uint8_t Tickets, KScheduler
 			ExecutableRangeCache = (__typeof(ExecutableRangeCache))mrealloc(ExecutableRangeCache, (TicketCount + __roundupt(Tickets, 8)) * sizeof(uint64_t) * 2);
 			StackFrameCache = (InterruptStackFrame_t *)mrealloc(StackFrameCache, (TicketCount + __roundupt(Tickets, 8)) * sizeof(InterruptStackFrame_t));
 			TicketCache = (Ticket_t *)mrealloc(TicketCache, (TicketCount + __roundupt(Tickets, 8)) * sizeof(Ticket_t));
-		}	if(!ExecutableRangeCache || !StackFrameCache || !TicketCache){GatedReturn(Mtx, false);}
-		*ref = TicketCount;
+		}	if(!ExecutableRangeCache || !StackFrameCache || !TicketCache){GatedReturn(Mtx, false);}	*ref = TicketCount;
 		while(Tickets--){
 			ExecutableRangeCache[TicketCount].base = (uint64_t)exec->Base;
 			ExecutableRangeCache[TicketCount].limit = (uint64_t)exec->Base + (exec->This->Fmt.Opt.Pe32 == Pe32? 
@@ -54,7 +77,7 @@ bool AddKShedulableProgram(LoadedPeExecutable *exec, uint8_t Tickets, KScheduler
 			_DebugPrintf("\n[%z]:\t{%z-%z, 0x%0z}", (uint64_t)TicketCount, (uint64_t)ExecutableRangeCache[TicketCount].base, 
 				(uint64_t)ExecutableRangeCache[TicketCount].limit, (uint64_t)TicketCache[TicketCount]);
 			TicketCount++;
-		}
+		}	SortTicketBuffer();
 	});
 	return true;
 }
