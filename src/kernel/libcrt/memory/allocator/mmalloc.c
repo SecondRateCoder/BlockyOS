@@ -84,8 +84,7 @@ memdesc_t *querydescu(mempool_t *__restrict mp, uint64_t nbytes){
 static memdesc_t *pooltip(mempool_t *mp){
 	memdesc_t *md = getdescarrn(mp), *tip = NULL;
 	for(uint64_t cc = (mp->nDescriptors? mp->nDescriptors - 1: InvalidPointer64); cc != InvalidPointer64; --cc){
-		if(!tip || (((uint64_t)md[cc].ptr + md[cc].nbytes) > ((uint64_t)tip->ptr + tip->nbytes))){tip = md + cc;}
-	}
+		if(!tip || (((uint64_t)md[cc].ptr + md[cc].nbytes) > ((uint64_t)tip->ptr + tip->nbytes))){tip = md + cc;}}
 	return tip;
 }
 
@@ -284,7 +283,7 @@ volatile __malloc void *mrealloc(volatile void *__restrict ptr, uint64_t new){
 	uint64_t originalsize = allocbytesfrom((const void *)ptr, true);
 	if(!originalsize){return NULL;}
 	volatile void *out = mmalloc(new);
-	if(!out){return NULL;}
+	if(!out){return NULL;}	memset((void *)out, 0, new);
 	memcpy((void *)out, (const void *)ptr, __min(originalsize, new));
 	mfree((void *)ptr);
 	return out;

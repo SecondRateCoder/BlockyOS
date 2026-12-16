@@ -312,6 +312,7 @@ USBStatus_e xhci_init(xhci_ctrl_t *c, void *mmio){
 
 	c->init_stage = 6;
 	/* Sanity check the whole command/event path. */
+	_DebugPrintf("\tTest Cmd");
 	return xhci_command(c, 0, 0, XHCI_TRB_TYPE(XHCI_CMD_NOOP), NULL);
 }
 
@@ -607,7 +608,7 @@ USBStatus_e xhci_configure_endpoint(xhci_ctrl_t *c, xhci_dev_t *d, uint8_t ep_ad
 
 USBStatus_e xhci_port_reset(xhci_ctrl_t *c, uint8_t port, uint8_t *speed){
 	if(port >= c->max_ports){return USBStatusInvalidArgument;}
-	volatile uint32_t *reg = &c->ports[port].portsc.raw;
+	volatile uint32_t *reg = (uint32_t *)&c->ports[port].portsc.raw;
 	uint32_t sc = rd32(reg);
 
 	if(!(sc & XHCI_PORTSC_PP)){							/* power the port if the HC leaves that to us */
@@ -626,6 +627,7 @@ USBStatus_e xhci_port_reset(xhci_ctrl_t *c, uint8_t port, uint8_t *speed){
 	sc = rd32(reg);
 	if(!(sc & XHCI_PORTSC_PED)){_DebugPrintf("\nXHCI port %z: not enabled after reset (PORTSC=0x%0z)", (uint64_t)port, (uint64_t)sc); return USBStatusControllerError;}
 	if(speed){*speed = XHCI_PORTSC_SPEED(sc);}
+	_DebugPrintf("\nXHCI port %z: Attached Device");
 	return USBStatusSuccess;
 }
 
@@ -658,11 +660,20 @@ USBStatus_e xhci_enumerate_port(xhci_ctrl_t *c, uint8_t port, xhci_dev_t **out){
 
 	/* LS/FS devices may use an 8..64 byte EP0 packet: read bMaxPacketSize0 first. */
 	uint8_t head[8];
-	if((st = xhci_get_descriptor(c, d, USB_DT_DEVICE, 0, head, 8)) != USBStatusSuccess){goto fail;}
+	if((st = xhci_get_descriptor(c, d, device_descriptor, 0, head, 8)) != USBStatusSuccess){goto fail;}
 	uint16_t mps = (speed >= XHCI_SPEED_SUPER) ? (uint16_t)(1u << head[7]) : head[7];	/* SS: 2^n */
 	if(mps && mps != d->ep0_mps && (st = update_ep0_mps(c, d, mps)) != USBStatusSuccess){goto fail;}
 
-	if((st = xhci_get_descriptor(c, d, USB_DT_DEVICE, 0, &d->desc, sizeof(d->desc))) != USBStatusSuccess){goto fail;}
+	if((st = xhci_get_descriptor(c, d, device_descriptor, 0, &d->desc, sizeof(d->desc))) != USBStatusSuccess){goto fail;}
+	if(d->desc.bDeviceClass == 0 && d->desc.bDeviceProtocol == 0 && d->desc.bDeviceSubClass == 0){
+		usb_device_configuration_t usbcfg = {0};
+		st = xhci_get_descriptor(c, *out, configuration_descriptor, 0, &usbcfg, sizeof(usbcfg));
+		void *cfgspace = (void *)mcalloc(usbcfg.wTotalLength, sizeof(uint8_t));
+		st = xhci_get_descriptor(c, *out, configuration_descriptor, 0, cfgspace, usbcfg.wTotalLength);
+		usb_device_interface_t *usbint = cfgspace + usbcfg.bLength;
+		d->desc.bDeviceClass = usbint->bClass;	d->desc.bDeviceSubClass = usbint->bSubClass;	d->desc.bDeviceProtocol = usbint->bProtocol;
+		mfree(cfgspace);
+	}
 	*out = d;
 	return USBStatusSuccess;
 fail:
@@ -671,13 +682,13 @@ fail:
 }
 
 uint32_t xhci_scan_ports(xhci_ctrl_t *c){
-	_DebugPrintf("\nPort Scan");
 	uint32_t found = 0;
 	for(uint8_t p = 0; p < c->max_ports; p++){
 		if(!(rd32(&c->ports[p].portsc.raw) & XHCI_PORTSC_CCS)){continue;}
 		bool known = false;
 		for(int s = 1; s <= c->max_slots; s++){if(c->slots[s] && c->slots[s]->port == p){known = true; break;}}
 		xhci_dev_t *d;
+		_DebugPrintf(".");
 		if(!known && xhci_enumerate_port(c, p, &d) == USBStatusSuccess){found++;}
 	}
 	return found;

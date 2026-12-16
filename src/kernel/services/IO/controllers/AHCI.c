@@ -61,7 +61,7 @@ AHCIHandle_t ConfigureAHCIController(PCIDeviceID_t *DS, uint32_t DevEnableBitmas
 				ReadWritable | SupervisorMode | PageLevelWriteThroughEnable, 0x00);}else{Space = Virt;}
 			}
 			if(!Space->HostCapability.SupportsAHCIModeOnly){Space->GlobalHostControl.AHCIEnable = 0x1;}
-			//	We let the Integer overflow
+			//!	Temporarily disable
 			PCIMSICapability_t *MSI = SearchPCICapabilityN(DS, N, bus, slot, func, &offset, PCIMSICapability, 0, 0);
 			if(MSI){
 				uint8_t _IST = 0, Priv = 0, Vector = 0;	uint16_t Segment = 0;

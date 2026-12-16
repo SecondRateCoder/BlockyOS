@@ -45,3 +45,4 @@ void *ReadAtRVAFromSectionPe(socket_t *sck, UINT32 RVA, UINT32 Size, char name[8
 void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, UINT32 DataMax);
 
 LoadedPeExecutable *LoadExecutable(socket_t *drive, bool Info, UINT32 InfoMax, const char *file);
+LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t InfoMax, socket_t *drive, LoadedPeExecutable *Install, LoadedPeExecutable *TreeRoot);

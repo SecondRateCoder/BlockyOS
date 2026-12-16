@@ -13,6 +13,8 @@ LibAPI void *memset(void *buffer, int val, size_t len);
 //	Repeat Random Bytes across a Buffer
 LibAPI __noinline void memsetr(void *dst, size_t len);
 
+LibAPI void *memacopy(void *ptr, uint64_t l);
+
 LibAPI bool memcheckb(void *p, uint8_t b, uint64_t n);
 LibAPI bool memcheckw(void *p, uint16_t w, uint64_t n);
 LibAPI bool memcheckl(void *p, uint32_t l, uint64_t n);

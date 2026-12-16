@@ -176,8 +176,8 @@ void MouseSetPosition(int32_t X, int32_t Y){
 	g_y = clamp32(Y, 0, g_maxy);
 }
 
-int32_t GetX(void){MousePoll();	return g_x;}
-int32_t GetY(void){MousePoll();	return g_y;}
+int32_t GetMouseX(void){MousePoll();	return g_x;}
+int32_t GetMouseY(void){MousePoll();	return g_y;}
 
 bool GetLastMouseEvent(MouseEvent_t *out){
 	MousePoll();

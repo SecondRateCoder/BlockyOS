@@ -41,6 +41,7 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE Image, EFI_SYSTEM_TABLE *Table){
 	socket_t *disk = diskrt.data;
 	
 	LoadedPeExecutable *KBOOT = LoadExecutable(disk, FALSE, 32, "SYSD/kboot.exe");
+					// *Shell = LoadBinary("SYSD/Shell.exe", FALSE, 32, disk, KBOOT, KBOOT);
 	if(!KBOOT){DEBUGPRINT(L"\nError Loading Executable", 0);		Exit(EFI_ABORTED, 0, NULL);}
 	socketfcall(disk, close, 0);
 
@@ -67,6 +68,7 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE Image, EFI_SYSTEM_TABLE *Table){
 
 	__bootinfo *bootout = gatherbootinfo(Image);
 	bootout->BootMisc.This = KBOOT;
+	bootout->BootMisc.Shell = NULL;
 	// bochs_breakpoint();
 	
 

@@ -1,0 +1,14 @@
+LIBRARY "i.1.2.1"
+EXPORTS
+	MouseInit
+	MouseCount
+	MousePoll
+	MouseFlush
+	MouseSetBounds
+	MouseSetPosition
+	GetMouseX
+	GetMouseY
+	WaitMouseEvent
+	GetLastMouseEvent
+	GetLastMouseClick
+	GetMouseHoldTime

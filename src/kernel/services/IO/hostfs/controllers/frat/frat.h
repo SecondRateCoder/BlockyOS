@@ -121,6 +121,7 @@ typedef struct conf_fsroot{
 }conf_fsroot;
 
 typedef struct fhandle{
+	rawenv re;
 	conf_fsroot *root;
 	fsblock *file;
 	uint64_t progress;
@@ -133,6 +134,7 @@ typedef struct diritem{
 	uint64_t local;
 }__packed diritem, *diribuffer;
 typedef struct dirhandle{
+	rawenv re;
     conf_fsroot *root;
 	fsblock *file;
 	char *path;
@@ -185,17 +187,17 @@ LibAPI void formatpart(
 LibAPI void __finit(rawenv re, conf_fsroot *root, fsblock *fb, char *path);
 
 
-LibAPI __noinline void fuloadh(rawenv re, fhandle *handle);
+LibAPI __noinline void fuloadh(fhandle *handle);
 LibAPI fhandle *floadh(rawenv re, conf_fsroot *root, char *path, char *args);
-LibAPI uint64_t _fwrite(rawenv re, fhandle *handle, uint64_t nbytes, const void *data);
-LibAPI uint64_t _fread(rawenv re, fhandle *h, uint64_t nbytes, void **dataout);
+LibAPI uint64_t _fwrite(fhandle *handle, uint64_t nbytes, const void *data);
+LibAPI uint64_t _fread(fhandle *h, uint64_t nbytes, void **dataout);
 LibAPI dirhandle *__fgetparent(rawenv re, conf_fsroot *root, char *path);
-LibAPI bool __ftest(rawenv re, fhandle *h);
-LibAPI void __noinline fuloaddir(rawenv re, dirhandle *handle);
+LibAPI bool __ftest(fhandle *h);
+LibAPI void __noinline fuloaddir(dirhandle *handle);
 LibAPI void __noinline fuloadroot(rawenv re, conf_fsroot *root);
 LibAPI dirhandle *floadhdir(rawenv re, conf_fsroot *root, char *path, char *args);
-LibAPI meta_fsblock *_dreadinfo(rawenv re, dirhandle *handle);
-LibAPI meta_fsblock *_freadinfo(rawenv re, fhandle *handle);
+LibAPI meta_fsblock *_dreadinfo(dirhandle *handle);
+LibAPI meta_fsblock *_freadinfo(fhandle *handle);
 LibAPI fsblock *__faddr(rawenv re, conf_fsroot *root, fsblock *family);
 LibAPI void _fseek(fhandle *handle, uint64_t progress);
 LibAPI void _fseeko(fhandle *handle, int64_t progress);
@@ -207,12 +209,12 @@ LibAPI void __ffremoveh(conf_fsroot *root, uint64_t hash[2]);
 LibAPI void __ffremovel(conf_fsroot *root, char *path);
 LibAPI void __ffremovelh(conf_fsroot *root, uint64_t hash[2]);
 
-LibAPI void __fdiradd(rawenv re, dirhandle *dir, fsblock *fb);
-LibAPI void __fdirrefresh(rawenv re, dirhandle *handle);
+LibAPI void __fdiradd(dirhandle *dir, fsblock *fb);
+LibAPI void __fdirrefresh(dirhandle *handle);
 LibAPI void __fupdatetstamp(rawenv re, conf_fsroot *root, fsblock *file, bool wt);
-LibAPI unhandle *__fdirlist(rawenv re, dirhandle *dir, uint64_t *index);
+LibAPI unhandle *__fdirlist(dirhandle *dir, uint64_t *index);
 LibAPI dirrunner *__dirr_init(dirhandle *handle, char *patternmatcher);
-LibAPI unhandle *__dirr(rawenv re, dirrunner *dr);
-LibAPI void __dirr_free(rawenv re, dirrunner *dr);
+LibAPI unhandle *__dirr(dirrunner *dr);
+LibAPI void __dirr_free(dirrunner *dr);
 
 LibAPI void __fprint_info(meta_fsblock *finfo);

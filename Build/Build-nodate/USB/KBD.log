@@ -1,11 +1,9 @@
 Initializing CGCC.MAKE build process...
 Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\drivers\hid\hid.c - up to date; source=2026-12-15T01:09:01.0558066Z, stored=12/15/2026 01:09:01
-Stale source detected for C:\GitHub\BlockyOS\src\kernel\services\USB\drivers\kbd\kbd.c. source=2026-12-15T02:22:59.9824323Z, stored=12/15/2026 02:15:26, delta=n/a sec
-gcc -c C:/GitHub/BlockyOS/src/kernel/services/USB/drivers/kbd/kbd.c -o C:/GitHub/BlockyOS/compile/cache/elf.c.kbd.o -nostdlib --std=c99 -ffreestanding -m64 -mno-red-zone -fno-stack-check -fno-stack-protector -fno-builtin -funsigned-bitfields -fvisibility=default -funsigned-char -fsso-struct=little-endian -fno-leading-underscore -fdiagnostics-color=always -fdiagnostics-urls=always -fno-diagnostics-show-highlight-colors -fomit-frame-pointer -foptimize-crc -foptimize-strlen -finline-atomics -fno-inline -O0 -fPIC -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -nostdinc -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/
-Compiled and updated timestamp for C:\GitHub\BlockyOS\src\kernel\services\USB\drivers\kbd\kbd.c
-Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibXHCI.dll. source=2026-12-15T02:23:14.1482227Z, stored=12/15/2026 02:15:46, delta=n/a sec
+Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\drivers\kbd\kbd.c - up to date; source=2026-12-16T04:50:22.3781780Z, stored=12/16/2026 04:50:22
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibXHCI.dll. source=2026-12-16T07:33:22.7303180Z, stored=12/16/2026 07:33:08, delta=n/a sec
 Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibXHCI.dll
-Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-15T02:23:06.2270892Z, stored=12/15/2026 02:23:06
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-16T07:33:15.6142433Z, stored=12/16/2026 07:33:15
 Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\drivers\kbd\kbd.def - up to date; source=2026-12-13T20:44:30.3132495Z, stored=12/13/2026 20:44:30
 gcc compile/cache/elf.c.hid.o compile/cache/elf.c.kbd.o Build/Build-nodate/root-part/services/LibXHCI.dll Build/Build-nodate/root-part/LibCrt.dll src/kernel/services/USB/drivers/kbd/kbd.def -Wl,-nostdlib -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=dyn -Wl,-Bsymbolic -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibKbd.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\USB\KBD.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibKbd.dll
 Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibKbd.dll
@@ -22,7 +20,7 @@ C:\GitHub\BlockyOS\Build\Build-nodate\USB\KBD.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
-[SHELL OUT]:	00000260162e60bb:fc	00000260162e60c1:SYSD/USB/	00000260162e60ce:i.1.3.1.dll	
+[SHELL OUT]:	000001a4a336654b:fc	000001a4a3366551:SYSD/USB/	000001a4a336655e:i.1.3.1.dll	
 [SHELL OUT]:	[	SYSD/USB/i.1.3.1.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN
@@ -48,7 +46,7 @@ C:\GitHub\BlockyOS\Build\Build-nodate\USB\KBD.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
-[SHELL OUT]:	00000260162e63bb:fc	00000260162e63c1:SYSD/USB/	00000260162e63ce:LibKbd.dll	
+[SHELL OUT]:	000001a4a336668b:fc	000001a4a3366691:SYSD/USB/	000001a4a336669e:LibKbd.dll	
 [SHELL OUT]:	[	SYSD/USB/LibKbd.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN

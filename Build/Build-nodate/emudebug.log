@@ -6,3 +6,37 @@ GPT is healthy. Skipping GPT rebuild.
 InstallOS requested: formatting disk with FS.ps1.
 Running install.bos in current directory.
 Command:  qemu-system-x86_64 -vga std -cpu Skylake-Client-v4,+pdpe1gb,pmu=off -m 4G -no-reboot -no-shutdown -accel whpx -machine q35 -smp 2 -net none -L C:\GitHub\BlockyOS\compile\toolchain\uefi\debug -drive if=pflash,format=raw,readonly=on,file=C:\GitHub\BlockyOS\compile\toolchain\uefi\debug\OVMF_CODE.fd -drive file=C:\GitHub\BlockyOS\Build\Build-nodate\disk.img,format=raw,if=none,id=maindrive -debugcon file:C:\GitHub\BlockyOS\Build\Build-nodate\debugger.log -global isa-debugcon.iobase=0xe9 -device ahci,id=ahci_ -device ide-hd,drive=maindrive,bus=ahci_.0 -device virtio-gpu-pci -device pcie-root-port,id=rp1,slot=1,chassis=1 -device qemu-xhci,id=xhci -device usb-kbd,bus=xhci.0 -display sdl,gl=on -serial none -monitor tcp:127.0.0.1:5555,server,nowait -drive if=pflash,format=raw,file=C:\GitHub\BlockyOS\compile\toolchain\uefi\debug\OVMF_VARS.fd 
+C:\msys64\ucrt64\bin\qemu-system-x86_64.exe: -accel whpx: warning: WHPX: Failed to get performance monitoring features, hr=80370300
+C:\msys64\ucrt64\bin\qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24]
+C:\msys64\ucrt64\bin\qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EDX.spec-ctrl [bit 26]
+C:\msys64\ucrt64\bin\qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=0Dh,ecx=01h].EAX.xsavec [bit 1]
+C:\msys64\ucrt64\bin\qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.tsc-deadline [bit 24]
+C:\msys64\ucrt64\bin\qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EDX.spec-ctrl [bit 26]
+C:\msys64\ucrt64\bin\qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=0Dh,ecx=01h].EAX.xsavec [bit 1]
+Unimplemented handler (000000007dc0d033) for PUSH - 1 (56 0)
+Unimplemented handler (000000007dc0d035) for PUSH - 1 (57 0)
+Unimplemented handler (000000007dc0d03a) for PUSH - 1 (50 0)
+Unimplemented handler (000000007dc0d03e) for PUSH - 1 (50 0)
+Unimplemented handler (000000007dc0d046) for FXSAVE - 139 (f ae)
+Unimplemented handler (000000007dc0d07e) for CALL_NEAR_ABS_INDIRECT - 9 (ff 0)
+Unimplemented handler (000000007dc0d083) for FXRSTOR - 140 (f ae)
+Unimplemented handler (000000007dc0d08e) for POP - 3 (58 0)
+Unimplemented handler (000000007dc0d08f) for MOV_TO_CR - 55 (f 22)
+Unimplemented handler (000000007dc0d099) for POP - 3 (5f 0)
+Unimplemented handler (000000007dc0d09b) for POP - 3 (5e 0)
+Unimplemented handler (000000007dc0d09d) for POP - 3 (5d 0)
+Unimplemented handler (000000007dc0d09f) for POP - 3 (5c 0)
+Unimplemented handler (000000007dc0d0a1) for POP - 3 (5b 0)
+Unimplemented handler (000000007dc0d0a3) for POP - 3 (5a 0)
+Unimplemented handler (000000007dc0d0a5) for POP - 3 (59 0)
+Unimplemented handler (000000007dc0d0a7) for POP - 3 (58 0)
+Unimplemented handler (000000007dc0d0a9) for POP - 3 (5f 0)
+Unimplemented handler (000000007dc0d0aa) for POP - 3 (5e 0)
+Unimplemented handler (000000007dc0d0ab) for POP - 3 (5d 0)
+Unimplemented handler (000000007dc0d0ac) for POP - 3 (5a 0)
+Unimplemented handler (000000007dc0d0ad) for POP - 3 (59 0)
+Unimplemented handler (000000007dc0d0ae) for POP - 3 (5b 0)
+Unimplemented handler (000000007dc0d0af) for POP - 3 (58 0)
+000000007dc0d0b7: failed to decode instruction cf 
+decoder failed
+

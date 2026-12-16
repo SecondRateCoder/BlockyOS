@@ -137,15 +137,15 @@ LOAD compile/cache/UEFI.c.bthelper.o
                 0x0000000000000000                . = 0x0
                 0x0000000000000000                ImageBase = .
 
-.hash           0x0000000000000000      0x638
+.hash           0x0000000000000000      0x528
  *(.hash)
- .hash          0x0000000000000000      0x638 compile/cache/UEFI.c.frat.o
+ .hash          0x0000000000000000      0x528 compile/cache/UEFI.c.frat.o
 
 .gnu.hash
  *(.gnu.hash)
                 0x0000000000001000                . = ALIGN (0x1000)
 
-.eh_frame       0x0000000000001000     0x37bc
+.eh_frame       0x0000000000001000     0x375c
  *(.eh_frame)
  .eh_frame      0x0000000000001000      0x690 compile/cache/UEFI.c.frat.o
  .eh_frame      0x0000000000001690        0x0 compile/cache/UEFI.c.frat.o
@@ -176,47 +176,47 @@ LOAD compile/cache/UEFI.c.bthelper.o
                                          0x38 (size before relaxing)
  .eh_frame      0x00000000000024d0      0x1b0 compile/cache/UEFI.c.sockets.o
                                         0x1c8 (size before relaxing)
- .eh_frame      0x0000000000002680      0x468 compile/cache/UEFI.c.tools.o
-                                        0x480 (size before relaxing)
- .eh_frame      0x0000000000002ae8       0x48 compile/cache/UEFI.c.boot.o
+ .eh_frame      0x0000000000002680      0x408 compile/cache/UEFI.c.tools.o
+                                        0x420 (size before relaxing)
+ .eh_frame      0x0000000000002a88       0x48 compile/cache/UEFI.c.boot.o
                                          0x60 (size before relaxing)
- .eh_frame      0x0000000000002b30       0xf8 compile/cache/UEFI.c.bthelper.o
+ .eh_frame      0x0000000000002ad0       0xf8 compile/cache/UEFI.c.bthelper.o
                                         0x110 (size before relaxing)
- .eh_frame      0x0000000000002c28       0x40 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
+ .eh_frame      0x0000000000002bc8       0x40 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
                                          0x58 (size before relaxing)
- .eh_frame      0x0000000000002c68       0x20 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
+ .eh_frame      0x0000000000002c08       0x20 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
                                          0x38 (size before relaxing)
- .eh_frame      0x0000000000002c88       0x90 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
+ .eh_frame      0x0000000000002c28       0x90 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
                                          0xa8 (size before relaxing)
- .eh_frame      0x0000000000002d18       0xd8 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
+ .eh_frame      0x0000000000002cb8       0xd8 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
                                          0xf0 (size before relaxing)
- .eh_frame      0x0000000000002df0      0x400 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
+ .eh_frame      0x0000000000002d90      0x400 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
                                         0x418 (size before relaxing)
- .eh_frame      0x00000000000031f0      0x2c0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
+ .eh_frame      0x0000000000003190      0x2c0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
                                         0x2d8 (size before relaxing)
- .eh_frame      0x00000000000034b0       0x90 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
+ .eh_frame      0x0000000000003450       0x90 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
                                          0xa8 (size before relaxing)
- .eh_frame      0x0000000000003540      0x150 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
+ .eh_frame      0x00000000000034e0      0x150 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
                                         0x168 (size before relaxing)
- .eh_frame      0x0000000000003690       0x18 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
+ .eh_frame      0x0000000000003630       0x18 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
                                          0x30 (size before relaxing)
- .eh_frame      0x00000000000036a8      0x3d0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
+ .eh_frame      0x0000000000003648      0x3d0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
                                         0x3e8 (size before relaxing)
- .eh_frame      0x0000000000003a78      0x1e0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
+ .eh_frame      0x0000000000003a18      0x1e0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
                                         0x1f8 (size before relaxing)
- .eh_frame      0x0000000000003c58       0x80 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
+ .eh_frame      0x0000000000003bf8       0x80 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
                                          0x98 (size before relaxing)
- .eh_frame      0x0000000000003cd8      0x718 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
+ .eh_frame      0x0000000000003c78      0x718 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
                                         0x730 (size before relaxing)
- .eh_frame      0x00000000000043f0       0x18 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
+ .eh_frame      0x0000000000004390       0x18 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
                                          0x30 (size before relaxing)
- .eh_frame      0x0000000000004408       0xc8 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
+ .eh_frame      0x00000000000043a8       0xc8 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
                                          0xe0 (size before relaxing)
- .eh_frame      0x00000000000044d0      0x288 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
+ .eh_frame      0x0000000000004470      0x288 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
                                         0x2a0 (size before relaxing)
- .eh_frame      0x0000000000004758       0x50 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
+ .eh_frame      0x00000000000046f8       0x50 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
                                          0x68 (size before relaxing)
- .eh_frame      0x00000000000047a8       0x14 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
+ .eh_frame      0x0000000000004748       0x14 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
                                          0x30 (size before relaxing)
 
 .eh_frame_hdr
@@ -226,7 +226,7 @@ LOAD compile/cache/UEFI.c.bthelper.o
  *(.gcc_except_table*)
                 0x0000000000005000                . = ALIGN (0x1000)
 
-.text           0x0000000000005000    0x29c40
+.text           0x0000000000005000    0x29970
                 0x0000000000005000                _text = .
  *(.text)
  .text          0x0000000000005000     0x575a compile/cache/UEFI.c.frat.o
@@ -331,6 +331,7 @@ LOAD compile/cache/UEFI.c.bthelper.o
                 0x0000000000019564                blake2xs_final
                 0x0000000000019787                blake2xs
  .text          0x00000000000198a2     0x2a51 compile/cache/UEFI.c.eload.o
+                0x000000000001a132                LoadBinary
                 0x000000000001c28b                LoadExecutable
  .text          0x000000000001c2f3     0x509f compile/cache/UEFI.c.pe.o
                 0x000000000001c2f3                ReadPeExecutableHeader
@@ -366,7 +367,7 @@ LOAD compile/cache/UEFI.c.bthelper.o
                 0x0000000000023ddc                __froot_sckOPENchild
                 0x0000000000024179                __froot_sckinfo
                 0x000000000002470b                __froot_sckopen
- .text          0x00000000000249d5     0x137c compile/cache/UEFI.c.tools.o
+ .text          0x00000000000249d5     0x10a8 compile/cache/UEFI.c.tools.o
                 0x00000000000249d5                _GUIDtoSTR
                 0x0000000000024a22                prGUID
                 0x0000000000024a94                strcheck
@@ -375,247 +376,244 @@ LOAD compile/cache/UEFI.c.bthelper.o
                 0x0000000000024b84                isascii
                 0x0000000000024b9c                __getfcode
                 0x0000000000024d39                readbuf
-                0x0000000000024e32                strtok_i
-                0x0000000000024ed8                strtok_k
-                0x00000000000250cc                strtok_d
-                0x0000000000025106                trng__
-                0x000000000002519e                tolower
-                0x00000000000251b4                isdigit
-                0x00000000000251de                str_tolower
-                0x0000000000025258                match_rec
-                0x000000000002538c                makeGPTeNSTR
-                0x0000000000025408                __pattmatch
-                0x0000000000025525                __realloc_
-                0x00000000000255a2                __calloc_
-                0x0000000000025606                __memset
-                0x000000000002564a                __safecopy
-                0x00000000000256a4                __memcpy
-                0x00000000000256f5                __strlen
-                0x0000000000025728                __strdup
-                0x0000000000025755                __strspn
-                0x00000000000257bf                __memcmp
-                0x0000000000025822                getDriveMediaID
-                0x0000000000025984                ValidateImageHandle
-                0x00000000000259e0                IsPartition
-                0x0000000000025a52                GetDevicePath
-                0x0000000000025ab1                RestartSystem
-                0x0000000000025ae2                sysbase
-                0x0000000000025be6                getptr
-                0x0000000000025c12                __strtod
- *fill*         0x0000000000025d51        0xf 
- .text          0x0000000000025d60       0x28 compile/cache/UEFI.asm.boot.o
-                0x0000000000025d60                __bochs_breakpoint
-                0x0000000000025d64                __e9printc
-                0x0000000000025d6f                __e9print
- .text          0x0000000000025d88      0x4e6 compile/cache/UEFI.c.boot.o
-                0x0000000000025d88                libinit
-                0x0000000000025eff                efi_main
- .text          0x000000000002626e     0x15ac compile/cache/UEFI.c.bthelper.o
-                0x000000000002626e                SortMemoryDescriptors
-                0x00000000000263ef                GetMemoryMap
-                0x0000000000026826                InitialiseVideoMemory
-                0x0000000000026b0c                gatherbootinfo
-                0x0000000000026fd4                CreateBootEntry
-                0x000000000002733f                EfiStatusToString
- *fill*         0x000000000002781a        0x2 
- .text          0x000000000002781c       0x29 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
-                0x000000000002781c                _start
- .text          0x0000000000027845        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
- *fill*         0x0000000000027845        0xb 
- .text          0x0000000000027850      0x11c C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
-                0x0000000000027850                _entry
- *fill*         0x000000000002796c        0x4 
- .text          0x0000000000027970       0x29 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
-                0x0000000000027970                Exit
- *fill*         0x0000000000027999        0x7 
- .text          0x00000000000279a0      0x11b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
-                0x00000000000279a0                InitializeGuid
-                0x00000000000279b0                CompareGuid_1
-                0x00000000000279c0                IsZeroGuid
-                0x00000000000279d0                GuidToString
- *fill*         0x0000000000027abb        0x5 
- .text          0x0000000000027ac0      0x2c3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
-                0x0000000000027ac0                InitializeUnicodeSupport
-                0x0000000000027bb0                EFIDebugVariable
-                0x0000000000027c10                InitializeLib
-                0x0000000000027d10                memset
-                0x0000000000027d60                memcpy
- *fill*         0x0000000000027d83        0xd 
- .text          0x0000000000027d90      0x9e7 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
-                0x0000000000027d90                AllocatePool
-                0x0000000000027dd0                AllocateZeroPool
-                0x0000000000027e20                ReallocatePool_1
-                0x0000000000027eb0                FreePool
-                0x0000000000027ed0                ZeroMem
-                0x0000000000027ee0                SetMem
-                0x0000000000027ef0                CopyMem_1
-                0x0000000000027f00                CopyMemC
-                0x0000000000027f10                CompareMem
-                0x0000000000027f20                GrowBuffer
-                0x0000000000028000                LibMemoryMap
-                0x0000000000028100                LibGetVariableAndSize
-                0x00000000000281e0                LibGetVariable
-                0x0000000000028200                LibDeleteVariable
-                0x0000000000028270                LibSetNVVariable
-                0x00000000000282a0                LibSetVariable
-                0x00000000000282d0                LibInsertToTailOfBootOrder
-                0x0000000000028440                ValidMBR
-                0x00000000000285f0                DecimaltoBCD
-                0x0000000000028600                BCDtoDecimal
-                0x0000000000028610                LibGetSystemConfigurationTable
-                0x00000000000286b0                LibGetUiString
- *fill*         0x0000000000028777        0x9 
- .text          0x0000000000028780      0x5e0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
-                0x0000000000028780                StrCmp
-                0x0000000000028790                StrnCmp
-                0x00000000000287e0                LibStubStriCmp
-                0x0000000000028880                LibStubStrLwrUpr
-                0x0000000000028890                StriCmp
-                0x00000000000288b0                StrLwr
-                0x00000000000288d0                StrUpr
-                0x00000000000288f0                StrCpy
-                0x0000000000028900                StrnCpy
-                0x0000000000028910                StpCpy
-                0x0000000000028920                StpnCpy
-                0x0000000000028930                StrCat
-                0x0000000000028940                StrnCat
-                0x0000000000028950                StrnLen
-                0x0000000000028960                StrLen
-                0x0000000000028970                StrSize
-                0x0000000000028980                StrDuplicate
-                0x00000000000289d0                AsciiStrLen
-                0x0000000000028a00                AsciiStrCmp
-                0x0000000000028a50                AsciiStrnCmp
-                0x0000000000028aa0                xtoi
-                0x0000000000028b30                Atoi
-                0x0000000000028b80                MetaMatch
-                0x0000000000028ca0                LibStubMetaiMatch
-                0x0000000000028d40                MetaiMatch
- .text          0x0000000000028d60      0x190 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
-                0x0000000000028d60                RtZeroMem
-                0x0000000000028da0                RtSetMem
-                0x0000000000028de0                RtCopyMem
-                0x0000000000028e60                RtCopyMemC
-                0x0000000000028e70                RtCompareMem
-                0x0000000000028eb0                RtCompareGuid
-                0x0000000000028ee0                RtIsZeroGuid
- .text          0x0000000000028ef0      0x387 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
-                0x0000000000028ef0                RtStrCmp
-                0x0000000000028f40                RtStrCpy
-                0x0000000000028f70                RtStrnCpy
-                0x0000000000028ff0                RtStpCpy
-                0x0000000000029020                RtStpnCpy
-                0x00000000000290b0                RtStrCat
-                0x0000000000029100                RtStrnCat
-                0x0000000000029190                RtStrLen
-                0x00000000000291c0                RtStrnLen
-                0x0000000000029200                RtStrSize
-                0x0000000000029230                RtBCDtoDecimal
-                0x0000000000029250                RtDecimaltoBCD
- .text          0x0000000000029277        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
- *fill*         0x0000000000029277        0x9 
- .text          0x0000000000029280        0x5 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
-                0x0000000000029280                InitializeLibPlatform
- *fill*         0x0000000000029285        0xb 
- .text          0x0000000000029290     0x2071 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
-                0x0000000000029290                _DbgOut
-                0x00000000000292c0                _SPrint
-                0x00000000000293f0                _PoolPrint
-                0x0000000000029750                UnicodeSPrint
-                0x00000000000297e0                AsciiSPrint
-                0x0000000000029870                PoolPrint
-                0x0000000000029910                CatPrint
-                0x00000000000299c0                Print
-                0x0000000000029a80                PrintAt
-                0x0000000000029b30                IPrint
-                0x0000000000029be0                IPrintAt
-                0x0000000000029c80                AsciiPrint
-                0x0000000000029d40                ValueToHex
-                0x0000000000029d60                ValueToString
-                0x0000000000029d80                FloatToString
-                0x0000000000029ea0                TimeToString
-                0x0000000000029f50                DbgPrint
-                0x000000000002b140                DumpHex
- *fill*         0x000000000002b301        0xf 
- .text          0x000000000002b310     0x113b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
-                0x000000000002c130                _PoolCatPrint
-                0x000000000002c1a0                UnicodeVSPrint
-                0x000000000002c1f0                VPoolPrint
-                0x000000000002c240                _IPrint
-                0x000000000002c340                VPrint
-                0x000000000002c370                AsciiVSPrint
- .text          0x000000000002c44b      0x17b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
-                0x000000000002c44b                efi_call0
-                0x000000000002c456                efi_call1
-                0x000000000002c464                efi_call2
-                0x000000000002c472                efi_call3
-                0x000000000002c483                efi_call4
-                0x000000000002c497                efi_call5
-                0x000000000002c4b0                efi_call6
-                0x000000000002c4d3                efi_call7
-                0x000000000002c500                efi_call8
-                0x000000000002c537                efi_call9
-                0x000000000002c578                efi_call10
- *fill*         0x000000000002c5c6        0xa 
- .text          0x000000000002c5d0      0x124 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
-                0x000000000002c5d0                Output
-                0x000000000002c600                IInput
-                0x000000000002c6d0                Input
- *fill*         0x000000000002c6f4        0xc 
- .text          0x000000000002c700     0x16bf C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
-                0x000000000002d500                DevicePathFromHandle
-                0x000000000002d540                DevicePathInstance
-                0x000000000002d5f0                DevicePathInstanceCount
-                0x000000000002d630                DevicePathSize
-                0x000000000002d660                DuplicateDevicePath
-                0x000000000002d6c0                AppendDevicePath
-                0x000000000002d830                AppendDevicePathNode
-                0x000000000002d8b0                FileDevicePath
-                0x000000000002d960                UnpackDevicePath
-                0x000000000002da20                AppendDevicePathInstance
-                0x000000000002db00                LibDevicePathToInterface
-                0x000000000002db90                DevicePathToStr
-                0x000000000002dcd0                LibMatchDevicePaths
-                0x000000000002dd50                LibDuplicateDevicePathInstance
- *fill*         0x000000000002ddbf        0x1 
- .text          0x000000000002ddc0       0x50 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
-                0x000000000002ddc0                StatusToString
- .text          0x000000000002de10      0x1f5 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
-                0x000000000002de10                LibCreateProtocolNotifyEvent
-                0x000000000002de90                WaitForSingleEvent
-                0x000000000002df70                WaitForEventWithTimeout
- *fill*         0x000000000002e005        0xb 
- .text          0x000000000002e010      0xb2a C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
-                0x000000000002e010                LibLocateHandle
-                0x000000000002e0d0                LibLocateProtocol
-                0x000000000002e170                LibLocateHandleByDiskSignature
-                0x000000000002e4c0                LibOpenRoot
-                0x000000000002e520                LibFileInfo
-                0x000000000002e5b0                LibFileSystemInfo
-                0x000000000002e640                LibFileSystemVolumeLabelInfo
-                0x000000000002e6d0                LibInstallProtocolInterfaces
-                0x000000000002e890                LibUninstallProtocolInterfaces
-                0x000000000002e960                LibReinstallProtocolInterfaces
- *fill*         0x000000000002eb3a        0x6 
- .text          0x000000000002eb40       0x50 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
-                0x000000000002eb40                LShiftU64
-                0x000000000002eb50                RShiftU64
-                0x000000000002eb60                MultU64x32
-                0x000000000002eb70                DivU64x32
- .text          0x000000000002eb90       0xab C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
-                0x000000000002eb90                _relocate
+                0x0000000000024e32                trng__
+                0x0000000000024eca                tolower
+                0x0000000000024ee0                isdigit
+                0x0000000000024f0a                str_tolower
+                0x0000000000024f84                match_rec
+                0x00000000000250b8                makeGPTeNSTR
+                0x0000000000025134                __pattmatch
+                0x0000000000025251                __realloc_
+                0x00000000000252ce                __calloc_
+                0x0000000000025332                __memset
+                0x0000000000025376                __safecopy
+                0x00000000000253d0                __memcpy
+                0x0000000000025421                __strlen
+                0x0000000000025454                __strdup
+                0x0000000000025481                __strspn
+                0x00000000000254eb                __memcmp
+                0x000000000002554e                getDriveMediaID
+                0x00000000000256b0                ValidateImageHandle
+                0x000000000002570c                IsPartition
+                0x000000000002577e                GetDevicePath
+                0x00000000000257dd                RestartSystem
+                0x000000000002580e                sysbase
+                0x0000000000025912                getptr
+                0x000000000002593e                __strtod
+ *fill*         0x0000000000025a7d        0x3 
+ .text          0x0000000000025a80       0x28 compile/cache/UEFI.asm.boot.o
+                0x0000000000025a80                __bochs_breakpoint
+                0x0000000000025a84                __e9printc
+                0x0000000000025a8f                __e9print
+ .text          0x0000000000025aa8      0x4f2 compile/cache/UEFI.c.boot.o
+                0x0000000000025aa8                libinit
+                0x0000000000025c1f                efi_main
+ .text          0x0000000000025f9a     0x15af compile/cache/UEFI.c.bthelper.o
+                0x0000000000025f9a                SortMemoryDescriptors
+                0x000000000002611b                GetMemoryMap
+                0x0000000000026552                InitialiseVideoMemory
+                0x0000000000026838                gatherbootinfo
+                0x0000000000026d03                CreateBootEntry
+                0x000000000002706e                EfiStatusToString
+ *fill*         0x0000000000027549        0x3 
+ .text          0x000000000002754c       0x29 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
+                0x000000000002754c                _start
+ .text          0x0000000000027575        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
+ *fill*         0x0000000000027575        0xb 
+ .text          0x0000000000027580      0x11c C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
+                0x0000000000027580                _entry
+ *fill*         0x000000000002769c        0x4 
+ .text          0x00000000000276a0       0x29 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
+                0x00000000000276a0                Exit
+ *fill*         0x00000000000276c9        0x7 
+ .text          0x00000000000276d0      0x11b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
+                0x00000000000276d0                InitializeGuid
+                0x00000000000276e0                CompareGuid_1
+                0x00000000000276f0                IsZeroGuid
+                0x0000000000027700                GuidToString
+ *fill*         0x00000000000277eb        0x5 
+ .text          0x00000000000277f0      0x2c3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
+                0x00000000000277f0                InitializeUnicodeSupport
+                0x00000000000278e0                EFIDebugVariable
+                0x0000000000027940                InitializeLib
+                0x0000000000027a40                memset
+                0x0000000000027a90                memcpy
+ *fill*         0x0000000000027ab3        0xd 
+ .text          0x0000000000027ac0      0x9e7 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
+                0x0000000000027ac0                AllocatePool
+                0x0000000000027b00                AllocateZeroPool
+                0x0000000000027b50                ReallocatePool_1
+                0x0000000000027be0                FreePool
+                0x0000000000027c00                ZeroMem
+                0x0000000000027c10                SetMem
+                0x0000000000027c20                CopyMem_1
+                0x0000000000027c30                CopyMemC
+                0x0000000000027c40                CompareMem
+                0x0000000000027c50                GrowBuffer
+                0x0000000000027d30                LibMemoryMap
+                0x0000000000027e30                LibGetVariableAndSize
+                0x0000000000027f10                LibGetVariable
+                0x0000000000027f30                LibDeleteVariable
+                0x0000000000027fa0                LibSetNVVariable
+                0x0000000000027fd0                LibSetVariable
+                0x0000000000028000                LibInsertToTailOfBootOrder
+                0x0000000000028170                ValidMBR
+                0x0000000000028320                DecimaltoBCD
+                0x0000000000028330                BCDtoDecimal
+                0x0000000000028340                LibGetSystemConfigurationTable
+                0x00000000000283e0                LibGetUiString
+ *fill*         0x00000000000284a7        0x9 
+ .text          0x00000000000284b0      0x5e0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
+                0x00000000000284b0                StrCmp
+                0x00000000000284c0                StrnCmp
+                0x0000000000028510                LibStubStriCmp
+                0x00000000000285b0                LibStubStrLwrUpr
+                0x00000000000285c0                StriCmp
+                0x00000000000285e0                StrLwr
+                0x0000000000028600                StrUpr
+                0x0000000000028620                StrCpy
+                0x0000000000028630                StrnCpy
+                0x0000000000028640                StpCpy
+                0x0000000000028650                StpnCpy
+                0x0000000000028660                StrCat
+                0x0000000000028670                StrnCat
+                0x0000000000028680                StrnLen
+                0x0000000000028690                StrLen
+                0x00000000000286a0                StrSize
+                0x00000000000286b0                StrDuplicate
+                0x0000000000028700                AsciiStrLen
+                0x0000000000028730                AsciiStrCmp
+                0x0000000000028780                AsciiStrnCmp
+                0x00000000000287d0                xtoi
+                0x0000000000028860                Atoi
+                0x00000000000288b0                MetaMatch
+                0x00000000000289d0                LibStubMetaiMatch
+                0x0000000000028a70                MetaiMatch
+ .text          0x0000000000028a90      0x190 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
+                0x0000000000028a90                RtZeroMem
+                0x0000000000028ad0                RtSetMem
+                0x0000000000028b10                RtCopyMem
+                0x0000000000028b90                RtCopyMemC
+                0x0000000000028ba0                RtCompareMem
+                0x0000000000028be0                RtCompareGuid
+                0x0000000000028c10                RtIsZeroGuid
+ .text          0x0000000000028c20      0x387 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
+                0x0000000000028c20                RtStrCmp
+                0x0000000000028c70                RtStrCpy
+                0x0000000000028ca0                RtStrnCpy
+                0x0000000000028d20                RtStpCpy
+                0x0000000000028d50                RtStpnCpy
+                0x0000000000028de0                RtStrCat
+                0x0000000000028e30                RtStrnCat
+                0x0000000000028ec0                RtStrLen
+                0x0000000000028ef0                RtStrnLen
+                0x0000000000028f30                RtStrSize
+                0x0000000000028f60                RtBCDtoDecimal
+                0x0000000000028f80                RtDecimaltoBCD
+ .text          0x0000000000028fa7        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
+ *fill*         0x0000000000028fa7        0x9 
+ .text          0x0000000000028fb0        0x5 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
+                0x0000000000028fb0                InitializeLibPlatform
+ *fill*         0x0000000000028fb5        0xb 
+ .text          0x0000000000028fc0     0x2071 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
+                0x0000000000028fc0                _DbgOut
+                0x0000000000028ff0                _SPrint
+                0x0000000000029120                _PoolPrint
+                0x0000000000029480                UnicodeSPrint
+                0x0000000000029510                AsciiSPrint
+                0x00000000000295a0                PoolPrint
+                0x0000000000029640                CatPrint
+                0x00000000000296f0                Print
+                0x00000000000297b0                PrintAt
+                0x0000000000029860                IPrint
+                0x0000000000029910                IPrintAt
+                0x00000000000299b0                AsciiPrint
+                0x0000000000029a70                ValueToHex
+                0x0000000000029a90                ValueToString
+                0x0000000000029ab0                FloatToString
+                0x0000000000029bd0                TimeToString
+                0x0000000000029c80                DbgPrint
+                0x000000000002ae70                DumpHex
+ *fill*         0x000000000002b031        0xf 
+ .text          0x000000000002b040     0x113b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
+                0x000000000002be60                _PoolCatPrint
+                0x000000000002bed0                UnicodeVSPrint
+                0x000000000002bf20                VPoolPrint
+                0x000000000002bf70                _IPrint
+                0x000000000002c070                VPrint
+                0x000000000002c0a0                AsciiVSPrint
+ .text          0x000000000002c17b      0x17b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
+                0x000000000002c17b                efi_call0
+                0x000000000002c186                efi_call1
+                0x000000000002c194                efi_call2
+                0x000000000002c1a2                efi_call3
+                0x000000000002c1b3                efi_call4
+                0x000000000002c1c7                efi_call5
+                0x000000000002c1e0                efi_call6
+                0x000000000002c203                efi_call7
+                0x000000000002c230                efi_call8
+                0x000000000002c267                efi_call9
+                0x000000000002c2a8                efi_call10
+ *fill*         0x000000000002c2f6        0xa 
+ .text          0x000000000002c300      0x124 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
+                0x000000000002c300                Output
+                0x000000000002c330                IInput
+                0x000000000002c400                Input
+ *fill*         0x000000000002c424        0xc 
+ .text          0x000000000002c430     0x16bf C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
+                0x000000000002d230                DevicePathFromHandle
+                0x000000000002d270                DevicePathInstance
+                0x000000000002d320                DevicePathInstanceCount
+                0x000000000002d360                DevicePathSize
+                0x000000000002d390                DuplicateDevicePath
+                0x000000000002d3f0                AppendDevicePath
+                0x000000000002d560                AppendDevicePathNode
+                0x000000000002d5e0                FileDevicePath
+                0x000000000002d690                UnpackDevicePath
+                0x000000000002d750                AppendDevicePathInstance
+                0x000000000002d830                LibDevicePathToInterface
+                0x000000000002d8c0                DevicePathToStr
+                0x000000000002da00                LibMatchDevicePaths
+                0x000000000002da80                LibDuplicateDevicePathInstance
+ *fill*         0x000000000002daef        0x1 
+ .text          0x000000000002daf0       0x50 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
+                0x000000000002daf0                StatusToString
+ .text          0x000000000002db40      0x1f5 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
+                0x000000000002db40                LibCreateProtocolNotifyEvent
+                0x000000000002dbc0                WaitForSingleEvent
+                0x000000000002dca0                WaitForEventWithTimeout
+ *fill*         0x000000000002dd35        0xb 
+ .text          0x000000000002dd40      0xb2a C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
+                0x000000000002dd40                LibLocateHandle
+                0x000000000002de00                LibLocateProtocol
+                0x000000000002dea0                LibLocateHandleByDiskSignature
+                0x000000000002e1f0                LibOpenRoot
+                0x000000000002e250                LibFileInfo
+                0x000000000002e2e0                LibFileSystemInfo
+                0x000000000002e370                LibFileSystemVolumeLabelInfo
+                0x000000000002e400                LibInstallProtocolInterfaces
+                0x000000000002e5c0                LibUninstallProtocolInterfaces
+                0x000000000002e690                LibReinstallProtocolInterfaces
+ *fill*         0x000000000002e86a        0x6 
+ .text          0x000000000002e870       0x50 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
+                0x000000000002e870                LShiftU64
+                0x000000000002e880                RShiftU64
+                0x000000000002e890                MultU64x32
+                0x000000000002e8a0                DivU64x32
+ .text          0x000000000002e8c0       0xab C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
+                0x000000000002e8c0                _relocate
  *(.text.*)
  *(.gnu.linkonce.t.*)
  *(.plt)
- *fill*         0x000000000002ec3b        0x0 
- .plt           0x000000000002ec3b        0x0 compile/cache/UEFI.c.frat.o
-                0x000000000002ec40                . = ALIGN (0x10)
- *fill*         0x000000000002ec3b        0x5 
-                0x000000000002ec40                _etext = .
-                0x0000000000029c40                _text_size = (_etext - _text)
+ *fill*         0x000000000002e96b        0x0 
+ .plt           0x000000000002e96b        0x0 compile/cache/UEFI.c.frat.o
+                0x000000000002e970                . = ALIGN (0x10)
+ *fill*         0x000000000002e96b        0x5 
+                0x000000000002e970                _etext = .
+                0x0000000000029970                _text_size = (_etext - _text)
 
-.plt.got        0x000000000002ec40        0x0
- .plt.got       0x000000000002ec40        0x0 compile/cache/UEFI.c.frat.o
+.plt.got        0x000000000002e970        0x0
+ .plt.got       0x000000000002e970        0x0 compile/cache/UEFI.c.frat.o
                 0x000000000002f000                . = ALIGN (0x1000)
 
 .data           0x000000000002f000     0x1188
@@ -875,7 +873,7 @@ LOAD compile/cache/UEFI.c.bthelper.o
 .note.gnu.build-id
  *(.note.gnu.build-id)
                 0x0000000000030188                _edata = .
-                0x0000000000001548                _data_size = (_edata - _etext)
+                0x0000000000001818                _data_size = (_edata - _etext)
                 0x0000000000031000                . = ALIGN (0x1000)
 
 .reloc          0x0000000000031000        0xc
@@ -965,14 +963,14 @@ LOAD compile/cache/UEFI.c.bthelper.o
  .sframe        0x0000000000039f1e        0x0 compile/cache/UEFI.c.frat.o
                 0x000000000003a000                . = ALIGN (0x1000)
 
-.dynsym         0x000000000003a000     0x12a8
+.dynsym         0x000000000003a000     0x1278
  *(.dynsym)
- .dynsym        0x000000000003a000     0x12a8 compile/cache/UEFI.c.frat.o
+ .dynsym        0x000000000003a000     0x1278 compile/cache/UEFI.c.frat.o
                 0x000000000003c000                . = ALIGN (0x1000)
 
-.dynstr         0x000000000003c000      0x9b9
+.dynstr         0x000000000003c000      0x9a9
  *(.dynstr)
- .dynstr        0x000000000003c000      0x9b9 compile/cache/UEFI.c.frat.o
+ .dynstr        0x000000000003c000      0x9a9 compile/cache/UEFI.c.frat.o
                 0x000000000003d000                . = ALIGN (0x1000)
 
 .ignored.reloc  0x000000000003d000        0x0
@@ -1103,7 +1101,7 @@ LOAD C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a
 LOAD C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a
 OUTPUT(C:\GitHub\BlockyOS\Build\Build-nodate\objs\blob_2.so elf64-x86-64)
 
-.debug_info     0x0000000000000000    0x38f55
+.debug_info     0x0000000000000000    0x38d6d
  .debug_info    0x0000000000000000     0x2bc9 compile/cache/UEFI.c.frat.o
  .debug_info    0x0000000000002bc9     0x1912 compile/cache/UEFI.c.raw.o
  .debug_info    0x00000000000044db      0xb53 compile/cache/UEFI.c.bmp.o
@@ -1113,38 +1111,38 @@ OUTPUT(C:\GitHub\BlockyOS\Build\Build-nodate\objs\blob_2.so elf64-x86-64)
  .debug_info    0x0000000000006adf      0x8f2 compile/cache/UEFI.c.blake2sp-ref.o
  .debug_info    0x00000000000073d1      0x68f compile/cache/UEFI.c.blake2xb-ref.o
  .debug_info    0x0000000000007a60      0x6c2 compile/cache/UEFI.c.blake2xs-ref.o
- .debug_info    0x0000000000008122     0x2d1d compile/cache/UEFI.c.eload.o
- .debug_info    0x000000000000ae3f     0x3a8a compile/cache/UEFI.c.pe.o
- .debug_info    0x000000000000e8c9     0x109a compile/cache/UEFI.c.gif.o
- .debug_info    0x000000000000f963      0x5a8 compile/cache/UEFI.c.socket.o
- .debug_info    0x000000000000ff0b     0x152d compile/cache/UEFI.c.sockets.o
- .debug_info    0x0000000000011438     0x2a42 compile/cache/UEFI.c.tools.o
- .debug_info    0x0000000000013e7a     0x2d22 compile/cache/UEFI.c.boot.o
- .debug_info    0x0000000000016b9c     0x337c compile/cache/UEFI.c.bthelper.o
- .debug_info    0x0000000000019f18       0x28 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
- .debug_info    0x0000000000019f40     0x2329 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
- .debug_info    0x000000000001c269     0x1ad8 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
- .debug_info    0x000000000001dd41      0xed8 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
- .debug_info    0x000000000001ec19      0x607 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
- .debug_info    0x000000000001f220     0x1f35 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
- .debug_info    0x0000000000021155     0x2f7c C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
- .debug_info    0x00000000000240d1      0xd9b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
- .debug_info    0x0000000000024e6c      0x50f C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
- .debug_info    0x000000000002537b      0x752 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
- .debug_info    0x0000000000025acd      0xa44 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
- .debug_info    0x0000000000026511     0x1789 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
- .debug_info    0x0000000000027c9a     0x3784 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
- .debug_info    0x000000000002b41e     0x2bbb C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
- .debug_info    0x000000000002dfd9       0x29 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
- .debug_info    0x000000000002e002     0x1988 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
- .debug_info    0x000000000002f98a     0x4032 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
- .debug_info    0x00000000000339bc      0x1de C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
- .debug_info    0x0000000000033b9a     0x1af1 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
- .debug_info    0x000000000003568b     0x1e31 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
- .debug_info    0x00000000000374bc      0x1a3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
- .debug_info    0x000000000003765f     0x18f6 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
+ .debug_info    0x0000000000008122     0x2d1a compile/cache/UEFI.c.eload.o
+ .debug_info    0x000000000000ae3c     0x3a8a compile/cache/UEFI.c.pe.o
+ .debug_info    0x000000000000e8c6     0x109a compile/cache/UEFI.c.gif.o
+ .debug_info    0x000000000000f960      0x5a8 compile/cache/UEFI.c.socket.o
+ .debug_info    0x000000000000ff08     0x152d compile/cache/UEFI.c.sockets.o
+ .debug_info    0x0000000000011435     0x2843 compile/cache/UEFI.c.tools.o
+ .debug_info    0x0000000000013c78     0x2d2f compile/cache/UEFI.c.boot.o
+ .debug_info    0x00000000000169a7     0x3389 compile/cache/UEFI.c.bthelper.o
+ .debug_info    0x0000000000019d30       0x28 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
+ .debug_info    0x0000000000019d58     0x2329 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
+ .debug_info    0x000000000001c081     0x1ad8 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
+ .debug_info    0x000000000001db59      0xed8 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
+ .debug_info    0x000000000001ea31      0x607 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
+ .debug_info    0x000000000001f038     0x1f35 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
+ .debug_info    0x0000000000020f6d     0x2f7c C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
+ .debug_info    0x0000000000023ee9      0xd9b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
+ .debug_info    0x0000000000024c84      0x50f C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
+ .debug_info    0x0000000000025193      0x752 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
+ .debug_info    0x00000000000258e5      0xa44 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
+ .debug_info    0x0000000000026329     0x1789 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
+ .debug_info    0x0000000000027ab2     0x3784 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
+ .debug_info    0x000000000002b236     0x2bbb C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
+ .debug_info    0x000000000002ddf1       0x29 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
+ .debug_info    0x000000000002de1a     0x1988 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
+ .debug_info    0x000000000002f7a2     0x4032 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
+ .debug_info    0x00000000000337d4      0x1de C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
+ .debug_info    0x00000000000339b2     0x1af1 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
+ .debug_info    0x00000000000354a3     0x1e31 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
+ .debug_info    0x00000000000372d4      0x1a3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
+ .debug_info    0x0000000000037477     0x18f6 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
 
-.debug_abbrev   0x0000000000000000     0x67f4
+.debug_abbrev   0x0000000000000000     0x67b1
  .debug_abbrev  0x0000000000000000      0x45a compile/cache/UEFI.c.frat.o
  .debug_abbrev  0x000000000000045a      0x2cc compile/cache/UEFI.c.raw.o
  .debug_abbrev  0x0000000000000726      0x268 compile/cache/UEFI.c.bmp.o
@@ -1154,36 +1152,36 @@ OUTPUT(C:\GitHub\BlockyOS\Build\Build-nodate\objs\blob_2.so elf64-x86-64)
  .debug_abbrev  0x0000000000000ff1      0x233 compile/cache/UEFI.c.blake2sp-ref.o
  .debug_abbrev  0x0000000000001224      0x1bc compile/cache/UEFI.c.blake2xb-ref.o
  .debug_abbrev  0x00000000000013e0      0x1ab compile/cache/UEFI.c.blake2xs-ref.o
- .debug_abbrev  0x000000000000158b      0x39c compile/cache/UEFI.c.eload.o
- .debug_abbrev  0x0000000000001927      0x44c compile/cache/UEFI.c.pe.o
- .debug_abbrev  0x0000000000001d73      0x2b3 compile/cache/UEFI.c.gif.o
- .debug_abbrev  0x0000000000002026      0x1d7 compile/cache/UEFI.c.socket.o
- .debug_abbrev  0x00000000000021fd      0x347 compile/cache/UEFI.c.sockets.o
- .debug_abbrev  0x0000000000002544      0x3ea compile/cache/UEFI.c.tools.o
- .debug_abbrev  0x000000000000292e      0x369 compile/cache/UEFI.c.boot.o
- .debug_abbrev  0x0000000000002c97      0x3cd compile/cache/UEFI.c.bthelper.o
- .debug_abbrev  0x0000000000003064       0x14 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
- .debug_abbrev  0x0000000000003078      0x220 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
- .debug_abbrev  0x0000000000003298      0x2f3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
- .debug_abbrev  0x000000000000358b      0x1dc C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
- .debug_abbrev  0x0000000000003767      0x205 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
- .debug_abbrev  0x000000000000396c      0x326 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
- .debug_abbrev  0x0000000000003c92      0x51a C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
- .debug_abbrev  0x00000000000041ac      0x2e7 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
- .debug_abbrev  0x0000000000004493      0x1df C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
- .debug_abbrev  0x0000000000004672      0x21d C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
- .debug_abbrev  0x000000000000488f      0x164 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
- .debug_abbrev  0x00000000000049f3      0x1a9 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
- .debug_abbrev  0x0000000000004b9c      0x5e7 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
- .debug_abbrev  0x0000000000005183      0x51b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
- .debug_abbrev  0x000000000000569e       0x14 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
- .debug_abbrev  0x00000000000056b2      0x270 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
- .debug_abbrev  0x0000000000005922      0x4e0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
- .debug_abbrev  0x0000000000005e02      0x12b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
- .debug_abbrev  0x0000000000005f2d      0x2b1 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
- .debug_abbrev  0x00000000000061de      0x356 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
- .debug_abbrev  0x0000000000006534       0xa3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
- .debug_abbrev  0x00000000000065d7      0x21d C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
+ .debug_abbrev  0x000000000000158b      0x39e compile/cache/UEFI.c.eload.o
+ .debug_abbrev  0x0000000000001929      0x44c compile/cache/UEFI.c.pe.o
+ .debug_abbrev  0x0000000000001d75      0x2b3 compile/cache/UEFI.c.gif.o
+ .debug_abbrev  0x0000000000002028      0x1d7 compile/cache/UEFI.c.socket.o
+ .debug_abbrev  0x00000000000021ff      0x347 compile/cache/UEFI.c.sockets.o
+ .debug_abbrev  0x0000000000002546      0x3a5 compile/cache/UEFI.c.tools.o
+ .debug_abbrev  0x00000000000028eb      0x369 compile/cache/UEFI.c.boot.o
+ .debug_abbrev  0x0000000000002c54      0x3cd compile/cache/UEFI.c.bthelper.o
+ .debug_abbrev  0x0000000000003021       0x14 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
+ .debug_abbrev  0x0000000000003035      0x220 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
+ .debug_abbrev  0x0000000000003255      0x2f3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
+ .debug_abbrev  0x0000000000003548      0x1dc C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
+ .debug_abbrev  0x0000000000003724      0x205 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
+ .debug_abbrev  0x0000000000003929      0x326 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
+ .debug_abbrev  0x0000000000003c4f      0x51a C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
+ .debug_abbrev  0x0000000000004169      0x2e7 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
+ .debug_abbrev  0x0000000000004450      0x1df C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
+ .debug_abbrev  0x000000000000462f      0x21d C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
+ .debug_abbrev  0x000000000000484c      0x164 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
+ .debug_abbrev  0x00000000000049b0      0x1a9 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
+ .debug_abbrev  0x0000000000004b59      0x5e7 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
+ .debug_abbrev  0x0000000000005140      0x51b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
+ .debug_abbrev  0x000000000000565b       0x14 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
+ .debug_abbrev  0x000000000000566f      0x270 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
+ .debug_abbrev  0x00000000000058df      0x4e0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
+ .debug_abbrev  0x0000000000005dbf      0x12b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
+ .debug_abbrev  0x0000000000005eea      0x2b1 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
+ .debug_abbrev  0x000000000000619b      0x356 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
+ .debug_abbrev  0x00000000000064f1       0xa3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
+ .debug_abbrev  0x0000000000006594      0x21d C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
 
 .debug_aranges  0x0000000000000000      0x730
  .debug_aranges
@@ -1294,7 +1292,7 @@ OUTPUT(C:\GitHub\BlockyOS\Build\Build-nodate\objs\blob_2.so elf64-x86-64)
  .debug_rnglists
                 0x000000000000041c       0x8a C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
 
-.debug_line     0x0000000000000000     0xf35b
+.debug_line     0x0000000000000000     0xf208
  .debug_line    0x0000000000000000     0x1815 compile/cache/UEFI.c.frat.o
  .debug_line    0x0000000000001815      0x519 compile/cache/UEFI.c.raw.o
  .debug_line    0x0000000000001d2e      0x387 compile/cache/UEFI.c.bmp.o
@@ -1309,110 +1307,110 @@ OUTPUT(C:\GitHub\BlockyOS\Build\Build-nodate\objs\blob_2.so elf64-x86-64)
  .debug_line    0x0000000000006d47      0x88b compile/cache/UEFI.c.gif.o
  .debug_line    0x00000000000075d2      0x122 compile/cache/UEFI.c.socket.o
  .debug_line    0x00000000000076f4      0x743 compile/cache/UEFI.c.sockets.o
- .debug_line    0x0000000000007e37      0x929 compile/cache/UEFI.c.tools.o
- .debug_line    0x0000000000008760      0x1f1 compile/cache/UEFI.c.boot.o
- .debug_line    0x0000000000008951      0x5a7 compile/cache/UEFI.c.bthelper.o
- .debug_line    0x0000000000008ef8       0x5b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
- .debug_line    0x0000000000008f53       0x73 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
- .debug_line    0x0000000000008fc6      0x1dc C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
- .debug_line    0x00000000000091a2       0xaa C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
- .debug_line    0x000000000000924c      0x14e C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
- .debug_line    0x000000000000939a      0x2da C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
- .debug_line    0x0000000000009674      0xa1d C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
- .debug_line    0x000000000000a091      0x5ed C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
- .debug_line    0x000000000000a67e      0x222 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
- .debug_line    0x000000000000a8a0      0x457 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
- .debug_line    0x000000000000acf7       0x6e C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
- .debug_line    0x000000000000ad65       0x82 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
- .debug_line    0x000000000000ade7     0x15b5 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
- .debug_line    0x000000000000c39c      0xf11 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
- .debug_line    0x000000000000d2ad       0xb5 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
- .debug_line    0x000000000000d362      0x15b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
- .debug_line    0x000000000000d4bd     0x114f C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
- .debug_line    0x000000000000e60c       0xbe C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
- .debug_line    0x000000000000e6ca      0x1b3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
- .debug_line    0x000000000000e87d      0x8a9 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
- .debug_line    0x000000000000f126       0xbe C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
- .debug_line    0x000000000000f1e4      0x177 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
+ .debug_line    0x0000000000007e37      0x7d3 compile/cache/UEFI.c.tools.o
+ .debug_line    0x000000000000860a      0x1f4 compile/cache/UEFI.c.boot.o
+ .debug_line    0x00000000000087fe      0x5a7 compile/cache/UEFI.c.bthelper.o
+ .debug_line    0x0000000000008da5       0x5b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
+ .debug_line    0x0000000000008e00       0x73 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
+ .debug_line    0x0000000000008e73      0x1dc C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
+ .debug_line    0x000000000000904f       0xaa C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
+ .debug_line    0x00000000000090f9      0x14e C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
+ .debug_line    0x0000000000009247      0x2da C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
+ .debug_line    0x0000000000009521      0xa1d C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
+ .debug_line    0x0000000000009f3e      0x5ed C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
+ .debug_line    0x000000000000a52b      0x222 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
+ .debug_line    0x000000000000a74d      0x457 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
+ .debug_line    0x000000000000aba4       0x6e C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
+ .debug_line    0x000000000000ac12       0x82 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
+ .debug_line    0x000000000000ac94     0x15b5 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
+ .debug_line    0x000000000000c249      0xf11 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
+ .debug_line    0x000000000000d15a       0xb5 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
+ .debug_line    0x000000000000d20f      0x15b C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
+ .debug_line    0x000000000000d36a     0x114f C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
+ .debug_line    0x000000000000e4b9       0xbe C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
+ .debug_line    0x000000000000e577      0x1b3 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
+ .debug_line    0x000000000000e72a      0x8a9 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
+ .debug_line    0x000000000000efd3       0xbe C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
+ .debug_line    0x000000000000f091      0x177 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
 
-.debug_str      0x0000000000000000     0x6f7e
- .debug_str     0x0000000000000000     0x6f7e compile/cache/UEFI.c.frat.o
+.debug_str      0x0000000000000000     0x6eaa
+ .debug_str     0x0000000000000000     0x6eaa compile/cache/UEFI.c.frat.o
                                        0x10c8 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.raw.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.raw.o
                                        0x11c1 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.bmp.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.bmp.o
                                         0x844 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.blake2b-ref.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.blake2b-ref.o
                                         0x546 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.blake2bp-ref.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.blake2bp-ref.o
                                         0x4d8 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.blake2s-ref.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.blake2s-ref.o
                                         0x562 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.blake2sp-ref.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.blake2sp-ref.o
                                         0x4e7 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.blake2xb-ref.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.blake2xb-ref.o
                                         0x48d (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.blake2xs-ref.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.blake2xs-ref.o
                                         0x49c (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.eload.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.eload.o
                                        0x1caf (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.pe.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.pe.o
                                        0x24bd (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.gif.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.gif.o
                                         0x9e0 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.socket.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.socket.o
                                         0x789 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.sockets.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.sockets.o
                                         0xc0f (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.tools.o
-                                       0x1a58 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.boot.o
-                                       0x21e7 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 compile/cache/UEFI.c.bthelper.o
-                                       0x24f9 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.tools.o
+                                       0x1972 (size before relaxing)
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.boot.o
+                                       0x21ed (size before relaxing)
+ .debug_str     0x0000000000006eaa        0x0 compile/cache/UEFI.c.bthelper.o
+                                       0x24ff (size before relaxing)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\lib/crt0-efi-x86_64.o
                                          0x6e (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(data.o)
                                        0x1cc7 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(entry.o)
                                        0x1420 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(exit.o)
                                         0xcba (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(guid.o)
                                         0x69f (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(init.o)
                                        0x16c0 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(misc.o)
                                        0x197e (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(str.o)
                                         0x480 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efirtlib.o)
                                         0x291 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtstr.o)
                                         0x28a (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(rtdata.o)
                                         0x828 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(initplat.o)
                                        0x1334 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(print.o)
                                        0x16e1 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(va_print.o)
                                        0x15bc (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(efi_stub.o)
                                          0x68 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(console.o)
                                        0x1355 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(dpath.o)
                                        0x1854 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(error.o)
                                         0x21f (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(event.o)
                                        0x13f6 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(hand.o)
                                        0x136e (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libefi.a(math.o)
                                         0x210 (size before relaxing)
- .debug_str     0x0000000000006f7e        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
+ .debug_str     0x0000000000006eaa        0x0 C:\GitHub\BlockyOS\compile\toolchain\gnu-efi-build\x86_64\/lib/\libgnuefi.a(reloc_x86_64.o)
                                        0x13a7 (size before relaxing)
 
 .debug_line_str

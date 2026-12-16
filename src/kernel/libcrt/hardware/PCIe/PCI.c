@@ -4,6 +4,10 @@
 
 #include "kernel/libcrt/SimpleOutput/SimpleOutput.h"
 
+//	Base address of a function's config space: ECAM keeps 4KiB per function (low 12 bits), legacy 0xCF8 keeps 256B (low 8 bits).
+//	Do NOT use ~0xFFF for legacy addresses: bits 8-11 hold the function number and the low slot bit.
+#define PCIFunctionBase(adr)	((uint64_t)(adr) & BitMaskH(IsPCIe()? 12: 8))
+
 static __linkersection(.bss) PCIeAddress_t	eLA;
 static __linkersection(.bss) PCILegacyAddress_t LA;
 uint64_t __noinline PCIeBSFO(uint16_t bus, uint16_t slot, uint16_t func, uint16_t offset){
@@ -45,41 +49,62 @@ uint8_t PCIMSIMessageVal(uint8_t cnt){
 
 static __linkersection(.bss) uint64_t Count;
 static __linkersection(.bss) XSDT_MCFGConfigurationEntry_t Bases[UINT8_MAX + 1];
+//	Only regions that were actually mapped are counted: IsPCIe() must mean "ECAM is usable", otherwise the legacy fallback never engages.
+static void AddECAMRegion(uint64_t phys, uint16_t seg, uint8_t startBus, uint8_t endBus){
+	if(!phys || endBus < startBus){_DebugPrintf("\nIgnoring Invalid ECAM Region");	return;}
+	if((Count + 1) >= UINT8_MAX){_DebugPrintf("\nECAM Region Table Full");	return;}
+	void *Mapped = AllocNonMapped((void *)phys, PCIMaxFunctions * PCIMaxSlots * ((endBus - startBus) + 1),
+		ReadWritable | GlobalEnable | PageLevelWriteThroughEnable, 0x00);
+	if(!Mapped){_DebugPrintf("\nFailed to Map ECAM Region 0x%0z", phys);	return;}
+	Bases[Count] = (XSDT_MCFGConfigurationEntry_t){.ConfigurationBaseAddress = (uint64_t)Mapped, .EndingBus = endBus, .SegmentGroup = seg, .StartingBus = startBus};
+	Count++;
+}
 void MapPCIeTable(void *acpibase){
+	Count = 0;
 	void *Table = SearchACPITable("MCFG", acpibase);
 	if(Table){
+		const uint64_t Length = ((ACPIStdHeader_t *)Table)->Length;
 		if(((ACPIStdHeader_t *)Table)->Revision >= XSDPRevision){
 			XSDT_MCFG_t *_MCFG = (XSDT_MCFG_t *)Table;
-			_DebugPrintf("\nMCFG has %z Entries", (_MCFG->Header.Length - sizeof(XSDT_MCFG_t)) / sizeof(XSDT_MCFGConfigurationEntry_t));
-			for(uint64_t cc = 0; cc < ((_MCFG->Header.Length - sizeof(XSDT_MCFG_t)) / sizeof(XSDT_MCFGConfigurationEntry_t)); ++cc){
+			const uint64_t Entries = Length > sizeof(XSDT_MCFG_t)? (Length - sizeof(XSDT_MCFG_t)) / sizeof(XSDT_MCFGConfigurationEntry_t): 0;
+			_DebugPrintf("\nMCFG has %z Entries", Entries);
+			for(uint64_t cc = 0; cc < Entries; ++cc){
 				XSDT_MCFGConfigurationEntry_t *E = _MCFG->Table + cc;
 				_DebugPrintf("\n[%z]:\t{B: 0x%0z, Seg: %z, Bus: [%z-%z]}", cc, (uint64_t)E->ConfigurationBaseAddress, (uint64_t)E->SegmentGroup, (uint64_t)E->StartingBus, (uint64_t)E->EndingBus);
-				Bases[Count] = (XSDT_MCFGConfigurationEntry_t){
-					.ConfigurationBaseAddress = (uint64_t)AllocNonMapped((void *)E->ConfigurationBaseAddress, PCIMaxFunctions * PCIMaxSlots * ((E->EndingBus - E->StartingBus) + 1), 
-						ReadWritable | GlobalEnable | PageLevelWriteThroughEnable, 0x00), .EndingBus = E->EndingBus, .SegmentGroup = E->SegmentGroup, .StartingBus = E->StartingBus};	Count++;}
+				AddECAMRegion((uint64_t)E->ConfigurationBaseAddress, E->SegmentGroup, E->StartingBus, E->EndingBus);
+			}
 		}else{
 			RSDT_MCFG_t *_MCFG = (RSDT_MCFG_t *)Table;
-			_DebugPrintf("\nMCFG has %z Entries", (_MCFG->Header.Length - sizeof(RSDT_MCFG_t)) / sizeof(RSDT_MCFGConfigurationEntry_t));
-			for(uint64_t cc = 0; cc < ((_MCFG->Header.Length - sizeof(RSDT_MCFG_t)) / sizeof(RSDT_MCFGConfigurationEntry_t)); ++cc){
+			const uint64_t Entries = Length > sizeof(RSDT_MCFG_t)? (Length - sizeof(RSDT_MCFG_t)) / sizeof(RSDT_MCFGConfigurationEntry_t): 0;
+			_DebugPrintf("\nMCFG has %z Entries", Entries);
+			for(uint64_t cc = 0; cc < Entries; ++cc){
 				RSDT_MCFGConfigurationEntry_t *E = _MCFG->Table + cc;
 				_DebugPrintf("\n[%z]:\t{B: 0x%0z, Seg: %z, Bus: [%z-%z]}", cc, (uint64_t)E->ConfigurationBaseAddress, (uint64_t)E->SegmentGroup, (uint64_t)E->StartingBus, (uint64_t)E->EndingBus);
-				Bases[Count] = (XSDT_MCFGConfigurationEntry_t){
-					.ConfigurationBaseAddress = (uint64_t)AllocNonMapped((void *)E->ConfigurationBaseAddress, PCIMaxFunctions * PCIMaxSlots * ((E->EndingBus - E->StartingBus) + 1), 
-						ReadWritable | GlobalEnable | PageLevelWriteThroughEnable, 0x00), .EndingBus = E->EndingBus, .SegmentGroup = E->SegmentGroup, .StartingBus = E->StartingBus};	Count++;}
+				AddECAMRegion((uint64_t)E->ConfigurationBaseAddress, E->SegmentGroup, E->StartingBus, E->EndingBus);
+			}
 		}
 	}else{_DebugPrintf("\nNo MCFG");}
+	if(!Count){_DebugPrintf("\nNo Usable ECAM Region, using Legacy PCI Port I/O (0xCF8/0xCFC)");}
 }
 
 bool __noinline IsPCIe(void){return (Count != 0);}
 
+//	Legacy config space is not memory mapped, so *base points at a snapshot of the device header instead.
+//	It is shared between calls (valid until the next legacy lookup) and read-only: write through PCIWriteVOIDPTR.
+static __linkersection(.bss) PCIDevice_t LegacySnapshot;
 bool PCIePCIGetDevice(const PCIDeviceID_t *DS, uint32_t n, uint16_t *bus, uint16_t *slot, uint16_t *func, void **base){
-	bool out = true;
-	if(IsPCIe()){*base = PCIeGetDevice(DS, n, bus, slot, func);}
-	if(!*base){
-		out = PCIGetDevice(DS, n, bus, slot, func);
-		PCIReadVOIDPTR(DS, n, *bus, *slot, *func, 0, *base, sizeof(PCIDevice_t) / 4);
-	}else{*bus = 0;	*slot = 0;	*func = 0;}
-	return out;
+	if(!DS || !bus || !slot || !func || !base){return false;}
+	*base = NULL;
+	if(IsPCIe()){
+		*base = PCIeGetDevice(DS, n, bus, slot, func);
+		if(!*base){return false;}	//	ECAM is authoritative: the legacy ports read all-ones while ECAM is active.
+		*bus = 0;	*slot = 0;	*func = 0;
+		return true;
+	}
+	if(!PCIGetDevice(DS, n, bus, slot, func)){return false;}
+	PCIReadVOIDPTR(NULL, 0, *bus, *slot, *func, 0, (void *)&LegacySnapshot, sizeof(PCIDevice_t) / 4);
+	*base = (void *)&LegacySnapshot;
+	return true;
 }
 
 static __linkersection(.bss) PCIDeviceID_t TypeCache[64];
@@ -121,15 +146,29 @@ void *PCIeGetDevice(const PCIDeviceID_t *DS, uint32_t n, uint16_t *bus, uint16_t
 }
 
 static __linkersection(.bss) bool SearchingDevice;
+#define PCILegacyVendorDeviceOffset	0x00
+#define PCILegacyHeaderDwordOffset	0x0C	//	Cache line / latency / header type / BIST; header type is byte 2.
 bool PCIGetDevice(const PCIDeviceID_t *DS, uint32_t n, uint16_t *bus, uint16_t *slot, uint16_t *func){
-	for(*bus = 0; *bus < PCIMaxBuses; ++(*bus)){
-		for(*slot = 0; *slot < PCIMaxSlots; ++(*slot)){
-			for(*func = 0; *func < PCIMaxFunctions; ++(*func)){
+	if(!DS || !bus || !slot || !func){return false;}
+	SearchingDevice = true;
+	for(uint32_t b = 0; b < PCIMaxBuses; ++b){
+		for(uint32_t s = 0; s < PCIMaxSlots; ++s){
+			uint32_t Id = 0, Hdr = 0;
+			PCIReadVOIDPTR(NULL, 0, b, s, 0, PCILegacyVendorDeviceOffset, &Id, 1);
+			if((Id & UINT16_MAX) == UINT16_MAX){continue;}	//	Empty slot: skip all 8 functions.
+			PCIReadVOIDPTR(NULL, 0, b, s, 0, PCILegacyHeaderDwordOffset, &Hdr, 1);
+			const uint32_t MaxFunc = (Hdr & (1u << 23))? PCIMaxFunctions: 1;	//	Header type bit 7 = multi-function.
+			for(uint32_t f = 0; f < MaxFunc; ++f){
+				if(f){
+					PCIReadVOIDPTR(NULL, 0, b, s, f, PCILegacyVendorDeviceOffset, &Id, 1);
+					if((Id & UINT16_MAX) == UINT16_MAX){continue;}
+				}
 				PCIDeviceID_t D0 = {0};
-				SearchingDevice = true;
-				PCIReadVOIDPTR(NULL, 0, *bus, *slot, *func, __offsetof(PCIDevice_t, DeviceSpec), (uint32_t *)&D0, 1);
+				PCIReadVOIDPTR(NULL, 0, b, s, f, __offsetof(PCIDevice_t, DeviceSpec), (uint32_t *)&D0, 1);
 				if(CmpDID(D0, *DS)){if(n){n--;}else{
-					_DebugPrintf("\nPCI Device:\t{%z:%z:%z:0}", (uint64_t)*bus, (uint64_t)*slot, (uint64_t)*func);	SearchingDevice = false;	return true;}}
+					*bus = (uint16_t)b;	*slot = (uint16_t)s;	*func = (uint16_t)f;
+					_DebugPrintf("\nPCI Device:\t{%z:%z:%z:0}", (uint64_t)b, (uint64_t)s, (uint64_t)f);
+					SearchingDevice = false;	return true;}}
 			}
 		}
 	}
@@ -141,14 +180,27 @@ bool PCIReadVOIDPTR(const PCIDeviceID_t *DS, uint32_t n, uint32_t bus, uint32_t 
 	if((offs % sizeof(uint32_t)) != 0){return false;}
 	return _PCIReadVOIDPTR(DS, n, PCIeBSFO(bus, slot, func, offs), out, dwords);
 }
-bool _PCIReadVOIDPTR(const PCIDeviceID_t *DS, uint32_t n, uint64_t adr, void *out, uint32_t dwords){
-	uint16_t bus, slot, func;	void *Bse = DS? PCIeGetDevice(DS, n, &bus, &slot, &func): NULL;
-	uint64_t ofs = adr > (uint64_t)MapPhysical(Bse)? (adr - (uint64_t)MapPhysical(Bse)): adr;
-	// if(!SearchingDevice){_DebugPrintf("\nVPTR Read:\t0x%0z, %z", adr, ofs);}
-	if(Bse){for(uint64_t cc = 0; cc < dwords; ++cc){((uint32_t *)out)[cc] = ((uint32_t *)(Bse + ofs))[cc];}}else{if(IsPCIe()){memset(out, UINT8_MAX, dwords * sizeof(uint32_t));	return false;}
-		for(uint64_t cc = 0; cc < dwords; ++cc){__outl(PCIConfigAddress, PCIEnableBit | (adr + (cc * 4)));	((uint32_t *)out)[cc] = __inl(PCIDataAddress);}
+//	Legacy configuration mechanism #1 (0xCF8/0xCFC). Only reaches the first 256 bytes of config space.
+static bool PCILegacyAccess(uint64_t adr, void *buf, uint32_t dwords, bool write){
+	if(!buf || !dwords || (adr & 3) || ((adr & 0xFF) + ((uint64_t)dwords * sizeof(uint32_t))) > 0x100){
+		if(!write && buf){memset(buf, UINT8_MAX, (uint64_t)dwords * sizeof(uint32_t));}
+		return false;}
+	for(uint64_t cc = 0; cc < dwords; ++cc){
+		__outl(PCIConfigAddress, (uint32_t)(PCIEnableBit | ((adr & 0x00FFFFFCULL) + (cc * 4))));
+		if(write){__outl(PCIDataAddress, ((uint32_t *)buf)[cc]);}else{((uint32_t *)buf)[cc] = __inl(PCIDataAddress);}
 	}
 	return true;
+}
+bool _PCIReadVOIDPTR(const PCIDeviceID_t *DS, uint32_t n, uint64_t adr, void *out, uint32_t dwords){
+	uint16_t bus, slot, func;	void *Bse = DS? PCIeGetDevice(DS, n, &bus, &slot, &func): NULL;
+	if(Bse){
+		const uint64_t Phys = (uint64_t)MapPhysical(Bse);
+		const uint64_t ofs = adr > Phys? (adr - Phys): adr;
+		for(uint64_t cc = 0; cc < dwords; ++cc){((uint32_t *)out)[cc] = ((uint32_t *)(Bse + ofs))[cc];}
+		return true;
+	}
+	if(IsPCIe()){memset(out, UINT8_MAX, dwords * sizeof(uint32_t));	return false;}
+	return PCILegacyAccess(adr, out, dwords, false);
 }
 
 bool PCIWriteVOIDPTR(const PCIDeviceID_t *DS, uint32_t n, uint32_t bus, uint32_t slot, uint32_t func, uint32_t offs, void *in, uint32_t dwords){
@@ -157,21 +209,23 @@ bool PCIWriteVOIDPTR(const PCIDeviceID_t *DS, uint32_t n, uint32_t bus, uint32_t
 }
 bool _PCIWriteVOIDPTR(const PCIDeviceID_t *DS, uint32_t n, uint64_t adr, void *in, uint32_t dwords){
 	uint16_t bus, slot, func;	void *Bse = DS? PCIeGetDevice(DS, n, &bus, &slot, &func): NULL;
-	uint64_t ofs = adr > (uint64_t)MapPhysical(Bse)? (adr - (uint64_t)MapPhysical(Bse)): adr;
-	// if(!SearchingDevice){_DebugPrintf("\nVPTR Write:\t0x%0z", adr, ofs);}
-	if(Bse){for(uint64_t cc = 0; cc < dwords; ++cc){((uint32_t *)(Bse + ofs))[cc] = ((uint32_t *)in)[cc];}}else{if(IsPCIe()){return false;}
-		for(uint64_t cc = 0; cc < dwords; ++cc){__outl(PCIConfigAddress, PCIEnableBit | (adr + (cc * 4)));	__outl(PCIDataAddress, ((uint32_t *)in)[cc]);}
+	if(Bse){
+		const uint64_t Phys = (uint64_t)MapPhysical(Bse);
+		const uint64_t ofs = adr > Phys? (adr - Phys): adr;
+		for(uint64_t cc = 0; cc < dwords; ++cc){((uint32_t *)(Bse + ofs))[cc] = ((uint32_t *)in)[cc];}
+		return true;
 	}
-	return true;
+	if(IsPCIe()){return false;}
+	return PCILegacyAccess(adr, in, dwords, true);
 }
 
 uint64_t _PCIReadBAR(const PCIDeviceID_t *DS, bool *Prefetchable, bool *MS, uint32_t n, uint64_t adr){
 	BAR_r br = {0};
 	uint64_t out = 0;
 	bool wasMemorySpaceSet = false, wasIOSpaceSet = false;
-	{PCIDevice_t D = {0};	_PCIReadVOIDPTR(DS, n, adr & BitMaskH(IsPCIe()? 12: 8), (void *)&D, sizeof(PCIDevice_t) / 4);
+	{PCIDevice_t D = {0};	_PCIReadVOIDPTR(DS, n, PCIFunctionBase(adr), (void *)&D, sizeof(PCIDevice_t) / 4);
 		wasMemorySpaceSet = D.Command.MemorySpace;	wasIOSpaceSet = D.Command.IOSpace;
-		D.Command.MemorySpace = false;	D.Command.IOSpace = false;	_PCIWriteVOIDPTR(DS, n, adr & ~0xFFFULL, (void *)&D, sizeof(PCIDevice_t) / 4);}
+		D.Command.MemorySpace = false;	D.Command.IOSpace = false;	_PCIWriteVOIDPTR(DS, n, PCIFunctionBase(adr), (void *)&D, sizeof(PCIDevice_t) / 4);}
 	if(Prefetchable){*Prefetchable = false;}
 	_PCIReadVOIDPTR(DS, n, adr, (void *)&br, 1);
 	if(MS){*MS = true;}
@@ -186,9 +240,9 @@ uint64_t _PCIReadBAR(const PCIDeviceID_t *DS, bool *Prefetchable, bool *MS, uint
 		}
 	}
 	if(wasMemorySpaceSet || wasIOSpaceSet){PCIDevice_t D = {0};
-		_PCIReadVOIDPTR(DS, n, adr & BitMaskH(IsPCIe()? 12: 8), (void *)&D, sizeof(PCIDevice_t) / 4);	
+		_PCIReadVOIDPTR(DS, n, PCIFunctionBase(adr), (void *)&D, sizeof(PCIDevice_t) / 4);	
 		if(wasMemorySpaceSet){D.Command.MemorySpace = true;}	if(wasIOSpaceSet){D.Command.IOSpace = true;}
-		_PCIWriteVOIDPTR(DS, n, adr & ~0xFFFULL, (void *)&D, sizeof(PCIDevice_t) / 4);
+		_PCIWriteVOIDPTR(DS, n, PCIFunctionBase(adr), (void *)&D, sizeof(PCIDevice_t) / 4);
 	}
 	_DebugPrintf("\t0x%0z", out);
 	return out;
@@ -199,9 +253,9 @@ uint64_t PCIReadBAR(const PCIDeviceID_t *DS, bool *Prefetchable, bool *MS, uint3
 void _PCIWriteBAR(const PCIDeviceID_t *DS, uint64_t Value, uint32_t n, uint32_t adr){
 	BAR_r br = {0};
 	bool wasMemorySpaceSet = false, wasIOSpaceSet = false;
-	{PCIDevice_t D = {0};	_PCIReadVOIDPTR(DS, n, adr & BitMaskH(IsPCIe()? 12: 8), (void *)&D, sizeof(PCIDevice_t) / 4);
+	{PCIDevice_t D = {0};	_PCIReadVOIDPTR(DS, n, PCIFunctionBase(adr), (void *)&D, sizeof(PCIDevice_t) / 4);
 		wasMemorySpaceSet = D.Command.MemorySpace;	wasIOSpaceSet = D.Command.IOSpace;
-		D.Command.MemorySpace = false;	D.Command.IOSpace = false;	_PCIWriteVOIDPTR(DS, n, adr & ~0xFFFULL, (void *)&D, sizeof(PCIDevice_t) / 4);}
+		D.Command.MemorySpace = false;	D.Command.IOSpace = false;	_PCIWriteVOIDPTR(DS, n, PCIFunctionBase(adr), (void *)&D, sizeof(PCIDevice_t) / 4);}
 	_PCIReadVOIDPTR(DS, n, adr, (void *)&br, 1);
 	if(br.IOBAR.IsIOSpace){br.IOBAR._4ByteAlignedSystemPort = (Value >> 2) & UINT32_MAX;}else{
 		br.MSBAR._16ByteAlignedAddress = (Value >> 4) & UINT32_MAX;}
@@ -212,9 +266,9 @@ void _PCIWriteBAR(const PCIDeviceID_t *DS, uint64_t Value, uint32_t n, uint32_t 
 		_PCIWriteVOIDPTR(DS, n, adr + sizeof(BAR_r), (void *)&br, 1);
 	}
 	if(wasMemorySpaceSet || wasIOSpaceSet){PCIDevice_t D = {0};
-		_PCIReadVOIDPTR(DS, n, adr & BitMaskH(IsPCIe()? 12: 8), (void *)&D, sizeof(PCIDevice_t) / 4);	
+		_PCIReadVOIDPTR(DS, n, PCIFunctionBase(adr), (void *)&D, sizeof(PCIDevice_t) / 4);	
 		if(wasMemorySpaceSet){D.Command.MemorySpace = true;}	if(wasIOSpaceSet){D.Command.IOSpace = true;}
-		_PCIWriteVOIDPTR(DS, n, adr & ~0xFFFULL, (void *)&D, sizeof(PCIDevice_t) / 4);
+		_PCIWriteVOIDPTR(DS, n, PCIFunctionBase(adr), (void *)&D, sizeof(PCIDevice_t) / 4);
 	}
 }
 void PCIWriteBAR(const PCIDeviceID_t *DS, uint64_t Value, uint32_t n, uint16_t bus, uint16_t slot, uint16_t func, uint16_t offset){

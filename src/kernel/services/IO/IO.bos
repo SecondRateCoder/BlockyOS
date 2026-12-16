@@ -24,6 +24,7 @@
 					"C:/GitHub/BlockyOS/src/kernel/services/IO/IO.c", 
 					"C:/GitHub/BlockyOS/src/kernel/services/IO/hostfs/controllers/frat/frat.c", 
 					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/LibCrt.dll", 
+					"C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll", 
 					"C:/GitHub/BlockyOS/src/kernel/services/IO/IO.def"
 				]
 			}

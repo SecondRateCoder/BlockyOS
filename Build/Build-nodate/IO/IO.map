@@ -33,6 +33,7 @@ LOAD compile/cache/elf.c.NVMe.o
 LOAD compile/cache/elf.c.IO.o
 LOAD compile/cache/elf.c.frat.o
 LOAD Build/Build-nodate/root-part/LibCrt.dll
+LOAD Build/Build-nodate/root-part/services/LibMedia.dll
 LOAD src/kernel/services/IO/IO.def
                 0x00000000000002a0                . = SIZEOF_HEADERS
                 0x0000000000001000                . = ALIGN (__section_alignment__)
@@ -81,7 +82,7 @@ LOAD src/kernel/services/IO/IO.def
                 0x0000000000007d7a                ReadRawHandleBlocks
                 0x0000000000007f20                WriteRawHandleBlocks
                 0x000000000000808f                WriteRawHandleBytes
- .text          0x0000000000008160     0x53b0 compile/cache/elf.c.frat.o
+ .text          0x0000000000008160     0x5490 compile/cache/elf.c.frat.o
                 0x0000000000008249                getfcode
                 0x00000000000083c1                checkdisk
                 0x000000000000847c                loadpart
@@ -95,145 +96,149 @@ LOAD src/kernel/services/IO/IO.def
                 0x00000000000096c3                __ffremovel
                 0x0000000000009708                __ffremovelh
                 0x0000000000009890                __fcreate
-                0x0000000000009d75                __faddr
-                0x000000000000a0e4                __finit
-                0x000000000000a4fb                __ffindhi
-                0x000000000000a652                __ffindh
-                0x000000000000a709                __ffind
-                0x000000000000a734                floadhdir
-                0x000000000000a8e0                __fdirrefresh
-                0x000000000000aaa4                floadh
-                0x000000000000ad55                fuloadroot
-                0x000000000000ae5e                fuloadh
-                0x000000000000aeb4                fuloaddir
-                0x000000000000b053                __freadinfo
-                0x000000000000b0c3                __fupdatetstamp
-                0x000000000000b239                __fsize
-                0x000000000000b2f7                __dsize
-                0x000000000000b397                _dreadinfo
-                0x000000000000b3cb                _freadinfo
-                0x000000000000b3ff                _fseeko
-                0x000000000000b4dc                _fseek
-                0x000000000000b554                __fread1
-                0x000000000000b74a                __fpush1
-                0x000000000000bae7                _fwrite
-                0x000000000000beb1                _fread
-                0x000000000000c2b1                __fgetparent
-                0x000000000000c3a7                __fdiradd
-                0x000000000000c64a                __ftest
-                0x000000000000c861                __fdirlist
-                0x000000000000cc22                __dirr_init
-                0x000000000000cfd7                __dirr_free
-                0x000000000000d093                __dirr
-                0x000000000000d288                __fprint_info
- .text          0x000000000000d510        0x8 LibCrt_dll_d000001.o
-                0x000000000000d510                AllocNonMapped
- .text          0x000000000000d518        0x8 LibCrt_dll_d000002.o
-                0x000000000000d518                AllocateAlignedPages
- .text          0x000000000000d520        0x8 LibCrt_dll_d000003.o
-                0x000000000000d520                AllocateIST
- .text          0x000000000000d528        0x8 LibCrt_dll_d000004.o
-                0x000000000000d528                AllocateInterruptVector
- .text          0x000000000000d530        0x8 LibCrt_dll_d000005.o
-                0x000000000000d530                AllocatePages
- .text          0x000000000000d538        0x8 LibCrt_dll_d000006.o
-                0x000000000000d538                CMOSGetElapsedDays
- .text          0x000000000000d540        0x8 LibCrt_dll_d000007.o
-                0x000000000000d540                CMOSGetTime
- .text          0x000000000000d548        0x8 LibCrt_dll_d000008.o
-                0x000000000000d548                FreeAlignedPages
- .text          0x000000000000d550        0x8 LibCrt_dll_d000009.o
-                0x000000000000d550                FreePages
- .text          0x000000000000d558        0x8 LibCrt_dll_d000010.o
-                0x000000000000d558                GetLocalAPICID
- .text          0x000000000000d560        0x8 LibCrt_dll_d000011.o
-                0x000000000000d560                HPETDelayMS
- .text          0x000000000000d568        0x8 LibCrt_dll_d000012.o
-                0x000000000000d568                HPETDelayNS
- .text          0x000000000000d570        0x8 LibCrt_dll_d000013.o
-                0x000000000000d570                HPETIsPresent
- .text          0x000000000000d578        0x8 LibCrt_dll_d000014.o
-                0x000000000000d578                ISRGetStackHeader
- .text          0x000000000000d580        0x8 LibCrt_dll_d000015.o
-                0x000000000000d580                ISRSetCallback
- .text          0x000000000000d588        0x8 LibCrt_dll_d000016.o
-                0x000000000000d588                InvalidatePages
- .text          0x000000000000d590        0x8 LibCrt_dll_d000017.o
-                0x000000000000d590                LapicEOI
- .text          0x000000000000d598        0x8 LibCrt_dll_d000018.o
-                0x000000000000d598                MapPTVirtual
- .text          0x000000000000d5a0        0x8 LibCrt_dll_d000019.o
-                0x000000000000d5a0                MapPhysical
- .text          0x000000000000d5a8        0x8 LibCrt_dll_d000020.o
-                0x000000000000d5a8                MapVirtual
- .text          0x000000000000d5b0        0x8 LibCrt_dll_d000021.o
-                0x000000000000d5b0                PCIGetDevice
- .text          0x000000000000d5b8        0x8 LibCrt_dll_d000022.o
-                0x000000000000d5b8                PCIMSIMessageVal
- .text          0x000000000000d5c0        0x8 LibCrt_dll_d000023.o
-                0x000000000000d5c0                PCIReadBAR
- .text          0x000000000000d5c8        0x8 LibCrt_dll_d000024.o
-                0x000000000000d5c8                PCIWriteVOIDPTR
- .text          0x000000000000d5d0        0x8 LibCrt_dll_d000025.o
-                0x000000000000d5d0                PCIePCIGetDevice
- .text          0x000000000000d5d8        0x8 LibCrt_dll_d000026.o
-                0x000000000000d5d8                QueryVectorByCallback
- .text          0x000000000000d5e0        0x8 LibCrt_dll_d000027.o
-                0x000000000000d5e0                ReadGDTR
- .text          0x000000000000d5e8        0x8 LibCrt_dll_d000028.o
-                0x000000000000d5e8                SearchPCICapabilityN
- .text          0x000000000000d5f0        0x8 LibCrt_dll_d000029.o
-                0x000000000000d5f0                SleepMS
- .text          0x000000000000d5f8        0x8 LibCrt_dll_d000030.o
-                0x000000000000d5f8                SleepNS
- .text          0x000000000000d600        0x8 LibCrt_dll_d000031.o
-                0x000000000000d600                WalkPageTreeByVirtual
- .text          0x000000000000d608        0x8 LibCrt_dll_d000032.o
-                0x000000000000d608                _DebugPrintf
- .text          0x000000000000d610        0x8 LibCrt_dll_d000033.o
-                0x000000000000d610                __cli
- .text          0x000000000000d618        0x8 LibCrt_dll_d000034.o
-                0x000000000000d618                __sti
- .text          0x000000000000d620        0x8 LibCrt_dll_d000035.o
-                0x000000000000d620                blake2b_final
- .text          0x000000000000d628        0x8 LibCrt_dll_d000036.o
-                0x000000000000d628                blake2b_init
- .text          0x000000000000d630        0x8 LibCrt_dll_d000037.o
-                0x000000000000d630                blake2b_update
- .text          0x000000000000d638        0x8 LibCrt_dll_d000038.o
-                0x000000000000d638                isascii
- .text          0x000000000000d640        0x8 LibCrt_dll_d000039.o
-                0x000000000000d640                mcalloc
- .text          0x000000000000d648        0x8 LibCrt_dll_d000040.o
-                0x000000000000d648                memcheckb
- .text          0x000000000000d650        0x8 LibCrt_dll_d000041.o
-                0x000000000000d650                memcmp
- .text          0x000000000000d658        0x8 LibCrt_dll_d000042.o
-                0x000000000000d658                memcpy
- .text          0x000000000000d660        0x8 LibCrt_dll_d000043.o
-                0x000000000000d660                memset
- .text          0x000000000000d668        0x8 LibCrt_dll_d000044.o
-                0x000000000000d668                mfree
- .text          0x000000000000d670        0x8 LibCrt_dll_d000045.o
-                0x000000000000d670                mmalloc
- .text          0x000000000000d678        0x8 LibCrt_dll_d000046.o
-                0x000000000000d678                mrealloc
- .text          0x000000000000d680        0x8 LibCrt_dll_d000047.o
-                0x000000000000d680                mt_rng
- .text          0x000000000000d688        0x8 LibCrt_dll_d000048.o
-                0x000000000000d688                pattmatch
- .text          0x000000000000d690        0x8 LibCrt_dll_d000049.o
-                0x000000000000d690                sqrti
- .text          0x000000000000d698        0x8 LibCrt_dll_d000050.o
-                0x000000000000d698                strdup
- .text          0x000000000000d6a0        0x8 LibCrt_dll_d000051.o
-                0x000000000000d6a0                strlen
+                0x0000000000009d68                __faddr
+                0x000000000000a0d7                __finit
+                0x000000000000a4ee                __ffindhi
+                0x000000000000a645                __ffindh
+                0x000000000000a6fc                __ffind
+                0x000000000000a727                floadhdir
+                0x000000000000a909                __fdirrefresh
+                0x000000000000aae0                floadh
+                0x000000000000ada0                fuloadroot
+                0x000000000000aea9                fuloadh
+                0x000000000000aefe                fuloaddir
+                0x000000000000b0a9                __freadinfo
+                0x000000000000b119                __fupdatetstamp
+                0x000000000000b28f                __fsize
+                0x000000000000b34f                __dsize
+                0x000000000000b3f1                _dreadinfo
+                0x000000000000b424                _freadinfo
+                0x000000000000b457                _fseeko
+                0x000000000000b535                _fseek
+                0x000000000000b60e                __fread1
+                0x000000000000b804                __fpush1
+                0x000000000000bba1                _fwrite
+                0x000000000000bf69                _fread
+                0x000000000000c370                __fgetparent
+                0x000000000000c466                __fdiradd
+                0x000000000000c6f4                __ftest
+                0x000000000000c906                __fdirlist
+                0x000000000000ccc8                __dirr_init
+                0x000000000000d06e                __dirr_free
+                0x000000000000d120                __dirr
+                0x000000000000d2f1                __fprint_info
+ .text          0x000000000000d5f0        0x8 LibMedia_dll_d000001.o
+                0x000000000000d5f0                VideoPrintf
+ .text          0x000000000000d5f8        0x8 LibCrt_dll_d000004.o
+                0x000000000000d5f8                AllocNonMapped
+ .text          0x000000000000d600        0x8 LibCrt_dll_d000005.o
+                0x000000000000d600                AllocateAlignedPages
+ .text          0x000000000000d608        0x8 LibCrt_dll_d000006.o
+                0x000000000000d608                AllocateIST
+ .text          0x000000000000d610        0x8 LibCrt_dll_d000007.o
+                0x000000000000d610                AllocateInterruptVector
+ .text          0x000000000000d618        0x8 LibCrt_dll_d000008.o
+                0x000000000000d618                AllocatePages
+ .text          0x000000000000d620        0x8 LibCrt_dll_d000009.o
+                0x000000000000d620                CMOSGetElapsedDays
+ .text          0x000000000000d628        0x8 LibCrt_dll_d000010.o
+                0x000000000000d628                CMOSGetTime
+ .text          0x000000000000d630        0x8 LibCrt_dll_d000011.o
+                0x000000000000d630                FreeAlignedPages
+ .text          0x000000000000d638        0x8 LibCrt_dll_d000012.o
+                0x000000000000d638                FreePages
+ .text          0x000000000000d640        0x8 LibCrt_dll_d000013.o
+                0x000000000000d640                GetLocalAPICID
+ .text          0x000000000000d648        0x8 LibCrt_dll_d000014.o
+                0x000000000000d648                GetTrueRandomRange64
+ .text          0x000000000000d650        0x8 LibCrt_dll_d000015.o
+                0x000000000000d650                HPETDelayMS
+ .text          0x000000000000d658        0x8 LibCrt_dll_d000016.o
+                0x000000000000d658                HPETDelayNS
+ .text          0x000000000000d660        0x8 LibCrt_dll_d000017.o
+                0x000000000000d660                HPETIsPresent
+ .text          0x000000000000d668        0x8 LibCrt_dll_d000018.o
+                0x000000000000d668                ISRGetStackHeader
+ .text          0x000000000000d670        0x8 LibCrt_dll_d000019.o
+                0x000000000000d670                ISRSetCallback
+ .text          0x000000000000d678        0x8 LibCrt_dll_d000020.o
+                0x000000000000d678                InvalidatePages
+ .text          0x000000000000d680        0x8 LibCrt_dll_d000021.o
+                0x000000000000d680                LapicEOI
+ .text          0x000000000000d688        0x8 LibCrt_dll_d000022.o
+                0x000000000000d688                MapPTVirtual
+ .text          0x000000000000d690        0x8 LibCrt_dll_d000023.o
+                0x000000000000d690                MapPhysical
+ .text          0x000000000000d698        0x8 LibCrt_dll_d000024.o
+                0x000000000000d698                MapVirtual
+ .text          0x000000000000d6a0        0x8 LibCrt_dll_d000025.o
+                0x000000000000d6a0                PCIGetDevice
+ .text          0x000000000000d6a8        0x8 LibCrt_dll_d000026.o
+                0x000000000000d6a8                PCIMSIMessageVal
+ .text          0x000000000000d6b0        0x8 LibCrt_dll_d000027.o
+                0x000000000000d6b0                PCIReadBAR
+ .text          0x000000000000d6b8        0x8 LibCrt_dll_d000028.o
+                0x000000000000d6b8                PCIWriteVOIDPTR
+ .text          0x000000000000d6c0        0x8 LibCrt_dll_d000029.o
+                0x000000000000d6c0                PCIePCIGetDevice
+ .text          0x000000000000d6c8        0x8 LibCrt_dll_d000030.o
+                0x000000000000d6c8                QueryVectorByCallback
+ .text          0x000000000000d6d0        0x8 LibCrt_dll_d000031.o
+                0x000000000000d6d0                ReadGDTR
+ .text          0x000000000000d6d8        0x8 LibCrt_dll_d000032.o
+                0x000000000000d6d8                SearchPCICapabilityN
+ .text          0x000000000000d6e0        0x8 LibCrt_dll_d000033.o
+                0x000000000000d6e0                SleepMS
+ .text          0x000000000000d6e8        0x8 LibCrt_dll_d000034.o
+                0x000000000000d6e8                SleepNS
+ .text          0x000000000000d6f0        0x8 LibCrt_dll_d000035.o
+                0x000000000000d6f0                WalkPageTreeByVirtual
+ .text          0x000000000000d6f8        0x8 LibCrt_dll_d000036.o
+                0x000000000000d6f8                _DebugPrintf
+ .text          0x000000000000d700        0x8 LibCrt_dll_d000037.o
+                0x000000000000d700                __cli
+ .text          0x000000000000d708        0x8 LibCrt_dll_d000038.o
+                0x000000000000d708                __sti
+ .text          0x000000000000d710        0x8 LibCrt_dll_d000039.o
+                0x000000000000d710                blake2b_final
+ .text          0x000000000000d718        0x8 LibCrt_dll_d000040.o
+                0x000000000000d718                blake2b_init
+ .text          0x000000000000d720        0x8 LibCrt_dll_d000041.o
+                0x000000000000d720                blake2b_update
+ .text          0x000000000000d728        0x8 LibCrt_dll_d000042.o
+                0x000000000000d728                isascii
+ .text          0x000000000000d730        0x8 LibCrt_dll_d000043.o
+                0x000000000000d730                mcalloc
+ .text          0x000000000000d738        0x8 LibCrt_dll_d000044.o
+                0x000000000000d738                memcheckb
+ .text          0x000000000000d740        0x8 LibCrt_dll_d000045.o
+                0x000000000000d740                memcmp
+ .text          0x000000000000d748        0x8 LibCrt_dll_d000046.o
+                0x000000000000d748                memcpy
+ .text          0x000000000000d750        0x8 LibCrt_dll_d000047.o
+                0x000000000000d750                memset
+ .text          0x000000000000d758        0x8 LibCrt_dll_d000048.o
+                0x000000000000d758                mfree
+ .text          0x000000000000d760        0x8 LibCrt_dll_d000049.o
+                0x000000000000d760                mmalloc
+ .text          0x000000000000d768        0x8 LibCrt_dll_d000050.o
+                0x000000000000d768                mrealloc
+ .text          0x000000000000d770        0x8 LibCrt_dll_d000051.o
+                0x000000000000d770                mt_rng
+ .text          0x000000000000d778        0x8 LibCrt_dll_d000052.o
+                0x000000000000d778                pattmatch
+ .text          0x000000000000d780        0x8 LibCrt_dll_d000053.o
+                0x000000000000d780                sqrti
+ .text          0x000000000000d788        0x8 LibCrt_dll_d000054.o
+                0x000000000000d788                strdup
+ .text          0x000000000000d790        0x8 LibCrt_dll_d000055.o
+                0x000000000000d790                strlen
  *(SORT_BY_NAME(.text$*))
  *(.text.*)
  *(.gnu.linkonce.t.*)
  *(.glue_7t)
  *(.glue_7)
-                0x000000000000d6a8                . = ALIGN (0x8)
+                0x000000000000d798                . = ALIGN (0x8)
  *(SORT_NONE(.fini))
  *(.gcc_exc)
                 [!provide]                        PROVIDE (etext = .)
@@ -259,66 +264,66 @@ LOAD src/kernel/services/IO/IO.def
  .rdata         0x000000000000f680      0x260 compile/cache/elf.c.IO.o
                 0x000000000000f820                SupportedIODevices
                 0x000000000000f848                TotalSupportedIODevices
- .rdata         0x000000000000f8e0      0x520 compile/cache/elf.c.frat.o
+ .rdata         0x000000000000f8e0      0x540 compile/cache/elf.c.frat.o
  *(SORT_BY_NAME(.rdata$*))
- .rdata$zzz     0x000000000000fe00       0x30 compile/cache/elf.c.AHCI.o
- .rdata$zzz     0x000000000000fe30       0x30 compile/cache/elf.c.NVMe.o
- .rdata$zzz     0x000000000000fe60       0x30 compile/cache/elf.c.IO.o
- .rdata$zzz     0x000000000000fe90       0x30 compile/cache/elf.c.frat.o
-                0x000000000000fec0                . = ALIGN (0x4)
-                0x000000000000fec0                __rt_psrelocs_start = .
+ .rdata$zzz     0x000000000000fe20       0x30 compile/cache/elf.c.AHCI.o
+ .rdata$zzz     0x000000000000fe50       0x30 compile/cache/elf.c.NVMe.o
+ .rdata$zzz     0x000000000000fe80       0x30 compile/cache/elf.c.IO.o
+ .rdata$zzz     0x000000000000feb0       0x30 compile/cache/elf.c.frat.o
+                0x000000000000fee0                . = ALIGN (0x4)
+                0x000000000000fee0                __rt_psrelocs_start = .
  *(.rdata_runtime_pseudo_reloc)
-                0x000000000000fec0                __rt_psrelocs_end = .
-                0x000000000000fec0                . = ALIGN (0x8)
-                0x000000000000fec0                __DELAY_IMPORT_DIRECTORY_start__ = .
+                0x000000000000fee0                __rt_psrelocs_end = .
+                0x000000000000fee0                . = ALIGN (0x8)
+                0x000000000000fee0                __DELAY_IMPORT_DIRECTORY_start__ = .
  SORT_BY_NAME(*)(.didat$2)
  SORT_BY_NAME(*)(.didat$3)
-                0x000000000000fec0                __DELAY_IMPORT_DIRECTORY_end__ = .
-                0x000000000000fec0                . = (. + (__DELAY_IMPORT_DIRECTORY_end__ - __DELAY_IMPORT_DIRECTORY_start__)?0x20:0x0)
-                0x000000000000fec0                . = ALIGN (0x8)
+                0x000000000000fee0                __DELAY_IMPORT_DIRECTORY_end__ = .
+                0x000000000000fee0                . = (. + (__DELAY_IMPORT_DIRECTORY_end__ - __DELAY_IMPORT_DIRECTORY_start__)?0x20:0x0)
+                0x000000000000fee0                . = ALIGN (0x8)
  SORT_BY_NAME(*)(.didat$4)
  SORT_BY_NAME(*)(.didat$6)
  SORT_BY_NAME(*)(.didat$7)
-                0x000000000000fec0                . = ALIGN (0x8)
-                0x000000000000fec0                ___CTOR_LIST__ = .
-                0x000000000000fec0                __CTOR_LIST__ = .
-                0x000000000000fec0        0x4 LONG 0xffffffffffffffff
-                0x000000000000fec4        0x4 LONG 0xffffffffffffffff
+                0x000000000000fee0                . = ALIGN (0x8)
+                0x000000000000fee0                ___CTOR_LIST__ = .
+                0x000000000000fee0                __CTOR_LIST__ = .
+                0x000000000000fee0        0x4 LONG 0xffffffffffffffff
+                0x000000000000fee4        0x4 LONG 0xffffffffffffffff
  *(.ctors)
  *(.ctor)
  *(SORT_BY_NAME(.ctors.*))
-                0x000000000000fec8        0x4 LONG 0x0
-                0x000000000000fecc        0x4 LONG 0x0
-                0x000000000000fed0                ___DTOR_LIST__ = .
-                0x000000000000fed0                __DTOR_LIST__ = .
-                0x000000000000fed0        0x4 LONG 0xffffffffffffffff
-                0x000000000000fed4        0x4 LONG 0xffffffffffffffff
+                0x000000000000fee8        0x4 LONG 0x0
+                0x000000000000feec        0x4 LONG 0x0
+                0x000000000000fef0                ___DTOR_LIST__ = .
+                0x000000000000fef0                __DTOR_LIST__ = .
+                0x000000000000fef0        0x4 LONG 0xffffffffffffffff
+                0x000000000000fef4        0x4 LONG 0xffffffffffffffff
  *(.dtors)
  *(.dtor)
  *(SORT_BY_NAME(.dtors.*))
-                0x000000000000fed8        0x4 LONG 0x0
-                0x000000000000fedc        0x4 LONG 0x0
-                0x000000000000fee0                ___crt_xc_start__ = .
+                0x000000000000fef8        0x4 LONG 0x0
+                0x000000000000fefc        0x4 LONG 0x0
+                0x000000000000ff00                ___crt_xc_start__ = .
  *(SORT_BY_NAME(.CRT$XC*))
-                0x000000000000fee0                ___crt_xc_end__ = .
-                0x000000000000fee0                ___crt_xi_start__ = .
+                0x000000000000ff00                ___crt_xc_end__ = .
+                0x000000000000ff00                ___crt_xi_start__ = .
  *(SORT_BY_NAME(.CRT$XI*))
-                0x000000000000fee0                ___crt_xi_end__ = .
-                0x000000000000fee0                ___crt_xl_start__ = .
+                0x000000000000ff00                ___crt_xi_end__ = .
+                0x000000000000ff00                ___crt_xl_start__ = .
  *(SORT_BY_NAME(.CRT$XL*))
-                0x000000000000fee0                ___crt_xp_start__ = .
+                0x000000000000ff00                ___crt_xp_start__ = .
  *(SORT_BY_NAME(.CRT$XP*))
-                0x000000000000fee0                ___crt_xp_end__ = .
-                0x000000000000fee0                ___crt_xt_start__ = .
+                0x000000000000ff00                ___crt_xp_end__ = .
+                0x000000000000ff00                ___crt_xt_start__ = .
  *(SORT_BY_NAME(.CRT$XT*))
-                0x000000000000fee0                ___crt_xt_end__ = .
-                0x000000000000fee0                ___crt_xd_start__ = .
+                0x000000000000ff00                ___crt_xt_end__ = .
+                0x000000000000ff00                ___crt_xd_start__ = .
  *(SORT_BY_NAME(.CRT$XD*))
-                0x000000000000fee0                ___crt_xd_end__ = .
-                0x000000000000fec0                ___RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
-                0x000000000000fec0                __RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
-                0x000000000000fec0                ___RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
-                0x000000000000fec0                __RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
+                0x000000000000ff00                ___crt_xd_end__ = .
+                0x000000000000fee0                ___RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
+                0x000000000000fee0                __RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
+                0x000000000000fee0                ___RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
+                0x000000000000fee0                __RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
 
 .eh_frame
  *(.eh_frame*)
@@ -342,7 +347,7 @@ LOAD src/kernel/services/IO/IO.def
 
 .edata          0x0000000000011000     0x1000
  *(.edata)
- .edata         0x0000000000011000      0x2bf dll stuff
+ .edata         0x0000000000011000      0x2d8 dll stuff
 
 /DISCARD/
  *(.debug$S)
@@ -355,20 +360,20 @@ LOAD src/kernel/services/IO/IO.def
 
 .idata          0x0000000000012000     0x1000
  SORT_BY_NAME(*)(.idata$2)
- .idata$2       0x0000000000012000       0x14 LibCrt_dll_d000000.o
+ .idata$2       0x0000000000012000       0x14 LibCrt_dll_d000003.o
                 0x0000000000012000                _head_LibCrt_dll
+ .idata$2       0x0000000000012014       0x14 LibMedia_dll_d000000.o
+                0x0000000000012014                _head_LibMedia_dll
  SORT_BY_NAME(*)(.idata$3)
-                0x0000000000012014        0x4 LONG 0x0
-                0x0000000000012018        0x4 LONG 0x0
-                0x000000000001201c        0x4 LONG 0x0
-                0x0000000000012020        0x4 LONG 0x0
-                0x0000000000012024        0x4 LONG 0x0
-                0x0000000000012028                . = ALIGN (0x8)
+                0x0000000000012028        0x4 LONG 0x0
+                0x000000000001202c        0x4 LONG 0x0
+                0x0000000000012030        0x4 LONG 0x0
+                0x0000000000012034        0x4 LONG 0x0
+                0x0000000000012038        0x4 LONG 0x0
+                0x0000000000012040                . = ALIGN (0x8)
+ *fill*         0x000000000001203c        0x4 
  SORT_BY_NAME(*)(.idata$4)
- .idata$4       0x0000000000012028        0x0 LibCrt_dll_d000000.o
- .idata$4       0x0000000000012028        0x8 LibCrt_dll_d000001.o
- .idata$4       0x0000000000012030        0x8 LibCrt_dll_d000002.o
- .idata$4       0x0000000000012038        0x8 LibCrt_dll_d000003.o
+ .idata$4       0x0000000000012040        0x0 LibCrt_dll_d000003.o
  .idata$4       0x0000000000012040        0x8 LibCrt_dll_d000004.o
  .idata$4       0x0000000000012048        0x8 LibCrt_dll_d000005.o
  .idata$4       0x0000000000012050        0x8 LibCrt_dll_d000006.o
@@ -418,219 +423,238 @@ LOAD src/kernel/services/IO/IO.def
  .idata$4       0x00000000000121b0        0x8 LibCrt_dll_d000050.o
  .idata$4       0x00000000000121b8        0x8 LibCrt_dll_d000051.o
  .idata$4       0x00000000000121c0        0x8 LibCrt_dll_d000052.o
-                0x00000000000121c8                __IAT_start__ = .
+ .idata$4       0x00000000000121c8        0x8 LibCrt_dll_d000053.o
+ .idata$4       0x00000000000121d0        0x8 LibCrt_dll_d000054.o
+ .idata$4       0x00000000000121d8        0x8 LibCrt_dll_d000055.o
+ .idata$4       0x00000000000121e0        0x8 LibCrt_dll_d000056.o
+ .idata$4       0x00000000000121e8        0x0 LibMedia_dll_d000000.o
+ .idata$4       0x00000000000121e8        0x8 LibMedia_dll_d000001.o
+ .idata$4       0x00000000000121f0        0x8 LibMedia_dll_d000002.o
+                0x00000000000121f8                __IAT_start__ = .
  SORT_BY_NAME(*)(.idata$5)
- .idata$5       0x00000000000121c8        0x0 LibCrt_dll_d000000.o
- .idata$5       0x00000000000121c8        0x8 LibCrt_dll_d000001.o
-                0x00000000000121c8                __imp_AllocNonMapped
- .idata$5       0x00000000000121d0        0x8 LibCrt_dll_d000002.o
-                0x00000000000121d0                __imp_AllocateAlignedPages
- .idata$5       0x00000000000121d8        0x8 LibCrt_dll_d000003.o
-                0x00000000000121d8                __imp_AllocateIST
- .idata$5       0x00000000000121e0        0x8 LibCrt_dll_d000004.o
-                0x00000000000121e0                __imp_AllocateInterruptVector
- .idata$5       0x00000000000121e8        0x8 LibCrt_dll_d000005.o
-                0x00000000000121e8                __imp_AllocatePages
- .idata$5       0x00000000000121f0        0x8 LibCrt_dll_d000006.o
-                0x00000000000121f0                __imp_CMOSGetElapsedDays
- .idata$5       0x00000000000121f8        0x8 LibCrt_dll_d000007.o
-                0x00000000000121f8                __imp_CMOSGetTime
- .idata$5       0x0000000000012200        0x8 LibCrt_dll_d000008.o
-                0x0000000000012200                __imp_FreeAlignedPages
- .idata$5       0x0000000000012208        0x8 LibCrt_dll_d000009.o
-                0x0000000000012208                __imp_FreePages
- .idata$5       0x0000000000012210        0x8 LibCrt_dll_d000010.o
-                0x0000000000012210                __imp_GetLocalAPICID
- .idata$5       0x0000000000012218        0x8 LibCrt_dll_d000011.o
-                0x0000000000012218                __imp_HPETDelayMS
- .idata$5       0x0000000000012220        0x8 LibCrt_dll_d000012.o
-                0x0000000000012220                __imp_HPETDelayNS
- .idata$5       0x0000000000012228        0x8 LibCrt_dll_d000013.o
-                0x0000000000012228                __imp_HPETIsPresent
- .idata$5       0x0000000000012230        0x8 LibCrt_dll_d000014.o
-                0x0000000000012230                __imp_ISRGetStackHeader
- .idata$5       0x0000000000012238        0x8 LibCrt_dll_d000015.o
-                0x0000000000012238                __imp_ISRSetCallback
- .idata$5       0x0000000000012240        0x8 LibCrt_dll_d000016.o
-                0x0000000000012240                __imp_InvalidatePages
- .idata$5       0x0000000000012248        0x8 LibCrt_dll_d000017.o
-                0x0000000000012248                __imp_LapicEOI
- .idata$5       0x0000000000012250        0x8 LibCrt_dll_d000018.o
-                0x0000000000012250                __imp_MapPTVirtual
- .idata$5       0x0000000000012258        0x8 LibCrt_dll_d000019.o
-                0x0000000000012258                __imp_MapPhysical
- .idata$5       0x0000000000012260        0x8 LibCrt_dll_d000020.o
-                0x0000000000012260                __imp_MapVirtual
- .idata$5       0x0000000000012268        0x8 LibCrt_dll_d000021.o
-                0x0000000000012268                __imp_PCIGetDevice
- .idata$5       0x0000000000012270        0x8 LibCrt_dll_d000022.o
-                0x0000000000012270                __imp_PCIMSIMessageVal
- .idata$5       0x0000000000012278        0x8 LibCrt_dll_d000023.o
-                0x0000000000012278                __imp_PCIReadBAR
- .idata$5       0x0000000000012280        0x8 LibCrt_dll_d000024.o
-                0x0000000000012280                __imp_PCIWriteVOIDPTR
- .idata$5       0x0000000000012288        0x8 LibCrt_dll_d000025.o
-                0x0000000000012288                __imp_PCIePCIGetDevice
- .idata$5       0x0000000000012290        0x8 LibCrt_dll_d000026.o
-                0x0000000000012290                __imp_QueryVectorByCallback
- .idata$5       0x0000000000012298        0x8 LibCrt_dll_d000027.o
-                0x0000000000012298                __imp_ReadGDTR
- .idata$5       0x00000000000122a0        0x8 LibCrt_dll_d000028.o
-                0x00000000000122a0                __imp_SearchPCICapabilityN
- .idata$5       0x00000000000122a8        0x8 LibCrt_dll_d000029.o
-                0x00000000000122a8                __imp_SleepMS
- .idata$5       0x00000000000122b0        0x8 LibCrt_dll_d000030.o
-                0x00000000000122b0                __imp_SleepNS
- .idata$5       0x00000000000122b8        0x8 LibCrt_dll_d000031.o
-                0x00000000000122b8                __imp_WalkPageTreeByVirtual
- .idata$5       0x00000000000122c0        0x8 LibCrt_dll_d000032.o
-                0x00000000000122c0                __imp__DebugPrintf
- .idata$5       0x00000000000122c8        0x8 LibCrt_dll_d000033.o
-                0x00000000000122c8                __imp___cli
- .idata$5       0x00000000000122d0        0x8 LibCrt_dll_d000034.o
-                0x00000000000122d0                __imp___sti
- .idata$5       0x00000000000122d8        0x8 LibCrt_dll_d000035.o
-                0x00000000000122d8                __imp_blake2b_final
- .idata$5       0x00000000000122e0        0x8 LibCrt_dll_d000036.o
-                0x00000000000122e0                __imp_blake2b_init
- .idata$5       0x00000000000122e8        0x8 LibCrt_dll_d000037.o
-                0x00000000000122e8                __imp_blake2b_update
- .idata$5       0x00000000000122f0        0x8 LibCrt_dll_d000038.o
-                0x00000000000122f0                __imp_isascii
- .idata$5       0x00000000000122f8        0x8 LibCrt_dll_d000039.o
-                0x00000000000122f8                __imp_mcalloc
- .idata$5       0x0000000000012300        0x8 LibCrt_dll_d000040.o
-                0x0000000000012300                __imp_memcheckb
- .idata$5       0x0000000000012308        0x8 LibCrt_dll_d000041.o
-                0x0000000000012308                __imp_memcmp
- .idata$5       0x0000000000012310        0x8 LibCrt_dll_d000042.o
-                0x0000000000012310                __imp_memcpy
- .idata$5       0x0000000000012318        0x8 LibCrt_dll_d000043.o
-                0x0000000000012318                __imp_memset
- .idata$5       0x0000000000012320        0x8 LibCrt_dll_d000044.o
-                0x0000000000012320                __imp_mfree
- .idata$5       0x0000000000012328        0x8 LibCrt_dll_d000045.o
-                0x0000000000012328                __imp_mmalloc
- .idata$5       0x0000000000012330        0x8 LibCrt_dll_d000046.o
-                0x0000000000012330                __imp_mrealloc
- .idata$5       0x0000000000012338        0x8 LibCrt_dll_d000047.o
-                0x0000000000012338                __imp_mt_rng
- .idata$5       0x0000000000012340        0x8 LibCrt_dll_d000048.o
-                0x0000000000012340                __imp_pattmatch
- .idata$5       0x0000000000012348        0x8 LibCrt_dll_d000049.o
-                0x0000000000012348                __imp_sqrti
- .idata$5       0x0000000000012350        0x8 LibCrt_dll_d000050.o
-                0x0000000000012350                __imp_strdup
- .idata$5       0x0000000000012358        0x8 LibCrt_dll_d000051.o
-                0x0000000000012358                __imp_strlen
- .idata$5       0x0000000000012360        0x8 LibCrt_dll_d000052.o
-                0x0000000000012368                __IAT_end__ = .
+ .idata$5       0x00000000000121f8        0x0 LibCrt_dll_d000003.o
+ .idata$5       0x00000000000121f8        0x8 LibCrt_dll_d000004.o
+                0x00000000000121f8                __imp_AllocNonMapped
+ .idata$5       0x0000000000012200        0x8 LibCrt_dll_d000005.o
+                0x0000000000012200                __imp_AllocateAlignedPages
+ .idata$5       0x0000000000012208        0x8 LibCrt_dll_d000006.o
+                0x0000000000012208                __imp_AllocateIST
+ .idata$5       0x0000000000012210        0x8 LibCrt_dll_d000007.o
+                0x0000000000012210                __imp_AllocateInterruptVector
+ .idata$5       0x0000000000012218        0x8 LibCrt_dll_d000008.o
+                0x0000000000012218                __imp_AllocatePages
+ .idata$5       0x0000000000012220        0x8 LibCrt_dll_d000009.o
+                0x0000000000012220                __imp_CMOSGetElapsedDays
+ .idata$5       0x0000000000012228        0x8 LibCrt_dll_d000010.o
+                0x0000000000012228                __imp_CMOSGetTime
+ .idata$5       0x0000000000012230        0x8 LibCrt_dll_d000011.o
+                0x0000000000012230                __imp_FreeAlignedPages
+ .idata$5       0x0000000000012238        0x8 LibCrt_dll_d000012.o
+                0x0000000000012238                __imp_FreePages
+ .idata$5       0x0000000000012240        0x8 LibCrt_dll_d000013.o
+                0x0000000000012240                __imp_GetLocalAPICID
+ .idata$5       0x0000000000012248        0x8 LibCrt_dll_d000014.o
+                0x0000000000012248                __imp_GetTrueRandomRange64
+ .idata$5       0x0000000000012250        0x8 LibCrt_dll_d000015.o
+                0x0000000000012250                __imp_HPETDelayMS
+ .idata$5       0x0000000000012258        0x8 LibCrt_dll_d000016.o
+                0x0000000000012258                __imp_HPETDelayNS
+ .idata$5       0x0000000000012260        0x8 LibCrt_dll_d000017.o
+                0x0000000000012260                __imp_HPETIsPresent
+ .idata$5       0x0000000000012268        0x8 LibCrt_dll_d000018.o
+                0x0000000000012268                __imp_ISRGetStackHeader
+ .idata$5       0x0000000000012270        0x8 LibCrt_dll_d000019.o
+                0x0000000000012270                __imp_ISRSetCallback
+ .idata$5       0x0000000000012278        0x8 LibCrt_dll_d000020.o
+                0x0000000000012278                __imp_InvalidatePages
+ .idata$5       0x0000000000012280        0x8 LibCrt_dll_d000021.o
+                0x0000000000012280                __imp_LapicEOI
+ .idata$5       0x0000000000012288        0x8 LibCrt_dll_d000022.o
+                0x0000000000012288                __imp_MapPTVirtual
+ .idata$5       0x0000000000012290        0x8 LibCrt_dll_d000023.o
+                0x0000000000012290                __imp_MapPhysical
+ .idata$5       0x0000000000012298        0x8 LibCrt_dll_d000024.o
+                0x0000000000012298                __imp_MapVirtual
+ .idata$5       0x00000000000122a0        0x8 LibCrt_dll_d000025.o
+                0x00000000000122a0                __imp_PCIGetDevice
+ .idata$5       0x00000000000122a8        0x8 LibCrt_dll_d000026.o
+                0x00000000000122a8                __imp_PCIMSIMessageVal
+ .idata$5       0x00000000000122b0        0x8 LibCrt_dll_d000027.o
+                0x00000000000122b0                __imp_PCIReadBAR
+ .idata$5       0x00000000000122b8        0x8 LibCrt_dll_d000028.o
+                0x00000000000122b8                __imp_PCIWriteVOIDPTR
+ .idata$5       0x00000000000122c0        0x8 LibCrt_dll_d000029.o
+                0x00000000000122c0                __imp_PCIePCIGetDevice
+ .idata$5       0x00000000000122c8        0x8 LibCrt_dll_d000030.o
+                0x00000000000122c8                __imp_QueryVectorByCallback
+ .idata$5       0x00000000000122d0        0x8 LibCrt_dll_d000031.o
+                0x00000000000122d0                __imp_ReadGDTR
+ .idata$5       0x00000000000122d8        0x8 LibCrt_dll_d000032.o
+                0x00000000000122d8                __imp_SearchPCICapabilityN
+ .idata$5       0x00000000000122e0        0x8 LibCrt_dll_d000033.o
+                0x00000000000122e0                __imp_SleepMS
+ .idata$5       0x00000000000122e8        0x8 LibCrt_dll_d000034.o
+                0x00000000000122e8                __imp_SleepNS
+ .idata$5       0x00000000000122f0        0x8 LibCrt_dll_d000035.o
+                0x00000000000122f0                __imp_WalkPageTreeByVirtual
+ .idata$5       0x00000000000122f8        0x8 LibCrt_dll_d000036.o
+                0x00000000000122f8                __imp__DebugPrintf
+ .idata$5       0x0000000000012300        0x8 LibCrt_dll_d000037.o
+                0x0000000000012300                __imp___cli
+ .idata$5       0x0000000000012308        0x8 LibCrt_dll_d000038.o
+                0x0000000000012308                __imp___sti
+ .idata$5       0x0000000000012310        0x8 LibCrt_dll_d000039.o
+                0x0000000000012310                __imp_blake2b_final
+ .idata$5       0x0000000000012318        0x8 LibCrt_dll_d000040.o
+                0x0000000000012318                __imp_blake2b_init
+ .idata$5       0x0000000000012320        0x8 LibCrt_dll_d000041.o
+                0x0000000000012320                __imp_blake2b_update
+ .idata$5       0x0000000000012328        0x8 LibCrt_dll_d000042.o
+                0x0000000000012328                __imp_isascii
+ .idata$5       0x0000000000012330        0x8 LibCrt_dll_d000043.o
+                0x0000000000012330                __imp_mcalloc
+ .idata$5       0x0000000000012338        0x8 LibCrt_dll_d000044.o
+                0x0000000000012338                __imp_memcheckb
+ .idata$5       0x0000000000012340        0x8 LibCrt_dll_d000045.o
+                0x0000000000012340                __imp_memcmp
+ .idata$5       0x0000000000012348        0x8 LibCrt_dll_d000046.o
+                0x0000000000012348                __imp_memcpy
+ .idata$5       0x0000000000012350        0x8 LibCrt_dll_d000047.o
+                0x0000000000012350                __imp_memset
+ .idata$5       0x0000000000012358        0x8 LibCrt_dll_d000048.o
+                0x0000000000012358                __imp_mfree
+ .idata$5       0x0000000000012360        0x8 LibCrt_dll_d000049.o
+                0x0000000000012360                __imp_mmalloc
+ .idata$5       0x0000000000012368        0x8 LibCrt_dll_d000050.o
+                0x0000000000012368                __imp_mrealloc
+ .idata$5       0x0000000000012370        0x8 LibCrt_dll_d000051.o
+                0x0000000000012370                __imp_mt_rng
+ .idata$5       0x0000000000012378        0x8 LibCrt_dll_d000052.o
+                0x0000000000012378                __imp_pattmatch
+ .idata$5       0x0000000000012380        0x8 LibCrt_dll_d000053.o
+                0x0000000000012380                __imp_sqrti
+ .idata$5       0x0000000000012388        0x8 LibCrt_dll_d000054.o
+                0x0000000000012388                __imp_strdup
+ .idata$5       0x0000000000012390        0x8 LibCrt_dll_d000055.o
+                0x0000000000012390                __imp_strlen
+ .idata$5       0x0000000000012398        0x8 LibCrt_dll_d000056.o
+ .idata$5       0x00000000000123a0        0x0 LibMedia_dll_d000000.o
+ .idata$5       0x00000000000123a0        0x8 LibMedia_dll_d000001.o
+                0x00000000000123a0                __imp_VideoPrintf
+ .idata$5       0x00000000000123a8        0x8 LibMedia_dll_d000002.o
+                0x00000000000123b0                __IAT_end__ = .
  SORT_BY_NAME(*)(.idata$6)
- .idata$6       0x0000000000012368       0x14 LibCrt_dll_d000001.o
- .idata$6       0x000000000001237c       0x18 LibCrt_dll_d000002.o
- .idata$6       0x0000000000012394       0x10 LibCrt_dll_d000003.o
- .idata$6       0x00000000000123a4       0x1c LibCrt_dll_d000004.o
- .idata$6       0x00000000000123c0       0x10 LibCrt_dll_d000005.o
- .idata$6       0x00000000000123d0       0x18 LibCrt_dll_d000006.o
- .idata$6       0x00000000000123e8       0x10 LibCrt_dll_d000007.o
- .idata$6       0x00000000000123f8       0x14 LibCrt_dll_d000008.o
- .idata$6       0x000000000001240c        0xc LibCrt_dll_d000009.o
- .idata$6       0x0000000000012418       0x14 LibCrt_dll_d000010.o
- .idata$6       0x000000000001242c       0x10 LibCrt_dll_d000011.o
- .idata$6       0x000000000001243c       0x10 LibCrt_dll_d000012.o
- .idata$6       0x000000000001244c       0x10 LibCrt_dll_d000013.o
- .idata$6       0x000000000001245c       0x14 LibCrt_dll_d000014.o
- .idata$6       0x0000000000012470       0x14 LibCrt_dll_d000015.o
- .idata$6       0x0000000000012484       0x14 LibCrt_dll_d000016.o
- .idata$6       0x0000000000012498        0xc LibCrt_dll_d000017.o
- .idata$6       0x00000000000124a4       0x10 LibCrt_dll_d000018.o
- .idata$6       0x00000000000124b4       0x10 LibCrt_dll_d000019.o
- .idata$6       0x00000000000124c4       0x10 LibCrt_dll_d000020.o
- .idata$6       0x00000000000124d4       0x10 LibCrt_dll_d000021.o
- .idata$6       0x00000000000124e4       0x14 LibCrt_dll_d000022.o
- .idata$6       0x00000000000124f8       0x10 LibCrt_dll_d000023.o
- .idata$6       0x0000000000012508       0x14 LibCrt_dll_d000024.o
- .idata$6       0x000000000001251c       0x14 LibCrt_dll_d000025.o
- .idata$6       0x0000000000012530       0x18 LibCrt_dll_d000026.o
- .idata$6       0x0000000000012548        0xc LibCrt_dll_d000027.o
- .idata$6       0x0000000000012554       0x18 LibCrt_dll_d000028.o
- .idata$6       0x000000000001256c        0xc LibCrt_dll_d000029.o
- .idata$6       0x0000000000012578        0xc LibCrt_dll_d000030.o
- .idata$6       0x0000000000012584       0x18 LibCrt_dll_d000031.o
- .idata$6       0x000000000001259c       0x10 LibCrt_dll_d000032.o
- .idata$6       0x00000000000125ac        0x8 LibCrt_dll_d000033.o
- .idata$6       0x00000000000125b4        0x8 LibCrt_dll_d000034.o
- .idata$6       0x00000000000125bc       0x10 LibCrt_dll_d000035.o
- .idata$6       0x00000000000125cc       0x10 LibCrt_dll_d000036.o
- .idata$6       0x00000000000125dc       0x14 LibCrt_dll_d000037.o
- .idata$6       0x00000000000125f0        0xc LibCrt_dll_d000038.o
- .idata$6       0x00000000000125fc        0xc LibCrt_dll_d000039.o
- .idata$6       0x0000000000012608        0xc LibCrt_dll_d000040.o
- .idata$6       0x0000000000012614        0xc LibCrt_dll_d000041.o
- .idata$6       0x0000000000012620        0xc LibCrt_dll_d000042.o
- .idata$6       0x000000000001262c        0xc LibCrt_dll_d000043.o
- .idata$6       0x0000000000012638        0x8 LibCrt_dll_d000044.o
- .idata$6       0x0000000000012640        0xc LibCrt_dll_d000045.o
- .idata$6       0x000000000001264c        0xc LibCrt_dll_d000046.o
- .idata$6       0x0000000000012658        0xc LibCrt_dll_d000047.o
- .idata$6       0x0000000000012664        0xc LibCrt_dll_d000048.o
- .idata$6       0x0000000000012670        0x8 LibCrt_dll_d000049.o
- .idata$6       0x0000000000012678        0xc LibCrt_dll_d000050.o
- .idata$6       0x0000000000012684        0xc LibCrt_dll_d000051.o
+ .idata$6       0x00000000000123b0       0x14 LibCrt_dll_d000004.o
+ .idata$6       0x00000000000123c4       0x18 LibCrt_dll_d000005.o
+ .idata$6       0x00000000000123dc       0x10 LibCrt_dll_d000006.o
+ .idata$6       0x00000000000123ec       0x1c LibCrt_dll_d000007.o
+ .idata$6       0x0000000000012408       0x10 LibCrt_dll_d000008.o
+ .idata$6       0x0000000000012418       0x18 LibCrt_dll_d000009.o
+ .idata$6       0x0000000000012430       0x10 LibCrt_dll_d000010.o
+ .idata$6       0x0000000000012440       0x14 LibCrt_dll_d000011.o
+ .idata$6       0x0000000000012454        0xc LibCrt_dll_d000012.o
+ .idata$6       0x0000000000012460       0x14 LibCrt_dll_d000013.o
+ .idata$6       0x0000000000012474       0x18 LibCrt_dll_d000014.o
+ .idata$6       0x000000000001248c       0x10 LibCrt_dll_d000015.o
+ .idata$6       0x000000000001249c       0x10 LibCrt_dll_d000016.o
+ .idata$6       0x00000000000124ac       0x10 LibCrt_dll_d000017.o
+ .idata$6       0x00000000000124bc       0x14 LibCrt_dll_d000018.o
+ .idata$6       0x00000000000124d0       0x14 LibCrt_dll_d000019.o
+ .idata$6       0x00000000000124e4       0x14 LibCrt_dll_d000020.o
+ .idata$6       0x00000000000124f8        0xc LibCrt_dll_d000021.o
+ .idata$6       0x0000000000012504       0x10 LibCrt_dll_d000022.o
+ .idata$6       0x0000000000012514       0x10 LibCrt_dll_d000023.o
+ .idata$6       0x0000000000012524       0x10 LibCrt_dll_d000024.o
+ .idata$6       0x0000000000012534       0x10 LibCrt_dll_d000025.o
+ .idata$6       0x0000000000012544       0x14 LibCrt_dll_d000026.o
+ .idata$6       0x0000000000012558       0x10 LibCrt_dll_d000027.o
+ .idata$6       0x0000000000012568       0x14 LibCrt_dll_d000028.o
+ .idata$6       0x000000000001257c       0x14 LibCrt_dll_d000029.o
+ .idata$6       0x0000000000012590       0x18 LibCrt_dll_d000030.o
+ .idata$6       0x00000000000125a8        0xc LibCrt_dll_d000031.o
+ .idata$6       0x00000000000125b4       0x18 LibCrt_dll_d000032.o
+ .idata$6       0x00000000000125cc        0xc LibCrt_dll_d000033.o
+ .idata$6       0x00000000000125d8        0xc LibCrt_dll_d000034.o
+ .idata$6       0x00000000000125e4       0x18 LibCrt_dll_d000035.o
+ .idata$6       0x00000000000125fc       0x10 LibCrt_dll_d000036.o
+ .idata$6       0x000000000001260c        0x8 LibCrt_dll_d000037.o
+ .idata$6       0x0000000000012614        0x8 LibCrt_dll_d000038.o
+ .idata$6       0x000000000001261c       0x10 LibCrt_dll_d000039.o
+ .idata$6       0x000000000001262c       0x10 LibCrt_dll_d000040.o
+ .idata$6       0x000000000001263c       0x14 LibCrt_dll_d000041.o
+ .idata$6       0x0000000000012650        0xc LibCrt_dll_d000042.o
+ .idata$6       0x000000000001265c        0xc LibCrt_dll_d000043.o
+ .idata$6       0x0000000000012668        0xc LibCrt_dll_d000044.o
+ .idata$6       0x0000000000012674        0xc LibCrt_dll_d000045.o
+ .idata$6       0x0000000000012680        0xc LibCrt_dll_d000046.o
+ .idata$6       0x000000000001268c        0xc LibCrt_dll_d000047.o
+ .idata$6       0x0000000000012698        0x8 LibCrt_dll_d000048.o
+ .idata$6       0x00000000000126a0        0xc LibCrt_dll_d000049.o
+ .idata$6       0x00000000000126ac        0xc LibCrt_dll_d000050.o
+ .idata$6       0x00000000000126b8        0xc LibCrt_dll_d000051.o
+ .idata$6       0x00000000000126c4        0xc LibCrt_dll_d000052.o
+ .idata$6       0x00000000000126d0        0x8 LibCrt_dll_d000053.o
+ .idata$6       0x00000000000126d8        0xc LibCrt_dll_d000054.o
+ .idata$6       0x00000000000126e4        0xc LibCrt_dll_d000055.o
+ .idata$6       0x00000000000126f0       0x10 LibMedia_dll_d000001.o
  SORT_BY_NAME(*)(.idata$7)
- .idata$7       0x0000000000012690        0x4 LibCrt_dll_d000001.o
- .idata$7       0x0000000000012694        0x4 LibCrt_dll_d000002.o
- .idata$7       0x0000000000012698        0x4 LibCrt_dll_d000003.o
- .idata$7       0x000000000001269c        0x4 LibCrt_dll_d000004.o
- .idata$7       0x00000000000126a0        0x4 LibCrt_dll_d000005.o
- .idata$7       0x00000000000126a4        0x4 LibCrt_dll_d000006.o
- .idata$7       0x00000000000126a8        0x4 LibCrt_dll_d000007.o
- .idata$7       0x00000000000126ac        0x4 LibCrt_dll_d000008.o
- .idata$7       0x00000000000126b0        0x4 LibCrt_dll_d000009.o
- .idata$7       0x00000000000126b4        0x4 LibCrt_dll_d000010.o
- .idata$7       0x00000000000126b8        0x4 LibCrt_dll_d000011.o
- .idata$7       0x00000000000126bc        0x4 LibCrt_dll_d000012.o
- .idata$7       0x00000000000126c0        0x4 LibCrt_dll_d000013.o
- .idata$7       0x00000000000126c4        0x4 LibCrt_dll_d000014.o
- .idata$7       0x00000000000126c8        0x4 LibCrt_dll_d000015.o
- .idata$7       0x00000000000126cc        0x4 LibCrt_dll_d000016.o
- .idata$7       0x00000000000126d0        0x4 LibCrt_dll_d000017.o
- .idata$7       0x00000000000126d4        0x4 LibCrt_dll_d000018.o
- .idata$7       0x00000000000126d8        0x4 LibCrt_dll_d000019.o
- .idata$7       0x00000000000126dc        0x4 LibCrt_dll_d000020.o
- .idata$7       0x00000000000126e0        0x4 LibCrt_dll_d000021.o
- .idata$7       0x00000000000126e4        0x4 LibCrt_dll_d000022.o
- .idata$7       0x00000000000126e8        0x4 LibCrt_dll_d000023.o
- .idata$7       0x00000000000126ec        0x4 LibCrt_dll_d000024.o
- .idata$7       0x00000000000126f0        0x4 LibCrt_dll_d000025.o
- .idata$7       0x00000000000126f4        0x4 LibCrt_dll_d000026.o
- .idata$7       0x00000000000126f8        0x4 LibCrt_dll_d000027.o
- .idata$7       0x00000000000126fc        0x4 LibCrt_dll_d000028.o
- .idata$7       0x0000000000012700        0x4 LibCrt_dll_d000029.o
- .idata$7       0x0000000000012704        0x4 LibCrt_dll_d000030.o
- .idata$7       0x0000000000012708        0x4 LibCrt_dll_d000031.o
- .idata$7       0x000000000001270c        0x4 LibCrt_dll_d000032.o
- .idata$7       0x0000000000012710        0x4 LibCrt_dll_d000033.o
- .idata$7       0x0000000000012714        0x4 LibCrt_dll_d000034.o
- .idata$7       0x0000000000012718        0x4 LibCrt_dll_d000035.o
- .idata$7       0x000000000001271c        0x4 LibCrt_dll_d000036.o
- .idata$7       0x0000000000012720        0x4 LibCrt_dll_d000037.o
- .idata$7       0x0000000000012724        0x4 LibCrt_dll_d000038.o
- .idata$7       0x0000000000012728        0x4 LibCrt_dll_d000039.o
- .idata$7       0x000000000001272c        0x4 LibCrt_dll_d000040.o
- .idata$7       0x0000000000012730        0x4 LibCrt_dll_d000041.o
- .idata$7       0x0000000000012734        0x4 LibCrt_dll_d000042.o
- .idata$7       0x0000000000012738        0x4 LibCrt_dll_d000043.o
- .idata$7       0x000000000001273c        0x4 LibCrt_dll_d000044.o
- .idata$7       0x0000000000012740        0x4 LibCrt_dll_d000045.o
- .idata$7       0x0000000000012744        0x4 LibCrt_dll_d000046.o
- .idata$7       0x0000000000012748        0x4 LibCrt_dll_d000047.o
- .idata$7       0x000000000001274c        0x4 LibCrt_dll_d000048.o
- .idata$7       0x0000000000012750        0x4 LibCrt_dll_d000049.o
- .idata$7       0x0000000000012754        0x4 LibCrt_dll_d000050.o
- .idata$7       0x0000000000012758        0x4 LibCrt_dll_d000051.o
- .idata$7       0x000000000001275c        0xc LibCrt_dll_d000052.o
-                0x000000000001275c                LibCrt_dll_iname
+ .idata$7       0x0000000000012700        0x4 LibCrt_dll_d000004.o
+ .idata$7       0x0000000000012704        0x4 LibCrt_dll_d000005.o
+ .idata$7       0x0000000000012708        0x4 LibCrt_dll_d000006.o
+ .idata$7       0x000000000001270c        0x4 LibCrt_dll_d000007.o
+ .idata$7       0x0000000000012710        0x4 LibCrt_dll_d000008.o
+ .idata$7       0x0000000000012714        0x4 LibCrt_dll_d000009.o
+ .idata$7       0x0000000000012718        0x4 LibCrt_dll_d000010.o
+ .idata$7       0x000000000001271c        0x4 LibCrt_dll_d000011.o
+ .idata$7       0x0000000000012720        0x4 LibCrt_dll_d000012.o
+ .idata$7       0x0000000000012724        0x4 LibCrt_dll_d000013.o
+ .idata$7       0x0000000000012728        0x4 LibCrt_dll_d000014.o
+ .idata$7       0x000000000001272c        0x4 LibCrt_dll_d000015.o
+ .idata$7       0x0000000000012730        0x4 LibCrt_dll_d000016.o
+ .idata$7       0x0000000000012734        0x4 LibCrt_dll_d000017.o
+ .idata$7       0x0000000000012738        0x4 LibCrt_dll_d000018.o
+ .idata$7       0x000000000001273c        0x4 LibCrt_dll_d000019.o
+ .idata$7       0x0000000000012740        0x4 LibCrt_dll_d000020.o
+ .idata$7       0x0000000000012744        0x4 LibCrt_dll_d000021.o
+ .idata$7       0x0000000000012748        0x4 LibCrt_dll_d000022.o
+ .idata$7       0x000000000001274c        0x4 LibCrt_dll_d000023.o
+ .idata$7       0x0000000000012750        0x4 LibCrt_dll_d000024.o
+ .idata$7       0x0000000000012754        0x4 LibCrt_dll_d000025.o
+ .idata$7       0x0000000000012758        0x4 LibCrt_dll_d000026.o
+ .idata$7       0x000000000001275c        0x4 LibCrt_dll_d000027.o
+ .idata$7       0x0000000000012760        0x4 LibCrt_dll_d000028.o
+ .idata$7       0x0000000000012764        0x4 LibCrt_dll_d000029.o
+ .idata$7       0x0000000000012768        0x4 LibCrt_dll_d000030.o
+ .idata$7       0x000000000001276c        0x4 LibCrt_dll_d000031.o
+ .idata$7       0x0000000000012770        0x4 LibCrt_dll_d000032.o
+ .idata$7       0x0000000000012774        0x4 LibCrt_dll_d000033.o
+ .idata$7       0x0000000000012778        0x4 LibCrt_dll_d000034.o
+ .idata$7       0x000000000001277c        0x4 LibCrt_dll_d000035.o
+ .idata$7       0x0000000000012780        0x4 LibCrt_dll_d000036.o
+ .idata$7       0x0000000000012784        0x4 LibCrt_dll_d000037.o
+ .idata$7       0x0000000000012788        0x4 LibCrt_dll_d000038.o
+ .idata$7       0x000000000001278c        0x4 LibCrt_dll_d000039.o
+ .idata$7       0x0000000000012790        0x4 LibCrt_dll_d000040.o
+ .idata$7       0x0000000000012794        0x4 LibCrt_dll_d000041.o
+ .idata$7       0x0000000000012798        0x4 LibCrt_dll_d000042.o
+ .idata$7       0x000000000001279c        0x4 LibCrt_dll_d000043.o
+ .idata$7       0x00000000000127a0        0x4 LibCrt_dll_d000044.o
+ .idata$7       0x00000000000127a4        0x4 LibCrt_dll_d000045.o
+ .idata$7       0x00000000000127a8        0x4 LibCrt_dll_d000046.o
+ .idata$7       0x00000000000127ac        0x4 LibCrt_dll_d000047.o
+ .idata$7       0x00000000000127b0        0x4 LibCrt_dll_d000048.o
+ .idata$7       0x00000000000127b4        0x4 LibCrt_dll_d000049.o
+ .idata$7       0x00000000000127b8        0x4 LibCrt_dll_d000050.o
+ .idata$7       0x00000000000127bc        0x4 LibCrt_dll_d000051.o
+ .idata$7       0x00000000000127c0        0x4 LibCrt_dll_d000052.o
+ .idata$7       0x00000000000127c4        0x4 LibCrt_dll_d000053.o
+ .idata$7       0x00000000000127c8        0x4 LibCrt_dll_d000054.o
+ .idata$7       0x00000000000127cc        0x4 LibCrt_dll_d000055.o
+ .idata$7       0x00000000000127d0        0xc LibCrt_dll_d000056.o
+                0x00000000000127d0                LibCrt_dll_iname
+ .idata$7       0x00000000000127dc        0x4 LibMedia_dll_d000001.o
+ .idata$7       0x00000000000127e0       0x10 LibMedia_dll_d000002.o
+                0x00000000000127e0                LibMedia_dll_iname
 
 .didat
  SORT_BY_NAME(*)(.didat$5)
@@ -810,9 +834,9 @@ LOAD src/kernel/services/IO/IO.def
 .zdebug_gdb_scripts
  *(.zdebug_gdb_scripts)
 OUTPUT(C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll pei-x86-64)
-LOAD LibCrt_dll_d000000.o
-LOAD LibCrt_dll_d000001.o
-LOAD LibCrt_dll_d000002.o
+LOAD LibMedia_dll_d000000.o
+LOAD LibMedia_dll_d000001.o
+LOAD LibMedia_dll_d000002.o
 LOAD LibCrt_dll_d000003.o
 LOAD LibCrt_dll_d000004.o
 LOAD LibCrt_dll_d000005.o
@@ -863,4 +887,8 @@ LOAD LibCrt_dll_d000049.o
 LOAD LibCrt_dll_d000050.o
 LOAD LibCrt_dll_d000051.o
 LOAD LibCrt_dll_d000052.o
+LOAD LibCrt_dll_d000053.o
+LOAD LibCrt_dll_d000054.o
+LOAD LibCrt_dll_d000055.o
+LOAD LibCrt_dll_d000056.o
 LOAD dll stuff

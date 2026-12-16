@@ -7,13 +7,13 @@ display_library: sdl2
 
 magic_break: enabled=1
 fw_cfg: enabled=1
+usb_xhci: enabled=1, n_ports=8, port5=keyboard, options5="speed:full, debug", port6=mouse, options6="speed:full, debug"
+keyboard: type=mf, serial_delay=150, paste_delay=100000
 
 sound: driver=default
 speaker: enabled=1, mode=sound
 pci: enabled=1, chipset=i440fx, slot1=pcivga, slot2=
 vga: extension=vbe, update_freq=10, realtime=1, vbe_memsize=32, ddc=builtin
-mouse: enabled=1
-keyboard: type=mf, serial_delay=150, paste_delay=100000
 clock: sync=slowdown, time0=local
 
 magic_break: enabled=1
@@ -25,10 +25,9 @@ panic: action=ask
 error: action=report
 warn: action=report
 info: action=report
-debug: action=ignore, cmos=report, hdimage=report, harddrv=report
+debug: action=ignore, hdimage=report, harddrv=report, usb_xhci=report
 
 romimage: file=C:\GitHub\BlockyOS\compile\toolchain\uefi\debug\OVMF_CODE.fd, address=0x00000000
-vgaromimage: file=C:\msys64\mingw64\share\bochs\VGABIOS-lgpl-latest.bin
-ata0: enabled=1, ioaddr1=0x1F0, ioaddr2=0x3F0, irq=14
-ata0-master: type=disk, path="C:\GitHub\BlockyOS\Build\Build-nodate\disk.img", mode=flat, translation=lba, biosdetect=auto
+vgaromimage: file=C:\GitHub\BlockyOS\compile\toolchain\bochs\share\bochs\VGABIOS-lgpl-latest.bin
+ahci: enabled=1, port=0, type=disk, path="C:\GitHub\BlockyOS\Build\Build-nodate\disk.img", mode=flat
 

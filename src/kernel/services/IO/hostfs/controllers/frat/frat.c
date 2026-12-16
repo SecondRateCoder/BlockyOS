@@ -221,8 +221,8 @@ void __fcreate(rawenv re, conf_fsroot *root, char *path, char *flags){
 		fb->index = 0x00;
 		dirhandle *dhandle = __fgetparent(re, root, path);
 		if(dhandle && (dhandle->file->fcodelow != fb->fcodelow && dhandle->file->fcodehigh != fb->fcodehigh)){
-			__fdiradd(re, dhandle, fb);
-			fuloaddir(re, dhandle);
+			__fdiradd(dhandle, fb);
+			fuloaddir(dhandle);
 		}
 		char *_path = (char *)mcalloc(1, strlen(path) + 2);
 		*_path = '\\';
@@ -312,7 +312,7 @@ dirhandle *floadhdir(rawenv re, conf_fsroot *root, char *path, char *args){
 	// _DebugPrintf("\nMounting Dir [%s] with Args: \"%s\"", path, args);
 	dirhandle *out = (dirhandle *)mcalloc(1, sizeof(dirhandle));
 	*out = (dirhandle){
-		.root = root,
+		.root = root, .re = re, 
 		.path = strdup(path),
 		.file = __ffind(root, path),
 		.dirarray = NULL
@@ -322,12 +322,12 @@ dirhandle *floadhdir(rawenv re, conf_fsroot *root, char *path, char *args){
 		out->file = __ffind(root, path);
 		if(!out->file){return NULL;}
 	}
-	if(__check(out->file->attributes, __fsdirectory)){__fdirrefresh(re, out);
+	if(__check(out->file->attributes, __fsdirectory)){__fdirrefresh(out);
 	}else{mfree(out->path);		mfree(out);		return NULL;}
 	return out;
 }
 
-void __fdirrefresh(rawenv re, dirhandle *handle){
+void __fdirrefresh(dirhandle *handle){
 	// _DebugPrintf("\nRefreshing Dir %s", handle->path);
 	uint64_t blockprogress = 0x00;
 	bool exit_ = false;
@@ -336,12 +336,12 @@ void __fdirrefresh(rawenv re, dirhandle *handle){
 		fsblock *fb = __ffindi(handle->root, handle->path, blockprogress + 1);
 		if(fb){
 			// Read off the Block 
-			handle->dirarray = (diribuffer)mrealloc(handle->dirarray, re->CalcBlocks * (blockprogress + 1));
-			const uint64_t loc = getloc(handle->root, fb, re), blks = ReBlocks(re, handle->root->root->confBlockSize);
-			void *temp = ReadRawHandleBlocks(true, re, loc, blks);
-			memcpy((void *)handle->dirarray + (re->CalcBlocks * blockprogress), temp, re->CalcBlocks);
+			handle->dirarray = (diribuffer)mrealloc(handle->dirarray, handle->re->CalcBlocks * (blockprogress + 1));
+			const uint64_t loc = getloc(handle->root, fb, handle->re), blks = ReBlocks(handle->re, handle->root->root->confBlockSize);
+			void *temp = ReadRawHandleBlocks(true, handle->re, loc, blks);
+			memcpy((void *)handle->dirarray + (handle->re->CalcBlocks * blockprogress), temp, handle->re->CalcBlocks);
 			FreePages(temp);
-			for(uint64_t cc = 0x00; cc < __safediv(re->CalcBlocks, sizeof(diritem)); ++cc){if(handle->dirarray[cc].local == 0x00){exit_ = true;	break;}}
+			for(uint64_t cc = 0x00; cc < __safediv(handle->re->CalcBlocks, sizeof(diritem)); ++cc){if(handle->dirarray[cc].local == 0x00){exit_ = true;	break;}}
 			blockprogress++;
 		}else if(!fb){exit_ = true;}
 	}while(!exit_);
@@ -357,7 +357,7 @@ fhandle *floadh(rawenv re, conf_fsroot *root, char *path, char *args){
 		fhandle *out = (fhandle *)mcalloc(1, sizeof(fhandle));
 		if(!out){_DebugPrintf("\nAlloc Fail");	GatedReturn(Mtx, NULL);}
 		out->file = fb;	out->path = strdup(path);	out->root = root;
-		out->progress = (uint64_t)root->root->confBlockSize;
+		out->progress = (uint64_t)root->root->confBlockSize;	out->re = re;
 		_DebugPrintf("\nfile(0x%0z): {.fcode: {%0z:%0z}, .attr: 0b%2z, .path: \"%s\", .progress: 0x%0z, .root: 0x%0z}", out, (uint64_t)out->file->fcodelow, 
 			(uint64_t)out->file->fcodehigh, (uint64_t)out->file->attributes, (uint64_t)out->path, (uint64_t)out->progress, (uint64_t)out->root);
 		GatedReturn(Mtx, out);
@@ -368,15 +368,15 @@ void __noinline fuloadroot(rawenv re, conf_fsroot *root){_DebugPrintf("\tUnloadi
 	WriteRawHandleBlocks(true, re, root->loc + (LOGBLOCKOFFSET * root->root->confBlockSize), ReBlocks(re, root->root->confBlockSize * root->root->confLogSectors), root->logblocks.logBlock);
 	WriteRawHandleBlocks(true, re, root->loc + (CLUSTERMAPOFFSET(root->root->confLogSectors) * root->root->confBlockSize), ReBlocks(re, root->root->confClusterSize), root->clusterbuffer.clusterMap);
 }
-void __noinline fuloadh(rawenv re, fhandle *handle){
-	_DebugPrintf("\nUnloading Handle:\t0x%0z:%s", handle, handle->path);	fuloadroot(re, handle->root);	mfree(handle);}
-void __noinline fuloaddir(rawenv re, dirhandle *handle){_DebugPrintf("\nUnloading Dir");	fuloadroot(re, handle->root);
+void __noinline fuloadh(fhandle *handle){
+	_DebugPrintf("\nUnloading Handle:\t0x%0z:%s", handle, handle->path);	fuloadroot(handle->re, handle->root);	mfree(handle);}
+void __noinline fuloaddir(dirhandle *handle){_DebugPrintf("\nUnloading Dir");	fuloadroot(handle->re, handle->root);
 	// Flush Entries
 	uint64_t entry = 0x00;
 	fsblock *f = NULL;
 	do{f = __ffindhi(handle->root, (uint64_t[2]){handle->file->fcodelow, handle->file->fcodehigh}, entry + 1);
-		const uint64_t loc = getloc(handle->root, f, re), blks = ReBlocks(re, handle->root->root->confBlockSize);
-		if(f){WriteRawHandleBlocks(true, re, loc, blks, (void *)handle->dirarray + (handle->root->root->confBlockSize * entry));}
+		const uint64_t loc = getloc(handle->root, f, handle->re), blks = ReBlocks(handle->re, handle->root->root->confBlockSize);
+		if(f){WriteRawHandleBlocks(true, handle->re, loc, blks, (void *)handle->dirarray + (handle->root->root->confBlockSize * entry));}
 		entry++;
 	}while(f);
 	mfree(handle->dirarray);	mfree(handle->path);	mfree(handle);
@@ -412,8 +412,8 @@ uint64_t __dsize(dirhandle *dh){
 	return size;
 }
 
-meta_fsblock *_dreadinfo(rawenv re, dirhandle *handle){return __freadinfo(re, handle->root, handle->file);}
-meta_fsblock *_freadinfo(rawenv re, fhandle *handle){return __freadinfo(re, handle->root, handle->file);}
+meta_fsblock *_dreadinfo(dirhandle *handle){return __freadinfo(handle->re, handle->root, handle->file);}
+meta_fsblock *_freadinfo(fhandle *handle){return __freadinfo(handle->re, handle->root, handle->file);}
 
 void _fseeko(fhandle *handle, int64_t progress){
 	if(!handle){return;}
@@ -428,10 +428,14 @@ void _fseeko(fhandle *handle, int64_t progress){
 	}else{handle->progress += (uint64_t)progress;}
 }
 void _fseek(fhandle *handle, uint64_t progress){
+	_DebugPrintf(" 0");
 	if(!handle){return;}
+	_DebugPrintf(" 1:\t0x%0z:0x%0z:0x%0z:0x%0z", handle, handle->root, handle->root->root, handle->root->root->confBlockSize);
 	const uint64_t minProgress = handle->root->root->confBlockSize;
+	_DebugPrintf(" 2");
 	handle->progress = progress > (InvalidPointer64 - minProgress)? minProgress: minProgress + progress;
 	_DebugPrintf("\nSeek:\t0x%0z", (uint64_t)handle->progress);
+	return;
 }
 
 void *__fread1(rawenv re, conf_fsroot *root, fsblock *fb, uint64_t *index){
@@ -467,22 +471,22 @@ void __fpush1(rawenv re, conf_fsroot *root, fsblock *fb, uint64_t *i, const void
 	_DebugPrintf(" W1");
 	WriteRawHandleBlocks(true, re, loc, ReBlocks(re, root->root->confBlockSize), buffer);
 }
-uint64_t _fwrite(rawenv re, fhandle *h, uint64_t nbytes, const void *data){
+uint64_t _fwrite(fhandle *h, uint64_t nbytes, const void *data){
     if(!h || !data || nbytes == 0x00){return 0x00;}
     uint64_t blkSize = h->root->root->confBlockSize, 
 			pos = h->progress, left = nbytes, written = 0;
-    __fupdatetstamp(re, h->root, h->file, true);
+    __fupdatetstamp(h->re, h->root, h->file, true);
 	_DebugPrintf("\nFWRITE: 0x%0z of %z", h->progress / h->root->root->confBlockSize, nbytes);
     if(__check((__ffindh(h->root, (uint64_t[2]){h->file->fcodelow, h->file->fcodehigh}))->attributes, __fsreadonly)){return 0x00;}
 	void *out = NULL, *blk = mcalloc(h->root->root->confBlockSize, 1);
-	_fread(re, h, nbytes, &out);	memcpy(out, data, nbytes);	_fseek(h, h->progress - nbytes);
+	_fread(h, nbytes, &out);	memcpy(out, data, nbytes);	_fseek(h, h->progress - nbytes);
     while(left > 0x00){
         uint64_t blkIndex = __safediv(pos, blkSize), 
 				blkOffset = (uint64_t)(pos % blkSize), 
 				chunk = blkSize - blkOffset;
         if(chunk > left){chunk = left;}
-		if(chunk < blkSize){__fpush1(re, h->root, h->file, &blkIndex, blk + (blkIndex * h->root->root->confBlockSize) + blkOffset);	FreePages(blk);
-		}else{__fpush1(re, h->root, h->file, &blkIndex, data + written);}
+		if(chunk < blkSize){__fpush1(h->re, h->root, h->file, &blkIndex, blk + (blkIndex * h->root->root->confBlockSize) + blkOffset);	FreePages(blk);
+		}else{__fpush1(h->re, h->root, h->file, &blkIndex, data + written);}
         written += chunk;
         pos += chunk;
         left -= chunk;
@@ -490,14 +494,14 @@ uint64_t _fwrite(rawenv re, fhandle *h, uint64_t nbytes, const void *data){
     h->progress = pos;
     return (nbytes - left);
 }
-uint64_t _fread(rawenv re, fhandle *h, uint64_t nbytes, void **dataout){
+uint64_t _fread(fhandle *h, uint64_t nbytes, void **dataout){
 	if(!h || !h->root || !h->root->root || !h->file || !dataout || nbytes == 0x00){_DebugPrintf("\nInvalid Args");	return 0x00;}
 	const uint64_t blkSize = h->root->root->confBlockSize / h->root->root->confBlockSize;
 	if(!blkSize || h->progress < __max(blkSize, 1)){_DebugPrintf("\nInvalid Counter Underflow");	return 0x00;}
 	uint64_t fileSize = __fsize(h), start = (h->progress / h->root->root->confBlockSize) - blkSize;
 	if(start > fileSize || nbytes > fileSize - start){_DebugPrintf("\nData Request Error, File has %z Bytes", fileSize); return 0x00;}
-	uint64_t remaining = nbytes, written = 0;
-	__fupdatetstamp(re, h->root, h->file, false);
+	uint64_t remaining = nbytes, read = 0;
+	__fupdatetstamp(h->re, h->root, h->file, false);
 	void *out = (void *)mcalloc(1, nbytes);
 	if(!out){_DebugPrintf("Alloc Fail");	return 0x00;}
 	_DebugPrintf("\nFREAD: 0x%0z of %z", h->progress, nbytes);
@@ -505,18 +509,18 @@ uint64_t _fread(rawenv re, fhandle *h, uint64_t nbytes, void **dataout){
 		const uint64_t _prgss = h->progress / h->root->root->confBlockSize;
 		uint64_t block_index = _prgss / __max(blkSize, 1), offset = _prgss % __max(blkSize, 1), 
 				 chunk = (__max(blkSize, 1) * h->root->root->confBlockSize) - offset;
-		void *blk = __fread1(re, h->root, h->file, &block_index);
+		void *blk = __fread1(h->re, h->root, h->file, &block_index);
 		if(!blk){break;}
 		if(chunk > remaining){chunk = remaining;}
 		// _DebugPrintf("\tcpy offset:\t%z\tbofs: %z", offset * h->root->root->confBlockSize, h->progress % h->root->root->confBlockSize);
-		memcpy(out + written, blk + (offset * h->root->root->confBlockSize) + (h->progress % h->root->root->confBlockSize), chunk);
+		memcpy(out + read, blk + (offset * h->root->root->confBlockSize) + (h->progress % h->root->root->confBlockSize), chunk);
 		FreePages(blk);
-		written += chunk;
+		read += chunk;
 		h->progress += chunk;
 		remaining -= chunk;
 	}
 	*dataout = out;
-	return written;
+	return read;
 }
 
 dirhandle *__fgetparent(rawenv re, conf_fsroot *root, char *path){
@@ -530,10 +534,10 @@ dirhandle *__fgetparent(rawenv re, conf_fsroot *root, char *path){
 	return out;
 }
 
-void __fdiradd(rawenv re, dirhandle *dir, fsblock *fb){
+void __fdiradd(dirhandle *dir, fsblock *fb){
 	// _DebugPrintf("\nAdding Entry:%z to Dir [%s:%z]", fb->fcode, dir->path, dir->file->fcode);
 	do{
-		__fdirrefresh(re, dir);
+		__fdirrefresh(dir);
 		uint32_t cc = 0x00;
 		if(dir->dirarray){
 			do{
@@ -547,16 +551,16 @@ void __fdiradd(rawenv re, dirhandle *dir, fsblock *fb){
 				cc++;
 			}while(dir->dirarray[cc == 0x00? cc: (cc - 1)].local != 0x00);
 		}
-		__faddr(re, dir->root, dir->file);
+		__faddr(dir->re, dir->root, dir->file);
 	}while(true);
 }
 
-bool __ftest(rawenv re, fhandle *h){
+bool __ftest(fhandle *h){
 	bool out = true;
 	void *_block = (void *)AllocatePages(InvalidPointer, h->root->root->confBlockSize, ReadWritable | SupervisorMode, 0x00, TypeMask1, sizeof(TypeMask1));
 	for(uint64_t cc = 0; cc < (h->root->root->confBlockSize / 8); ++cc){((uint64_t *)_block)[cc] = mt_rng();}
-	_fseek(h, 1);	_fwrite(re, h, h->root->root->confBlockSize, _block);	_fseeko(h, -1);
-	void *__block = NULL;	_fread(re, h, h->root->root->confBlockSize, &__block);
+	_fseek(h, 1);	_fwrite(h, h->root->root->confBlockSize, _block);	_fseeko(h, -1);
+	void *__block = NULL;	_fread(h, h->root->root->confBlockSize, &__block);
 	if(__block){
 		// Print(L"\n");
 		const uint64_t _tmp = sqrti(h->root->root->confBlockSize);
@@ -570,14 +574,14 @@ bool __ftest(rawenv re, fhandle *h){
 	return out;
 }
 
-unhandle *__fdirlist(rawenv re, dirhandle *dir, uint64_t *index){
-	__fdirrefresh(re, dir);
+unhandle *__fdirlist(dirhandle *dir, uint64_t *index){
+	__fdirrefresh(dir);
 	if(__safediv(((*index) * sizeof(diritem)), dir->root->root->confBlockSize) < dir->loadedblocks){
 		diritem *ditem = dir->dirarray + (*index);
 		(*index)++;
 		fsblock *fb = __ffindh(dir->root, (uint64_t[2]){ditem->f.fcodelow, ditem->f.fcodehigh});
 		if((fb && (fb->fcodelow && fb->fcodehigh))){
-			meta_fsblock *finfo = __freadinfo(re, dir->root, fb);
+			meta_fsblock *finfo = __freadinfo(dir->re, dir->root, fb);
 			char *temp = strdup(dir->path);
 			temp = (char *)mrealloc(temp, strlen(temp) + strlen(finfo->name) + 2);
 			memcpy(temp + strlen(dir->path) + (*finfo->name != '/'), finfo->name, strlen(finfo->name) + 1);
@@ -585,8 +589,8 @@ unhandle *__fdirlist(rawenv re, dirhandle *dir, uint64_t *index){
 			mfree(finfo);
 			unhandle *out = (unhandle *)mcalloc(1, sizeof(unhandle));
 			if((out->dir = __check(fb->attributes, __fsdirectory))){
-				out->dhandle_ = floadhdir(re, dir->root, temp, "");
-			}else{out->fhandle_ = floadh(re, dir->root, temp, "f");}
+				out->dhandle_ = floadhdir(out->dhandle_->re, dir->root, temp, "");
+			}else{out->fhandle_ = floadh(out->fhandle_->re, dir->root, temp, "f");}
 			mfree(temp);
 			return out;
 		}else{
@@ -620,8 +624,8 @@ dirrunner *__dirr_init(dirhandle *handle, char *patternmatcher){
 	return dr;
 }
 
-static bool __dirr_matches(rawenv re, dirrunner *dr, unhandle *item){
-	meta_fsblock *info = item->dir ? _dreadinfo(re, item->dhandle_) : _freadinfo(re, item->fhandle_);
+static bool __dirr_matches(dirrunner *dr, unhandle *item){
+	meta_fsblock *info = item->dir ? _dreadinfo(item->dhandle_) : _freadinfo(item->fhandle_);
 	if(!info){return false;}
 	bool match = pattmatch(dr->pattmatcher, info->name);
 	mfree(info);
@@ -649,39 +653,39 @@ static dirhandle *__dirr_pop(dirrunner *dr){
 	return out;
 }
 
-void __dirr_free(rawenv re, dirrunner *dr){
+void __dirr_free(dirrunner *dr){
 	if(!dr){return;}
-	for(uint64_t cc = 0x00; cc < dr->stack_depth; ++cc){if(dr->dir_stack[cc]){if(cc > 0x00){fuloaddir(re, dr->dir_stack[cc]);}}}
+	for(uint64_t cc = 0x00; cc < dr->stack_depth; ++cc){if(dr->dir_stack[cc]){if(cc > 0x00){fuloaddir(dr->dir_stack[cc]);}}}
 	mfree(dr->dir_stack);
 	mfree(dr->idx_stack);
 	mfree(dr);
 }
 
-unhandle *__dirr(rawenv re, dirrunner *dr){
+unhandle *__dirr(dirrunner *dr){
 	if(!dr || dr->stack_depth == 0x00){return NULL;}
 	while(dr->stack_depth > 0x00){
 		uint64_t top = dr->stack_depth - 1;
 		dirhandle *current = dr->dir_stack[top];
 		uint64_t idx = dr->idx_stack[top];
-		unhandle *item = __fdirlist(re, current, &idx);
+		unhandle *item = __fdirlist(current, &idx);
 		dr->idx_stack[top] = idx;
 		if(!item){
-			if(top > 0x00){fuloaddir(re, current);}
+			if(top > 0x00){fuloaddir(current);}
 			__dirr_pop(dr);
 			continue;
 		}
 		if(!item->dhandle_){
-			if(top > 0x00){fuloaddir(re, current);}
+			if(top > 0x00){fuloaddir(current);}
 			__dirr_pop(dr);
 			continue;
 		}
 		if(!item->dhandle_->file){
-			if(top > 0x00){fuloaddir(re, current);}
+			if(top > 0x00){fuloaddir(current);}
 			__dirr_pop(dr);
 			continue;
 		}
 
-		bool matches = __dirr_matches(re, dr, item);
+		bool matches = __dirr_matches(dr, item);
 		if(item->dir){
 			if(!__dirr_push(dr, item->dhandle_)){
 				mfree(item);
@@ -695,7 +699,7 @@ unhandle *__dirr(rawenv re, dirrunner *dr){
 }
 
 void __fprint_info(meta_fsblock *finfo){
-	_DebugPrintf(
+	VideoPrintf(GetTrueRandomRange64(UINT16_MAX, UINT32_MAX), 1, 
 		"\nFile Info:"
 		"\n\tSignature: %s"
 		"\n\tVersion: %z"

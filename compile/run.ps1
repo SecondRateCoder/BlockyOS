@@ -18,7 +18,8 @@ $GCC = 'gcc'
 # $NASM = ${env:NASM}
 $NASM = 'nasm'
 $QEMU = if(${env:qemu-x86_64}){${env:qemu-x86_64}}else{'qemu-system-x86_64'}
-$BOCHS = if(${env:bochs}){${env:bochs}}else{'bochs'}
+# $BOCHS = if(${env:bochs}){${env:bochs}}else{'bochs'}
+$BOCHS = "compile/toolchain/bochs/bin/bochs.exe"
 # $STDLIB = Join-Path (Get-Location) "\src\kernel\lib32\stdkernel\stdkernel.ps1"
 $Build = Join-Path (Get-Location) ('Build\Build-' + $PREFIX)
 $Image = Join-Path $Build 'disk.img'
@@ -44,7 +45,7 @@ $debuggerlog = Join-Path $Build 'debugger.log'
 if(-not (Test-Path $debuggerlog)){New-Item $debuggerlog -ItemType File -Force}
 
 
-$bochsbinariesfolder = 'C:/msys64/mingw64/share/bochs/'
+$bochsbinariesfolder = 'C:/GitHub/BlockyOS/compile/toolchain/bochs/share/bochs'
 $firmwarefolder = $firmwarefolder = Join-Path (Get-Location) "compile/toolchain/uefi/$($imagetype)"
 if(-not (Test-Path $firmwarefolder)){
 	Log-Write "Invalid Image Type: [$($imagetype)`t$($firmwarefolder)]"
@@ -90,13 +91,13 @@ display_library: sdl2
 
 magic_break: enabled=1
 fw_cfg: enabled=1
+usb_xhci: enabled=1, n_ports=8, port5=keyboard, options5=`"speed:full, debug`", port6=mouse, options6=`"speed:full, debug`"
+keyboard: type=mf, serial_delay=150, paste_delay=100000
 
 sound: driver=default
 speaker: enabled=1, mode=sound
 pci: enabled=1, chipset=i440fx, slot1=pcivga, slot2=
 vga: extension=vbe, update_freq=10, realtime=1, vbe_memsize=32, ddc=builtin
-mouse: enabled=1
-keyboard: type=mf, serial_delay=150, paste_delay=100000
 clock: sync=slowdown, time0=local
 
 magic_break: enabled=1
@@ -108,12 +109,11 @@ panic: action=ask
 error: action=report
 warn: action=report
 info: action=report
-debug: action=ignore, cmos=report, hdimage=report, harddrv=report
+debug: action=ignore, hdimage=report, harddrv=report, usb_xhci=report
 
 romimage: file=$($ovmfcode), address=0x00000000
 vgaromimage: file=$(Join-Path $bochsbinariesfolder 'VGABIOS-lgpl-latest.bin')
-ata0: enabled=1, ioaddr1=0x1F0, ioaddr2=0x3F0, irq=14
-ata0-master: type=disk, path=`"$($Image)`", mode=flat, translation=lba, biosdetect=auto
+ahci: enabled=1, port=0, type=disk, path=`"$($Image)`", mode=flat
 "
 
 # $gdbCommandFile = Join-Path $Build 'gdb-command.log'
@@ -236,12 +236,12 @@ function Prepare{
 	if(-not(Test-Path $BootPartitionDir)){New-Item -Path $BootPartitionDir -ItemType Directory -Force}
 	if(-not(Test-Path $debuglog)){New-Item -Path $debuglog -ItemType File -Force}
 	if(-not(Test-Path $Image)){New-Item -Path $Image -ItemType File -Force}
-	Out-Null ((& $NASM -v) 2>&1)
+	$LOSE = Out-Null ((& $NASM -v) 2>&1)
 	if($LASTEXITCODE -ne 0){
 		Log-Write -color Red -Msg "NASM not found at $($NASM). Please install NASM."
 		return 1
 	}
-	Out-Null (& 'gcc' -v) 2>&1
+	$LOSE = ((& 'gcc' -v) 2>&1)
 	if($LASTEXITCODE -ne 0){
 		Log-Write -color Red -Msg "GCC not found at $(GCC). Please install GCC."
 		return 1

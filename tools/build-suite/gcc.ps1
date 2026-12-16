@@ -278,7 +278,7 @@ if($CacheEnabled){
 if($LASTEXITCODE -ne 0){LogWrite "Build failed with exit code $LASTEXITCODE" Red
 }else{
 	LogWrite "Build finished successfully -> $o" Green
-	$Dmp = (& 'objdump' '-d' $o) 2>&1
+	$Dmp = (& 'objdump' '-d' '-M' 'intel,x86-64' $o) 2>&1
 	(New-Item $DmpFile -ItemType File -Force -Value ($Dmp -join "`n"))
 }
 $env:COMPILER_PATH = $null

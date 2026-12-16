@@ -10,3 +10,4 @@ EXPORTS
 	GetExport
 	PrintPeExecutableFormat
 	BindExecutable
+	UnloadExecutable

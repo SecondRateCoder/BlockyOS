@@ -1,6 +1,6 @@
 #include "kboot.h"
 #include "ASCII.h"
-#include "kbdimport.h"
+#include "import.h"
 
 #include "kernel/libcrt/hardware/RNG/RNG.h"
 #include "kernel/libcrt/SimpleOutput/SimpleOutput.h"
@@ -65,7 +65,8 @@ void InitialiseIDT(){
 
 //	To shut up the IOAPIC for the "vector 0x26 stuck?" Messages.
 HPETTimerCallbackDefinition(Stub){return;}
-LocalAPICTimerCallbackDefinition(LocalVideoFlush){if(!PreflushVideoMemory(Ctx, NULL)){_DebugPrintf("\nFailed to Flush VM");	__chalt(true);}	return UINT32_MAX;}
+LocalAPICTimerCallbackDefinition(SimpleFixedTimeOperations){
+	if(!PreflushVideoMemory(Ctx, NULL)){_DebugPrintf("\nFailed to Flush VM");	__chalt(true);}	return UINT32_MAX;}
 
 __attribute__((force_align_arg_pointer)) __noreturn void __sysvabi __main(__bootinfo *__restrict__ bootin){
 	//* Set Up Temprary Page Table, Interrupt Descriptor Table (IDT) & GDT
@@ -138,53 +139,75 @@ __attribute__((force_align_arg_pointer)) __noreturn void __sysvabi __main(__boot
 	uint64_t Init = InitaliseVMA(bootin->BootVideo.videomemory, &bootin->BootVideo.CurrentVideoMode);
 	_DebugPrintf("\tVMA Out: %z", Init);
 	if(!Init){_DebugPrintf("\nFailed to Initialise Video Memory");	__chalt(true);}
-	
 	__sti();
+	
 	uint32_t X = 32, Y = 32, W = bootin->BootVideo.CurrentVideoMode.HorizontalResolution, H = bootin->BootVideo.CurrentVideoMode.VerticalResolution;
 	vm = AllocateVideoMemory(X, Y, &W, &H, NULL);
 	if(!SelectVideoContext(vm, (void **)ASCII, ASCIILength)){_DebugPrintf("\nFailed to Set Video Context");	__chalt(true);}
-	AddTimerEvent(0, UINT32_MAX, 8, false, vm, NULL, (LocalAPICTimerCallback)&LocalVideoFlush);
-
-	RSDT_FADT_t *FADT = SearchACPITable("FACP", ACPIBase);
-	ACPIStdHeader_t *SSDTHdr = (ACPIStdHeader_t *)SearchACPITable("SSDT", ACPIBase);
-	ACPIStdHeader_t *DSDTHdr = (ACPIStdHeader_t *)(FADT->X_DSDT? FADT->X_DSDT: FADT->DSDT);
-	AMLStreamID_t SSDTStream = 0, DSDTStream = 0;
-	AMLStatus_e SSDTSts = 0, DSDTSts = 0;
-	if((SSDTSts = AML_StreamLoadTable((const void *)SSDTHdr, SSDTHdr->Length, &SSDTStream)) != AML_OK || 
-		(DSDTSts = AML_StreamLoad((const void *)DSDTHdr, DSDTHdr->Length, &DSDTStream)) != AML_OK){
-			_DebugPrintf("\nFailed to load SSDT/DSDT AML Byte Stream");}
-	_DebugPrintf("\nDSDT Stream ID: %z(%z)\tSSDT Stream ID: %z(%z)", (uint64_t)DSDTStream, (uint64_t)DSDTSts, (uint64_t)SSDTStream, (uint64_t)SSDTSts);
 	
 	_DebugPrintf("\nInitialising PCIe Mapping");
 	MapPCIeTable(ACPIBase);
+
+	// RSDT_FADT_t *FADT = SearchACPITable("FACP", ACPIBase);
+	// ACPIStdHeader_t *SSDTHdr = (ACPIStdHeader_t *)SearchACPITable("SSDT", ACPIBase);
+	// ACPIStdHeader_t *DSDTHdr = (ACPIStdHeader_t *)(FADT->X_DSDT? FADT->X_DSDT: FADT->DSDT);
+	// AMLStreamID_t SSDTStream = 0, DSDTStream = 0;
+	// AMLStatus_e SSDTSts = 0, DSDTSts = 0;
+	// if((SSDTSts = AML_StreamLoadTable((const void *)SSDTHdr, SSDTHdr->Length, &SSDTStream)) != AML_OK || 
+	// 	(DSDTSts = AML_StreamLoad((const void *)DSDTHdr, DSDTHdr->Length, &DSDTStream)) != AML_OK){
+	// 		_DebugPrintf("\nFailed to load SSDT/DSDT AML Byte Stream");}
+	// _DebugPrintf("\nDSDT Stream ID: %z(%z)\tSSDT Stream ID: %z(%z)", (uint64_t)DSDTStream, (uint64_t)DSDTSts, (uint64_t)SSDTStream, (uint64_t)SSDTSts);
 	
 	InitStaticMutex(Mtx);
 	GenericMassStorageDeviceConfig_t cfg = (GenericMassStorageDeviceConfig_t){
-		.AHCI = {.DeviceEnableBitmask = UINT32_MAX, .Out = {0}, .PortTypePreference = {SATA_SIG_ATA, SATA_SIG_ATAPI, UINT8_MAX, UINT8_MAX, UINT8_MAX, UINT8_MAX, UINT8_MAX, UINT8_MAX}}, 
+		.AHCI = {.DeviceEnableBitmask = UINT32_MAX, .Out = {0}, 
+		.PortTypePreference = {SATA_SIG_ATA, SATA_SIG_ATAPI, UINT8_MAX, UINT8_MAX, UINT8_MAX, UINT8_MAX, UINT8_MAX, UINT8_MAX}}, 
 		.Device = 0, .Device = 0, .DS = (PCIDeviceID_t *)GetStorageDS(0), .Mtx = &Mtx, .NVMe = {.Out = {0}}, .Priviledge = 0};
 	if(!cfg.DS){ERRORPrintf(0, EFI_BLUE, 1, "No attached Mass Storage Device");}
 	re = OpenRawHandle(&cfg, 512, 0x00);
 	conf_fsroot *root = re? fmount(re, *(GUID_t *)&bootin->BootMisc.GUID, *(GUID_t *)&bootin->BootMisc.AGUID): NULL;
 	if(!root){ERRORPrintf(UINT32_MAX, GetTrueRandomRange64(UINT16_MAX, UINT64_MAX), 1, "Failed to Mount FRAT Root"); while(true){;}}
-	char *fpath = xhci_get_driver(KernelUSBDriversFolder, 0x01, 0x03, 0x01, 0, &xhci);
-	_DebugPrintf("\nPATH:\t%s", fpath);
 	//	BindExecutable assumes that the Input was allocated from us,m from bootin it wasnt, so we need to lowk regenerate the Memory
 	{	LoadedPeExecutable **tmpbfr = (LoadedPeExecutable **)mcalloc(__roundupt(bootin->BootMisc.This->NDependencies, 2), sizeof(LoadedPeExecutable *));
 		memcpy(tmpbfr, bootin->BootMisc.This->Dependencies, __roundupt(bootin->BootMisc.This->NDependencies, 2) * sizeof(LoadedPeExecutable *));
 		bootin->BootMisc.This->Dependencies = tmpbfr;
-		PrintExecutable(bootin->BootMisc.This, 0);
-	}	LoadedPeExecutable *driver = BindExecutable(re, root, false, 8, fpath, bootin->BootMisc.This);
-	KSchedulerID_t this = 0;
-	AddKShedulableProgram(bootin->BootMisc.This, 1, &this);
-	StartKScheduler(0);
-	
-	if(driver){
-		LoadKbdDynImport(driver);
-		_DebugPrintf("\nKeyboardInit:\t0x%0z", KeyboardInitFPTR);
-		KeyboardInitFPTR(&xhci);
-		_DebugPrintf("\tPost");
 	}
 
+	LoadedPeExecutable *shellexe = BindExecutable(re, root, false, 8, "SYSD/Shell.exe", bootin->BootMisc.This);
+	PrintExecutable(bootin->BootMisc.This, 0);
+
+	// KSchedulerID_t this = 0;
+	// AddKShedulableProgram(bootin->BootMisc.This, 1, &this);
+	
+	char *fpath = xhci_get_driver(KernelUSBDriversFolder, 0x01, 0x03, 0x01, 0, &xhci);
+	_DebugPrintf("\nPATH:\t%s", fpath);
+	LoadedPeExecutable *kbddriver = fpath? BindExecutable(re, root, false, 8, fpath, bootin->BootMisc.This): NULL;
+	if(kbddriver){LoadKbdDynImport(kbddriver);	KeyboardInitFPTR(&xhci);}
+	AddTimerEvent(0, UINT32_MAX, 8, false, vm, NULL, (LocalAPICTimerCallback)&SimpleFixedTimeOperations);
+	
+	KeyPress_t kp = {0};
+	char *tmp = NULL;
+	uint32_t tmplen = 0;
+	ParseComamndString_f shell = (ParseComamndString_f)bootin->BootMisc.Shell->EntryPoint;
+	_DebugPrintf("\nShell Entry: 0x%0z", shell);
+	while(true){
+		if(WaitTillKeyPressFPTR(&kp, UINT64_MAX)){
+			if((tmplen % 8) == 0){tmp = mrealloc(tmp, (tmplen + 8) * sizeof(char));}
+			tmp[tmplen] = kp.Ascii;
+			VideoPrintf(GetTrueRandomRange64(UINT16_MAX, UINT32_MAX), 1, "%c", kp.Ascii);
+			if(kp.Ascii == '\n'){tmp[tmplen] = 0;
+				ShellCommandErr_t err = shell(tmp);
+				VideoPrintf(GetTrueRandomRange64(UINT16_MAX, UINT32_MAX), 1, "[%z]:%s", err.Err, err.Message);}
+			tmplen++;
+		}
+	}
+
+	StartKScheduler(0);
+	// fpath = xhci_get_driver(KernelUSBDriversFolder, 0x02, 0x03, 0x01, 0, &xhci);
+	// _DebugPrintf("\nPATH:\t%s", fpath);
+	// LoadedPeExecutable *mousedriver = fpath? BindExecutable(re, root, false, 8, fpath, bootin->BootMisc.This): NULL;
+	// if(mousedriver){LoadMouseDynImport(mousedriver);	MouseInitFPTR(&xhci);}
+	// while(true){_DebugPrintf("Mouse:\t%z:%z", absll(GetMouseXFPTR()), absll(GetMouseYFPTR()));}
 	while(true){;}
 }
 

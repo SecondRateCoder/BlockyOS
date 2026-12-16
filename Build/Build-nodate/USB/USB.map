@@ -43,67 +43,67 @@ LOAD src/kernel/services/USB/USB.def
  .text          0x0000000000001000     0x11a0 compile/cache/elf.c.xhci.o
                 0x0000000000001000                getxhci
                 0x00000000000011c8                xhci_get_driver
- .text          0x00000000000021a0     0x35f0 compile/cache/elf.c.xhci_driver.o
+ .text          0x00000000000021a0     0x3780 compile/cache/elf.c.xhci_driver.o
                 0x000000000000261f                xhci_ring_enqueue
                 0x0000000000002773                xhci_ring_doorbell
                 0x00000000000027b2                xhci_event_poll
                 0x0000000000002c1a                xhci_command
                 0x0000000000002f5e                xhci_init
-                0x00000000000038d8                xhci_shutdown
-                0x0000000000003fbc                xhci_dev_destroy
-                0x0000000000004109                xhci_poll_events
-                0x0000000000004143                xhci_submit
-                0x0000000000004243                xhci_take_completion
-                0x00000000000042fe                xhci_recover_endpoint
-                0x0000000000004343                xhci_control_transfer
-                0x0000000000004695                xhci_transfer
-                0x0000000000004cdf                xhci_configure_endpoint
-                0x000000000000513b                xhci_port_reset
-                0x000000000000533b                xhci_get_descriptor
-                0x00000000000053ab                xhci_get_configuration
-                0x0000000000005404                xhci_set_configuration
-                0x000000000000545e                xhci_enumerate_port
-                0x0000000000005679                xhci_scan_ports
- .text          0x0000000000005790        0x8 LibMedia_dll_d000001.o
-                0x0000000000005790                TextCopyF
- .text          0x0000000000005798        0x8 LibCrt_dll_d000004.o
-                0x0000000000005798                AllocNonMapped
- .text          0x00000000000057a0        0x8 LibCrt_dll_d000005.o
-                0x00000000000057a0                AllocatePages
- .text          0x00000000000057a8        0x8 LibCrt_dll_d000006.o
-                0x00000000000057a8                FreePages
- .text          0x00000000000057b0        0x8 LibCrt_dll_d000007.o
-                0x00000000000057b0                HPETDelayNS
- .text          0x00000000000057b8        0x8 LibCrt_dll_d000008.o
-                0x00000000000057b8                HPETIsPresent
- .text          0x00000000000057c0        0x8 LibCrt_dll_d000009.o
-                0x00000000000057c0                MapPTVirtual
- .text          0x00000000000057c8        0x8 LibCrt_dll_d000010.o
-                0x00000000000057c8                MapPhysical
- .text          0x00000000000057d0        0x8 LibCrt_dll_d000011.o
-                0x00000000000057d0                PCIReadBAR
- .text          0x00000000000057d8        0x8 LibCrt_dll_d000012.o
-                0x00000000000057d8                PCIePCIGetDevice
- .text          0x00000000000057e0        0x8 LibCrt_dll_d000013.o
-                0x00000000000057e0                SleepNS
- .text          0x00000000000057e8        0x8 LibCrt_dll_d000014.o
-                0x00000000000057e8                _DebugPrintf
- .text          0x00000000000057f0        0x8 LibCrt_dll_d000015.o
-                0x00000000000057f0                mcalloc
- .text          0x00000000000057f8        0x8 LibCrt_dll_d000016.o
-                0x00000000000057f8                memcpy
- .text          0x0000000000005800        0x8 LibCrt_dll_d000017.o
-                0x0000000000005800                memset
- .text          0x0000000000005808        0x8 LibCrt_dll_d000018.o
-                0x0000000000005808                mfree
- .text          0x0000000000005810        0x8 LibCrt_dll_d000019.o
-                0x0000000000005810                strlen
+                0x00000000000038e7                xhci_shutdown
+                0x0000000000003fcb                xhci_dev_destroy
+                0x0000000000004118                xhci_poll_events
+                0x0000000000004152                xhci_submit
+                0x0000000000004252                xhci_take_completion
+                0x000000000000430d                xhci_recover_endpoint
+                0x0000000000004352                xhci_control_transfer
+                0x00000000000046a4                xhci_transfer
+                0x0000000000004cee                xhci_configure_endpoint
+                0x000000000000514a                xhci_port_reset
+                0x0000000000005359                xhci_get_descriptor
+                0x00000000000053c9                xhci_get_configuration
+                0x0000000000005422                xhci_set_configuration
+                0x000000000000547c                xhci_enumerate_port
+                0x0000000000005807                xhci_scan_ports
+ .text          0x0000000000005920        0x8 LibMedia_dll_d000001.o
+                0x0000000000005920                TextCopyF
+ .text          0x0000000000005928        0x8 LibCrt_dll_d000004.o
+                0x0000000000005928                AllocNonMapped
+ .text          0x0000000000005930        0x8 LibCrt_dll_d000005.o
+                0x0000000000005930                AllocatePages
+ .text          0x0000000000005938        0x8 LibCrt_dll_d000006.o
+                0x0000000000005938                FreePages
+ .text          0x0000000000005940        0x8 LibCrt_dll_d000007.o
+                0x0000000000005940                HPETDelayNS
+ .text          0x0000000000005948        0x8 LibCrt_dll_d000008.o
+                0x0000000000005948                HPETIsPresent
+ .text          0x0000000000005950        0x8 LibCrt_dll_d000009.o
+                0x0000000000005950                MapPTVirtual
+ .text          0x0000000000005958        0x8 LibCrt_dll_d000010.o
+                0x0000000000005958                MapPhysical
+ .text          0x0000000000005960        0x8 LibCrt_dll_d000011.o
+                0x0000000000005960                PCIReadBAR
+ .text          0x0000000000005968        0x8 LibCrt_dll_d000012.o
+                0x0000000000005968                PCIePCIGetDevice
+ .text          0x0000000000005970        0x8 LibCrt_dll_d000013.o
+                0x0000000000005970                SleepNS
+ .text          0x0000000000005978        0x8 LibCrt_dll_d000014.o
+                0x0000000000005978                _DebugPrintf
+ .text          0x0000000000005980        0x8 LibCrt_dll_d000015.o
+                0x0000000000005980                mcalloc
+ .text          0x0000000000005988        0x8 LibCrt_dll_d000016.o
+                0x0000000000005988                memcpy
+ .text          0x0000000000005990        0x8 LibCrt_dll_d000017.o
+                0x0000000000005990                memset
+ .text          0x0000000000005998        0x8 LibCrt_dll_d000018.o
+                0x0000000000005998                mfree
+ .text          0x00000000000059a0        0x8 LibCrt_dll_d000019.o
+                0x00000000000059a0                strlen
  *(SORT_BY_NAME(.text$*))
  *(.text.*)
  *(.gnu.linkonce.t.*)
  *(.glue_7t)
  *(.glue_7)
-                0x0000000000005818                . = ALIGN (0x8)
+                0x00000000000059a8                . = ALIGN (0x8)
  *(SORT_NONE(.fini))
  *(.gcc_exc)
                 [!provide]                        PROVIDE (etext = .)
@@ -123,64 +123,64 @@ LOAD src/kernel/services/USB/USB.def
 .rdata          0x0000000000007000     0x1000
  *(.rdata)
  .rdata         0x0000000000007000      0x3a0 compile/cache/elf.c.xhci.o
- .rdata         0x00000000000073a0      0x360 compile/cache/elf.c.xhci_driver.o
+ .rdata         0x00000000000073a0      0x380 compile/cache/elf.c.xhci_driver.o
  *(SORT_BY_NAME(.rdata$*))
- .rdata$zzz     0x0000000000007700       0x30 compile/cache/elf.c.xhci.o
- .rdata$zzz     0x0000000000007730       0x30 compile/cache/elf.c.xhci_driver.o
-                0x0000000000007760                . = ALIGN (0x4)
-                0x0000000000007760                __rt_psrelocs_start = .
+ .rdata$zzz     0x0000000000007720       0x30 compile/cache/elf.c.xhci.o
+ .rdata$zzz     0x0000000000007750       0x30 compile/cache/elf.c.xhci_driver.o
+                0x0000000000007780                . = ALIGN (0x4)
+                0x0000000000007780                __rt_psrelocs_start = .
  *(.rdata_runtime_pseudo_reloc)
-                0x0000000000007760                __rt_psrelocs_end = .
-                0x0000000000007760                . = ALIGN (0x8)
-                0x0000000000007760                __DELAY_IMPORT_DIRECTORY_start__ = .
+                0x0000000000007780                __rt_psrelocs_end = .
+                0x0000000000007780                . = ALIGN (0x8)
+                0x0000000000007780                __DELAY_IMPORT_DIRECTORY_start__ = .
  SORT_BY_NAME(*)(.didat$2)
  SORT_BY_NAME(*)(.didat$3)
-                0x0000000000007760                __DELAY_IMPORT_DIRECTORY_end__ = .
-                0x0000000000007760                . = (. + (__DELAY_IMPORT_DIRECTORY_end__ - __DELAY_IMPORT_DIRECTORY_start__)?0x20:0x0)
-                0x0000000000007760                . = ALIGN (0x8)
+                0x0000000000007780                __DELAY_IMPORT_DIRECTORY_end__ = .
+                0x0000000000007780                . = (. + (__DELAY_IMPORT_DIRECTORY_end__ - __DELAY_IMPORT_DIRECTORY_start__)?0x20:0x0)
+                0x0000000000007780                . = ALIGN (0x8)
  SORT_BY_NAME(*)(.didat$4)
  SORT_BY_NAME(*)(.didat$6)
  SORT_BY_NAME(*)(.didat$7)
-                0x0000000000007760                . = ALIGN (0x8)
-                0x0000000000007760                ___CTOR_LIST__ = .
-                0x0000000000007760                __CTOR_LIST__ = .
-                0x0000000000007760        0x4 LONG 0xffffffffffffffff
-                0x0000000000007764        0x4 LONG 0xffffffffffffffff
+                0x0000000000007780                . = ALIGN (0x8)
+                0x0000000000007780                ___CTOR_LIST__ = .
+                0x0000000000007780                __CTOR_LIST__ = .
+                0x0000000000007780        0x4 LONG 0xffffffffffffffff
+                0x0000000000007784        0x4 LONG 0xffffffffffffffff
  *(.ctors)
  *(.ctor)
  *(SORT_BY_NAME(.ctors.*))
-                0x0000000000007768        0x4 LONG 0x0
-                0x000000000000776c        0x4 LONG 0x0
-                0x0000000000007770                ___DTOR_LIST__ = .
-                0x0000000000007770                __DTOR_LIST__ = .
-                0x0000000000007770        0x4 LONG 0xffffffffffffffff
-                0x0000000000007774        0x4 LONG 0xffffffffffffffff
+                0x0000000000007788        0x4 LONG 0x0
+                0x000000000000778c        0x4 LONG 0x0
+                0x0000000000007790                ___DTOR_LIST__ = .
+                0x0000000000007790                __DTOR_LIST__ = .
+                0x0000000000007790        0x4 LONG 0xffffffffffffffff
+                0x0000000000007794        0x4 LONG 0xffffffffffffffff
  *(.dtors)
  *(.dtor)
  *(SORT_BY_NAME(.dtors.*))
-                0x0000000000007778        0x4 LONG 0x0
-                0x000000000000777c        0x4 LONG 0x0
-                0x0000000000007780                ___crt_xc_start__ = .
+                0x0000000000007798        0x4 LONG 0x0
+                0x000000000000779c        0x4 LONG 0x0
+                0x00000000000077a0                ___crt_xc_start__ = .
  *(SORT_BY_NAME(.CRT$XC*))
-                0x0000000000007780                ___crt_xc_end__ = .
-                0x0000000000007780                ___crt_xi_start__ = .
+                0x00000000000077a0                ___crt_xc_end__ = .
+                0x00000000000077a0                ___crt_xi_start__ = .
  *(SORT_BY_NAME(.CRT$XI*))
-                0x0000000000007780                ___crt_xi_end__ = .
-                0x0000000000007780                ___crt_xl_start__ = .
+                0x00000000000077a0                ___crt_xi_end__ = .
+                0x00000000000077a0                ___crt_xl_start__ = .
  *(SORT_BY_NAME(.CRT$XL*))
-                0x0000000000007780                ___crt_xp_start__ = .
+                0x00000000000077a0                ___crt_xp_start__ = .
  *(SORT_BY_NAME(.CRT$XP*))
-                0x0000000000007780                ___crt_xp_end__ = .
-                0x0000000000007780                ___crt_xt_start__ = .
+                0x00000000000077a0                ___crt_xp_end__ = .
+                0x00000000000077a0                ___crt_xt_start__ = .
  *(SORT_BY_NAME(.CRT$XT*))
-                0x0000000000007780                ___crt_xt_end__ = .
-                0x0000000000007780                ___crt_xd_start__ = .
+                0x00000000000077a0                ___crt_xt_end__ = .
+                0x00000000000077a0                ___crt_xd_start__ = .
  *(SORT_BY_NAME(.CRT$XD*))
-                0x0000000000007780                ___crt_xd_end__ = .
-                0x0000000000007760                ___RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
-                0x0000000000007760                __RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
-                0x0000000000007760                ___RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
-                0x0000000000007760                __RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
+                0x00000000000077a0                ___crt_xd_end__ = .
+                0x0000000000007780                ___RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
+                0x0000000000007780                __RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
+                0x0000000000007780                ___RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
+                0x0000000000007780                __RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
 
 .eh_frame
  *(.eh_frame*)

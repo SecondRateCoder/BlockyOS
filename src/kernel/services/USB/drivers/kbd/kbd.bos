@@ -16,7 +16,7 @@
         "EXECUTABLE": [
             {
 				"OUTPUT": "C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibKbd.dll", 
-				"CARGS": "-O0 -fPIC -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -msoft-float -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -nostdinc -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/", 
+				"CARGS": "-O0 -fPIC -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-stack-protector -nostdinc -I C:/GitHub/BlockyOS/src -I C:/GitHub/BlockyOS/", 
 				"LARGS": "--section-alignment 4096 --file-alignment 4096 --image-base 0x0 -shared -flinker-output=dyn -Bsymbolic --out-implib C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibKbd.dll.a", 
 				"FILES": [
 					"C:/GitHub/BlockyOS/src/kernel/services/USB/drivers/hid/hid.c", 

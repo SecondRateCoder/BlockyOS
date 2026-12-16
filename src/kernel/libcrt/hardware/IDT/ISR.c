@@ -201,13 +201,13 @@ bool AllocateIST(uint8_t *IST, uint16_t *Segment, uint8_t *Priv){
 		const uint32_t _GDT = _ReadLTR();
 		if(!((GDTDescriptor *)GR.Base)[_GDT].ABSystemSegmentBit){
 			GDTSystemSegmentDescriptor64 *SS = (GDTSystemSegmentDescriptor64 *)(GR.Base + _GDT);
-			_DebugPrintf("\nGDTSSD: (Offset: 0x%0z)\t{P: %z, Priv: %z, SS: %z, Type: %z, Base: [%z:%z:%z], Gran: %z, Limit: [%z:%z]}", _GDT, 
-				(uint64_t)SS->ABPresent, (uint64_t)SS->ABPriviledgeLevel, (uint64_t)SS->ABSystemSegmentBit, (uint64_t)SS->ABType, (uint64_t)SS->BaseHigh, 
-				(uint64_t)SS->BaseLow, (uint64_t)SS->BaseMiddle, (uint64_t)SS->FGranularity, (uint64_t)SS->LimitHigh, (uint64_t)SS->LimitLow);
+			// _DebugPrintf("\nGDTSSD: (Offset: 0x%0z)\t{P: %z, Priv: %z, SS: %z, Type: %z, Base: [%z:%z:%z], Gran: %z, Limit: [%z:%z]}", _GDT, 
+			// 	(uint64_t)SS->ABPresent, (uint64_t)SS->ABPriviledgeLevel, (uint64_t)SS->ABSystemSegmentBit, (uint64_t)SS->ABType, (uint64_t)SS->BaseHigh, 
+			// 	(uint64_t)SS->BaseLow, (uint64_t)SS->BaseMiddle, (uint64_t)SS->FGranularity, (uint64_t)SS->LimitHigh, (uint64_t)SS->LimitLow);
 			if((SS->ABType == TSS64BitAvailable) || (SS->ABType == TSS64BitBusy)){
 				*Priv = SS->ABPriviledgeLevel;
 				TSS_t *_TSS = (TSS_t *)GDTGetAddress(*SS);
-				_DebugPrintf("\nTSS: 0x%0z", _TSS);
+				// _DebugPrintf("\nTSS: 0x%0z", _TSS);
 				if(!_TSS){
 					_TSS = (TSS_t *)mcalloc(1, sizeof(TSS_t));
 					memset(_TSS, 0, sizeof(TSS_t));
@@ -219,7 +219,7 @@ bool AllocateIST(uint8_t *IST, uint16_t *Segment, uint8_t *Priv){
 						// (Ensure your struct includes BaseUpper for bits 32-63)
 					}
 				}
-				for(int i = 0; i < 7; i++){if(_TSS->IST[i] == 0){(*IST) = i;	_DebugPrintf("\nIST: %z, Segment: %z, Priv: %z", *IST, *Segment, *Priv);	GatedReturn(Mtx, true);}}
+				for(int i = 0; i < 7; i++){if(_TSS->IST[i] == 0){(*IST) = i;	_DebugPrintf("\tIST: %z, Segment: %z, Priv: %z", *IST, *Segment, *Priv);	GatedReturn(Mtx, true);}}
 			}else{_DebugPrintf("\nTSS not Usable");}
 		}else{_DebugPrintf("\nEntry not SS");}
 	});

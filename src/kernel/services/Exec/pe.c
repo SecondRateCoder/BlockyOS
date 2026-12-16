@@ -1,19 +1,19 @@
 #include "pe.h"
 #include "kernel/services/Media/service.h"
 
-void *ReadPeExecutableHeader(rawenv re, fhandle *fh){
+void *ReadPeExecutableHeader(fhandle *fh){
 	if(!fh){return NULL;}
 	uint32_t Offset = 0, Bytes;
 	
 	//	Read off the Header Offset.
 	_fseek(fh, PeHeaderOffsetAddress);
-	void *adr = NULL;	_fread(re, fh, sizeof(uint32_t), &adr);
+	void *adr = NULL;	_fread(fh, sizeof(uint32_t), &adr);
 	if(!adr){return NULL;}else{Offset = *(uint32_t *)adr;	mfree(adr);}
 	_DebugPrintf("\nOffset:\t0x%0z", (uint64_t)Offset);
 
 	// Read the COFF header so the complete image-header size can be calculated.
 	_fseek(fh, Offset);	mfree(adr);
-	void *hdr = NULL;	_fread(re, fh, sizeof(PeHeader), &hdr);
+	void *hdr = NULL;	_fread(fh, sizeof(PeHeader), &hdr);
 	if(!hdr){return NULL;}
 	PeHeader peHeader = *(PeHeader *)hdr;	mfree(hdr);
 	const uint16_t nSections = peHeader.mNumberOfSections, optionalHeaderSize = peHeader.mSizeOfOptionalHeader;
@@ -21,7 +21,7 @@ void *ReadPeExecutableHeader(rawenv re, fhandle *fh){
 	//	Read off the Optional Header Magic.
 	void *opttype = NULL;
 	_fseek(fh, Offset + sizeof(PeHeader) + __offsetof(Pe32OptionalHeader, mMagic));
-	_fread(re, fh, sizeof(PeOptionalHeaderType), &opttype);
+	_fread(fh, sizeof(PeOptionalHeaderType), &opttype);
 	if(!opttype){return NULL;}
 	switch(*((PeOptionalHeaderType *)opttype)){
 		case Pe32:		{mfree(opttype);
@@ -36,7 +36,7 @@ void *ReadPeExecutableHeader(rawenv re, fhandle *fh){
 	}
 	if(Bytes){
 		void *opt = NULL;	_fseek(fh, Offset);
-		_fread(re, fh, Bytes, &opt);
+		_fread(fh, Bytes, &opt);
 		if(opt){return opt;}
 	}
 	return NULL;
@@ -72,51 +72,56 @@ void *GetAtRVAFromSectionDataPe(uint32_t RVA, char *name, void *data, void *head
 	}else{return NULL;}
 }
 
-void *ReadAtRVAFromSectionPe(rawenv re, fhandle *fh, uint32_t RVA, uint32_t Size, char *name, void *header){
+void *ReadAtRVAFromSectionPe(fhandle *fh, uint32_t RVA, uint32_t Size, char *name, void *header){
 	PeImageSectionHeader *Section = FindSectionPe(header, name);
 	if(Section){
 		uint32_t Address = RvaToFileOffsetPe(RVA, Section);
 		if(Address){
 			void *out = NULL;	_fseek(fh, Address);
-			_fread(re, fh, Section->mSizeOfRawData, &out);
+			_fread(fh, Section->mSizeOfRawData, &out);
 			return out;
 		}
 	}
 	return NULL;
 }
 
-void *ReadSectionPe(rawenv re, fhandle *fh, void *header, char *name){
+void *ReadSectionPe(fhandle *fh, void *header, char *name){
 	DecodePeExecutableHeader(header);
 	PeImageSectionHeader *section = FindSectionPe(header, name);
-	if(section){
+	if(section && section->mSizeOfRawData){
 		uint32_t Address = section->mPointerToRawData;
 		if(section->mSizeOfRawData){
 			void *out = NULL;	_fseek(fh, Address);
-			_fread(re, fh, section->mSizeOfRawData, &out);
+			_fread(fh, section->mSizeOfRawData, &out);
 			return out;
 		}else{return NULL;}
 	}
 	return NULL;
 }
 
-void *LoadSectionPe(rawenv re, fhandle *fh, void *header, char *name){
+void *LoadSectionPe(fhandle *fh, void *header, char *name){
 	DecodePeExecutableHeader(header);
+	_DebugPrintf("1");
 	PeImageSectionHeader *section = FindSectionPe(header, name);
+	_DebugPrintf("2");
 	if(section && section->mVirtualSize){
-		void *sec = ReadSectionPe(re, fh, header, name);
+		_DebugPrintf("3");
+		void *sec = ReadSectionPe(fh, header, name);
+		_DebugPrintf("4");
 		return (void *)mrealloc(sec, section->mVirtualSize);
 	}
+	_DebugPrintf("5");
 	return NULL;
 }
 
-ExpandedPeExecutable *ExpandPeExecutableFormat(rawenv re, fhandle *fh){
-	void *header = ReadPeExecutableHeader(re, fh);
+ExpandedPeExecutable *ExpandPeExecutableFormat(fhandle *fh){
+	void *header = ReadPeExecutableHeader(fh);
 	DecodePeExecutableHeader(header);
 
 	ExpandedPeExecutable *out = (ExpandedPeExecutable *)mcalloc(sizeof(ExpandedPeExecutable), 1);
 
 	//	Export Data
-	PeExportDirectoryEntry *exports = ReadSectionPe(re, fh, header, PeExportSection);
+	PeExportDirectoryEntry *exports = ReadSectionPe(fh, header, PeExportSection);
 	if(!exports){_DebugPrintf("\nNo Export Section");}
 	// These are RVA Pointers to Various Names in the Export Name Table.
 	uint32_t *NamePointerRVAs = exports? GetAtRVAFromSectionDataPe(exports->mNamePointerRVA, PeExportSection, exports, header): NULL;
@@ -127,7 +132,7 @@ ExpandedPeExecutable *ExpandPeExecutableFormat(rawenv re, fhandle *fh){
 	PeExportAddressEntry *exportAddressTable = exports? GetAtRVAFromSectionDataPe(exports->mExportTableRVA, PeExportSection, exports, header): NULL;
 
 	//	Import Data
-	PeImportDirectoryEntry *imports = ReadSectionPe(re, fh, header, PeImportSection);
+	PeImportDirectoryEntry *imports = ReadSectionPe(fh, header, PeImportSection);
 	if(!imports){_DebugPrintf("\nNo Import Section");}
 	uint32_t nImports = 0;
 	static const __linkersection(.rdata) uint8_t Import0[sizeof(PeImportDirectoryEntry)] = {0};
@@ -138,30 +143,27 @@ ExpandedPeExecutable *ExpandPeExecutableFormat(rawenv re, fhandle *fh){
 	PeImportLookupEntry64 **ImportLookups64 = (PeImportLookupEntry64 **)ImportLookups32;
 	if(imports){
 		for(uint32_t cc = 0; cc < nImports; ++cc){
-			uint32_t lookupRVA = imports[cc].ImportLookupTableRVA ?
-				imports[cc].ImportLookupTableRVA : imports[cc].ImportAddressTableRVA;
-			if(POH->mMagic == Pe32){
-				ImportLookups32[cc] = GetAtRVAFromSectionDataPe(lookupRVA, PeImportSection, imports, header);
-			}else{ImportLookups64[cc] = GetAtRVAFromSectionDataPe(lookupRVA, PeImportSection, imports, header);}
-			if(!ImportLookups32[cc]){continue;}
+			uint32_t lookupRVA = (imports[cc].ImportLookupTableRVA? imports[cc].ImportLookupTableRVA: imports[cc].ImportAddressTableRVA);
+			if(POH->mMagic == Pe32){ImportLookups32[cc] = GetAtRVAFromSectionDataPe(lookupRVA, PeImportSection, imports, header);}
+			else{ImportLookups64[cc] = GetAtRVAFromSectionDataPe(lookupRVA, PeImportSection, imports, header);}
+			if((POH->mMagic == Pe32 && !ImportLookups32[cc]) || (POH->mMagic == Pe32Plus && !ImportLookups64[cc])){continue;}
 			uint32_t cc_ = 0;
-			if(POH->mMagic == Pe32){
-				while(memcmp(ImportLookups32[cc] + cc_, (uint8_t[sizeof(PeImportLookupEntry32)]){0}, sizeof(PeImportLookupEntry32))){++cc_;}
-			}else{while(memcmp(ImportLookups64[cc] + cc_, (uint8_t[sizeof(PeImportLookupEntry64)]){0}, sizeof(PeImportLookupEntry64))){++cc_;}}
+			if(POH->mMagic == Pe32){while(memcmp(ImportLookups32[cc] + cc_, (uint8_t[sizeof(PeImportLookupEntry32)]){0}, sizeof(PeImportLookupEntry32))){++cc_;}}
+			else{while(memcmp(ImportLookups64[cc] + cc_, (uint8_t[sizeof(PeImportLookupEntry64)]){0}, sizeof(PeImportLookupEntry64))){++cc_;}}
 			nEntries[cc] = cc_;
 		}
 	}
 
 	//	.pdata Info
-	void *pdataBlock = ReadSectionPe(re, fh, header, PeExceptionInfoSection);
+	void *pdataBlock = ReadSectionPe(fh, header, PeExceptionInfoSection);
 
 	//	.rsrc Info
-	void *rsrcBlock = ReadSectionPe(re, fh, header, PeResourceSection);
+	void *rsrcBlock = ReadSectionPe(fh, header, PeResourceSection);
 	PeResourceRootDirectory *rsrcRoot = (PeResourceRootDirectory *)rsrcBlock;
 	PeResourceDirectoryEntry *rsrcEntries = rsrcBlock + sizeof(PeResourceRootDirectory);
 	
 	// .reloc Info
-	void *relocblock = ReadSectionPe(re, fh, header, PeRelocDataSection);
+	void *relocblock = ReadSectionPe(fh, header, PeRelocDataSection);
 	uint32_t nRelocationBlocks = 0, byteOffset = 0;
 	PeBaseRelocationBlock *relocations = (PeBaseRelocationBlock *)relocblock;
 	if(relocblock){
@@ -354,7 +356,7 @@ char *PeDllCharacteristicsToString(PeDllCharacteristics Characteristics){
     return outStr;
 }
 
-void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, rawenv re, uint32_t DataMax){
+void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, uint32_t DataMax){
 	char *CharacteristicsString = PeHeaderCharacteristicsToString(EXE->Fmt.Header->mCharacteristics), *MachineTypeString = (char *)PeMachineTypeToString(EXE->Fmt.Header->mMachine);
 	const char tmp[6] = {EXE->Fmt.Header->mMagic[0], EXE->Fmt.Header->mMagic[1], EXE->Fmt.Header->mMagic[2], EXE->Fmt.Header->mMagic[3], EXE->Fmt.Header->mMagic[4], 0};
 	VideoPrintf(GetTrueRandom64(), 1, "\nHeader: {"
@@ -539,7 +541,7 @@ void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, rawenv re, uint32_t Data
 #ifdef FORCE_LOCAL_EXEC
 			void *Data = ReadSectionPe(re, EXE->fh, EXE->Raw, PeExceptionInfoSection);
 #else
-			void *Data = ReadSectionPe(re, (fhandle *)EXE->sck, EXE->Raw, PeExceptionInfoSection);
+			void *Data = ReadSectionPe((fhandle *)EXE->sck, EXE->Raw, PeExceptionInfoSection);
 #endif
 			PeImageSectionHeader *This = FindSectionPe(EXE->Raw, PeExceptionInfoSection);
 			uint64_t N = 0;
@@ -613,7 +615,7 @@ void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, rawenv re, uint32_t Data
 #ifdef FORCE_LOCAL_EXEC
 			void *Data = ReadSectionPe(re, EXE->fh, EXE->Raw, EXE->Fmt.SectionTable[cc].mName);
 #else
-			void *Data = ReadSectionPe(re, (fhandle *)EXE->sck, EXE->Raw, EXE->Fmt.SectionTable[cc].mName);
+			void *Data = ReadSectionPe((fhandle *)EXE->sck, EXE->Raw, EXE->Fmt.SectionTable[cc].mName);
 #endif
 			PeImageSectionHeader *This = FindSectionPe(EXE->Raw, EXE->Fmt.SectionTable[cc].mName);
 			VideoPrintf(GetTrueRandom64(), 1, "\n      {");

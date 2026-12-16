@@ -36,7 +36,7 @@ typedef struct __bootinfo{
 	struct{
 		CHAR16 BootEntryName[32];
 		UINT8 BootEntryCode;
-		LoadedPeExecutable *This;
+		LoadedPeExecutable *This, *Shell;
 		EFI_GUID			GUID, AGUID;
 	}BootMisc;
 	struct{

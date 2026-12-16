@@ -44,7 +44,6 @@ char *xhci_get_driver(char *folder, uint8_t class, uint8_t subclass, uint8_t pro
 	xhci_dev_t *dv = (xhci_dev_t *)mcalloc(1, sizeof(xhci_dev_t));
 	for(uint32_t cc = 0; cc < nports; ++cc){
 		USBStatus_e sts = xhci_enumerate_port(io, cc, &dv);
-		if(sts != USBStatusSuccess){continue;}
 		sts = xhci_get_descriptor(io, dv, device_descriptor, 0, &desc, sizeof(desc));
 		if(sts == USBStatusSuccess){
 			_DebugPrintf("\n\t{.l: %z, .t: 0x%0z, .usbbcd: %0z, .class: %z, .sclass: %z, .prot: %z, .maxpcksize: %z, .vid: %0z, .pid: %0z, .devbcd: %0z, .manI: %z, .prdctI: %z, .serialI: %z, .cfgn: %z}", 
@@ -65,11 +64,11 @@ char *xhci_get_driver(char *folder, uint8_t class, uint8_t subclass, uint8_t pro
 					if(sts != USBStatusSuccess){_DebugPrintf("\nSts Err: %z", (uint64_t)sts);	continue;}
 					sts = xhci_get_descriptor(io, dv, string_descriptor, usbcfg.iConfiguration, usbstr, sizeof(*usbstr) + usbstr->bSizeMin2);
 					if(sts != USBStatusSuccess){_DebugPrintf("\nSts Err: %z", (uint64_t)sts);	continue;}
-					uint64_t l = usbstr->bSizeMin2;	void *tmp = mcalloc(l + 1, sizeof(char));	while(l--){((char *)tmp)[l] = (char)usbstr->string[l];}
+					uint64_t l = usbstr->bSizeMin2;	void *tmp = (void *)mcalloc(l + 1, sizeof(char));	while(l--){((char *)tmp)[l] = (char)usbstr->string[l];}
 					_DebugPrintf("\n\t\t\tSTR:\t{.l: %z, .t: %z, .s: %s}", (uint64_t)usbstr->bSizeMin2, (uint64_t)usbstr->bType, tmp);	mfree(tmp);
 				}
 
-			kbd_cfgspace = mcalloc(usbcfg.wTotalLength, sizeof(uint8_t));
+			kbd_cfgspace = (void *)mcalloc(usbcfg.wTotalLength, sizeof(uint8_t));
 			sts = xhci_get_descriptor(io, dv, configuration_descriptor, 0, kbd_cfgspace, usbcfg.wTotalLength);
 			if(sts != USBStatusSuccess){_DebugPrintf("\nSts Err: %z", (uint64_t)sts);	continue;}
 			usb_device_interface_t *usbint = kbd_cfgspace + usbcfg.bLength;
@@ -81,7 +80,7 @@ char *xhci_get_driver(char *folder, uint8_t class, uint8_t subclass, uint8_t pro
 					if(sts != USBStatusSuccess){_DebugPrintf("\nSts Err: %z", (uint64_t)sts);	continue;}
 					sts = xhci_get_descriptor(io, dv, string_descriptor, usbint->iInterfaceString, usbstr, sizeof(*usbstr) + usbstr->bSizeMin2);
 					if(sts != USBStatusSuccess){_DebugPrintf("\nSts Err: %z", (uint64_t)sts);	continue;}
-					uint64_t l = usbstr->bSizeMin2;	void *tmp = mcalloc(l + 1, sizeof(char));	while(l--){((char *)tmp)[l] = (char)usbstr->string[l];}
+					uint64_t l = usbstr->bSizeMin2;	void *tmp = (void *)mcalloc(l + 1, sizeof(char));	while(l--){((char *)tmp)[l] = (char)usbstr->string[l];}
 					_DebugPrintf("\n\t\t\tSTR:\t{.l: %z, .t: %z, .s: %s}", (uint64_t)usbstr->bSizeMin2, (uint64_t)usbstr->bType, tmp);	mfree(tmp);
 				}
 			bool loadable = false;
@@ -93,12 +92,14 @@ char *xhci_get_driver(char *folder, uint8_t class, uint8_t subclass, uint8_t pro
 			if(loadable){
 				if(n){n--;}else{
 					// _DebugPrintf("\n" USBDriverPathFormat, folder, (isInterface? 'i': 'd'), (uint64_t)class, (uint64_t)subclass, (uint64_t)protocol);
-					uint64_t s = strlen(folder) + sizeof(USBDriverPathFormat) + 32;		char *tmp = mcalloc(s, sizeof(char));
+					uint64_t s = strlen(folder) + sizeof(USBDriverPathFormat) + 32;		char *tmp = (char *)mcalloc(s, sizeof(char));
 					TextCopyF(tmp, &s, USBDriverPathFormat, folder, (isInterface? 'i': 'd'), (uint64_t)class, (uint64_t)subclass, (uint64_t)protocol);
+					mfree(dv);
 					return tmp;
 				}
 			}else{_DebugPrintf("\nNot Loadable");}
 		}
 	}
+	mfree(dv);
 	return NULL;
 }

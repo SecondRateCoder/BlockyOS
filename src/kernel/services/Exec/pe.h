@@ -68,17 +68,18 @@
 	RVAs = (void *)(PTR) + sizeof(PeHeader) + (POH->mMagic == Pe32? sizeof(Pe32OptionalHeader): sizeof(Pe32PlusOptionalHeader));\
 	PISHs = (void *)(PTR) + sizeof(PeHeader) + PH->mSizeOfOptionalHeader;
 
-LibAPI void *ReadPeExecutableHeader(rawenv re, fhandle *fh);
-LibAPI void *ReadSectionPe(rawenv re, fhandle *fh, void *header, char *name);
-LibAPI void *LoadSectionPe(rawenv re, fhandle *fh, void *header, char *name);
+LibAPI void *ReadPeExecutableHeader(fhandle *fh);
+LibAPI void *ReadSectionPe(fhandle *fh, void *header, char *name);
+LibAPI void *LoadSectionPe(fhandle *fh, void *header, char *name);
 LibAPI PeImageSectionHeader *FindSectionPe(void *header, char *name);
-LibAPI ExpandedPeExecutable *ExpandPeExecutableFormat(rawenv re, fhandle *fh);
+LibAPI ExpandedPeExecutable *ExpandPeExecutableFormat(fhandle *fh);
 LibAPI uint32_t RvaToFileOffsetPe(uint32_t rva, PeImageSectionHeader *Section);
 LibAPI void *GetAtRVAFromSectionDataPe(uint32_t RVA, char *name, void *data, void *header);
-LibAPI void *ReadAtRVAFromSectionPe(rawenv re, fhandle *fh, uint32_t RVA, uint32_t Size, char *name, void *header);
-LibAPI void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, rawenv re, uint32_t DataMax);
+LibAPI void *ReadAtRVAFromSectionPe(fhandle *fh, uint32_t RVA, uint32_t Size, char *name, void *header);
+LibAPI void PrintPeExecutableFormat(ExpandedPeExecutable *EXE, uint32_t DataMax);
 
 #define ImpFDecl(F)		F##FPTR
 LibAPI __noinline uint64_t GetExport(LoadedPeExecutable *Import, const char *Name);
 LibAPI LoadedPeExecutable *BindExecutable(rawenv re, conf_fsroot *root, bool Info, uint32_t InfoMax, const char *file, LoadedPeExecutable *Root);
 LibAPI LoadedPeExecutable *LoadExecutable(rawenv re, conf_fsroot *root, bool Info, uint32_t InfoMax, const char *file);
+LibAPI void UnloadExecutable(LoadedPeExecutable *this);

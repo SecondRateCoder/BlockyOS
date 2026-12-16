@@ -5,8 +5,6 @@
 #include "efi.h"
 #include "efilib.h"
 
-// #include "kernel/libcrt/def.h"
-// #include "kernel/libcrt/math/math.h"
 #include "Boot/UEFI/drivers/crypto/blake2/ref/blake2.h"
 
 #define KernelBinarySpace		(0x80000010ULL)
@@ -118,25 +116,6 @@ typedef struct {
 static CHAR16 *EfiMemoryTypeToStr(EFI_MEMORY_TYPE type);
 EFI_MEMORY_DESCRIPTOR *GetMemoryMap(UINTN *mapSize, UINTN *mapKey, UINTN *descSize, UINT32 *descVersion);
 
-enumdef(UINT32, strtokflags){
-	strtok__ForceSameBorderingDelims = 0x1,
-	strtok__ForceDifferentBorderingDelims,
-	strtok__ForceStartingDelim = 0x80000000,
-	strtok__ForceEndingDelim = 0x00002000
-};
-
-typedef struct strtok_t{
-	/// @brief A duplicate of the Token.
-	char *dup;
-	/// @brief The recovered Token.
-	char *tok;
-	/// @brief The configured delims;
-	char *delims;
-	// The encountered delims
-	char sdelim, edelim;
-	UINT32 flags;
-}strtok_t;
-
 BOOLEAN isascii(char c);
 BOOLEAN isdigit(char c);
 
@@ -146,10 +125,6 @@ UINT64 *__getfcode(char *s_);
 char *readbuf(UINT64 s, CHAR16 *prefix);
 EFI_STATUS getDriveMediaID(EFI_HANDLE Image, UINT32 *MediaID);
 EFI_STATUS ValidateImageHandle(EFI_HANDLE Image);
-
-strtok_t *strtok_i(char *in, char *delims, UINT32 enables);
-char *strtok_k(strtok_t *tstate);
-void strtok_d(strtok_t *tstate);
 
 EFI_STATUS trng__(void *buffer, UINT64 size);
 

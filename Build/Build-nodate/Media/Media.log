@@ -4,7 +4,8 @@ Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\Media.c - up to date; sour
 Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\controllers\Image.c - up to date; source=2026-11-27T23:22:13.6803178Z, stored=11/27/2026 23:22:13
 Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\controllers\Font.c - up to date; source=2026-11-26T16:57:49.7271199Z, stored=11/26/2026 16:57:49
 Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\controllers\Text.c - up to date; source=2026-12-13T21:47:56.9585623Z, stored=12/13/2026 21:47:56
-Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-15T02:23:06.2270892Z, stored=12/15/2026 02:23:06
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll. source=2026-12-16T07:33:15.6142433Z, stored=12/16/2026 07:33:00, delta=n/a sec
+Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll
 Skipping C:\GitHub\BlockyOS\src\kernel\services\Media\Media.def - up to date; source=2026-12-13T03:21:10.9624453Z, stored=12/13/2026 03:21:10
 gcc compile/cache/elf.c.MediaCRT.o compile/cache/elf.c.Media.o compile/cache/elf.c.Image.o compile/cache/elf.c.Font.o compile/cache/elf.c.Text.o Build/Build-nodate/root-part/LibCrt.dll src/kernel/services/Media/Media.def -Wl,-nostdlib -Wl,--enable-reloc-section -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=dyn -Wl,-Bsymbolic -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\Media\Media.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll
 Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMedia.dll
@@ -21,7 +22,7 @@ C:\GitHub\BlockyOS\Build\Build-nodate\Media\Media.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
-[SHELL OUT]:	000002e3bfe55e7b:fc	000002e3bfe55e81:SYSD/	000002e3bfe55e8a:LibMedia.dll	
+[SHELL OUT]:	00000171f74a5e8b:fc	00000171f74a5e91:SYSD/	00000171f74a5e9a:LibMedia.dll	
 [SHELL OUT]:	[	SYSD/LibMedia.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN
@@ -37,13 +38,12 @@ C:\GitHub\BlockyOS\Build\Build-nodate\Media\Media.dmp.log
 [SHELL OUT]:	>> 
 [SHELL OUT]:	[0]: ""
 Initializing CGCC.MAKE build process...
-Skipping C:\GitHub\BlockyOS\src\kernel\services\Exec\eload.c - up to date; source=2026-12-15T01:50:21.6317356Z, stored=12/15/2026 01:50:21
-Skipping C:\GitHub\BlockyOS\src\kernel\services\Exec\pe.c - up to date; source=2026-12-14T22:11:29.9663687Z, stored=12/14/2026 22:11:29
-Skipping C:\GitHub\BlockyOS\src\kernel\services\Exec\Exec.def - up to date; source=2026-12-13T21:01:49.6952819Z, stored=12/13/2026 21:01:49
-Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-15T02:23:06.2270892Z, stored=12/15/2026 02:23:06
-Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll. source=2026-12-15T02:23:11.8548474Z, stored=12/15/2026 02:15:44, delta=n/a sec
-Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll
-Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibIO.dll. source=2026-12-15T02:23:10.5858454Z, stored=12/15/2026 02:15:43, delta=n/a sec
+Skipping C:\GitHub\BlockyOS\src\kernel\services\Exec\eload.c - up to date; source=2026-12-16T07:30:30.7644114Z, stored=12/16/2026 07:30:30
+Skipping C:\GitHub\BlockyOS\src\kernel\services\Exec\pe.c - up to date; source=2026-12-16T05:43:32.9129529Z, stored=12/16/2026 05:43:32
+Skipping C:\GitHub\BlockyOS\src\kernel\services\Exec\Exec.def - up to date; source=2026-12-16T01:47:19.4127859Z, stored=12/16/2026 01:47:19
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-16T07:33:15.6142433Z, stored=12/16/2026 07:33:15
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll - up to date; source=2026-12-16T07:33:19.7493385Z, stored=12/16/2026 07:33:19
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibIO.dll. source=2026-12-16T07:33:20.6400946Z, stored=12/16/2026 07:33:05, delta=n/a sec
 Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibIO.dll
 gcc compile/cache/elf.c.eload.o compile/cache/elf.c.pe.o src/kernel/services/Exec/Exec.def Build/Build-nodate/root-part/LibCrt.dll Build/Build-nodate/root-part/services/LibMedia.dll Build/Build-nodate/root-part/services/LibIO.dll -Wl,-nostdlib -Wl,--enable-reloc-section -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=dyn -Wl,-Bsymbolic -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibExec.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\Media\Media.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibExec.dll
 Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibExec.dll
@@ -60,7 +60,7 @@ C:\GitHub\BlockyOS\Build\Build-nodate\Media\Media.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
-[SHELL OUT]:	00000157d37c5e7b:fc	00000157d37c5e81:SYSD/	00000157d37c5e8a:LibExec.dll	
+[SHELL OUT]:	000001e57b945e8b:fc	000001e57b945e91:SYSD/	000001e57b945e9a:LibExec.dll	
 [SHELL OUT]:	[	SYSD/LibExec.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN

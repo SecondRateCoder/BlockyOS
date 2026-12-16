@@ -23,7 +23,7 @@ HPETTimerCallbackDefinition(KSchedulerCallback){
 		for(uint32_t cc = (TicketCount / 2); cc < TicketCount; ){
 			const Ticket_t tdiff = TicketCache[cc] - Ticket;
 			//	The current Ticket is greater than the Cached Ticket, move on to the Previous Half.
-			if(TicketCache[cc] > Ticke){cc -= (currlen / 2);	currlen /= 2;}
+			if(TicketCache[cc] > Ticket){cc -= (currlen / 2);	currlen /= 2;}
 			//	The current Ticket is less than the Cached Ticket, move on to the next half.
 			if(TicketCache[cc] < Ticket){cc += (currlen / 2);	currlen /= 2;}
 			if(currlen < 2){memcpy(Frame, StackFrameCache + cc, sizeof(InterruptStackFrame_t));	break;}else{cc++;}
@@ -44,11 +44,11 @@ void SortTicketBuffer(){
 			swap = false;
 			for(uint32_t cc = 0; cc < TicketCount; ++cc){
 				for(uint32_t cc_ = cc + 1; cc_ < TicketCount; ++cc_){
-					if(Ticket[cc_] < Ticket[cc]){
+					if(TicketCache[cc_] < TicketCache[cc]){
 						//	Swap arr[cc_] with arr[cc]
-						Ticket_t swaptck = TicketCache[cc];
-						InterruptStackFrame_t swapfrm = StackFrameCache[cc];
-						typeof(ExecutableRangeCache[cc]) swapstrct = ExecutableRangeCache[cc];
+						const Ticket_t swaptck = TicketCache[cc];
+						const InterruptStackFrame_t swapfrm = StackFrameCache[cc];
+						const __typeof(ExecutableRangeCache[cc]) swapstrct = ExecutableRangeCache[cc];
 						TicketCache[cc] = TicketCache[cc_];						TicketCache[cc_] = swaptck;
 						StackFrameCache[cc] = StackFrameCache[cc_];				StackFrameCache[cc_] = swapfrm;
 						ExecutableRangeCache[cc] = ExecutableRangeCache[cc_];	ExecutableRangeCache[cc_] = swapstrct;
@@ -70,11 +70,11 @@ bool AddKShedulableProgram(LoadedPeExecutable *exec, uint8_t Tickets, KScheduler
 		}	if(!ExecutableRangeCache || !StackFrameCache || !TicketCache){GatedReturn(Mtx, false);}	*ref = TicketCount;
 		while(Tickets--){
 			ExecutableRangeCache[TicketCount].base = (uint64_t)exec->Base;
-			ExecutableRangeCache[TicketCount].limit = (uint64_t)exec->Base + (exec->This->Fmt.Opt.Pe32 == Pe32? 
+			ExecutableRangeCache[TicketCount].limit = (uint64_t)exec->Base + (exec->This->Fmt.Opt.Pe32->mMagic == Pe32? 
 				(uint64_t)exec->This->Fmt.Opt.Pe32->mSizeOfImage: (uint64_t)exec->This->Fmt.Opt.Pe32Plus->mSizeOfImage);
 			TicketCache[TicketCount] = GetTrueRandomRange64(TICKET_MIN, TICKET_MAX);
 			memset(StackFrameCache + TicketCount, 0, sizeof(InterruptStackFrame_t));
-			_DebugPrintf("\n[%z]:\t{%z-%z, 0x%0z}", (uint64_t)TicketCount, (uint64_t)ExecutableRangeCache[TicketCount].base, 
+			_DebugPrintf("\nKSCHEDULER Program[%z]:\t{%z-%z, 0x%0z}", (uint64_t)TicketCount, (uint64_t)ExecutableRangeCache[TicketCount].base, 
 				(uint64_t)ExecutableRangeCache[TicketCount].limit, (uint64_t)TicketCache[TicketCount]);
 			TicketCount++;
 		}	SortTicketBuffer();

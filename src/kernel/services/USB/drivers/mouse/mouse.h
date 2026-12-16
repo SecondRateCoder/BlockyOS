@@ -5,7 +5,7 @@
  *   MouseInit(ctrl)          find + configure mice on an initialised xHCI controller
  *   MouseSetBounds(w, h)     cursor range 0..w-1, 0..h-1 (default 1280x800)
  *
- *   GetX() / GetY()          current cursor position
+ *   GetMouseX() / GetMouseY()          current cursor position
  *   WaitMouseEvent(&e, t)    block until the next event, or t microseconds pass (0 = forever)
  *   GetLastMouseEvent(&e)    most recent event, without consuming anything
  *   GetLastMouseClick(&e)    most recent event in which a click completed (sticky)
@@ -16,7 +16,7 @@
  * Like the keyboard, this is polled: timestamps are when a report was *processed*, so call
  * MousePoll() regularly (timer tick, idle loop) if precision matters. Single context only.
  */
-#include "xhci_driver.h"
+#include "src/kernel/services/USB/xhci/xhci_driver.h"
 
 /* Button bits (HID boot report byte 0). */
 enum {
@@ -40,19 +40,22 @@ typedef struct {
 } MouseEvent_t;
 
 /* ---- clock: the same hook keyboard.h uses; implement it once ---------- */
-uint64_t kbd_plat_time_us(void);
+// uint64_t kbd_plat_time_us(void);
+#ifndef kbd_plat_time_us
+#define kbd_plat_time_us()	(HPETIsPresent()? (uint64_t)HPETNow(): (uint64_t)PITInternalCount(0))
+#endif
 
 /* ---- driver API ----------------------------------------------------- */
 LibAPI USBStatus_e MouseInit(xhci_ctrl_t *c);	/* Success if at least one mouse is live; safe to call again to rescan */
-LibAPI uint32_t    MouseCount(void);
-LibAPI void        MousePoll(void);
-LibAPI void        MouseFlush(void);			/* discard unread events */
-LibAPI void        MouseSetBounds(uint32_t Width, uint32_t Height);
-LibAPI void        MouseSetPosition(int32_t X, int32_t Y);
+LibAPI uint32_t MouseCount(void);
+LibAPI void MousePoll(void);
+LibAPI void MouseFlush(void);			/* discard unread events */
+LibAPI void MouseSetBounds(uint32_t Width, uint32_t Height);
+LibAPI void MouseSetPosition(int32_t X, int32_t Y);
 
-LibAPI int32_t     GetX(void);
-LibAPI int32_t     GetY(void);
-LibAPI bool        WaitMouseEvent(MouseEvent_t *out, uint64_t TimeoutUs);
-LibAPI bool        GetLastMouseEvent(MouseEvent_t *out);	/* false until the first event */
-LibAPI bool        GetLastMouseClick(MouseEvent_t *out);	/* false until the first click */
-LibAPI uint64_t    GetMouseHoldTime(uint8_t Button);		/* a single MOUSE_* bit: µs held so far, 0 if up */
+LibAPI int32_t GetMouseX(void);
+LibAPI int32_t GetMouseY(void);
+LibAPI bool WaitMouseEvent(MouseEvent_t *out, uint64_t TimeoutUs);
+LibAPI bool GetLastMouseEvent(MouseEvent_t *out);	/* false until the first event */
+LibAPI bool GetLastMouseClick(MouseEvent_t *out);	/* false until the first click */
+LibAPI uint64_t GetMouseHoldTime(uint8_t Button);		/* a single MOUSE_* bit: µs held so far, 0 if up */

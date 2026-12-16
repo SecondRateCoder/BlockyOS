@@ -1,7 +1,7 @@
 #include "kbd.h"
 #include "src/kernel/services/USB/drivers/hid/hid.h"
 
-#define KBD_MAX_DEVICES		4
+#define KBD_MAX_DEVICES		32
 #define KBD_QUEUE_LEN		64
 #define KBD_REPORT_LEN		8		/* boot protocol: mods, reserved, 6 keycodes */
 #define KBD_MAX_ERRORS		3		/* consecutive failed completions before a keyboard is dropped */
@@ -25,20 +25,20 @@ typedef struct {
 	uint64_t press_us, release_us;		/* release_us == 0: still held */
 } kbd_event_t;
 
-static xhci_ctrl_t *g_ctrl;
-static kbd_t        g_kbd[KBD_MAX_DEVICES];
-static uint32_t     g_nkbd;
+static __linkersection(.bss) xhci_ctrl_t *g_ctrl;
+static __linkersection(.bss) kbd_t g_kbd[KBD_MAX_DEVICES];
+static __linkersection(.bss) uint32_t g_nkbd;
+static __linkersection(.bss) bool g_down[256];
 
-static bool         g_down[256];
-static uint64_t     g_since[256];
-static uint32_t     g_down_count;
-static uint8_t      g_mods;
-static bool         g_caps, g_num = true, g_scroll, g_leds_dirty;
+static __linkersection(.bss) uint64_t g_since[256];
+static __linkersection(.bss) uint32_t g_down_count;
+static __linkersection(.bss) uint8_t g_mods;
+static __linkersection(.bss) bool g_caps, g_scroll, g_leds_dirty;
+static bool g_num = true;
+static __linkersection(.bss) kbd_event_t g_queue[KBD_QUEUE_LEN];
 
-static kbd_event_t  g_queue[KBD_QUEUE_LEN];
-static uint32_t     g_qhead, g_qcount;
-
-static bool         g_polling;
+static __linkersection(.bss) uint32_t g_qhead, g_qcount;
+static __linkersection(.bss) bool g_polling;
 
 /* ================================================================== */
 /* HID usage -> ASCII (US layout)                                      */
@@ -173,27 +173,24 @@ static bool kbd_attach(xhci_ctrl_t *c, xhci_dev_t *d){
 }
 
 USBStatus_e KeyboardInit(xhci_ctrl_t *c){
-	_DebugPrintf("\nInitialising Keyboard");
+	// _DebugPrintf("\nInitialising Keyboard:\t0x%0z:0x%0z", 
+	// 	*(uint64_t *)((uint64_t)_DebugPrintf + 0x591a + 8), 
+	// 	*(uint64_t *)((uint64_t)xhci_scan_ports + 0x5922 + 8));
 	if(!c){return USBStatusInvalidArgument;}
 	g_ctrl = c;		xhci_scan_ports(c);
-	_DebugPrintf("\t%z\t%z", (uint64_t)c->max_slots, (uint64_t)g_nkbd);
-	for(uint32_t s = 1; (s <= c->max_slots) && (g_nkbd < KBD_MAX_DEVICES); ++s){
-		xhci_dev_t *d = c->slots[s];
+	_DebugPrintf("\t%z:%z", (uint64_t)c->max_ports, (uint64_t)g_nkbd);
+	for(uint32_t s = 0; (s <= c->max_ports) && (g_nkbd < KBD_MAX_DEVICES); ++s){
 		_DebugPrintf("%z", (uint64_t)s);
+		xhci_dev_t *d = c->slots[s];
 		if(!d){continue;}
 		bool claimed = false;
 		for(uint32_t i = 0; i < g_nkbd; ++i){if(g_kbd[i].pipe.dev == d){claimed = true;	break;}}
 		if(!claimed){_DebugPrintf("\tAttaching Keyboard");	kbd_attach(c, d);}
 	}
-	_DebugPrintf("\tGetting Keyboard Count");
 	return KeyboardCount()? USBStatusSuccess: USBStatusUnsupported;
 }
 
-uint32_t KeyboardCount(void){
-	uint32_t n = 0;
-	for(uint32_t i = 0; i < g_nkbd; ++i){if(g_kbd[i].alive){n++;}}
-	return n;
-}
+uint32_t KeyboardCount(void){uint32_t n = 0;	for(uint32_t i = 0; i < g_nkbd; ++i){if(g_kbd[i].alive){n++;}}	return n;}
 
 /* ================================================================== */
 /* Polling                                                             */

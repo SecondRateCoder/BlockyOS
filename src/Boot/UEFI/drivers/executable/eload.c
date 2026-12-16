@@ -87,7 +87,7 @@ static bool ResolveReloc(LoadedPeExecutable *Binary){
 }
 
 
-static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t InfoMax, socket_t *drive, LoadedPeExecutable *Install, LoadedPeExecutable *TreeRoot){
+LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t InfoMax, socket_t *drive, LoadedPeExecutable *Install, LoadedPeExecutable *TreeRoot){
 	char *largs = "f";
 	socket_ret rt = socketfcall(drive, open, file, largs);
 	if(socketreterr(rt, sizeof(socket_t))){

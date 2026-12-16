@@ -118,6 +118,7 @@ typedef struct conf_fsroot{
 }conf_fsroot;
 
 typedef struct fhandle{
+	rawenv *re;
 	conf_fsroot *root;
 	fsblock *file;
 	uint64_t progress;
@@ -130,6 +131,7 @@ typedef struct diritem{
 	uint64_t local;
 }__attribute__((packed)) diritem, *diribuffer;
 typedef struct dirhandle{
+	
     conf_fsroot *root;
 	fsblock *file;
 	char *path;

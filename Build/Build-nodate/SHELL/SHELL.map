@@ -1,0 +1,671 @@
+Archive member included to satisfy reference by file (symbol)
+
+Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000020.o)
+                              compile/cache/elf.c.shell.o (INFOPrintf)
+Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000016.o)
+                              compile/cache/elf.c.shell.o (ERRORPrintf)
+Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000013.o)
+                              Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000020.o) (_head_LibMedia_dll)
+Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000036.o)
+                              Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000013.o) (LibMedia_dll_iname)
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000000000000                __image_base__ = 0x0
+                0x0000000000000000                __dll__ = 0x0
+                0x0000000000000000                __ImageBase = 0x0
+                0x0000000000001000                __section_alignment__ = 0x1000
+                0x0000000000001000                __file_alignment__ = 0x1000
+                0x0000000000000004                __major_os_version__ = 0x4
+                0x0000000000000000                __minor_os_version__ = 0x0
+                0x0000000000000000                __major_image_version__ = 0x0
+                0x0000000000000000                __minor_image_version__ = 0x0
+                0x0000000000000005                __major_subsystem_version__ = 0x5
+                0x0000000000000002                __minor_subsystem_version__ = 0x2
+                0x0000000000000003                __subsystem__ = 0x3
+                0x0000000000200000                __size_of_stack_reserve__ = 0x200000
+                0x0000000000001000                __size_of_stack_commit__ = 0x1000
+                0x0000000000100000                __size_of_heap_reserve__ = 0x100000
+                0x0000000000001000                __size_of_heap_commit__ = 0x1000
+                0x0000000000000000                __loader_flags__ = 0x0
+                0x0000000000000160                __dll_characteristics__ = 0x160
+LOAD compile/cache/elf.c.shell.o
+LOAD Build/Build-nodate/root-part/LibCrt.dll
+LOAD Build/Build-nodate/root-part/services/LibExec.dll
+LOAD Build/Build-nodate/root-part/services/LibIO.dll
+LOAD Build/Build-nodate/root-part/services/LibKbd.dll
+LOAD Build/Build-nodate/root-part/services/LibMedia.dll.a
+LOAD src/kuser/shell/shell.def
+                0x00000000000002a0                . = SIZEOF_HEADERS
+                0x0000000000001000                . = ALIGN (__section_alignment__)
+
+.text           0x0000000000001000     0x3000
+ *(SORT_NONE(.init))
+ *(.text)
+ .text          0x0000000000001000     0x2940 compile/cache/elf.c.shell.o
+                0x0000000000001000                GetCmd
+                0x0000000000001073                ResolveData
+                0x00000000000011d3                ParseComamndString
+                0x0000000000001709                HelpShellF
+                0x0000000000001b0f                ExplicitObjectCreateShellF
+                0x0000000000001c69                ObjectCreateShellF
+                0x0000000000001e13                ObjectDeleteShellF
+                0x0000000000002195                ObjEchoShellF
+                0x00000000000028b5                ObjWritetoShellF
+                0x0000000000002e44                FopenShellF
+                0x000000000000314a                FCloseShellF
+                0x00000000000032b4                FEchoShellF
+                0x00000000000035da                FReadtoShellF
+ .text          0x0000000000003940        0x8 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000020.o)
+                0x0000000000003940                INFOPrintf
+ .text          0x0000000000003948        0x8 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000016.o)
+                0x0000000000003948                ERRORPrintf
+ .text          0x0000000000003950        0x8 LibIO_dll_d000001.o
+                0x0000000000003950                CloseRawHandle
+ .text          0x0000000000003958        0x8 LibIO_dll_d000002.o
+                0x0000000000003958                ReadRawHandleBlocks
+ .text          0x0000000000003960        0x8 LibIO_dll_d000003.o
+                0x0000000000003960                WriteRawHandleBlocks
+ .text          0x0000000000003968        0x8 LibIO_dll_d000004.o
+                0x0000000000003968                __fprint_info
+ .text          0x0000000000003970        0x8 LibIO_dll_d000005.o
+                0x0000000000003970                _dreadinfo
+ .text          0x0000000000003978        0x8 LibIO_dll_d000006.o
+                0x0000000000003978                _fread
+ .text          0x0000000000003980        0x8 LibIO_dll_d000007.o
+                0x0000000000003980                _freadinfo
+ .text          0x0000000000003988        0x8 LibIO_dll_d000008.o
+                0x0000000000003988                _fseek
+ .text          0x0000000000003990        0x8 LibIO_dll_d000009.o
+                0x0000000000003990                _fwrite
+ .text          0x0000000000003998        0x8 LibIO_dll_d000010.o
+                0x0000000000003998                floadh
+ .text          0x00000000000039a0        0x8 LibIO_dll_d000011.o
+                0x00000000000039a0                fuloaddir
+ .text          0x00000000000039a8        0x8 LibIO_dll_d000012.o
+                0x00000000000039a8                fuloadh
+ .text          0x00000000000039b0        0x8 LibExec_dll_d000015.o
+                0x00000000000039b0                PrintPeExecutableFormat
+ .text          0x00000000000039b8        0x8 LibExec_dll_d000016.o
+                0x00000000000039b8                ReadSectionPe
+ .text          0x00000000000039c0        0x8 LibExec_dll_d000017.o
+                0x00000000000039c0                UnloadExecutable
+ .text          0x00000000000039c8        0x8 LibCrt_dll_d000020.o
+                0x00000000000039c8                FreePages
+ .text          0x00000000000039d0        0x8 LibCrt_dll_d000021.o
+                0x00000000000039d0                GetTrueRandomRange64
+ .text          0x00000000000039d8        0x8 LibCrt_dll_d000022.o
+                0x00000000000039d8                _DebugPrintf
+ .text          0x00000000000039e0        0x8 LibCrt_dll_d000023.o
+                0x00000000000039e0                mcalloc
+ .text          0x00000000000039e8        0x8 LibCrt_dll_d000024.o
+                0x00000000000039e8                memacopy
+ .text          0x00000000000039f0        0x8 LibCrt_dll_d000025.o
+                0x00000000000039f0                memcpy
+ .text          0x00000000000039f8        0x8 LibCrt_dll_d000026.o
+                0x00000000000039f8                mfree
+ .text          0x0000000000003a00        0x8 LibCrt_dll_d000027.o
+                0x0000000000003a00                mrealloc
+ .text          0x0000000000003a08        0x8 LibCrt_dll_d000028.o
+                0x0000000000003a08                strcmp
+ .text          0x0000000000003a10        0x8 LibCrt_dll_d000029.o
+                0x0000000000003a10                strdup
+ .text          0x0000000000003a18        0x8 LibCrt_dll_d000030.o
+                0x0000000000003a18                strlen
+ .text          0x0000000000003a20        0x8 LibCrt_dll_d000031.o
+                0x0000000000003a20                strncmp
+ .text          0x0000000000003a28        0x8 LibCrt_dll_d000032.o
+                0x0000000000003a28                strtok_ff
+ .text          0x0000000000003a30        0x8 LibCrt_dll_d000033.o
+                0x0000000000003a30                strtok_i
+ .text          0x0000000000003a38        0x8 LibCrt_dll_d000034.o
+                0x0000000000003a38                strtok_k
+ .text          0x0000000000003a40        0x8 LibCrt_dll_d000035.o
+                0x0000000000003a40                tolonglong
+ *(SORT_BY_NAME(.text$*))
+ *(.text.*)
+ *(.gnu.linkonce.t.*)
+ *(.glue_7t)
+ *(.glue_7)
+                0x0000000000003a48                . = ALIGN (0x8)
+ *(SORT_NONE(.fini))
+ *(.gcc_exc)
+                [!provide]                        PROVIDE (etext = .)
+ *(.gcc_except_table)
+
+.data           0x0000000000004000     0x1000
+                0x0000000000004000                __data_start__ = .
+ *(.data)
+ .data          0x0000000000004000      0xae0 compile/cache/elf.c.shell.o
+ *(.data2)
+ *(SORT_BY_NAME(.data$*))
+ *(.jcr)
+                0x0000000000004ae0                __data_end__ = .
+ *(.data_cygwin_nocopy)
+
+.rdata          0x0000000000005000     0x1000
+ *(.rdata)
+ .rdata         0x0000000000005000      0xd00 compile/cache/elf.c.shell.o
+ *(SORT_BY_NAME(.rdata$*))
+ .rdata$zzz     0x0000000000005d00       0x30 compile/cache/elf.c.shell.o
+                0x0000000000005d30                . = ALIGN (0x4)
+                0x0000000000005d30                __rt_psrelocs_start = .
+ *(.rdata_runtime_pseudo_reloc)
+                0x0000000000005d30                __rt_psrelocs_end = .
+                0x0000000000005d30                . = ALIGN (0x8)
+                0x0000000000005d30                __DELAY_IMPORT_DIRECTORY_start__ = .
+ SORT_BY_NAME(*)(.didat$2)
+ SORT_BY_NAME(*)(.didat$3)
+                0x0000000000005d30                __DELAY_IMPORT_DIRECTORY_end__ = .
+                0x0000000000005d30                . = (. + (__DELAY_IMPORT_DIRECTORY_end__ - __DELAY_IMPORT_DIRECTORY_start__)?0x20:0x0)
+                0x0000000000005d30                . = ALIGN (0x8)
+ SORT_BY_NAME(*)(.didat$4)
+ SORT_BY_NAME(*)(.didat$6)
+ SORT_BY_NAME(*)(.didat$7)
+                0x0000000000005d30                . = ALIGN (0x8)
+                0x0000000000005d30                ___CTOR_LIST__ = .
+                0x0000000000005d30                __CTOR_LIST__ = .
+                0x0000000000005d30        0x4 LONG 0xffffffffffffffff
+                0x0000000000005d34        0x4 LONG 0xffffffffffffffff
+ *(.ctors)
+ *(.ctor)
+ *(SORT_BY_NAME(.ctors.*))
+                0x0000000000005d38        0x4 LONG 0x0
+                0x0000000000005d3c        0x4 LONG 0x0
+                0x0000000000005d40                ___DTOR_LIST__ = .
+                0x0000000000005d40                __DTOR_LIST__ = .
+                0x0000000000005d40        0x4 LONG 0xffffffffffffffff
+                0x0000000000005d44        0x4 LONG 0xffffffffffffffff
+ *(.dtors)
+ *(.dtor)
+ *(SORT_BY_NAME(.dtors.*))
+                0x0000000000005d48        0x4 LONG 0x0
+                0x0000000000005d4c        0x4 LONG 0x0
+                0x0000000000005d50                ___crt_xc_start__ = .
+ *(SORT_BY_NAME(.CRT$XC*))
+                0x0000000000005d50                ___crt_xc_end__ = .
+                0x0000000000005d50                ___crt_xi_start__ = .
+ *(SORT_BY_NAME(.CRT$XI*))
+                0x0000000000005d50                ___crt_xi_end__ = .
+                0x0000000000005d50                ___crt_xl_start__ = .
+ *(SORT_BY_NAME(.CRT$XL*))
+                0x0000000000005d50                ___crt_xp_start__ = .
+ *(SORT_BY_NAME(.CRT$XP*))
+                0x0000000000005d50                ___crt_xp_end__ = .
+                0x0000000000005d50                ___crt_xt_start__ = .
+ *(SORT_BY_NAME(.CRT$XT*))
+                0x0000000000005d50                ___crt_xt_end__ = .
+                0x0000000000005d50                ___crt_xd_start__ = .
+ *(SORT_BY_NAME(.CRT$XD*))
+                0x0000000000005d50                ___crt_xd_end__ = .
+                0x0000000000005d30                ___RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
+                0x0000000000005d30                __RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
+                0x0000000000005d30                ___RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
+                0x0000000000005d30                __RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
+
+.eh_frame
+ *(.eh_frame*)
+
+.pdata
+ *(.pdata*)
+
+.xdata
+ *(.xdata*)
+
+.bss            0x0000000000006000       0x10
+                0x0000000000006000                __bss_start__ = .
+ *(.bss)
+ .bss           0x0000000000006000       0x10 compile/cache/elf.c.shell.o
+ *(COMMON)
+                0x0000000000006010                __bss_end__ = .
+
+.edata          0x0000000000007000     0x1000
+ *(.edata)
+ .edata         0x0000000000007000       0x74 dll stuff
+
+/DISCARD/
+ *(.debug$S)
+ *(.debug$T)
+ *(.debug$F)
+ *(.drectve)
+ *(.note.GNU-stack)
+ *(.gnu.lto_*)
+ *(.gnu_object_only)
+
+.idata          0x0000000000008000     0x1000
+ SORT_BY_NAME(*)(.idata$2)
+ .idata$2       0x0000000000008000       0x14 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000013.o)
+                0x0000000000008000                _head_LibMedia_dll
+ .idata$2       0x0000000000008014       0x14 LibCrt_dll_d000019.o
+                0x0000000000008014                _head_LibCrt_dll
+ .idata$2       0x0000000000008028       0x14 LibExec_dll_d000014.o
+                0x0000000000008028                _head_LibExec_dll
+ .idata$2       0x000000000000803c       0x14 LibIO_dll_d000000.o
+                0x000000000000803c                _head_LibIO_dll
+ SORT_BY_NAME(*)(.idata$3)
+                0x0000000000008050        0x4 LONG 0x0
+                0x0000000000008054        0x4 LONG 0x0
+                0x0000000000008058        0x4 LONG 0x0
+                0x000000000000805c        0x4 LONG 0x0
+                0x0000000000008060        0x4 LONG 0x0
+                0x0000000000008068                . = ALIGN (0x8)
+ *fill*         0x0000000000008064        0x4 
+ SORT_BY_NAME(*)(.idata$4)
+ .idata$4       0x0000000000008068        0x0 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000013.o)
+ .idata$4       0x0000000000008068        0x8 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000016.o)
+ .idata$4       0x0000000000008070        0x8 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000020.o)
+ .idata$4       0x0000000000008078        0x8 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000036.o)
+ .idata$4       0x0000000000008080        0x0 LibCrt_dll_d000019.o
+ .idata$4       0x0000000000008080        0x8 LibCrt_dll_d000020.o
+ .idata$4       0x0000000000008088        0x8 LibCrt_dll_d000021.o
+ .idata$4       0x0000000000008090        0x8 LibCrt_dll_d000022.o
+ .idata$4       0x0000000000008098        0x8 LibCrt_dll_d000023.o
+ .idata$4       0x00000000000080a0        0x8 LibCrt_dll_d000024.o
+ .idata$4       0x00000000000080a8        0x8 LibCrt_dll_d000025.o
+ .idata$4       0x00000000000080b0        0x8 LibCrt_dll_d000026.o
+ .idata$4       0x00000000000080b8        0x8 LibCrt_dll_d000027.o
+ .idata$4       0x00000000000080c0        0x8 LibCrt_dll_d000028.o
+ .idata$4       0x00000000000080c8        0x8 LibCrt_dll_d000029.o
+ .idata$4       0x00000000000080d0        0x8 LibCrt_dll_d000030.o
+ .idata$4       0x00000000000080d8        0x8 LibCrt_dll_d000031.o
+ .idata$4       0x00000000000080e0        0x8 LibCrt_dll_d000032.o
+ .idata$4       0x00000000000080e8        0x8 LibCrt_dll_d000033.o
+ .idata$4       0x00000000000080f0        0x8 LibCrt_dll_d000034.o
+ .idata$4       0x00000000000080f8        0x8 LibCrt_dll_d000035.o
+ .idata$4       0x0000000000008100        0x8 LibCrt_dll_d000036.o
+ .idata$4       0x0000000000008108        0x0 LibExec_dll_d000014.o
+ .idata$4       0x0000000000008108        0x8 LibExec_dll_d000015.o
+ .idata$4       0x0000000000008110        0x8 LibExec_dll_d000016.o
+ .idata$4       0x0000000000008118        0x8 LibExec_dll_d000017.o
+ .idata$4       0x0000000000008120        0x8 LibExec_dll_d000018.o
+ .idata$4       0x0000000000008128        0x0 LibIO_dll_d000000.o
+ .idata$4       0x0000000000008128        0x8 LibIO_dll_d000001.o
+ .idata$4       0x0000000000008130        0x8 LibIO_dll_d000002.o
+ .idata$4       0x0000000000008138        0x8 LibIO_dll_d000003.o
+ .idata$4       0x0000000000008140        0x8 LibIO_dll_d000004.o
+ .idata$4       0x0000000000008148        0x8 LibIO_dll_d000005.o
+ .idata$4       0x0000000000008150        0x8 LibIO_dll_d000006.o
+ .idata$4       0x0000000000008158        0x8 LibIO_dll_d000007.o
+ .idata$4       0x0000000000008160        0x8 LibIO_dll_d000008.o
+ .idata$4       0x0000000000008168        0x8 LibIO_dll_d000009.o
+ .idata$4       0x0000000000008170        0x8 LibIO_dll_d000010.o
+ .idata$4       0x0000000000008178        0x8 LibIO_dll_d000011.o
+ .idata$4       0x0000000000008180        0x8 LibIO_dll_d000012.o
+ .idata$4       0x0000000000008188        0x8 LibIO_dll_d000013.o
+                0x0000000000008190                __IAT_start__ = .
+ SORT_BY_NAME(*)(.idata$5)
+ .idata$5       0x0000000000008190        0x0 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000013.o)
+ .idata$5       0x0000000000008190        0x8 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000016.o)
+                0x0000000000008190                __imp_ERRORPrintf
+ .idata$5       0x0000000000008198        0x8 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000020.o)
+                0x0000000000008198                __imp_INFOPrintf
+ .idata$5       0x00000000000081a0        0x8 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000036.o)
+ .idata$5       0x00000000000081a8        0x0 LibCrt_dll_d000019.o
+ .idata$5       0x00000000000081a8        0x8 LibCrt_dll_d000020.o
+                0x00000000000081a8                __imp_FreePages
+ .idata$5       0x00000000000081b0        0x8 LibCrt_dll_d000021.o
+                0x00000000000081b0                __imp_GetTrueRandomRange64
+ .idata$5       0x00000000000081b8        0x8 LibCrt_dll_d000022.o
+                0x00000000000081b8                __imp__DebugPrintf
+ .idata$5       0x00000000000081c0        0x8 LibCrt_dll_d000023.o
+                0x00000000000081c0                __imp_mcalloc
+ .idata$5       0x00000000000081c8        0x8 LibCrt_dll_d000024.o
+                0x00000000000081c8                __imp_memacopy
+ .idata$5       0x00000000000081d0        0x8 LibCrt_dll_d000025.o
+                0x00000000000081d0                __imp_memcpy
+ .idata$5       0x00000000000081d8        0x8 LibCrt_dll_d000026.o
+                0x00000000000081d8                __imp_mfree
+ .idata$5       0x00000000000081e0        0x8 LibCrt_dll_d000027.o
+                0x00000000000081e0                __imp_mrealloc
+ .idata$5       0x00000000000081e8        0x8 LibCrt_dll_d000028.o
+                0x00000000000081e8                __imp_strcmp
+ .idata$5       0x00000000000081f0        0x8 LibCrt_dll_d000029.o
+                0x00000000000081f0                __imp_strdup
+ .idata$5       0x00000000000081f8        0x8 LibCrt_dll_d000030.o
+                0x00000000000081f8                __imp_strlen
+ .idata$5       0x0000000000008200        0x8 LibCrt_dll_d000031.o
+                0x0000000000008200                __imp_strncmp
+ .idata$5       0x0000000000008208        0x8 LibCrt_dll_d000032.o
+                0x0000000000008208                __imp_strtok_ff
+ .idata$5       0x0000000000008210        0x8 LibCrt_dll_d000033.o
+                0x0000000000008210                __imp_strtok_i
+ .idata$5       0x0000000000008218        0x8 LibCrt_dll_d000034.o
+                0x0000000000008218                __imp_strtok_k
+ .idata$5       0x0000000000008220        0x8 LibCrt_dll_d000035.o
+                0x0000000000008220                __imp_tolonglong
+ .idata$5       0x0000000000008228        0x8 LibCrt_dll_d000036.o
+ .idata$5       0x0000000000008230        0x0 LibExec_dll_d000014.o
+ .idata$5       0x0000000000008230        0x8 LibExec_dll_d000015.o
+                0x0000000000008230                __imp_PrintPeExecutableFormat
+ .idata$5       0x0000000000008238        0x8 LibExec_dll_d000016.o
+                0x0000000000008238                __imp_ReadSectionPe
+ .idata$5       0x0000000000008240        0x8 LibExec_dll_d000017.o
+                0x0000000000008240                __imp_UnloadExecutable
+ .idata$5       0x0000000000008248        0x8 LibExec_dll_d000018.o
+ .idata$5       0x0000000000008250        0x0 LibIO_dll_d000000.o
+ .idata$5       0x0000000000008250        0x8 LibIO_dll_d000001.o
+                0x0000000000008250                __imp_CloseRawHandle
+ .idata$5       0x0000000000008258        0x8 LibIO_dll_d000002.o
+                0x0000000000008258                __imp_ReadRawHandleBlocks
+ .idata$5       0x0000000000008260        0x8 LibIO_dll_d000003.o
+                0x0000000000008260                __imp_WriteRawHandleBlocks
+ .idata$5       0x0000000000008268        0x8 LibIO_dll_d000004.o
+                0x0000000000008268                __imp___fprint_info
+ .idata$5       0x0000000000008270        0x8 LibIO_dll_d000005.o
+                0x0000000000008270                __imp__dreadinfo
+ .idata$5       0x0000000000008278        0x8 LibIO_dll_d000006.o
+                0x0000000000008278                __imp__fread
+ .idata$5       0x0000000000008280        0x8 LibIO_dll_d000007.o
+                0x0000000000008280                __imp__freadinfo
+ .idata$5       0x0000000000008288        0x8 LibIO_dll_d000008.o
+                0x0000000000008288                __imp__fseek
+ .idata$5       0x0000000000008290        0x8 LibIO_dll_d000009.o
+                0x0000000000008290                __imp__fwrite
+ .idata$5       0x0000000000008298        0x8 LibIO_dll_d000010.o
+                0x0000000000008298                __imp_floadh
+ .idata$5       0x00000000000082a0        0x8 LibIO_dll_d000011.o
+                0x00000000000082a0                __imp_fuloaddir
+ .idata$5       0x00000000000082a8        0x8 LibIO_dll_d000012.o
+                0x00000000000082a8                __imp_fuloadh
+ .idata$5       0x00000000000082b0        0x8 LibIO_dll_d000013.o
+                0x00000000000082b8                __IAT_end__ = .
+ SORT_BY_NAME(*)(.idata$6)
+ .idata$6       0x00000000000082b8       0x10 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000016.o)
+ .idata$6       0x00000000000082c8       0x10 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000020.o)
+ .idata$6       0x00000000000082d8        0xc LibCrt_dll_d000020.o
+ .idata$6       0x00000000000082e4       0x18 LibCrt_dll_d000021.o
+ .idata$6       0x00000000000082fc       0x10 LibCrt_dll_d000022.o
+ .idata$6       0x000000000000830c        0xc LibCrt_dll_d000023.o
+ .idata$6       0x0000000000008318        0xc LibCrt_dll_d000024.o
+ .idata$6       0x0000000000008324        0xc LibCrt_dll_d000025.o
+ .idata$6       0x0000000000008330        0x8 LibCrt_dll_d000026.o
+ .idata$6       0x0000000000008338        0xc LibCrt_dll_d000027.o
+ .idata$6       0x0000000000008344        0xc LibCrt_dll_d000028.o
+ .idata$6       0x0000000000008350        0xc LibCrt_dll_d000029.o
+ .idata$6       0x000000000000835c        0xc LibCrt_dll_d000030.o
+ .idata$6       0x0000000000008368        0xc LibCrt_dll_d000031.o
+ .idata$6       0x0000000000008374        0xc LibCrt_dll_d000032.o
+ .idata$6       0x0000000000008380        0xc LibCrt_dll_d000033.o
+ .idata$6       0x000000000000838c        0xc LibCrt_dll_d000034.o
+ .idata$6       0x0000000000008398       0x10 LibCrt_dll_d000035.o
+ .idata$6       0x00000000000083a8       0x1c LibExec_dll_d000015.o
+ .idata$6       0x00000000000083c4       0x10 LibExec_dll_d000016.o
+ .idata$6       0x00000000000083d4       0x14 LibExec_dll_d000017.o
+ .idata$6       0x00000000000083e8       0x14 LibIO_dll_d000001.o
+ .idata$6       0x00000000000083fc       0x18 LibIO_dll_d000002.o
+ .idata$6       0x0000000000008414       0x18 LibIO_dll_d000003.o
+ .idata$6       0x000000000000842c       0x10 LibIO_dll_d000004.o
+ .idata$6       0x000000000000843c       0x10 LibIO_dll_d000005.o
+ .idata$6       0x000000000000844c        0xc LibIO_dll_d000006.o
+ .idata$6       0x0000000000008458       0x10 LibIO_dll_d000007.o
+ .idata$6       0x0000000000008468        0xc LibIO_dll_d000008.o
+ .idata$6       0x0000000000008474        0xc LibIO_dll_d000009.o
+ .idata$6       0x0000000000008480        0xc LibIO_dll_d000010.o
+ .idata$6       0x000000000000848c        0xc LibIO_dll_d000011.o
+ .idata$6       0x0000000000008498        0xc LibIO_dll_d000012.o
+ SORT_BY_NAME(*)(.idata$7)
+ .idata$7       0x00000000000084a4        0x4 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000016.o)
+ .idata$7       0x00000000000084a8        0x4 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000020.o)
+ .idata$7       0x00000000000084ac       0x10 Build/Build-nodate/root-part/services/LibMedia.dll.a(LibMedia_dll_d000036.o)
+                0x00000000000084ac                LibMedia_dll_iname
+ .idata$7       0x00000000000084bc        0x4 LibCrt_dll_d000020.o
+ .idata$7       0x00000000000084c0        0x4 LibCrt_dll_d000021.o
+ .idata$7       0x00000000000084c4        0x4 LibCrt_dll_d000022.o
+ .idata$7       0x00000000000084c8        0x4 LibCrt_dll_d000023.o
+ .idata$7       0x00000000000084cc        0x4 LibCrt_dll_d000024.o
+ .idata$7       0x00000000000084d0        0x4 LibCrt_dll_d000025.o
+ .idata$7       0x00000000000084d4        0x4 LibCrt_dll_d000026.o
+ .idata$7       0x00000000000084d8        0x4 LibCrt_dll_d000027.o
+ .idata$7       0x00000000000084dc        0x4 LibCrt_dll_d000028.o
+ .idata$7       0x00000000000084e0        0x4 LibCrt_dll_d000029.o
+ .idata$7       0x00000000000084e4        0x4 LibCrt_dll_d000030.o
+ .idata$7       0x00000000000084e8        0x4 LibCrt_dll_d000031.o
+ .idata$7       0x00000000000084ec        0x4 LibCrt_dll_d000032.o
+ .idata$7       0x00000000000084f0        0x4 LibCrt_dll_d000033.o
+ .idata$7       0x00000000000084f4        0x4 LibCrt_dll_d000034.o
+ .idata$7       0x00000000000084f8        0x4 LibCrt_dll_d000035.o
+ .idata$7       0x00000000000084fc        0xc LibCrt_dll_d000036.o
+                0x00000000000084fc                LibCrt_dll_iname
+ .idata$7       0x0000000000008508        0x4 LibExec_dll_d000015.o
+ .idata$7       0x000000000000850c        0x4 LibExec_dll_d000016.o
+ .idata$7       0x0000000000008510        0x4 LibExec_dll_d000017.o
+ .idata$7       0x0000000000008514        0xc LibExec_dll_d000018.o
+                0x0000000000008514                LibExec_dll_iname
+ .idata$7       0x0000000000008520        0x4 LibIO_dll_d000001.o
+ .idata$7       0x0000000000008524        0x4 LibIO_dll_d000002.o
+ .idata$7       0x0000000000008528        0x4 LibIO_dll_d000003.o
+ .idata$7       0x000000000000852c        0x4 LibIO_dll_d000004.o
+ .idata$7       0x0000000000008530        0x4 LibIO_dll_d000005.o
+ .idata$7       0x0000000000008534        0x4 LibIO_dll_d000006.o
+ .idata$7       0x0000000000008538        0x4 LibIO_dll_d000007.o
+ .idata$7       0x000000000000853c        0x4 LibIO_dll_d000008.o
+ .idata$7       0x0000000000008540        0x4 LibIO_dll_d000009.o
+ .idata$7       0x0000000000008544        0x4 LibIO_dll_d000010.o
+ .idata$7       0x0000000000008548        0x4 LibIO_dll_d000011.o
+ .idata$7       0x000000000000854c        0x4 LibIO_dll_d000012.o
+ .idata$7       0x0000000000008550        0xc LibIO_dll_d000013.o
+                0x0000000000008550                LibIO_dll_iname
+
+.didat
+ SORT_BY_NAME(*)(.didat$5)
+
+.tls            0x0000000000009000        0x0
+                0x0000000000009000                ___tls_start__ = .
+ *(.tls$AAA)
+ *(.tls)
+ *(.tls$)
+ *(SORT_BY_NAME(.tls$*))
+ *(.tls$ZZZ)
+                0x0000000000009000                ___tls_end__ = .
+
+.endjunk        0x0000000000009000        0x0
+                [!provide]                        PROVIDE (end = .)
+                [!provide]                        PROVIDE (_end = .)
+                0x0000000000009000                __end__ = .
+
+.rsrc
+ *(.rsrc)
+ *(.rsrc$*)
+
+.reloc          0x0000000000009000     0x1000
+ *(.reloc)
+ .reloc         0x0000000000009000       0xb0 dll stuff
+
+.stab
+ *(.stab)
+
+.stabstr
+ *(.stabstr)
+
+.debug_aranges
+ *(.debug_aranges)
+
+.zdebug_aranges
+ *(.zdebug_aranges)
+
+.debug_pubnames
+ *(.debug_pubnames)
+
+.zdebug_pubnames
+ *(.zdebug_pubnames)
+
+.debug_info
+ *(.debug_info .gnu.linkonce.wi.*)
+
+.zdebug_info
+ *(.zdebug_info .zdebug.gnu.linkonce.wi.*)
+
+.debug_abbrev
+ *(.debug_abbrev)
+
+.zdebug_abbrev
+ *(.zdebug_abbrev)
+
+.debug_line
+ *(.debug_line)
+
+.zdebug_line
+ *(.zdebug_line)
+
+.debug_frame
+ *(.debug_frame*)
+
+.zdebug_frame
+ *(.zdebug_frame*)
+
+.debug_str
+ *(.debug_str)
+
+.zdebug_str
+ *(.zdebug_str)
+
+.debug_loc
+ *(.debug_loc)
+
+.zdebug_loc
+ *(.zdebug_loc)
+
+.debug_macinfo
+ *(.debug_macinfo)
+
+.zdebug_macinfo
+ *(.zdebug_macinfo)
+
+.debug_weaknames
+ *(.debug_weaknames)
+
+.zdebug_weaknames
+ *(.zdebug_weaknames)
+
+.debug_funcnames
+ *(.debug_funcnames)
+
+.zdebug_funcnames
+ *(.zdebug_funcnames)
+
+.debug_typenames
+ *(.debug_typenames)
+
+.zdebug_typenames
+ *(.zdebug_typenames)
+
+.debug_varnames
+ *(.debug_varnames)
+
+.zdebug_varnames
+ *(.zdebug_varnames)
+
+.debug_pubtypes
+ *(.debug_pubtypes)
+
+.zdebug_pubtypes
+ *(.zdebug_pubtypes)
+
+.debug_ranges
+ *(.debug_ranges)
+
+.zdebug_ranges
+ *(.zdebug_ranges)
+
+.debug_types
+ *(.debug_types .gnu.linkonce.wt.*)
+
+.zdebug_types
+ *(.zdebug_types .gnu.linkonce.wt.*)
+
+.debug_addr
+ *(.debug_addr)
+
+.zdebug_addr
+ *(.zdebug_addr)
+
+.debug_line_str
+ *(.debug_line_str)
+
+.zdebug_line_str
+ *(.zdebug_line_str)
+
+.debug_loclists
+ *(.debug_loclists)
+
+.zdebug_loclists
+ *(.zdebug_loclists)
+
+.debug_macro
+ *(.debug_macro)
+
+.zdebug_macro
+ *(.zdebug_macro)
+
+.debug_names
+ *(.debug_names)
+
+.zdebug_names
+ *(.zdebug_names)
+
+.debug_rnglists
+ *(.debug_rnglists)
+
+.zdebug_rnglists
+ *(.zdebug_rnglists)
+
+.debug_str_offsets
+ *(.debug_str_offsets)
+
+.zdebug_str_offsets
+ *(.zdebug_str_offsets)
+
+.debug_sup
+ *(.debug_sup)
+
+.debug_gdb_scripts
+ *(.debug_gdb_scripts)
+
+.zdebug_gdb_scripts
+ *(.zdebug_gdb_scripts)
+OUTPUT(C:/GitHub/BlockyOS/Build/Build-nodate/root-part/Shell.exe pei-x86-64)
+LOAD LibIO_dll_d000000.o
+LOAD LibIO_dll_d000001.o
+LOAD LibIO_dll_d000002.o
+LOAD LibIO_dll_d000003.o
+LOAD LibIO_dll_d000004.o
+LOAD LibIO_dll_d000005.o
+LOAD LibIO_dll_d000006.o
+LOAD LibIO_dll_d000007.o
+LOAD LibIO_dll_d000008.o
+LOAD LibIO_dll_d000009.o
+LOAD LibIO_dll_d000010.o
+LOAD LibIO_dll_d000011.o
+LOAD LibIO_dll_d000012.o
+LOAD LibIO_dll_d000013.o
+LOAD LibExec_dll_d000014.o
+LOAD LibExec_dll_d000015.o
+LOAD LibExec_dll_d000016.o
+LOAD LibExec_dll_d000017.o
+LOAD LibExec_dll_d000018.o
+LOAD LibCrt_dll_d000019.o
+LOAD LibCrt_dll_d000020.o
+LOAD LibCrt_dll_d000021.o
+LOAD LibCrt_dll_d000022.o
+LOAD LibCrt_dll_d000023.o
+LOAD LibCrt_dll_d000024.o
+LOAD LibCrt_dll_d000025.o
+LOAD LibCrt_dll_d000026.o
+LOAD LibCrt_dll_d000027.o
+LOAD LibCrt_dll_d000028.o
+LOAD LibCrt_dll_d000029.o
+LOAD LibCrt_dll_d000030.o
+LOAD LibCrt_dll_d000031.o
+LOAD LibCrt_dll_d000032.o
+LOAD LibCrt_dll_d000033.o
+LOAD LibCrt_dll_d000034.o
+LOAD LibCrt_dll_d000035.o
+LOAD LibCrt_dll_d000036.o
+LOAD dll stuff

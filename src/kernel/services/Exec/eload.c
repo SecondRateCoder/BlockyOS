@@ -49,11 +49,13 @@ static bool ResolveExport(LoadedPeExecutable *Import, bool OrdinalImport, uint64
 	if(!exportRVA || (exportRVA >= exportDirectory.RVA &&
 		exportRVA - exportDirectory.RVA < exportDirectory.Size)){_DebugPrintf("\tNo Export Directory");	return false;}
 	*Address = (uint64_t)Import->Base + exportRVA;
+	_DebugPrintf("\nImport[0x%0z:%s]:\t\t0x%0z", Ordinal, Name, *Address);
 	return true;
 }
 
 __noinline uint64_t GetExport(LoadedPeExecutable *Import, const char *Name){
-	volatile uint64_t out = 0;	ResolveExport(Import, false, UINT64_MAX, Name, (uint64_t *)&out);
+	volatile uint64_t out = 0;
+	ResolveExport(Import, false, UINT64_MAX, Name, (uint64_t *)&out);
 	return out;
 }
 
@@ -99,8 +101,8 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 		_DebugPrintf("\nFailed to open Pe File %s", file);
 		return NULL;
 	}else{_DebugPrintf("\nOpened Binary File %s", file);}
-	ExpandedPeExecutable *Exe = ExpandPeExecutableFormat(re, f);
-	if(Info){PrintPeExecutableFormat(Exe, re, InfoMax);}
+	ExpandedPeExecutable *Exe = ExpandPeExecutableFormat(f);
+	if(Info){PrintPeExecutableFormat(Exe, InfoMax);}
 	const uint64_t nbytes = __roundup((Exe->Fmt.Opt.Pe32->mMagic == Pe32? Exe->Fmt.Opt.Pe32->mSizeOfImage: Exe->Fmt.Opt.Pe32Plus->mSizeOfImage), PAGE_SIZE);
 	void *ImageBase = AllocatePages(InvalidPointer, nbytes, ReadWritable | SupervisorMode, 0x00, TypeMask1, sizeof(TypeMask1));
 	_DebugPrintf("\nAllocated Executable %s at Address 0x%0z:%z", file, ImageBase, nbytes);
@@ -118,8 +120,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 	Install->NDependencies++;
 	*This = (LoadedPeExecutable){
 		.Dependencies = NULL, .Name = strdup(fname), .NDependencies = 0, .NSections = 0, .Sections = NULL, .This = Exe, .Base = ImageBase, 
-		.EntryPoint = ImageBase + (Exe->Fmt.Opt.Pe32->mMagic == Pe32? Exe->Fmt.Opt.Pe32->mAddressOfEntryPoint: Exe->Fmt.Opt.Pe32Plus->mAddressOfEntryPoint)
-	};
+		.EntryPoint = ImageBase + (Exe->Fmt.Opt.Pe32->mMagic == Pe32? Exe->Fmt.Opt.Pe32->mAddressOfEntryPoint: Exe->Fmt.Opt.Pe32Plus->mAddressOfEntryPoint)};
 	_DebugPrintf("\tLoading Sections:\t%z", (uint64_t)Exe->Fmt.Header->mNumberOfSections);
 	//	Load all relevant Code/Data Sections.
 	for(uint32_t cc = 0; cc < Exe->Fmt.Header->mNumberOfSections; ++cc){
@@ -130,15 +131,20 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 			!strncmp(Exe->Fmt.SectionTable[cc].mName, PeUDefDataSection, sizeof(PeUDefDataSection) - 1)
 		){
 			const uint64_t Offset = __roundup(Exe->Fmt.SectionTable[cc].mVirtualAddress, PAGE_SIZE);
-			void *Temp = LoadSectionPe(re, f, Exe->Raw, Exe->Fmt.SectionTable[cc].mName);
-			if(Temp){SectionLoaded = true;	memcpy(ImageBase + Offset, Temp, Exe->Fmt.SectionTable[cc].mVirtualSize);	mfree(Temp);}else{_DebugPrintf("\nSection has no Size");}
+			if(!strncmp(Exe->Fmt.SectionTable[cc].mName, PeUDefDataSection, sizeof(PeUDefDataSection) - 1)){
+				memset(ImageBase + Offset, 0, Exe->Fmt.SectionTable[cc].mVirtualSize);
+			}else{
+				void *Temp = LoadSectionPe(f, Exe->Raw, Exe->Fmt.SectionTable[cc].mName);
+				if(Temp){SectionLoaded = true;	memcpy(ImageBase + Offset, Temp, Exe->Fmt.SectionTable[cc].mVirtualSize);
+					mfree(Temp);}else{_DebugPrintf("\nSection has no Size");}
+			}
 		}else if(!strncmp(Exe->Fmt.SectionTable[cc].mName, PeImportSection, sizeof(PeImportSection) - 1)){
 			//	Import Symbols.
 			_DebugPrintf("\nProcessing Imports:\t%z", (uint64_t)Exe->Fmt.imp.nImports);
 			for(uint32_t ImportEntry = 0; ImportEntry < Exe->Fmt.imp.nImports; ++ImportEntry){
-				_DebugPrintf("\n\tImport[%z]", ImportEntry);
 				const uint64_t IATOffset = Exe->Fmt.imp.imports[ImportEntry].ImportAddressTableRVA;
 				uint32_t *IAT32 = ImageBase + IATOffset;	uint64_t *IAT64 = ImageBase + IATOffset;
+				_DebugPrintf("\n\tImport[%z]\tIAT:\t0x%0z", ImportEntry, IAT32);
 				char *LibName = GetAtRVAFromSectionDataPe(Exe->Fmt.imp.imports[ImportEntry].NameRVA, PeImportSection, Exe->Fmt.imp.Raw, Exe->Raw);
 				if(!LibName){_DebugPrintf("\tInvalid Import Name RVA");	return NULL;}
 				LoadedPeExecutable *Import = NULL;
@@ -153,13 +159,13 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 						mfree(fullPath);	mfree(tmp);
 					}
 				}else{_DebugPrintf("\nImport\t0x%0z:%s", Import, Import->Name);}
-				if(!Import){_DebugPrintf("\nFailed to open Import Library");	fuloadh(re, f);	return NULL;}
+				if(!Import){_DebugPrintf("\nFailed to open Import Library");	fuloadh(f);	return NULL;}
 				SectionLoaded = true;
 				//	Process Export Data.
 				_DebugPrintf("\nProcessing Import %z", (uint64_t)ImportEntry);
 				if((Exe->Fmt.Opt.Pe32->mMagic == Pe32 || Exe->Fmt.Opt.Pe32->mMagic == Pe32Plus) && !Exe->Fmt.imp.perImport.lookups.ImportLookups32[ImportEntry]){
 					_DebugPrintf("\nMissing import lookup table for %s", LibName);
-					fuloadh(re, f);	return NULL;
+					fuloadh(f);	return NULL;
 				}
 				uint32_t PrintLimit = 64;
 				for(uint32_t ImportCounter = 0; ImportCounter < Exe->Fmt.imp.nEntries[ImportEntry]; ++ImportCounter){
@@ -178,7 +184,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 					if(!ResolveExport(Import, OrdinalImport, ImportSym, (char *)ImportSym, &Address)){
 						if(OrdinalImport){_DebugPrintf("\nUnresolved import in %s: ordinal %z", LibName, ImportSym);}
 						else{_DebugPrintf("\nUnresolved import in %s: %s", LibName, (ImportSym? (char *)ImportSym: "invalid name RVA"));}
-						fuloadh(re, f);	return NULL;
+						fuloadh(f);	return NULL;
 					}else{
 						if(Info){
 							if(PrintLimit > 1){
@@ -208,7 +214,7 @@ static LoadedPeExecutable *LoadBinary(const char *file, bool Info, uint32_t Info
 	ResolveReloc(This);
 	_DebugPrintf("\nBIN[%s]:  [0x%0z:0x%0z]\t%z\t%z", (uint64_t)This->Name, (uint64_t)This->Base, 
 		(uint64_t)This->EntryPoint, (uint64_t)This->NDependencies, 
-		(uint64_t)This->NSections);		fuloadh(re, f);
+		(uint64_t)This->NSections);		fuloadh(f);
 	return This;
 }
 
@@ -220,4 +226,29 @@ LoadedPeExecutable *LoadExecutable(rawenv re, conf_fsroot *root, bool Info, uint
 	LoadedPeExecutable *Temp = LoadBinary(file, Info, InfoMax, re, root, &Stub, &Stub);
 	mfree(Stub.Dependencies);
 	return Temp;
+}
+
+void UnloadExecutable(LoadedPeExecutable *this){
+	mfree(this->Name);
+	mfree(this->Base);
+	mfree(this->Sections);
+	while(this->NDependencies--){
+		UnloadExecutable(this->Dependencies[this->NDependencies]);}
+	mfree(this->This->Raw);
+	mfree(this->This->Fmt.exp.Raw);
+
+	mfree(this->This->Fmt.imp.Raw);
+	mfree(this->This->Fmt.imp.nEntries);
+
+	mfree(this->This->Fmt.exception.Raw);
+
+	mfree(this->This->Fmt.rsrc.Raw);
+	
+	mfree(this->This->Fmt.reloc.data.Raw);
+#ifdef FORCE_LOCAL_EXEC
+	fuloadh(this->This->fh);
+#else
+	fuloadh((fhandle *)this->This->sck);
+#endif
+	mfree(this);
 }

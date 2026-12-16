@@ -1,24 +1,24 @@
 
-[348:    :11:    :2:    :2:    :23:    :17]
+[349:    :11:    :3:    :7:    :33:    :28]
 >> 
 e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 2048 -lb 32 -v 1:0 
 [0]: ""
 >> 
 
 >> 
-create -la fc -p SYSD/ -n kboot.exe 
-00000149c2405e7b:fc	00000149c2405e81:SYSD/	00000149c2405e8a:kboot.exe	
-[	SYSD/kboot.exe]
+create -la fc -p SYSD/ -n Shell.exe 
+000002314d815e8b:fc	000002314d815e91:SYSD/	000002314d815e9a:Shell.exe	
+[	SYSD/Shell.exe]
 [0]: ""
 >> 
 
 >> 
-open -p SYSD/kboot.exe -a KBOOT -la f 
+open -p SYSD/Shell.exe -a SHELL -la f 
 [0]: ""
 >> 
 
 >> 
-fwrite -pp C:/GitHub/BlockyOS/Build/Build-nodate/root-part/kboot.exe -ia %KBOOT% -p 0 -n 0 
+fwrite -pp C:/GitHub/BlockyOS/Build/Build-nodate/root-part/Shell.exe -ia %SHELL% -p 0 -n 0 
 [0]: ""
 >> 
 

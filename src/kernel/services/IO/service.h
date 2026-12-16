@@ -81,7 +81,7 @@ typedef struct{
 
 LibAPI const PCIDeviceID_t *GetStorageDS(uint32_t enc);
 LibAPI rawenv OpenRawHandle(GenericMassStorageDeviceConfig_t *cfg, uint32_t BlockSize, LBA Partition);
-
+LibAPI void CloseRawHandle(rawenv re);
 
 LibAPI bool WriteRawHandleBlocks(bool synchronuous, rawenv re, LBA P, uint64_t BLOCKS, const void *DATA);
 LibAPI bool WriteRawHandleBytes(bool synchronuous, rawenv re, LBA P, uint64_t BYTES, void *DATA);

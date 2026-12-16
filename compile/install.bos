@@ -32,3 +32,5 @@ SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/libcrt/libcrt.bos"
 SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/MultiCoreBootstrap/CoreBootstrap.bos"
 SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/services/services.bos"
 SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kernel/kboot/kboot.bos"
+
+SHELL.EXECUTE -p "C:/GitHub/BlockyOS/src/kuser/shell/shell.bos"

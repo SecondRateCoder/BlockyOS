@@ -103,6 +103,12 @@ errno_t memmove_s(void *__restrict a, size_t alen, const void *__restrict b, siz
 	return 0x00;
 }
 
+void *memacopy(void *ptr, uint64_t l){
+	void *out = (void *)mcalloc(l, 1);
+	memcpy(out, ptr, l);
+	return out;
+}
+
 bool memcheckb(void *p, uint8_t b, uint64_t n){
 	while(n){if(((uint8_t *)p)[n - 1] == b){return true;}	n--;}
 	return false;

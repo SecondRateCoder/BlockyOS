@@ -349,6 +349,7 @@ PageCoordinate_t PageTableAlloc(uint64_t _1GB, uint64_t _2MB, uint64_t _4KB){
 	PageCoordinate_t PC = gPagePtr, _PC = IS->IdentityPageTableMax;
 	bool Usable = false;
 	// _DebugPrintf("\nPage Allocating %z GBs, %z MBs, %z KBs\t(%z)", _1GB, _2MB, _4KB, (_1GB * PAGE_SIZE3) + (_2MB * PAGE_SIZE2) + (_4KB * PAGE_SIZE));
+	_DebugPrintf("\tP[%z:%z:%z]", _1GB, _2MB, _4KB);
 	// _4KB /= 4;	_2MB /= 2;
 	uint64_t PtrCtr = 0;
 	static void *__linkersection(.bss) PtrsToAllocate[512];

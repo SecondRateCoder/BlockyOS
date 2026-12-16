@@ -16,11 +16,23 @@ EXPORTS
 	TotalMemoryMax
 	QueryCandidatePool
 	AllocateCandidatePool
+	strtok_ff
 	UpdatePageTable
     absf
 	PCIePCIGetDevice
 	MapPTVirtual
 	va_DebugPrintf
+	strtok_i
+	strtok_k
+	strtok_d
+	strspn
+	memacopy
+	strclr
+	strnclr
+	strcpy
+	strncpy
+	strcmp
+	strncmp
     absi
     absl
     absll

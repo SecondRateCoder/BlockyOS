@@ -1,12 +1,13 @@
 Initializing CGCC.MAKE build process...
-Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\controllers\AHCI.c - up to date; source=2026-12-15T01:02:38.0391281Z, stored=12/15/2026 01:02:38
+Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\controllers\AHCI.c - up to date; source=2026-12-15T23:03:43.4766697Z, stored=12/15/2026 23:03:43
 Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\controllers\NVMe.c - up to date; source=2026-12-08T21:37:52.3032901Z, stored=12/08/2026 21:37:52
 Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\IO.c - up to date; source=2026-12-09T00:41:16.5566337Z, stored=12/09/2026 00:41:16
-Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\hostfs\controllers\frat\frat.c - up to date; source=2026-12-14T22:56:22.7134406Z, stored=12/14/2026 22:56:22
-Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll. source=2026-12-15T02:23:06.2270892Z, stored=12/15/2026 02:15:39, delta=n/a sec
-Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll
-Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\IO.def - up to date; source=2026-12-14T19:42:00.2785743Z, stored=12/14/2026 19:42:00
-gcc compile/cache/elf.c.AHCI.o compile/cache/elf.c.NVMe.o compile/cache/elf.c.IO.o compile/cache/elf.c.frat.o Build/Build-nodate/root-part/LibCrt.dll src/kernel/services/IO/IO.def -Wl,-nostdlib -Wl,--enable-reloc-section -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=dyn -Wl,-Bsymbolic -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\IO\IO.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll
+Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\hostfs\controllers\frat\frat.c - up to date; source=2026-12-16T06:42:28.5106170Z, stored=12/16/2026 06:42:28
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-16T07:33:15.6142433Z, stored=12/16/2026 07:33:15
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll. source=2026-12-16T07:33:19.7493385Z, stored=12/16/2026 07:33:04, delta=n/a sec
+Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll
+Skipping C:\GitHub\BlockyOS\src\kernel\services\IO\IO.def - up to date; source=2026-12-16T02:07:11.0599576Z, stored=12/16/2026 02:07:11
+gcc compile/cache/elf.c.AHCI.o compile/cache/elf.c.NVMe.o compile/cache/elf.c.IO.o compile/cache/elf.c.frat.o Build/Build-nodate/root-part/LibCrt.dll Build/Build-nodate/root-part/services/LibMedia.dll src/kernel/services/IO/IO.def -Wl,-nostdlib -Wl,--enable-reloc-section -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=dyn -Wl,-Bsymbolic -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\IO\IO.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll
 Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibIO.dll
 C:\GitHub\BlockyOS\Build\Build-nodate\IO\IO.dmp.log
 
@@ -21,7 +22,7 @@ C:\GitHub\BlockyOS\Build\Build-nodate\IO\IO.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
-[SHELL OUT]:	0000019b7f3f5e7b:fc	0000019b7f3f5e81:SYSD/	0000019b7f3f5e8a:LibIO.dll	
+[SHELL OUT]:	0000024fadc55e8b:fc	0000024fadc55e91:SYSD/	0000024fadc55e9a:LibIO.dll	
 [SHELL OUT]:	[	SYSD/LibIO.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN

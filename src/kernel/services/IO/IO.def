@@ -18,6 +18,7 @@ EXPORTS
 	floadhdir
 	fuloadroot
 	_dreadinfo
+	CloseRawHandle
 	_freadinfo
 	_fseek
 	_fseeko
