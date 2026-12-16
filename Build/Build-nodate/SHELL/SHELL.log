@@ -1,0 +1,40 @@
+Initializing CGCC.MAKE build process...
+Skipping C:\GitHub\BlockyOS\src\kuser\shell\shell.c - up to date; source=2026-12-16T05:24:44.7862785Z, stored=12/16/2026 05:24:44
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-16T07:33:15.6142433Z, stored=12/16/2026 07:33:15
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibExec.dll - up to date; source=2026-12-16T07:33:21.7606028Z, stored=12/16/2026 07:33:21
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibIO.dll - up to date; source=2026-12-16T07:33:20.6400946Z, stored=12/16/2026 07:33:20
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibKbd.dll. source=2026-12-16T07:33:23.5186534Z, stored=12/16/2026 07:32:01, delta=n/a sec
+Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibKbd.dll
+Stale source detected for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll.a. source=2026-12-16T07:33:19.7463281Z, stored=12/16/2026 07:31:57, delta=n/a sec
+Compiled and updated timestamp for C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll.a
+Skipping C:\GitHub\BlockyOS\src\kuser\shell\shell.def - up to date; source=2026-12-16T05:37:13.7089254Z, stored=12/16/2026 05:37:13
+gcc compile/cache/elf.c.shell.o Build/Build-nodate/root-part/LibCrt.dll Build/Build-nodate/root-part/services/LibExec.dll Build/Build-nodate/root-part/services/LibIO.dll Build/Build-nodate/root-part/services/LibKbd.dll Build/Build-nodate/root-part/services/LibMedia.dll.a src/kuser/shell/shell.def -Wl,-nostdlib -Wl,--enable-reloc-section -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=exec -Wl,-e,ParseComamndString -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\SHELL\SHELL.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/Shell.exe
+Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/Shell.exe
+C:\GitHub\BlockyOS\Build\Build-nodate\SHELL\SHELL.dmp.log
+
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 2048 -lb 32 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/ -n Shell.exe
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000002314d815e8b:fc	000002314d815e91:SYSD/	000002314d815e9a:Shell.exe	
+[SHELL OUT]:	[	SYSD/Shell.exe]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/Shell.exe -a SHELL -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/Build/Build-nodate/root-part/Shell.exe -ia %SHELL% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""

@@ -1,0 +1,1637 @@
+
+C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMouse.dll:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001000 <___tls_end__>:
+    1000:	48 83 ec 48          	sub    rsp,0x48
+    1004:	48 89 4c 24 50       	mov    QWORD PTR [rsp+0x50],rcx
+    1009:	48 89 54 24 58       	mov    QWORD PTR [rsp+0x58],rdx
+    100e:	4c 89 44 24 60       	mov    QWORD PTR [rsp+0x60],r8
+    1013:	48 83 7c 24 58 3f    	cmp    QWORD PTR [rsp+0x58],0x3f
+    1019:	77 09                	ja     1024 <___tls_end__+0x24>
+    101b:	48 c7 44 24 58 40 00 	mov    QWORD PTR [rsp+0x58],0x40
+    1022:	00 00 
+    1024:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1029:	48 c7 44 24 28 14 00 	mov    QWORD PTR [rsp+0x28],0x14
+    1030:	00 00 
+    1032:	48 8d 15 f7 2f 00 00 	lea    rdx,[rip+0x2ff7]        # 4030 <TypeMask1>
+    1039:	48 89 54 24 20       	mov    QWORD PTR [rsp+0x20],rdx
+    103e:	41 b9 00 00 00 00    	mov    r9d,0x0
+    1044:	41 b8 6d 00 ff ff    	mov    r8d,0xffff006d
+    104a:	48 89 c2             	mov    rdx,rax
+    104d:	48 c7 c1 ff ff ff ff 	mov    rcx,0xffffffffffffffff
+    1054:	e8 87 17 00 00       	call   27e0 <AllocatePages>
+    1059:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    105e:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1063:	48 89 c1             	mov    rcx,rax
+    1066:	e8 9d 17 00 00       	call   2808 <MapPhysical>
+    106b:	48 89 c2             	mov    rdx,rax
+    106e:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    1073:	48 89 10             	mov    QWORD PTR [rax],rdx
+    1076:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    107b:	48 83 c4 48          	add    rsp,0x48
+    107f:	c3                   	ret
+
+0000000000001080 <xhci_plat_dma_free>:
+    1080:	48 83 ec 28          	sub    rsp,0x28
+    1084:	48 89 4c 24 30       	mov    QWORD PTR [rsp+0x30],rcx
+    1089:	48 89 54 24 38       	mov    QWORD PTR [rsp+0x38],rdx
+    108e:	48 83 7c 24 30 00    	cmp    QWORD PTR [rsp+0x30],0x0
+    1094:	74 0d                	je     10a3 <xhci_plat_dma_free+0x23>
+    1096:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    109b:	48 89 c1             	mov    rcx,rax
+    109e:	e8 45 17 00 00       	call   27e8 <FreePages>
+    10a3:	90                   	nop
+    10a4:	48 83 c4 28          	add    rsp,0x28
+    10a8:	c3                   	ret
+
+00000000000010a9 <hid_arm>:
+    10a9:	48 83 ec 38          	sub    rsp,0x38
+    10ad:	48 89 4c 24 40       	mov    QWORD PTR [rsp+0x40],rcx
+    10b2:	48 89 54 24 48       	mov    QWORD PTR [rsp+0x48],rdx
+    10b7:	48 8b 44 24 48       	mov    rax,QWORD PTR [rsp+0x48]
+    10bc:	8b 48 0c             	mov    ecx,DWORD PTR [rax+0xc]
+    10bf:	48 8b 44 24 48       	mov    rax,QWORD PTR [rsp+0x48]
+    10c4:	4c 8b 48 18          	mov    r9,QWORD PTR [rax+0x18]
+    10c8:	48 8b 44 24 48       	mov    rax,QWORD PTR [rsp+0x48]
+    10cd:	44 0f b6 40 09       	movzx  r8d,BYTE PTR [rax+0x9]
+    10d2:	48 8b 44 24 48       	mov    rax,QWORD PTR [rsp+0x48]
+    10d7:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+    10da:	45 0f b6 c0          	movzx  r8d,r8b
+    10de:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    10e3:	89 4c 24 20          	mov    DWORD PTR [rsp+0x20],ecx
+    10e7:	48 89 c1             	mov    rcx,rax
+    10ea:	e8 91 17 00 00       	call   2880 <xhci_submit>
+    10ef:	48 83 c4 38          	add    rsp,0x38
+    10f3:	c3                   	ret
+
+00000000000010f4 <hid_release>:
+    10f4:	48 83 ec 28          	sub    rsp,0x28
+    10f8:	48 89 4c 24 30       	mov    QWORD PTR [rsp+0x30],rcx
+    10fd:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    1102:	48 8b 40 10          	mov    rax,QWORD PTR [rax+0x10]
+    1106:	48 85 c0             	test   rax,rax
+    1109:	74 16                	je     1121 <hid_release+0x2d>
+    110b:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    1110:	48 8b 40 10          	mov    rax,QWORD PTR [rax+0x10]
+    1114:	ba 40 00 00 00       	mov    edx,0x40
+    1119:	48 89 c1             	mov    rcx,rax
+    111c:	e8 5f ff ff ff       	call   1080 <xhci_plat_dma_free>
+    1121:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    1126:	48 c7 40 10 00 00 00 	mov    QWORD PTR [rax+0x10],0x0
+    112d:	00 
+    112e:	90                   	nop
+    112f:	48 83 c4 28          	add    rsp,0x28
+    1133:	c3                   	ret
+
+0000000000001134 <hid_attach>:
+    1134:	48 81 ec a8 00 00 00 	sub    rsp,0xa8
+    113b:	48 89 8c 24 b0 00 00 	mov    QWORD PTR [rsp+0xb0],rcx
+    1142:	00 
+    1143:	48 89 94 24 b8 00 00 	mov    QWORD PTR [rsp+0xb8],rdx
+    114a:	00 
+    114b:	44 88 84 24 c0 00 00 	mov    BYTE PTR [rsp+0xc0],r8b
+    1152:	00 
+    1153:	44 89 8c 24 c8 00 00 	mov    DWORD PTR [rsp+0xc8],r9d
+    115a:	00 
+    115b:	48 8b 94 24 b8 00 00 	mov    rdx,QWORD PTR [rsp+0xb8]
+    1162:	00 
+    1163:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    116a:	00 
+    116b:	c7 44 24 28 09 00 00 	mov    DWORD PTR [rsp+0x28],0x9
+    1172:	00 
+    1173:	48 8d 4c 24 7a       	lea    rcx,[rsp+0x7a]
+    1178:	48 89 4c 24 20       	mov    QWORD PTR [rsp+0x20],rcx
+    117d:	41 b9 00 00 00 00    	mov    r9d,0x0
+    1183:	41 b8 02 00 00 00    	mov    r8d,0x2
+    1189:	48 89 c1             	mov    rcx,rax
+    118c:	e8 c7 16 00 00       	call   2858 <xhci_get_descriptor>
+    1191:	85 c0                	test   eax,eax
+    1193:	74 0a                	je     119f <hid_attach+0x6b>
+    1195:	b8 00 00 00 00       	mov    eax,0x0
+    119a:	e9 62 06 00 00       	jmp    1801 <hid_attach+0x6cd>
+    119f:	0f b6 44 24 7c       	movzx  eax,BYTE PTR [rsp+0x7c]
+    11a4:	0f b6 d0             	movzx  edx,al
+    11a7:	0f b6 44 24 7d       	movzx  eax,BYTE PTR [rsp+0x7d]
+    11ac:	0f b6 c0             	movzx  eax,al
+    11af:	c1 e0 08             	shl    eax,0x8
+    11b2:	09 d0                	or     eax,edx
+    11b4:	66 89 84 24 92 00 00 	mov    WORD PTR [rsp+0x92],ax
+    11bb:	00 
+    11bc:	66 83 bc 24 92 00 00 	cmp    WORD PTR [rsp+0x92],0x8
+    11c3:	00 08 
+    11c5:	76 0c                	jbe    11d3 <hid_attach+0x9f>
+    11c7:	66 81 bc 24 92 00 00 	cmp    WORD PTR [rsp+0x92],0x1000
+    11ce:	00 00 10 
+    11d1:	76 0a                	jbe    11dd <hid_attach+0xa9>
+    11d3:	b8 00 00 00 00       	mov    eax,0x0
+    11d8:	e9 24 06 00 00       	jmp    1801 <hid_attach+0x6cd>
+    11dd:	0f b7 84 24 92 00 00 	movzx  eax,WORD PTR [rsp+0x92]
+    11e4:	00 
+    11e5:	48 89 c2             	mov    rdx,rax
+    11e8:	b9 01 00 00 00       	mov    ecx,0x1
+    11ed:	e8 36 16 00 00       	call   2828 <mcalloc>
+    11f2:	48 89 84 24 88 00 00 	mov    QWORD PTR [rsp+0x88],rax
+    11f9:	00 
+    11fa:	48 83 bc 24 88 00 00 	cmp    QWORD PTR [rsp+0x88],0x0
+    1201:	00 00 
+    1203:	75 0a                	jne    120f <hid_attach+0xdb>
+    1205:	b8 00 00 00 00       	mov    eax,0x0
+    120a:	e9 f2 05 00 00       	jmp    1801 <hid_attach+0x6cd>
+    120f:	48 8b 94 24 b8 00 00 	mov    rdx,QWORD PTR [rsp+0xb8]
+    1216:	00 
+    1217:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    121e:	00 
+    121f:	0f b7 8c 24 92 00 00 	movzx  ecx,WORD PTR [rsp+0x92]
+    1226:	00 
+    1227:	89 4c 24 28          	mov    DWORD PTR [rsp+0x28],ecx
+    122b:	48 8b 8c 24 88 00 00 	mov    rcx,QWORD PTR [rsp+0x88]
+    1232:	00 
+    1233:	48 89 4c 24 20       	mov    QWORD PTR [rsp+0x20],rcx
+    1238:	41 b9 00 00 00 00    	mov    r9d,0x0
+    123e:	41 b8 02 00 00 00    	mov    r8d,0x2
+    1244:	48 89 c1             	mov    rcx,rax
+    1247:	e8 0c 16 00 00       	call   2858 <xhci_get_descriptor>
+    124c:	85 c0                	test   eax,eax
+    124e:	74 1a                	je     126a <hid_attach+0x136>
+    1250:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    1257:	00 
+    1258:	48 89 c1             	mov    rcx,rax
+    125b:	e8 e0 15 00 00       	call   2840 <mfree>
+    1260:	b8 00 00 00 00       	mov    eax,0x0
+    1265:	e9 97 05 00 00       	jmp    1801 <hid_attach+0x6cd>
+    126a:	c6 84 24 9f 00 00 00 	mov    BYTE PTR [rsp+0x9f],0x0
+    1271:	00 
+    1272:	c6 84 24 9e 00 00 00 	mov    BYTE PTR [rsp+0x9e],0x0
+    1279:	00 
+    127a:	c6 84 24 9d 00 00 00 	mov    BYTE PTR [rsp+0x9d],0x0
+    1281:	00 
+    1282:	c6 84 24 9c 00 00 00 	mov    BYTE PTR [rsp+0x9c],0x0
+    1289:	00 
+    128a:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    1291:	00 
+    1292:	0f b6 40 05          	movzx  eax,BYTE PTR [rax+0x5]
+    1296:	88 84 24 87 00 00 00 	mov    BYTE PTR [rsp+0x87],al
+    129d:	66 c7 84 24 9a 00 00 	mov    WORD PTR [rsp+0x9a],0x0
+    12a4:	00 00 00 
+    12a7:	c6 84 24 99 00 00 00 	mov    BYTE PTR [rsp+0x99],0x0
+    12ae:	00 
+    12af:	c6 84 24 98 00 00 00 	mov    BYTE PTR [rsp+0x98],0x0
+    12b6:	00 
+    12b7:	c7 84 24 94 00 00 00 	mov    DWORD PTR [rsp+0x94],0x0
+    12be:	00 00 00 00 
+    12c2:	e9 77 02 00 00       	jmp    153e <hid_attach+0x40a>
+    12c7:	8b 94 24 94 00 00 00 	mov    edx,DWORD PTR [rsp+0x94]
+    12ce:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    12d5:	00 
+    12d6:	48 01 d0             	add    rax,rdx
+    12d9:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    12dc:	88 84 24 86 00 00 00 	mov    BYTE PTR [rsp+0x86],al
+    12e3:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    12ea:	83 c0 01             	add    eax,0x1
+    12ed:	89 c2                	mov    edx,eax
+    12ef:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    12f6:	00 
+    12f7:	48 01 d0             	add    rax,rdx
+    12fa:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    12fd:	88 84 24 85 00 00 00 	mov    BYTE PTR [rsp+0x85],al
+    1304:	80 bc 24 86 00 00 00 	cmp    BYTE PTR [rsp+0x86],0x1
+    130b:	01 
+    130c:	0f 86 55 02 00 00    	jbe    1567 <hid_attach+0x433>
+    1312:	0f b6 94 24 86 00 00 	movzx  edx,BYTE PTR [rsp+0x86]
+    1319:	00 
+    131a:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    1321:	01 d0                	add    eax,edx
+    1323:	0f b7 94 24 92 00 00 	movzx  edx,WORD PTR [rsp+0x92]
+    132a:	00 
+    132b:	39 c2                	cmp    edx,eax
+    132d:	0f 82 34 02 00 00    	jb     1567 <hid_attach+0x433>
+    1333:	80 bc 24 85 00 00 00 	cmp    BYTE PTR [rsp+0x85],0x4
+    133a:	04 
+    133b:	0f 85 cc 00 00 00    	jne    140d <hid_attach+0x2d9>
+    1341:	80 bc 24 86 00 00 00 	cmp    BYTE PTR [rsp+0x86],0x8
+    1348:	08 
+    1349:	0f 86 be 00 00 00    	jbe    140d <hid_attach+0x2d9>
+    134f:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    1356:	83 c0 03             	add    eax,0x3
+    1359:	89 c2                	mov    edx,eax
+    135b:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    1362:	00 
+    1363:	48 01 d0             	add    rax,rdx
+    1366:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1369:	84 c0                	test   al,al
+    136b:	75 66                	jne    13d3 <hid_attach+0x29f>
+    136d:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    1374:	83 c0 05             	add    eax,0x5
+    1377:	89 c2                	mov    edx,eax
+    1379:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    1380:	00 
+    1381:	48 01 d0             	add    rax,rdx
+    1384:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1387:	3c 03                	cmp    al,0x3
+    1389:	75 48                	jne    13d3 <hid_attach+0x29f>
+    138b:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    1392:	83 c0 06             	add    eax,0x6
+    1395:	89 c2                	mov    edx,eax
+    1397:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    139e:	00 
+    139f:	48 01 d0             	add    rax,rdx
+    13a2:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    13a5:	3c 01                	cmp    al,0x1
+    13a7:	75 2a                	jne    13d3 <hid_attach+0x29f>
+    13a9:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    13b0:	83 c0 07             	add    eax,0x7
+    13b3:	89 c2                	mov    edx,eax
+    13b5:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    13bc:	00 
+    13bd:	48 01 d0             	add    rax,rdx
+    13c0:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    13c3:	38 84 24 c0 00 00 00 	cmp    BYTE PTR [rsp+0xc0],al
+    13ca:	75 07                	jne    13d3 <hid_attach+0x29f>
+    13cc:	b8 01 00 00 00       	mov    eax,0x1
+    13d1:	eb 05                	jmp    13d8 <hid_attach+0x2a4>
+    13d3:	b8 00 00 00 00       	mov    eax,0x0
+    13d8:	88 84 24 99 00 00 00 	mov    BYTE PTR [rsp+0x99],al
+    13df:	80 a4 24 99 00 00 00 	and    BYTE PTR [rsp+0x99],0x1
+    13e6:	01 
+    13e7:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    13ee:	83 c0 02             	add    eax,0x2
+    13f1:	89 c2                	mov    edx,eax
+    13f3:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    13fa:	00 
+    13fb:	48 01 d0             	add    rax,rdx
+    13fe:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1401:	88 84 24 9c 00 00 00 	mov    BYTE PTR [rsp+0x9c],al
+    1408:	e9 22 01 00 00       	jmp    152f <hid_attach+0x3fb>
+    140d:	80 bc 24 85 00 00 00 	cmp    BYTE PTR [rsp+0x85],0x5
+    1414:	05 
+    1415:	0f 85 14 01 00 00    	jne    152f <hid_attach+0x3fb>
+    141b:	80 bc 24 86 00 00 00 	cmp    BYTE PTR [rsp+0x86],0x6
+    1422:	06 
+    1423:	0f 86 06 01 00 00    	jbe    152f <hid_attach+0x3fb>
+    1429:	80 bc 24 99 00 00 00 	cmp    BYTE PTR [rsp+0x99],0x0
+    1430:	00 
+    1431:	0f 84 f8 00 00 00    	je     152f <hid_attach+0x3fb>
+    1437:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    143e:	83 c0 02             	add    eax,0x2
+    1441:	89 c2                	mov    edx,eax
+    1443:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    144a:	00 
+    144b:	48 01 d0             	add    rax,rdx
+    144e:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1451:	88 84 24 84 00 00 00 	mov    BYTE PTR [rsp+0x84],al
+    1458:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    145f:	83 c0 03             	add    eax,0x3
+    1462:	89 c2                	mov    edx,eax
+    1464:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    146b:	00 
+    146c:	48 01 d0             	add    rax,rdx
+    146f:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1472:	88 84 24 83 00 00 00 	mov    BYTE PTR [rsp+0x83],al
+    1479:	0f b6 84 24 84 00 00 	movzx  eax,BYTE PTR [rsp+0x84]
+    1480:	00 
+    1481:	84 c0                	test   al,al
+    1483:	0f 89 a6 00 00 00    	jns    152f <hid_attach+0x3fb>
+    1489:	0f b6 84 24 83 00 00 	movzx  eax,BYTE PTR [rsp+0x83]
+    1490:	00 
+    1491:	83 e0 03             	and    eax,0x3
+    1494:	83 f8 03             	cmp    eax,0x3
+    1497:	0f 85 92 00 00 00    	jne    152f <hid_attach+0x3fb>
+    149d:	0f b6 84 24 84 00 00 	movzx  eax,BYTE PTR [rsp+0x84]
+    14a4:	00 
+    14a5:	88 84 24 9e 00 00 00 	mov    BYTE PTR [rsp+0x9e],al
+    14ac:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    14b3:	83 c0 04             	add    eax,0x4
+    14b6:	89 c2                	mov    edx,eax
+    14b8:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    14bf:	00 
+    14c0:	48 01 d0             	add    rax,rdx
+    14c3:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    14c6:	0f b6 d0             	movzx  edx,al
+    14c9:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    14d0:	83 c0 05             	add    eax,0x5
+    14d3:	89 c1                	mov    ecx,eax
+    14d5:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    14dc:	00 
+    14dd:	48 01 c8             	add    rax,rcx
+    14e0:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    14e3:	0f b6 c0             	movzx  eax,al
+    14e6:	c1 e0 08             	shl    eax,0x8
+    14e9:	09 d0                	or     eax,edx
+    14eb:	66 25 ff 07          	and    ax,0x7ff
+    14ef:	66 89 84 24 9a 00 00 	mov    WORD PTR [rsp+0x9a],ax
+    14f6:	00 
+    14f7:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    14fe:	83 c0 06             	add    eax,0x6
+    1501:	89 c2                	mov    edx,eax
+    1503:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    150a:	00 
+    150b:	48 01 d0             	add    rax,rdx
+    150e:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1511:	88 84 24 9d 00 00 00 	mov    BYTE PTR [rsp+0x9d],al
+    1518:	0f b6 84 24 9c 00 00 	movzx  eax,BYTE PTR [rsp+0x9c]
+    151f:	00 
+    1520:	88 84 24 9f 00 00 00 	mov    BYTE PTR [rsp+0x9f],al
+    1527:	c6 84 24 98 00 00 00 	mov    BYTE PTR [rsp+0x98],0x1
+    152e:	01 
+    152f:	0f b6 84 24 86 00 00 	movzx  eax,BYTE PTR [rsp+0x86]
+    1536:	00 
+    1537:	01 84 24 94 00 00 00 	add    DWORD PTR [rsp+0x94],eax
+    153e:	8b 84 24 94 00 00 00 	mov    eax,DWORD PTR [rsp+0x94]
+    1545:	83 c0 02             	add    eax,0x2
+    1548:	0f b7 94 24 92 00 00 	movzx  edx,WORD PTR [rsp+0x92]
+    154f:	00 
+    1550:	39 c2                	cmp    edx,eax
+    1552:	72 13                	jb     1567 <hid_attach+0x433>
+    1554:	0f b6 84 24 98 00 00 	movzx  eax,BYTE PTR [rsp+0x98]
+    155b:	00 
+    155c:	83 f0 01             	xor    eax,0x1
+    155f:	84 c0                	test   al,al
+    1561:	0f 85 60 fd ff ff    	jne    12c7 <hid_attach+0x193>
+    1567:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    156e:	00 
+    156f:	48 89 c1             	mov    rcx,rax
+    1572:	e8 c9 12 00 00       	call   2840 <mfree>
+    1577:	0f b6 84 24 98 00 00 	movzx  eax,BYTE PTR [rsp+0x98]
+    157e:	00 
+    157f:	83 f0 01             	xor    eax,0x1
+    1582:	84 c0                	test   al,al
+    1584:	75 0b                	jne    1591 <hid_attach+0x45d>
+    1586:	66 83 bc 24 9a 00 00 	cmp    WORD PTR [rsp+0x9a],0x2
+    158d:	00 02 
+    158f:	77 0a                	ja     159b <hid_attach+0x467>
+    1591:	b8 00 00 00 00       	mov    eax,0x0
+    1596:	e9 66 02 00 00       	jmp    1801 <hid_attach+0x6cd>
+    159b:	44 0f b6 84 24 9e 00 	movzx  r8d,BYTE PTR [rsp+0x9e]
+    15a2:	00 00 
+    15a4:	48 8b 94 24 b8 00 00 	mov    rdx,QWORD PTR [rsp+0xb8]
+    15ab:	00 
+    15ac:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    15b3:	00 
+    15b4:	c7 44 24 30 00 00 00 	mov    DWORD PTR [rsp+0x30],0x0
+    15bb:	00 
+    15bc:	0f b6 8c 24 9d 00 00 	movzx  ecx,BYTE PTR [rsp+0x9d]
+    15c3:	00 
+    15c4:	89 4c 24 28          	mov    DWORD PTR [rsp+0x28],ecx
+    15c8:	0f b7 8c 24 9a 00 00 	movzx  ecx,WORD PTR [rsp+0x9a]
+    15cf:	00 
+    15d0:	89 4c 24 20          	mov    DWORD PTR [rsp+0x20],ecx
+    15d4:	41 b9 03 00 00 00    	mov    r9d,0x3
+    15da:	48 89 c1             	mov    rcx,rax
+    15dd:	e8 66 12 00 00       	call   2848 <xhci_configure_endpoint>
+    15e2:	85 c0                	test   eax,eax
+    15e4:	74 0a                	je     15f0 <hid_attach+0x4bc>
+    15e6:	b8 00 00 00 00       	mov    eax,0x0
+    15eb:	e9 11 02 00 00       	jmp    1801 <hid_attach+0x6cd>
+    15f0:	0f b6 8c 24 87 00 00 	movzx  ecx,BYTE PTR [rsp+0x87]
+    15f7:	00 
+    15f8:	48 8b 94 24 b8 00 00 	mov    rdx,QWORD PTR [rsp+0xb8]
+    15ff:	00 
+    1600:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    1607:	00 
+    1608:	41 89 c8             	mov    r8d,ecx
+    160b:	48 89 c1             	mov    rcx,rax
+    160e:	e8 65 12 00 00       	call   2878 <xhci_set_configuration>
+    1613:	85 c0                	test   eax,eax
+    1615:	74 0a                	je     1621 <hid_attach+0x4ed>
+    1617:	b8 00 00 00 00       	mov    eax,0x0
+    161c:	e9 e0 01 00 00       	jmp    1801 <hid_attach+0x6cd>
+    1621:	c6 44 24 72 21       	mov    BYTE PTR [rsp+0x72],0x21
+    1626:	c6 44 24 73 0b       	mov    BYTE PTR [rsp+0x73],0xb
+    162b:	66 c7 44 24 74 00 00 	mov    WORD PTR [rsp+0x74],0x0
+    1632:	0f b6 84 24 9f 00 00 	movzx  eax,BYTE PTR [rsp+0x9f]
+    1639:	00 
+    163a:	66 89 44 24 76       	mov    WORD PTR [rsp+0x76],ax
+    163f:	66 c7 44 24 78 00 00 	mov    WORD PTR [rsp+0x78],0x0
+    1646:	c6 44 24 6a 21       	mov    BYTE PTR [rsp+0x6a],0x21
+    164b:	c6 44 24 6b 0a       	mov    BYTE PTR [rsp+0x6b],0xa
+    1650:	66 c7 44 24 6c 00 00 	mov    WORD PTR [rsp+0x6c],0x0
+    1657:	0f b6 84 24 9f 00 00 	movzx  eax,BYTE PTR [rsp+0x9f]
+    165e:	00 
+    165f:	66 89 44 24 6e       	mov    WORD PTR [rsp+0x6e],ax
+    1664:	66 c7 44 24 70 00 00 	mov    WORD PTR [rsp+0x70],0x0
+    166b:	48 8d 4c 24 72       	lea    rcx,[rsp+0x72]
+    1670:	48 8b 94 24 b8 00 00 	mov    rdx,QWORD PTR [rsp+0xb8]
+    1677:	00 
+    1678:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    167f:	00 
+    1680:	41 b9 00 00 00 00    	mov    r9d,0x0
+    1686:	49 89 c8             	mov    r8,rcx
+    1689:	48 89 c1             	mov    rcx,rax
+    168c:	e8 bf 11 00 00       	call   2850 <xhci_control_transfer>
+    1691:	48 8d 4c 24 6a       	lea    rcx,[rsp+0x6a]
+    1696:	48 8b 94 24 b8 00 00 	mov    rdx,QWORD PTR [rsp+0xb8]
+    169d:	00 
+    169e:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    16a5:	00 
+    16a6:	41 b9 00 00 00 00    	mov    r9d,0x0
+    16ac:	49 89 c8             	mov    r8,rcx
+    16af:	48 89 c1             	mov    rcx,rax
+    16b2:	e8 99 11 00 00       	call   2850 <xhci_control_transfer>
+    16b7:	66 0f ef c0          	pxor   xmm0,xmm0
+    16bb:	0f 29 44 24 40       	movaps XMMWORD PTR [rsp+0x40],xmm0
+    16c0:	0f 29 44 24 50       	movaps XMMWORD PTR [rsp+0x50],xmm0
+    16c5:	48 8b 84 24 b8 00 00 	mov    rax,QWORD PTR [rsp+0xb8]
+    16cc:	00 
+    16cd:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    16d2:	0f b6 84 24 9f 00 00 	movzx  eax,BYTE PTR [rsp+0x9f]
+    16d9:	00 
+    16da:	88 44 24 48          	mov    BYTE PTR [rsp+0x48],al
+    16de:	0f b6 84 24 9e 00 00 	movzx  eax,BYTE PTR [rsp+0x9e]
+    16e5:	00 
+    16e6:	88 44 24 49          	mov    BYTE PTR [rsp+0x49],al
+    16ea:	0f b7 84 24 9a 00 00 	movzx  eax,WORD PTR [rsp+0x9a]
+    16f1:	00 
+    16f2:	66 89 44 24 4a       	mov    WORD PTR [rsp+0x4a],ax
+    16f7:	0f b7 94 24 9a 00 00 	movzx  edx,WORD PTR [rsp+0x9a]
+    16fe:	00 
+    16ff:	8b 84 24 c8 00 00 00 	mov    eax,DWORD PTR [rsp+0xc8]
+    1706:	39 c2                	cmp    edx,eax
+    1708:	0f 46 c2             	cmovbe eax,edx
+    170b:	89 44 24 4c          	mov    DWORD PTR [rsp+0x4c],eax
+    170f:	48 8d 44 24 40       	lea    rax,[rsp+0x40]
+    1714:	48 83 c0 18          	add    rax,0x18
+    1718:	49 89 c0             	mov    r8,rax
+    171b:	ba 40 00 00 00       	mov    edx,0x40
+    1720:	b9 40 00 00 00       	mov    ecx,0x40
+    1725:	e8 d6 f8 ff ff       	call   1000 <___tls_end__>
+    172a:	48 89 44 24 50       	mov    QWORD PTR [rsp+0x50],rax
+    172f:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1734:	48 85 c0             	test   rax,rax
+    1737:	75 0a                	jne    1743 <hid_attach+0x60f>
+    1739:	b8 00 00 00 00       	mov    eax,0x0
+    173e:	e9 be 00 00 00       	jmp    1801 <hid_attach+0x6cd>
+    1743:	48 8d 54 24 40       	lea    rdx,[rsp+0x40]
+    1748:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    174f:	00 
+    1750:	48 89 c1             	mov    rcx,rax
+    1753:	e8 51 f9 ff ff       	call   10a9 <hid_arm>
+    1758:	85 c0                	test   eax,eax
+    175a:	74 17                	je     1773 <hid_attach+0x63f>
+    175c:	48 8d 44 24 40       	lea    rax,[rsp+0x40]
+    1761:	48 89 c1             	mov    rcx,rax
+    1764:	e8 8b f9 ff ff       	call   10f4 <hid_release>
+    1769:	b8 00 00 00 00       	mov    eax,0x0
+    176e:	e9 8e 00 00 00       	jmp    1801 <hid_attach+0x6cd>
+    1773:	48 8b 8c 24 d0 00 00 	mov    rcx,QWORD PTR [rsp+0xd0]
+    177a:	00 
+    177b:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1780:	48 8b 54 24 48       	mov    rdx,QWORD PTR [rsp+0x48]
+    1785:	48 89 01             	mov    QWORD PTR [rcx],rax
+    1788:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    178c:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1791:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    1796:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    179a:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+    179e:	44 0f b6 8c 24 9d 00 	movzx  r9d,BYTE PTR [rsp+0x9d]
+    17a5:	00 00 
+    17a7:	44 0f b7 84 24 9a 00 	movzx  r8d,WORD PTR [rsp+0x9a]
+    17ae:	00 00 
+    17b0:	0f b6 94 24 9e 00 00 	movzx  edx,BYTE PTR [rsp+0x9e]
+    17b7:	00 
+    17b8:	44 0f b6 9c 24 9f 00 	movzx  r11d,BYTE PTR [rsp+0x9f]
+    17bf:	00 00 
+    17c1:	48 8b 84 24 b8 00 00 	mov    rax,QWORD PTR [rsp+0xb8]
+    17c8:	00 
+    17c9:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    17cc:	44 0f b6 d0          	movzx  r10d,al
+    17d0:	0f b6 84 24 c0 00 00 	movzx  eax,BYTE PTR [rsp+0xc0]
+    17d7:	00 
+    17d8:	48 8d 0d a9 29 00 00 	lea    rcx,[rip+0x29a9]        # 4188 <XSDT_NSupported+0x8>
+    17df:	4c 89 4c 24 30       	mov    QWORD PTR [rsp+0x30],r9
+    17e4:	4c 89 44 24 28       	mov    QWORD PTR [rsp+0x28],r8
+    17e9:	48 89 54 24 20       	mov    QWORD PTR [rsp+0x20],rdx
+    17ee:	4d 89 d9             	mov    r9,r11
+    17f1:	4d 89 d0             	mov    r8,r10
+    17f4:	48 89 c2             	mov    rdx,rax
+    17f7:	e8 24 10 00 00       	call   2820 <_DebugPrintf>
+    17fc:	b8 01 00 00 00       	mov    eax,0x1
+    1801:	48 81 c4 a8 00 00 00 	add    rsp,0xa8
+    1808:	c3                   	ret
+    1809:	90                   	nop
+    180a:	90                   	nop
+    180b:	90                   	nop
+    180c:	90                   	nop
+    180d:	90                   	nop
+    180e:	90                   	nop
+    180f:	90                   	nop
+
+0000000000001810 <clamp32>:
+    1810:	89 4c 24 08          	mov    DWORD PTR [rsp+0x8],ecx
+    1814:	89 54 24 10          	mov    DWORD PTR [rsp+0x10],edx
+    1818:	44 89 44 24 18       	mov    DWORD PTR [rsp+0x18],r8d
+    181d:	8b 44 24 08          	mov    eax,DWORD PTR [rsp+0x8]
+    1821:	3b 44 24 10          	cmp    eax,DWORD PTR [rsp+0x10]
+    1825:	7c 0e                	jl     1835 <clamp32+0x25>
+    1827:	8b 54 24 08          	mov    edx,DWORD PTR [rsp+0x8]
+    182b:	8b 44 24 18          	mov    eax,DWORD PTR [rsp+0x18]
+    182f:	39 c2                	cmp    edx,eax
+    1831:	0f 4e c2             	cmovle eax,edx
+    1834:	c3                   	ret
+    1835:	8b 44 24 10          	mov    eax,DWORD PTR [rsp+0x10]
+    1839:	c3                   	ret
+
+000000000000183a <move_only>:
+    183a:	48 89 4c 24 08       	mov    QWORD PTR [rsp+0x8],rcx
+    183f:	48 8b 44 24 08       	mov    rax,QWORD PTR [rsp+0x8]
+    1844:	0f b6 40 15          	movzx  eax,BYTE PTR [rax+0x15]
+    1848:	84 c0                	test   al,al
+    184a:	75 20                	jne    186c <move_only+0x32>
+    184c:	48 8b 44 24 08       	mov    rax,QWORD PTR [rsp+0x8]
+    1851:	0f b6 40 16          	movzx  eax,BYTE PTR [rax+0x16]
+    1855:	84 c0                	test   al,al
+    1857:	75 13                	jne    186c <move_only+0x32>
+    1859:	48 8b 44 24 08       	mov    rax,QWORD PTR [rsp+0x8]
+    185e:	8b 40 10             	mov    eax,DWORD PTR [rax+0x10]
+    1861:	85 c0                	test   eax,eax
+    1863:	75 07                	jne    186c <move_only+0x32>
+    1865:	b8 01 00 00 00       	mov    eax,0x1
+    186a:	eb 05                	jmp    1871 <move_only+0x37>
+    186c:	b8 00 00 00 00       	mov    eax,0x0
+    1871:	83 e0 01             	and    eax,0x1
+    1874:	c3                   	ret
+
+0000000000001875 <queue_push>:
+    1875:	48 83 ec 38          	sub    rsp,0x38
+    1879:	48 89 4c 24 40       	mov    QWORD PTR [rsp+0x40],rcx
+    187e:	8b 05 a0 4e 00 00    	mov    eax,DWORD PTR [rip+0x4ea0]        # 6724 <g_qcount>
+    1884:	85 c0                	test   eax,eax
+    1886:	0f 84 c1 00 00 00    	je     194d <queue_push+0xd8>
+    188c:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1891:	48 89 c1             	mov    rcx,rax
+    1894:	e8 a1 ff ff ff       	call   183a <move_only>
+    1899:	84 c0                	test   al,al
+    189b:	0f 84 ac 00 00 00    	je     194d <queue_push+0xd8>
+    18a1:	8b 15 79 4e 00 00    	mov    edx,DWORD PTR [rip+0x4e79]        # 6720 <g_qhead>
+    18a7:	8b 05 77 4e 00 00    	mov    eax,DWORD PTR [rip+0x4e77]        # 6724 <g_qcount>
+    18ad:	01 d0                	add    eax,edx
+    18af:	83 e8 01             	sub    eax,0x1
+    18b2:	83 e0 3f             	and    eax,0x3f
+    18b5:	89 c0                	mov    eax,eax
+    18b7:	48 6b c0 58          	imul   rax,rax,0x58
+    18bb:	48 8d 15 5e 38 00 00 	lea    rdx,[rip+0x385e]        # 5120 <g_queue>
+    18c2:	48 01 d0             	add    rax,rdx
+    18c5:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+    18ca:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    18cf:	48 89 c1             	mov    rcx,rax
+    18d2:	e8 63 ff ff ff       	call   183a <move_only>
+    18d7:	84 c0                	test   al,al
+    18d9:	74 72                	je     194d <queue_push+0xd8>
+    18db:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    18e0:	8b 50 08             	mov    edx,DWORD PTR [rax+0x8]
+    18e3:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    18e8:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    18eb:	01 c2                	add    edx,eax
+    18ed:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    18f2:	89 50 08             	mov    DWORD PTR [rax+0x8],edx
+    18f5:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    18fa:	8b 50 0c             	mov    edx,DWORD PTR [rax+0xc]
+    18fd:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1902:	8b 40 0c             	mov    eax,DWORD PTR [rax+0xc]
+    1905:	01 c2                	add    edx,eax
+    1907:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    190c:	89 50 0c             	mov    DWORD PTR [rax+0xc],edx
+    190f:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1914:	8b 10                	mov    edx,DWORD PTR [rax]
+    1916:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    191b:	89 10                	mov    DWORD PTR [rax],edx
+    191d:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1922:	8b 50 04             	mov    edx,DWORD PTR [rax+0x4]
+    1925:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    192a:	89 50 04             	mov    DWORD PTR [rax+0x4],edx
+    192d:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    1932:	c6 40 17 01          	mov    BYTE PTR [rax+0x17],0x1
+    1936:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    193b:	48 8b 50 50          	mov    rdx,QWORD PTR [rax+0x50]
+    193f:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    1944:	48 89 50 50          	mov    QWORD PTR [rax+0x50],rdx
+    1948:	e9 bf 00 00 00       	jmp    1a0c <queue_push+0x197>
+    194d:	8b 05 d1 4d 00 00    	mov    eax,DWORD PTR [rip+0x4dd1]        # 6724 <g_qcount>
+    1953:	83 f8 40             	cmp    eax,0x40
+    1956:	75 21                	jne    1979 <queue_push+0x104>
+    1958:	8b 05 c2 4d 00 00    	mov    eax,DWORD PTR [rip+0x4dc2]        # 6720 <g_qhead>
+    195e:	83 c0 01             	add    eax,0x1
+    1961:	83 e0 3f             	and    eax,0x3f
+    1964:	89 05 b6 4d 00 00    	mov    DWORD PTR [rip+0x4db6],eax        # 6720 <g_qhead>
+    196a:	8b 05 b4 4d 00 00    	mov    eax,DWORD PTR [rip+0x4db4]        # 6724 <g_qcount>
+    1970:	83 e8 01             	sub    eax,0x1
+    1973:	89 05 ab 4d 00 00    	mov    DWORD PTR [rip+0x4dab],eax        # 6724 <g_qcount>
+    1979:	8b 15 a1 4d 00 00    	mov    edx,DWORD PTR [rip+0x4da1]        # 6720 <g_qhead>
+    197f:	8b 05 9f 4d 00 00    	mov    eax,DWORD PTR [rip+0x4d9f]        # 6724 <g_qcount>
+    1985:	01 d0                	add    eax,edx
+    1987:	83 e0 3f             	and    eax,0x3f
+    198a:	89 c0                	mov    eax,eax
+    198c:	48 6b c0 58          	imul   rax,rax,0x58
+    1990:	48 8d 0d 89 37 00 00 	lea    rcx,[rip+0x3789]        # 5120 <g_queue>
+    1997:	48 8b 54 24 40       	mov    rdx,QWORD PTR [rsp+0x40]
+    199c:	4c 8b 02             	mov    r8,QWORD PTR [rdx]
+    199f:	4c 8b 4a 08          	mov    r9,QWORD PTR [rdx+0x8]
+    19a3:	4c 89 04 08          	mov    QWORD PTR [rax+rcx*1],r8
+    19a7:	4c 89 4c 08 08       	mov    QWORD PTR [rax+rcx*1+0x8],r9
+    19ac:	4c 8b 42 10          	mov    r8,QWORD PTR [rdx+0x10]
+    19b0:	4c 8b 4a 18          	mov    r9,QWORD PTR [rdx+0x18]
+    19b4:	4c 89 44 08 10       	mov    QWORD PTR [rax+rcx*1+0x10],r8
+    19b9:	4c 89 4c 08 18       	mov    QWORD PTR [rax+rcx*1+0x18],r9
+    19be:	4c 8b 42 20          	mov    r8,QWORD PTR [rdx+0x20]
+    19c2:	4c 8b 4a 28          	mov    r9,QWORD PTR [rdx+0x28]
+    19c6:	4c 89 44 08 20       	mov    QWORD PTR [rax+rcx*1+0x20],r8
+    19cb:	4c 89 4c 08 28       	mov    QWORD PTR [rax+rcx*1+0x28],r9
+    19d0:	4c 8b 42 30          	mov    r8,QWORD PTR [rdx+0x30]
+    19d4:	4c 8b 4a 38          	mov    r9,QWORD PTR [rdx+0x38]
+    19d8:	4c 89 44 08 30       	mov    QWORD PTR [rax+rcx*1+0x30],r8
+    19dd:	4c 89 4c 08 38       	mov    QWORD PTR [rax+rcx*1+0x38],r9
+    19e2:	4c 8b 42 40          	mov    r8,QWORD PTR [rdx+0x40]
+    19e6:	4c 8b 4a 48          	mov    r9,QWORD PTR [rdx+0x48]
+    19ea:	4c 89 44 08 40       	mov    QWORD PTR [rax+rcx*1+0x40],r8
+    19ef:	4c 89 4c 08 48       	mov    QWORD PTR [rax+rcx*1+0x48],r9
+    19f4:	48 8b 52 50          	mov    rdx,QWORD PTR [rdx+0x50]
+    19f8:	48 89 54 08 50       	mov    QWORD PTR [rax+rcx*1+0x50],rdx
+    19fd:	8b 05 21 4d 00 00    	mov    eax,DWORD PTR [rip+0x4d21]        # 6724 <g_qcount>
+    1a03:	83 c0 01             	add    eax,0x1
+    1a06:	89 05 18 4d 00 00    	mov    DWORD PTR [rip+0x4d18],eax        # 6724 <g_qcount>
+    1a0c:	48 83 c4 38          	add    rsp,0x38
+    1a10:	c3                   	ret
+
+0000000000001a11 <mouse_apply>:
+    1a11:	48 81 ec 98 00 00 00 	sub    rsp,0x98
+    1a18:	48 89 8c 24 a0 00 00 	mov    QWORD PTR [rsp+0xa0],rcx
+    1a1f:	00 
+    1a20:	88 94 24 a8 00 00 00 	mov    BYTE PTR [rsp+0xa8],dl
+    1a27:	44 89 84 24 b0 00 00 	mov    DWORD PTR [rsp+0xb0],r8d
+    1a2e:	00 
+    1a2f:	44 89 8c 24 b8 00 00 	mov    DWORD PTR [rsp+0xb8],r9d
+    1a36:	00 
+    1a37:	0f b6 84 24 a8 00 00 	movzx  eax,BYTE PTR [rsp+0xa8]
+    1a3e:	00 
+    1a3f:	83 e0 1f             	and    eax,0x1f
+    1a42:	89 c2                	mov    edx,eax
+    1a44:	48 8b 84 24 a0 00 00 	mov    rax,QWORD PTR [rsp+0xa0]
+    1a4b:	00 
+    1a4c:	88 50 20             	mov    BYTE PTR [rax+0x20],dl
+    1a4f:	c6 84 24 8f 00 00 00 	mov    BYTE PTR [rsp+0x8f],0x0
+    1a56:	00 
+    1a57:	c7 84 24 88 00 00 00 	mov    DWORD PTR [rsp+0x88],0x0
+    1a5e:	00 00 00 00 
+    1a62:	eb 59                	jmp    1abd <mouse_apply+0xac>
+    1a64:	8b 94 24 88 00 00 00 	mov    edx,DWORD PTR [rsp+0x88]
+    1a6b:	48 89 d0             	mov    rax,rdx
+    1a6e:	48 c1 e0 02          	shl    rax,0x2
+    1a72:	48 01 d0             	add    rax,rdx
+    1a75:	48 c1 e0 03          	shl    rax,0x3
+    1a79:	48 89 c2             	mov    rdx,rax
+    1a7c:	48 8d 05 bf 35 00 00 	lea    rax,[rip+0x35bf]        # 5042 <g_mouse+0x22>
+    1a83:	0f b6 04 02          	movzx  eax,BYTE PTR [rdx+rax*1]
+    1a87:	84 c0                	test   al,al
+    1a89:	74 2a                	je     1ab5 <mouse_apply+0xa4>
+    1a8b:	8b 94 24 88 00 00 00 	mov    edx,DWORD PTR [rsp+0x88]
+    1a92:	48 89 d0             	mov    rax,rdx
+    1a95:	48 c1 e0 02          	shl    rax,0x2
+    1a99:	48 01 d0             	add    rax,rdx
+    1a9c:	48 c1 e0 03          	shl    rax,0x3
+    1aa0:	48 89 c2             	mov    rdx,rax
+    1aa3:	48 8d 05 96 35 00 00 	lea    rax,[rip+0x3596]        # 5040 <g_mouse+0x20>
+    1aaa:	0f b6 04 02          	movzx  eax,BYTE PTR [rdx+rax*1]
+    1aae:	08 84 24 8f 00 00 00 	or     BYTE PTR [rsp+0x8f],al
+    1ab5:	83 84 24 88 00 00 00 	add    DWORD PTR [rsp+0x88],0x1
+    1abc:	01 
+    1abd:	8b 05 fd 35 00 00    	mov    eax,DWORD PTR [rip+0x35fd]        # 50c0 <g_nmouse>
+    1ac3:	39 84 24 88 00 00 00 	cmp    DWORD PTR [rsp+0x88],eax
+    1aca:	72 98                	jb     1a64 <mouse_apply+0x53>
+    1acc:	0f b6 05 f9 35 00 00 	movzx  eax,BYTE PTR [rip+0x35f9]        # 50cc <g_buttons>
+    1ad3:	f7 d0                	not    eax
+    1ad5:	89 c2                	mov    edx,eax
+    1ad7:	0f b6 84 24 8f 00 00 	movzx  eax,BYTE PTR [rsp+0x8f]
+    1ade:	00 
+    1adf:	21 d0                	and    eax,edx
+    1ae1:	88 44 24 7f          	mov    BYTE PTR [rsp+0x7f],al
+    1ae5:	0f b6 84 24 8f 00 00 	movzx  eax,BYTE PTR [rsp+0x8f]
+    1aec:	00 
+    1aed:	f7 d0                	not    eax
+    1aef:	89 c2                	mov    edx,eax
+    1af1:	0f b6 05 d4 35 00 00 	movzx  eax,BYTE PTR [rip+0x35d4]        # 50cc <g_buttons>
+    1af8:	21 d0                	and    eax,edx
+    1afa:	88 44 24 7e          	mov    BYTE PTR [rsp+0x7e],al
+    1afe:	0f b6 84 24 8f 00 00 	movzx  eax,BYTE PTR [rsp+0x8f]
+    1b05:	00 
+    1b06:	88 05 c0 35 00 00    	mov    BYTE PTR [rip+0x35c0],al        # 50cc <g_buttons>
+    1b0c:	83 bc 24 b0 00 00 00 	cmp    DWORD PTR [rsp+0xb0],0x0
+    1b13:	00 
+    1b14:	75 26                	jne    1b3c <mouse_apply+0x12b>
+    1b16:	83 bc 24 b8 00 00 00 	cmp    DWORD PTR [rsp+0xb8],0x0
+    1b1d:	00 
+    1b1e:	75 1c                	jne    1b3c <mouse_apply+0x12b>
+    1b20:	83 bc 24 c0 00 00 00 	cmp    DWORD PTR [rsp+0xc0],0x0
+    1b27:	00 
+    1b28:	75 12                	jne    1b3c <mouse_apply+0x12b>
+    1b2a:	80 7c 24 7f 00       	cmp    BYTE PTR [rsp+0x7f],0x0
+    1b2f:	75 0b                	jne    1b3c <mouse_apply+0x12b>
+    1b31:	80 7c 24 7e 00       	cmp    BYTE PTR [rsp+0x7e],0x0
+    1b36:	0f 84 18 03 00 00    	je     1e54 <mouse_apply+0x443>
+    1b3c:	8b 0d ee 19 00 00    	mov    ecx,DWORD PTR [rip+0x19ee]        # 3530 <g_maxx>
+    1b42:	8b 15 7c 35 00 00    	mov    edx,DWORD PTR [rip+0x357c]        # 50c4 <g_x>
+    1b48:	8b 84 24 b0 00 00 00 	mov    eax,DWORD PTR [rsp+0xb0]
+    1b4f:	01 d0                	add    eax,edx
+    1b51:	41 89 c8             	mov    r8d,ecx
+    1b54:	ba 00 00 00 00       	mov    edx,0x0
+    1b59:	89 c1                	mov    ecx,eax
+    1b5b:	e8 b0 fc ff ff       	call   1810 <clamp32>
+    1b60:	89 05 5e 35 00 00    	mov    DWORD PTR [rip+0x355e],eax        # 50c4 <g_x>
+    1b66:	8b 0d c8 19 00 00    	mov    ecx,DWORD PTR [rip+0x19c8]        # 3534 <g_maxy>
+    1b6c:	8b 15 56 35 00 00    	mov    edx,DWORD PTR [rip+0x3556]        # 50c8 <g_y>
+    1b72:	8b 84 24 b8 00 00 00 	mov    eax,DWORD PTR [rsp+0xb8]
+    1b79:	01 d0                	add    eax,edx
+    1b7b:	41 89 c8             	mov    r8d,ecx
+    1b7e:	ba 00 00 00 00       	mov    edx,0x0
+    1b83:	89 c1                	mov    ecx,eax
+    1b85:	e8 86 fc ff ff       	call   1810 <clamp32>
+    1b8a:	89 05 38 35 00 00    	mov    DWORD PTR [rip+0x3538],eax        # 50c8 <g_y>
+    1b90:	66 0f ef c0          	pxor   xmm0,xmm0
+    1b94:	0f 29 44 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm0
+    1b99:	0f 29 44 24 30       	movaps XMMWORD PTR [rsp+0x30],xmm0
+    1b9e:	0f 29 44 24 40       	movaps XMMWORD PTR [rsp+0x40],xmm0
+    1ba3:	0f 29 44 24 50       	movaps XMMWORD PTR [rsp+0x50],xmm0
+    1ba8:	0f 29 44 24 60       	movaps XMMWORD PTR [rsp+0x60],xmm0
+    1bad:	66 0f d6 44 24 70    	movq   QWORD PTR [rsp+0x70],xmm0
+    1bb3:	8b 05 0b 35 00 00    	mov    eax,DWORD PTR [rip+0x350b]        # 50c4 <g_x>
+    1bb9:	89 44 24 20          	mov    DWORD PTR [rsp+0x20],eax
+    1bbd:	8b 05 05 35 00 00    	mov    eax,DWORD PTR [rip+0x3505]        # 50c8 <g_y>
+    1bc3:	89 44 24 24          	mov    DWORD PTR [rsp+0x24],eax
+    1bc7:	8b 84 24 b0 00 00 00 	mov    eax,DWORD PTR [rsp+0xb0]
+    1bce:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+    1bd2:	8b 84 24 b8 00 00 00 	mov    eax,DWORD PTR [rsp+0xb8]
+    1bd9:	89 44 24 2c          	mov    DWORD PTR [rsp+0x2c],eax
+    1bdd:	8b 84 24 c0 00 00 00 	mov    eax,DWORD PTR [rsp+0xc0]
+    1be4:	89 44 24 30          	mov    DWORD PTR [rsp+0x30],eax
+    1be8:	0f b6 84 24 8f 00 00 	movzx  eax,BYTE PTR [rsp+0x8f]
+    1bef:	00 
+    1bf0:	88 44 24 34          	mov    BYTE PTR [rsp+0x34],al
+    1bf4:	0f b6 44 24 7f       	movzx  eax,BYTE PTR [rsp+0x7f]
+    1bf9:	88 44 24 35          	mov    BYTE PTR [rsp+0x35],al
+    1bfd:	0f b6 44 24 7e       	movzx  eax,BYTE PTR [rsp+0x7e]
+    1c02:	88 44 24 36          	mov    BYTE PTR [rsp+0x36],al
+    1c06:	83 bc 24 b0 00 00 00 	cmp    DWORD PTR [rsp+0xb0],0x0
+    1c0d:	00 
+    1c0e:	75 0a                	jne    1c1a <mouse_apply+0x209>
+    1c10:	83 bc 24 b8 00 00 00 	cmp    DWORD PTR [rsp+0xb8],0x0
+    1c17:	00 
+    1c18:	74 07                	je     1c21 <mouse_apply+0x210>
+    1c1a:	b8 01 00 00 00       	mov    eax,0x1
+    1c1f:	eb 05                	jmp    1c26 <mouse_apply+0x215>
+    1c21:	b8 00 00 00 00       	mov    eax,0x0
+    1c26:	83 e0 01             	and    eax,0x1
+    1c29:	88 44 24 37          	mov    BYTE PTR [rsp+0x37],al
+    1c2d:	80 7c 24 7e 00       	cmp    BYTE PTR [rsp+0x7e],0x0
+    1c32:	0f 95 c0             	setne  al
+    1c35:	88 44 24 38          	mov    BYTE PTR [rsp+0x38],al
+    1c39:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    1c40:	00 
+    1c41:	48 89 44 24 70       	mov    QWORD PTR [rsp+0x70],rax
+    1c46:	c6 84 24 87 00 00 00 	mov    BYTE PTR [rsp+0x87],0x1
+    1c4d:	01 
+    1c4e:	c7 84 24 80 00 00 00 	mov    DWORD PTR [rsp+0x80],0x0
+    1c55:	00 00 00 00 
+    1c59:	e9 b6 00 00 00       	jmp    1d14 <mouse_apply+0x303>
+    1c5e:	8b 84 24 80 00 00 00 	mov    eax,DWORD PTR [rsp+0x80]
+    1c65:	ba 01 00 00 00       	mov    edx,0x1
+    1c6a:	89 c1                	mov    ecx,eax
+    1c6c:	d3 e2                	shl    edx,cl
+    1c6e:	89 d0                	mov    eax,edx
+    1c70:	88 44 24 7d          	mov    BYTE PTR [rsp+0x7d],al
+    1c74:	0f b6 44 24 7f       	movzx  eax,BYTE PTR [rsp+0x7f]
+    1c79:	22 44 24 7d          	and    al,BYTE PTR [rsp+0x7d]
+    1c7d:	84 c0                	test   al,al
+    1c7f:	74 22                	je     1ca3 <mouse_apply+0x292>
+    1c81:	8b 84 24 80 00 00 00 	mov    eax,DWORD PTR [rsp+0x80]
+    1c88:	48 8d 0c c5 00 00 00 	lea    rcx,[rax*8+0x0]
+    1c8f:	00 
+    1c90:	48 8d 15 49 34 00 00 	lea    rdx,[rip+0x3449]        # 50e0 <g_since>
+    1c97:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    1c9e:	00 
+    1c9f:	48 89 04 11          	mov    QWORD PTR [rcx+rdx*1],rax
+    1ca3:	0f b6 44 24 7e       	movzx  eax,BYTE PTR [rsp+0x7e]
+    1ca8:	22 44 24 7d          	and    al,BYTE PTR [rsp+0x7d]
+    1cac:	84 c0                	test   al,al
+    1cae:	74 5c                	je     1d0c <mouse_apply+0x2fb>
+    1cb0:	8b 84 24 80 00 00 00 	mov    eax,DWORD PTR [rsp+0x80]
+    1cb7:	48 8d 14 c5 00 00 00 	lea    rdx,[rax*8+0x0]
+    1cbe:	00 
+    1cbf:	48 8d 05 1a 34 00 00 	lea    rax,[rip+0x341a]        # 50e0 <g_since>
+    1cc6:	48 8b 04 02          	mov    rax,QWORD PTR [rdx+rax*1]
+    1cca:	48 8b 94 24 c8 00 00 	mov    rdx,QWORD PTR [rsp+0xc8]
+    1cd1:	00 
+    1cd2:	48 29 c2             	sub    rdx,rax
+    1cd5:	8b 84 24 80 00 00 00 	mov    eax,DWORD PTR [rsp+0x80]
+    1cdc:	48 83 c0 04          	add    rax,0x4
+    1ce0:	48 89 54 c4 28       	mov    QWORD PTR [rsp+rax*8+0x28],rdx
+    1ce5:	80 bc 24 87 00 00 00 	cmp    BYTE PTR [rsp+0x87],0x0
+    1cec:	00 
+    1ced:	74 1d                	je     1d0c <mouse_apply+0x2fb>
+    1cef:	8b 84 24 80 00 00 00 	mov    eax,DWORD PTR [rsp+0x80]
+    1cf6:	48 83 c0 04          	add    rax,0x4
+    1cfa:	48 8b 44 c4 28       	mov    rax,QWORD PTR [rsp+rax*8+0x28]
+    1cff:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    1d04:	c6 84 24 87 00 00 00 	mov    BYTE PTR [rsp+0x87],0x0
+    1d0b:	00 
+    1d0c:	83 84 24 80 00 00 00 	add    DWORD PTR [rsp+0x80],0x1
+    1d13:	01 
+    1d14:	83 bc 24 80 00 00 00 	cmp    DWORD PTR [rsp+0x80],0x4
+    1d1b:	04 
+    1d1c:	0f 86 3c ff ff ff    	jbe    1c5e <mouse_apply+0x24d>
+    1d22:	48 8d 44 24 20       	lea    rax,[rsp+0x20]
+    1d27:	48 89 c1             	mov    rcx,rax
+    1d2a:	e8 46 fb ff ff       	call   1875 <queue_push>
+    1d2f:	48 8b 44 24 20       	mov    rax,QWORD PTR [rsp+0x20]
+    1d34:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    1d39:	48 89 05 00 4a 00 00 	mov    QWORD PTR [rip+0x4a00],rax        # 6740 <g_last>
+    1d40:	48 89 15 01 4a 00 00 	mov    QWORD PTR [rip+0x4a01],rdx        # 6748 <g_last+0x8>
+    1d47:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    1d4c:	48 8b 54 24 38       	mov    rdx,QWORD PTR [rsp+0x38]
+    1d51:	48 89 05 f8 49 00 00 	mov    QWORD PTR [rip+0x49f8],rax        # 6750 <g_last+0x10>
+    1d58:	48 89 15 f9 49 00 00 	mov    QWORD PTR [rip+0x49f9],rdx        # 6758 <g_last+0x18>
+    1d5f:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1d64:	48 8b 54 24 48       	mov    rdx,QWORD PTR [rsp+0x48]
+    1d69:	48 89 05 f0 49 00 00 	mov    QWORD PTR [rip+0x49f0],rax        # 6760 <g_last+0x20>
+    1d70:	48 89 15 f1 49 00 00 	mov    QWORD PTR [rip+0x49f1],rdx        # 6768 <g_last+0x28>
+    1d77:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1d7c:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    1d81:	48 89 05 e8 49 00 00 	mov    QWORD PTR [rip+0x49e8],rax        # 6770 <g_last+0x30>
+    1d88:	48 89 15 e9 49 00 00 	mov    QWORD PTR [rip+0x49e9],rdx        # 6778 <g_last+0x38>
+    1d8f:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    1d94:	48 8b 54 24 68       	mov    rdx,QWORD PTR [rsp+0x68]
+    1d99:	48 89 05 e0 49 00 00 	mov    QWORD PTR [rip+0x49e0],rax        # 6780 <g_last+0x40>
+    1da0:	48 89 15 e1 49 00 00 	mov    QWORD PTR [rip+0x49e1],rdx        # 6788 <g_last+0x48>
+    1da7:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1dac:	48 89 05 dd 49 00 00 	mov    QWORD PTR [rip+0x49dd],rax        # 6790 <g_last+0x50>
+    1db3:	c6 05 3e 4a 00 00 01 	mov    BYTE PTR [rip+0x4a3e],0x1        # 67f8 <g_have_last>
+    1dba:	0f b6 44 24 38       	movzx  eax,BYTE PTR [rsp+0x38]
+    1dbf:	84 c0                	test   al,al
+    1dc1:	0f 84 8e 00 00 00    	je     1e55 <mouse_apply+0x444>
+    1dc7:	48 8b 44 24 20       	mov    rax,QWORD PTR [rsp+0x20]
+    1dcc:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    1dd1:	48 89 05 c8 49 00 00 	mov    QWORD PTR [rip+0x49c8],rax        # 67a0 <g_last_click>
+    1dd8:	48 89 15 c9 49 00 00 	mov    QWORD PTR [rip+0x49c9],rdx        # 67a8 <g_last_click+0x8>
+    1ddf:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    1de4:	48 8b 54 24 38       	mov    rdx,QWORD PTR [rsp+0x38]
+    1de9:	48 89 05 c0 49 00 00 	mov    QWORD PTR [rip+0x49c0],rax        # 67b0 <g_last_click+0x10>
+    1df0:	48 89 15 c1 49 00 00 	mov    QWORD PTR [rip+0x49c1],rdx        # 67b8 <g_last_click+0x18>
+    1df7:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1dfc:	48 8b 54 24 48       	mov    rdx,QWORD PTR [rsp+0x48]
+    1e01:	48 89 05 b8 49 00 00 	mov    QWORD PTR [rip+0x49b8],rax        # 67c0 <g_last_click+0x20>
+    1e08:	48 89 15 b9 49 00 00 	mov    QWORD PTR [rip+0x49b9],rdx        # 67c8 <g_last_click+0x28>
+    1e0f:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1e14:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    1e19:	48 89 05 b0 49 00 00 	mov    QWORD PTR [rip+0x49b0],rax        # 67d0 <g_last_click+0x30>
+    1e20:	48 89 15 b1 49 00 00 	mov    QWORD PTR [rip+0x49b1],rdx        # 67d8 <g_last_click+0x38>
+    1e27:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    1e2c:	48 8b 54 24 68       	mov    rdx,QWORD PTR [rsp+0x68]
+    1e31:	48 89 05 a8 49 00 00 	mov    QWORD PTR [rip+0x49a8],rax        # 67e0 <g_last_click+0x40>
+    1e38:	48 89 15 a9 49 00 00 	mov    QWORD PTR [rip+0x49a9],rdx        # 67e8 <g_last_click+0x48>
+    1e3f:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1e44:	48 89 05 a5 49 00 00 	mov    QWORD PTR [rip+0x49a5],rax        # 67f0 <g_last_click+0x50>
+    1e4b:	c6 05 a7 49 00 00 01 	mov    BYTE PTR [rip+0x49a7],0x1        # 67f9 <g_have_click>
+    1e52:	eb 01                	jmp    1e55 <mouse_apply+0x444>
+    1e54:	90                   	nop
+    1e55:	48 81 c4 98 00 00 00 	add    rsp,0x98
+    1e5c:	c3                   	ret
+
+0000000000001e5d <mouse_drop>:
+    1e5d:	48 83 ec 38          	sub    rsp,0x38
+    1e61:	48 89 4c 24 40       	mov    QWORD PTR [rsp+0x40],rcx
+    1e66:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1e6b:	c6 40 22 00          	mov    BYTE PTR [rax+0x22],0x0
+    1e6f:	e8 84 09 00 00       	call   27f8 <HPETIsPresent>
+    1e74:	84 c0                	test   al,al
+    1e76:	74 07                	je     1e7f <mouse_drop+0x22>
+    1e78:	e8 83 09 00 00       	call   2800 <HPETNow>
+    1e7d:	eb 0a                	jmp    1e89 <mouse_drop+0x2c>
+    1e7f:	b9 00 00 00 00       	mov    ecx,0x0
+    1e84:	e8 87 09 00 00       	call   2810 <PITInternalCount>
+    1e89:	48 8b 4c 24 40       	mov    rcx,QWORD PTR [rsp+0x40]
+    1e8e:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+    1e93:	c7 44 24 20 00 00 00 	mov    DWORD PTR [rsp+0x20],0x0
+    1e9a:	00 
+    1e9b:	41 b9 00 00 00 00    	mov    r9d,0x0
+    1ea1:	41 b8 00 00 00 00    	mov    r8d,0x0
+    1ea7:	ba 00 00 00 00       	mov    edx,0x0
+    1eac:	e8 60 fb ff ff       	call   1a11 <mouse_apply>
+    1eb1:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1eb6:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1eb9:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1ebc:	0f b6 c0             	movzx  eax,al
+    1ebf:	48 8d 0d 9e 24 00 00 	lea    rcx,[rip+0x249e]        # 4364 <XSDT_NSupported+0x4>
+    1ec6:	48 89 c2             	mov    rdx,rax
+    1ec9:	e8 52 09 00 00       	call   2820 <_DebugPrintf>
+    1ece:	90                   	nop
+    1ecf:	48 83 c4 38          	add    rsp,0x38
+    1ed3:	c3                   	ret
+
+0000000000001ed4 <mouse_attach>:
+    1ed4:	48 83 ec 48          	sub    rsp,0x48
+    1ed8:	48 89 4c 24 50       	mov    QWORD PTR [rsp+0x50],rcx
+    1edd:	48 89 54 24 58       	mov    QWORD PTR [rsp+0x58],rdx
+    1ee2:	8b 05 d8 31 00 00    	mov    eax,DWORD PTR [rip+0x31d8]        # 50c0 <g_nmouse>
+    1ee8:	89 c2                	mov    edx,eax
+    1eea:	48 89 d0             	mov    rax,rdx
+    1eed:	48 c1 e0 02          	shl    rax,0x2
+    1ef1:	48 01 d0             	add    rax,rdx
+    1ef4:	48 c1 e0 03          	shl    rax,0x3
+    1ef8:	48 8d 15 21 31 00 00 	lea    rdx,[rip+0x3121]        # 5020 <g_mouse>
+    1eff:	48 01 d0             	add    rax,rdx
+    1f02:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    1f07:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1f0c:	41 b8 28 00 00 00    	mov    r8d,0x28
+    1f12:	ba 00 00 00 00       	mov    edx,0x0
+    1f17:	48 89 c1             	mov    rcx,rax
+    1f1a:	e8 19 09 00 00       	call   2838 <memset>
+    1f1f:	48 8b 4c 24 38       	mov    rcx,QWORD PTR [rsp+0x38]
+    1f24:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    1f29:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1f2e:	48 89 4c 24 20       	mov    QWORD PTR [rsp+0x20],rcx
+    1f33:	41 b9 08 00 00 00    	mov    r9d,0x8
+    1f39:	41 b8 02 00 00 00    	mov    r8d,0x2
+    1f3f:	48 89 c1             	mov    rcx,rax
+    1f42:	e8 ed f1 ff ff       	call   1134 <hid_attach>
+    1f47:	83 f0 01             	xor    eax,0x1
+    1f4a:	84 c0                	test   al,al
+    1f4c:	74 07                	je     1f55 <mouse_attach+0x81>
+    1f4e:	b8 00 00 00 00       	mov    eax,0x0
+    1f53:	eb 1d                	jmp    1f72 <mouse_attach+0x9e>
+    1f55:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1f5a:	c6 40 22 01          	mov    BYTE PTR [rax+0x22],0x1
+    1f5e:	8b 05 5c 31 00 00    	mov    eax,DWORD PTR [rip+0x315c]        # 50c0 <g_nmouse>
+    1f64:	83 c0 01             	add    eax,0x1
+    1f67:	89 05 53 31 00 00    	mov    DWORD PTR [rip+0x3153],eax        # 50c0 <g_nmouse>
+    1f6d:	b8 01 00 00 00       	mov    eax,0x1
+    1f72:	48 83 c4 48          	add    rsp,0x48
+    1f76:	c3                   	ret
+
+0000000000001f77 <MouseInit>:
+    1f77:	48 83 ec 48          	sub    rsp,0x48
+    1f7b:	48 89 4c 24 50       	mov    QWORD PTR [rsp+0x50],rcx
+    1f80:	48 83 7c 24 50 00    	cmp    QWORD PTR [rsp+0x50],0x0
+    1f86:	75 0a                	jne    1f92 <MouseInit+0x1b>
+    1f88:	b8 01 00 00 00       	mov    eax,0x1
+    1f8d:	e9 ed 00 00 00       	jmp    207f <MouseInit+0x108>
+    1f92:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1f97:	48 89 05 62 30 00 00 	mov    QWORD PTR [rip+0x3062],rax        # 5000 <__bss_start__>
+    1f9e:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1fa3:	48 89 c1             	mov    rcx,rax
+    1fa6:	e8 c5 08 00 00       	call   2870 <xhci_scan_ports>
+    1fab:	c7 44 24 3c 01 00 00 	mov    DWORD PTR [rsp+0x3c],0x1
+    1fb2:	00 
+    1fb3:	e9 91 00 00 00       	jmp    2049 <MouseInit+0xd2>
+    1fb8:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1fbd:	8b 54 24 3c          	mov    edx,DWORD PTR [rsp+0x3c]
+    1fc1:	48 83 c2 74          	add    rdx,0x74
+    1fc5:	48 8b 44 d0 08       	mov    rax,QWORD PTR [rax+rdx*8+0x8]
+    1fca:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+    1fcf:	48 83 7c 24 28 00    	cmp    QWORD PTR [rsp+0x28],0x0
+    1fd5:	74 6c                	je     2043 <MouseInit+0xcc>
+    1fd7:	c6 44 24 3b 00       	mov    BYTE PTR [rsp+0x3b],0x0
+    1fdc:	c7 44 24 34 00 00 00 	mov    DWORD PTR [rsp+0x34],0x0
+    1fe3:	00 
+    1fe4:	eb 31                	jmp    2017 <MouseInit+0xa0>
+    1fe6:	8b 54 24 34          	mov    edx,DWORD PTR [rsp+0x34]
+    1fea:	48 89 d0             	mov    rax,rdx
+    1fed:	48 c1 e0 02          	shl    rax,0x2
+    1ff1:	48 01 d0             	add    rax,rdx
+    1ff4:	48 c1 e0 03          	shl    rax,0x3
+    1ff8:	48 89 c2             	mov    rdx,rax
+    1ffb:	48 8d 05 1e 30 00 00 	lea    rax,[rip+0x301e]        # 5020 <g_mouse>
+    2002:	48 8b 04 02          	mov    rax,QWORD PTR [rdx+rax*1]
+    2006:	48 39 44 24 28       	cmp    QWORD PTR [rsp+0x28],rax
+    200b:	75 05                	jne    2012 <MouseInit+0x9b>
+    200d:	c6 44 24 3b 01       	mov    BYTE PTR [rsp+0x3b],0x1
+    2012:	83 44 24 34 01       	add    DWORD PTR [rsp+0x34],0x1
+    2017:	8b 05 a3 30 00 00    	mov    eax,DWORD PTR [rip+0x30a3]        # 50c0 <g_nmouse>
+    201d:	39 44 24 34          	cmp    DWORD PTR [rsp+0x34],eax
+    2021:	72 c3                	jb     1fe6 <MouseInit+0x6f>
+    2023:	0f b6 44 24 3b       	movzx  eax,BYTE PTR [rsp+0x3b]
+    2028:	83 f0 01             	xor    eax,0x1
+    202b:	84 c0                	test   al,al
+    202d:	74 15                	je     2044 <MouseInit+0xcd>
+    202f:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    2034:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    2039:	48 89 c1             	mov    rcx,rax
+    203c:	e8 93 fe ff ff       	call   1ed4 <mouse_attach>
+    2041:	eb 01                	jmp    2044 <MouseInit+0xcd>
+    2043:	90                   	nop
+    2044:	83 44 24 3c 01       	add    DWORD PTR [rsp+0x3c],0x1
+    2049:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    204e:	0f b6 40 28          	movzx  eax,BYTE PTR [rax+0x28]
+    2052:	0f b6 c0             	movzx  eax,al
+    2055:	3b 44 24 3c          	cmp    eax,DWORD PTR [rsp+0x3c]
+    2059:	72 0f                	jb     206a <MouseInit+0xf3>
+    205b:	8b 05 5f 30 00 00    	mov    eax,DWORD PTR [rip+0x305f]        # 50c0 <g_nmouse>
+    2061:	83 f8 03             	cmp    eax,0x3
+    2064:	0f 86 4e ff ff ff    	jbe    1fb8 <MouseInit+0x41>
+    206a:	e8 15 00 00 00       	call   2084 <MouseCount>
+    206f:	85 c0                	test   eax,eax
+    2071:	74 07                	je     207a <MouseInit+0x103>
+    2073:	b8 00 00 00 00       	mov    eax,0x0
+    2078:	eb 05                	jmp    207f <MouseInit+0x108>
+    207a:	b8 02 00 00 00       	mov    eax,0x2
+    207f:	48 83 c4 48          	add    rsp,0x48
+    2083:	c3                   	ret
+
+0000000000002084 <MouseCount>:
+    2084:	48 83 ec 18          	sub    rsp,0x18
+    2088:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [rsp+0xc],0x0
+    208f:	00 
+    2090:	c7 44 24 08 00 00 00 	mov    DWORD PTR [rsp+0x8],0x0
+    2097:	00 
+    2098:	eb 2e                	jmp    20c8 <MouseCount+0x44>
+    209a:	8b 54 24 08          	mov    edx,DWORD PTR [rsp+0x8]
+    209e:	48 89 d0             	mov    rax,rdx
+    20a1:	48 c1 e0 02          	shl    rax,0x2
+    20a5:	48 01 d0             	add    rax,rdx
+    20a8:	48 c1 e0 03          	shl    rax,0x3
+    20ac:	48 89 c2             	mov    rdx,rax
+    20af:	48 8d 05 8c 2f 00 00 	lea    rax,[rip+0x2f8c]        # 5042 <g_mouse+0x22>
+    20b6:	0f b6 04 02          	movzx  eax,BYTE PTR [rdx+rax*1]
+    20ba:	84 c0                	test   al,al
+    20bc:	74 05                	je     20c3 <MouseCount+0x3f>
+    20be:	83 44 24 0c 01       	add    DWORD PTR [rsp+0xc],0x1
+    20c3:	83 44 24 08 01       	add    DWORD PTR [rsp+0x8],0x1
+    20c8:	8b 05 f2 2f 00 00    	mov    eax,DWORD PTR [rip+0x2ff2]        # 50c0 <g_nmouse>
+    20ce:	39 44 24 08          	cmp    DWORD PTR [rsp+0x8],eax
+    20d2:	72 c6                	jb     209a <MouseCount+0x16>
+    20d4:	8b 44 24 0c          	mov    eax,DWORD PTR [rsp+0xc]
+    20d8:	48 83 c4 18          	add    rsp,0x18
+    20dc:	c3                   	ret
+
+00000000000020dd <MousePoll>:
+    20dd:	48 83 ec 78          	sub    rsp,0x78
+    20e1:	48 8b 05 18 2f 00 00 	mov    rax,QWORD PTR [rip+0x2f18]        # 5000 <__bss_start__>
+    20e8:	48 85 c0             	test   rax,rax
+    20eb:	0f 84 3e 02 00 00    	je     232f <MousePoll+0x252>
+    20f1:	0f b6 05 02 47 00 00 	movzx  eax,BYTE PTR [rip+0x4702]        # 67fa <g_polling>
+    20f8:	84 c0                	test   al,al
+    20fa:	0f 85 2f 02 00 00    	jne    232f <MousePoll+0x252>
+    2100:	c6 05 f3 46 00 00 01 	mov    BYTE PTR [rip+0x46f3],0x1        # 67fa <g_polling>
+    2107:	48 8b 05 f2 2e 00 00 	mov    rax,QWORD PTR [rip+0x2ef2]        # 5000 <__bss_start__>
+    210e:	48 89 c1             	mov    rcx,rax
+    2111:	e8 4a 07 00 00       	call   2860 <xhci_poll_events>
+    2116:	c7 44 24 6c 00 00 00 	mov    DWORD PTR [rsp+0x6c],0x0
+    211d:	00 
+    211e:	e9 f3 01 00 00       	jmp    2316 <MousePoll+0x239>
+    2123:	8b 54 24 6c          	mov    edx,DWORD PTR [rsp+0x6c]
+    2127:	48 89 d0             	mov    rax,rdx
+    212a:	48 c1 e0 02          	shl    rax,0x2
+    212e:	48 01 d0             	add    rax,rdx
+    2131:	48 c1 e0 03          	shl    rax,0x3
+    2135:	48 8d 15 e4 2e 00 00 	lea    rdx,[rip+0x2ee4]        # 5020 <g_mouse>
+    213c:	48 01 d0             	add    rax,rdx
+    213f:	48 89 44 24 60       	mov    QWORD PTR [rsp+0x60],rax
+    2144:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    2149:	0f b6 40 22          	movzx  eax,BYTE PTR [rax+0x22]
+    214d:	83 f0 01             	xor    eax,0x1
+    2150:	84 c0                	test   al,al
+    2152:	0f 85 b5 01 00 00    	jne    230d <MousePoll+0x230>
+    2158:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    215d:	0f b6 50 09          	movzx  edx,BYTE PTR [rax+0x9]
+    2161:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    2166:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    2169:	48 8d 4c 24 40       	lea    rcx,[rsp+0x40]
+    216e:	0f b6 d2             	movzx  edx,dl
+    2171:	49 89 c8             	mov    r8,rcx
+    2174:	48 89 c1             	mov    rcx,rax
+    2177:	e8 0c 07 00 00       	call   2888 <xhci_take_completion>
+    217c:	83 f0 01             	xor    eax,0x1
+    217f:	84 c0                	test   al,al
+    2181:	0f 85 86 01 00 00    	jne    230d <MousePoll+0x230>
+    2187:	0f b6 44 24 41       	movzx  eax,BYTE PTR [rsp+0x41]
+    218c:	3c 01                	cmp    al,0x1
+    218e:	74 0d                	je     219d <MousePoll+0xc0>
+    2190:	0f b6 44 24 41       	movzx  eax,BYTE PTR [rsp+0x41]
+    2195:	3c 0d                	cmp    al,0xd
+    2197:	0f 85 fe 00 00 00    	jne    229b <MousePoll+0x1be>
+    219d:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    21a2:	8b 40 0c             	mov    eax,DWORD PTR [rax+0xc]
+    21a5:	89 44 24 5c          	mov    DWORD PTR [rsp+0x5c],eax
+    21a9:	8b 44 24 44          	mov    eax,DWORD PTR [rsp+0x44]
+    21ad:	3b 44 24 5c          	cmp    eax,DWORD PTR [rsp+0x5c]
+    21b1:	73 10                	jae    21c3 <MousePoll+0xe6>
+    21b3:	8b 44 24 44          	mov    eax,DWORD PTR [rsp+0x44]
+    21b7:	8b 54 24 5c          	mov    edx,DWORD PTR [rsp+0x5c]
+    21bb:	29 c2                	sub    edx,eax
+    21bd:	89 54 24 68          	mov    DWORD PTR [rsp+0x68],edx
+    21c1:	eb 08                	jmp    21cb <MousePoll+0xee>
+    21c3:	c7 44 24 68 00 00 00 	mov    DWORD PTR [rsp+0x68],0x0
+    21ca:	00 
+    21cb:	48 c7 44 24 38 00 00 	mov    QWORD PTR [rsp+0x38],0x0
+    21d2:	00 00 
+    21d4:	8b 44 24 68          	mov    eax,DWORD PTR [rsp+0x68]
+    21d8:	ba 08 00 00 00       	mov    edx,0x8
+    21dd:	39 d0                	cmp    eax,edx
+    21df:	0f 47 c2             	cmova  eax,edx
+    21e2:	89 c1                	mov    ecx,eax
+    21e4:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    21e9:	48 8b 50 10          	mov    rdx,QWORD PTR [rax+0x10]
+    21ed:	48 8d 44 24 38       	lea    rax,[rsp+0x38]
+    21f2:	49 89 c8             	mov    r8,rcx
+    21f5:	48 89 c1             	mov    rcx,rax
+    21f8:	e8 33 06 00 00       	call   2830 <memcpy>
+    21fd:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    2202:	c6 40 21 00          	mov    BYTE PTR [rax+0x21],0x0
+    2206:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    220b:	48 8b 05 ee 2d 00 00 	mov    rax,QWORD PTR [rip+0x2dee]        # 5000 <__bss_start__>
+    2212:	48 89 c1             	mov    rcx,rax
+    2215:	e8 8f ee ff ff       	call   10a9 <hid_arm>
+    221a:	85 c0                	test   eax,eax
+    221c:	74 0d                	je     222b <MousePoll+0x14e>
+    221e:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    2223:	48 89 c1             	mov    rcx,rax
+    2226:	e8 32 fc ff ff       	call   1e5d <mouse_drop>
+    222b:	83 7c 24 68 02       	cmp    DWORD PTR [rsp+0x68],0x2
+    2230:	0f 86 da 00 00 00    	jbe    2310 <MousePoll+0x233>
+    2236:	e8 bd 05 00 00       	call   27f8 <HPETIsPresent>
+    223b:	84 c0                	test   al,al
+    223d:	74 07                	je     2246 <MousePoll+0x169>
+    223f:	e8 bc 05 00 00       	call   2800 <HPETNow>
+    2244:	eb 0a                	jmp    2250 <MousePoll+0x173>
+    2246:	b9 00 00 00 00       	mov    ecx,0x0
+    224b:	e8 c0 05 00 00       	call   2810 <PITInternalCount>
+    2250:	83 7c 24 68 03       	cmp    DWORD PTR [rsp+0x68],0x3
+    2255:	76 0b                	jbe    2262 <MousePoll+0x185>
+    2257:	0f b6 54 24 3b       	movzx  edx,BYTE PTR [rsp+0x3b]
+    225c:	44 0f be c2          	movsx  r8d,dl
+    2260:	eb 06                	jmp    2268 <MousePoll+0x18b>
+    2262:	41 b8 00 00 00 00    	mov    r8d,0x0
+    2268:	0f b6 54 24 3a       	movzx  edx,BYTE PTR [rsp+0x3a]
+    226d:	44 0f be ca          	movsx  r9d,dl
+    2271:	0f b6 54 24 39       	movzx  edx,BYTE PTR [rsp+0x39]
+    2276:	44 0f be d2          	movsx  r10d,dl
+    227a:	0f b6 54 24 38       	movzx  edx,BYTE PTR [rsp+0x38]
+    227f:	0f b6 d2             	movzx  edx,dl
+    2282:	48 8b 4c 24 60       	mov    rcx,QWORD PTR [rsp+0x60]
+    2287:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+    228c:	44 89 44 24 20       	mov    DWORD PTR [rsp+0x20],r8d
+    2291:	45 89 d0             	mov    r8d,r10d
+    2294:	e8 78 f7 ff ff       	call   1a11 <mouse_apply>
+    2299:	eb 75                	jmp    2310 <MousePoll+0x233>
+    229b:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    22a0:	0f b6 40 21          	movzx  eax,BYTE PTR [rax+0x21]
+    22a4:	8d 50 01             	lea    edx,[rax+0x1]
+    22a7:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    22ac:	88 50 21             	mov    BYTE PTR [rax+0x21],dl
+    22af:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    22b4:	0f b6 40 21          	movzx  eax,BYTE PTR [rax+0x21]
+    22b8:	3c 03                	cmp    al,0x3
+    22ba:	77 42                	ja     22fe <MousePoll+0x221>
+    22bc:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    22c1:	0f b6 48 09          	movzx  ecx,BYTE PTR [rax+0x9]
+    22c5:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    22ca:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+    22cd:	48 8b 05 2c 2d 00 00 	mov    rax,QWORD PTR [rip+0x2d2c]        # 5000 <__bss_start__>
+    22d4:	0f b6 c9             	movzx  ecx,cl
+    22d7:	41 89 c8             	mov    r8d,ecx
+    22da:	48 89 c1             	mov    rcx,rax
+    22dd:	e8 86 05 00 00       	call   2868 <xhci_recover_endpoint>
+    22e2:	85 c0                	test   eax,eax
+    22e4:	75 18                	jne    22fe <MousePoll+0x221>
+    22e6:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    22eb:	48 8b 05 0e 2d 00 00 	mov    rax,QWORD PTR [rip+0x2d0e]        # 5000 <__bss_start__>
+    22f2:	48 89 c1             	mov    rcx,rax
+    22f5:	e8 af ed ff ff       	call   10a9 <hid_arm>
+    22fa:	85 c0                	test   eax,eax
+    22fc:	74 13                	je     2311 <MousePoll+0x234>
+    22fe:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    2303:	48 89 c1             	mov    rcx,rax
+    2306:	e8 52 fb ff ff       	call   1e5d <mouse_drop>
+    230b:	eb 04                	jmp    2311 <MousePoll+0x234>
+    230d:	90                   	nop
+    230e:	eb 01                	jmp    2311 <MousePoll+0x234>
+    2310:	90                   	nop
+    2311:	83 44 24 6c 01       	add    DWORD PTR [rsp+0x6c],0x1
+    2316:	8b 05 a4 2d 00 00    	mov    eax,DWORD PTR [rip+0x2da4]        # 50c0 <g_nmouse>
+    231c:	39 44 24 6c          	cmp    DWORD PTR [rsp+0x6c],eax
+    2320:	0f 82 fd fd ff ff    	jb     2123 <MousePoll+0x46>
+    2326:	c6 05 cd 44 00 00 00 	mov    BYTE PTR [rip+0x44cd],0x0        # 67fa <g_polling>
+    232d:	eb 01                	jmp    2330 <MousePoll+0x253>
+    232f:	90                   	nop
+    2330:	48 83 c4 78          	add    rsp,0x78
+    2334:	c3                   	ret
+
+0000000000002335 <MouseFlush>:
+    2335:	48 83 ec 28          	sub    rsp,0x28
+    2339:	e8 9f fd ff ff       	call   20dd <MousePoll>
+    233e:	c7 05 dc 43 00 00 00 	mov    DWORD PTR [rip+0x43dc],0x0        # 6724 <g_qcount>
+    2345:	00 00 00 
+    2348:	8b 05 d6 43 00 00    	mov    eax,DWORD PTR [rip+0x43d6]        # 6724 <g_qcount>
+    234e:	89 05 cc 43 00 00    	mov    DWORD PTR [rip+0x43cc],eax        # 6720 <g_qhead>
+    2354:	90                   	nop
+    2355:	48 83 c4 28          	add    rsp,0x28
+    2359:	c3                   	ret
+
+000000000000235a <MouseSetBounds>:
+    235a:	48 83 ec 28          	sub    rsp,0x28
+    235e:	89 4c 24 30          	mov    DWORD PTR [rsp+0x30],ecx
+    2362:	89 54 24 38          	mov    DWORD PTR [rsp+0x38],edx
+    2366:	83 7c 24 30 00       	cmp    DWORD PTR [rsp+0x30],0x0
+    236b:	0f 84 83 00 00 00    	je     23f4 <MouseSetBounds+0x9a>
+    2371:	83 7c 24 38 00       	cmp    DWORD PTR [rsp+0x38],0x0
+    2376:	74 7c                	je     23f4 <MouseSetBounds+0x9a>
+    2378:	8b 44 24 30          	mov    eax,DWORD PTR [rsp+0x30]
+    237c:	85 c0                	test   eax,eax
+    237e:	78 09                	js     2389 <MouseSetBounds+0x2f>
+    2380:	8b 44 24 30          	mov    eax,DWORD PTR [rsp+0x30]
+    2384:	83 e8 01             	sub    eax,0x1
+    2387:	eb 05                	jmp    238e <MouseSetBounds+0x34>
+    2389:	b8 ff ff ff 7f       	mov    eax,0x7fffffff
+    238e:	89 05 9c 11 00 00    	mov    DWORD PTR [rip+0x119c],eax        # 3530 <g_maxx>
+    2394:	8b 44 24 38          	mov    eax,DWORD PTR [rsp+0x38]
+    2398:	85 c0                	test   eax,eax
+    239a:	78 09                	js     23a5 <MouseSetBounds+0x4b>
+    239c:	8b 44 24 38          	mov    eax,DWORD PTR [rsp+0x38]
+    23a0:	83 e8 01             	sub    eax,0x1
+    23a3:	eb 05                	jmp    23aa <MouseSetBounds+0x50>
+    23a5:	b8 ff ff ff 7f       	mov    eax,0x7fffffff
+    23aa:	89 05 84 11 00 00    	mov    DWORD PTR [rip+0x1184],eax        # 3534 <g_maxy>
+    23b0:	8b 15 7a 11 00 00    	mov    edx,DWORD PTR [rip+0x117a]        # 3530 <g_maxx>
+    23b6:	8b 05 08 2d 00 00    	mov    eax,DWORD PTR [rip+0x2d08]        # 50c4 <g_x>
+    23bc:	41 89 d0             	mov    r8d,edx
+    23bf:	ba 00 00 00 00       	mov    edx,0x0
+    23c4:	89 c1                	mov    ecx,eax
+    23c6:	e8 45 f4 ff ff       	call   1810 <clamp32>
+    23cb:	89 05 f3 2c 00 00    	mov    DWORD PTR [rip+0x2cf3],eax        # 50c4 <g_x>
+    23d1:	8b 15 5d 11 00 00    	mov    edx,DWORD PTR [rip+0x115d]        # 3534 <g_maxy>
+    23d7:	8b 05 eb 2c 00 00    	mov    eax,DWORD PTR [rip+0x2ceb]        # 50c8 <g_y>
+    23dd:	41 89 d0             	mov    r8d,edx
+    23e0:	ba 00 00 00 00       	mov    edx,0x0
+    23e5:	89 c1                	mov    ecx,eax
+    23e7:	e8 24 f4 ff ff       	call   1810 <clamp32>
+    23ec:	89 05 d6 2c 00 00    	mov    DWORD PTR [rip+0x2cd6],eax        # 50c8 <g_y>
+    23f2:	eb 01                	jmp    23f5 <MouseSetBounds+0x9b>
+    23f4:	90                   	nop
+    23f5:	48 83 c4 28          	add    rsp,0x28
+    23f9:	c3                   	ret
+
+00000000000023fa <MouseSetPosition>:
+    23fa:	48 83 ec 28          	sub    rsp,0x28
+    23fe:	89 4c 24 30          	mov    DWORD PTR [rsp+0x30],ecx
+    2402:	89 54 24 38          	mov    DWORD PTR [rsp+0x38],edx
+    2406:	8b 15 24 11 00 00    	mov    edx,DWORD PTR [rip+0x1124]        # 3530 <g_maxx>
+    240c:	8b 44 24 30          	mov    eax,DWORD PTR [rsp+0x30]
+    2410:	41 89 d0             	mov    r8d,edx
+    2413:	ba 00 00 00 00       	mov    edx,0x0
+    2418:	89 c1                	mov    ecx,eax
+    241a:	e8 f1 f3 ff ff       	call   1810 <clamp32>
+    241f:	89 05 9f 2c 00 00    	mov    DWORD PTR [rip+0x2c9f],eax        # 50c4 <g_x>
+    2425:	8b 15 09 11 00 00    	mov    edx,DWORD PTR [rip+0x1109]        # 3534 <g_maxy>
+    242b:	8b 44 24 38          	mov    eax,DWORD PTR [rsp+0x38]
+    242f:	41 89 d0             	mov    r8d,edx
+    2432:	ba 00 00 00 00       	mov    edx,0x0
+    2437:	89 c1                	mov    ecx,eax
+    2439:	e8 d2 f3 ff ff       	call   1810 <clamp32>
+    243e:	89 05 84 2c 00 00    	mov    DWORD PTR [rip+0x2c84],eax        # 50c8 <g_y>
+    2444:	90                   	nop
+    2445:	48 83 c4 28          	add    rsp,0x28
+    2449:	c3                   	ret
+
+000000000000244a <GetMouseX>:
+    244a:	48 83 ec 28          	sub    rsp,0x28
+    244e:	e8 8a fc ff ff       	call   20dd <MousePoll>
+    2453:	8b 05 6b 2c 00 00    	mov    eax,DWORD PTR [rip+0x2c6b]        # 50c4 <g_x>
+    2459:	48 83 c4 28          	add    rsp,0x28
+    245d:	c3                   	ret
+
+000000000000245e <GetMouseY>:
+    245e:	48 83 ec 28          	sub    rsp,0x28
+    2462:	e8 76 fc ff ff       	call   20dd <MousePoll>
+    2467:	8b 05 5b 2c 00 00    	mov    eax,DWORD PTR [rip+0x2c5b]        # 50c8 <g_y>
+    246d:	48 83 c4 28          	add    rsp,0x28
+    2471:	c3                   	ret
+
+0000000000002472 <GetLastMouseEvent>:
+    2472:	53                   	push   rbx
+    2473:	48 83 ec 20          	sub    rsp,0x20
+    2477:	48 89 4c 24 30       	mov    QWORD PTR [rsp+0x30],rcx
+    247c:	e8 5c fc ff ff       	call   20dd <MousePoll>
+    2481:	0f b6 05 70 43 00 00 	movzx  eax,BYTE PTR [rip+0x4370]        # 67f8 <g_have_last>
+    2488:	83 f0 01             	xor    eax,0x1
+    248b:	84 c0                	test   al,al
+    248d:	74 0a                	je     2499 <GetLastMouseEvent+0x27>
+    248f:	b8 00 00 00 00       	mov    eax,0x0
+    2494:	e9 8a 00 00 00       	jmp    2523 <GetLastMouseEvent+0xb1>
+    2499:	48 83 7c 24 30 00    	cmp    QWORD PTR [rsp+0x30],0x0
+    249f:	74 7d                	je     251e <GetLastMouseEvent+0xac>
+    24a1:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    24a6:	48 8b 0d 93 42 00 00 	mov    rcx,QWORD PTR [rip+0x4293]        # 6740 <g_last>
+    24ad:	48 8b 1d 94 42 00 00 	mov    rbx,QWORD PTR [rip+0x4294]        # 6748 <g_last+0x8>
+    24b4:	48 89 08             	mov    QWORD PTR [rax],rcx
+    24b7:	48 89 58 08          	mov    QWORD PTR [rax+0x8],rbx
+    24bb:	48 8b 0d 8e 42 00 00 	mov    rcx,QWORD PTR [rip+0x428e]        # 6750 <g_last+0x10>
+    24c2:	48 8b 1d 8f 42 00 00 	mov    rbx,QWORD PTR [rip+0x428f]        # 6758 <g_last+0x18>
+    24c9:	48 89 48 10          	mov    QWORD PTR [rax+0x10],rcx
+    24cd:	48 89 58 18          	mov    QWORD PTR [rax+0x18],rbx
+    24d1:	48 8b 0d 88 42 00 00 	mov    rcx,QWORD PTR [rip+0x4288]        # 6760 <g_last+0x20>
+    24d8:	48 8b 1d 89 42 00 00 	mov    rbx,QWORD PTR [rip+0x4289]        # 6768 <g_last+0x28>
+    24df:	48 89 48 20          	mov    QWORD PTR [rax+0x20],rcx
+    24e3:	48 89 58 28          	mov    QWORD PTR [rax+0x28],rbx
+    24e7:	48 8b 0d 82 42 00 00 	mov    rcx,QWORD PTR [rip+0x4282]        # 6770 <g_last+0x30>
+    24ee:	48 8b 1d 83 42 00 00 	mov    rbx,QWORD PTR [rip+0x4283]        # 6778 <g_last+0x38>
+    24f5:	48 89 48 30          	mov    QWORD PTR [rax+0x30],rcx
+    24f9:	48 89 58 38          	mov    QWORD PTR [rax+0x38],rbx
+    24fd:	48 8b 0d 7c 42 00 00 	mov    rcx,QWORD PTR [rip+0x427c]        # 6780 <g_last+0x40>
+    2504:	48 8b 1d 7d 42 00 00 	mov    rbx,QWORD PTR [rip+0x427d]        # 6788 <g_last+0x48>
+    250b:	48 89 48 40          	mov    QWORD PTR [rax+0x40],rcx
+    250f:	48 89 58 48          	mov    QWORD PTR [rax+0x48],rbx
+    2513:	48 8b 15 76 42 00 00 	mov    rdx,QWORD PTR [rip+0x4276]        # 6790 <g_last+0x50>
+    251a:	48 89 50 50          	mov    QWORD PTR [rax+0x50],rdx
+    251e:	b8 01 00 00 00       	mov    eax,0x1
+    2523:	48 83 c4 20          	add    rsp,0x20
+    2527:	5b                   	pop    rbx
+    2528:	c3                   	ret
+
+0000000000002529 <GetLastMouseClick>:
+    2529:	53                   	push   rbx
+    252a:	48 83 ec 20          	sub    rsp,0x20
+    252e:	48 89 4c 24 30       	mov    QWORD PTR [rsp+0x30],rcx
+    2533:	e8 a5 fb ff ff       	call   20dd <MousePoll>
+    2538:	0f b6 05 ba 42 00 00 	movzx  eax,BYTE PTR [rip+0x42ba]        # 67f9 <g_have_click>
+    253f:	83 f0 01             	xor    eax,0x1
+    2542:	84 c0                	test   al,al
+    2544:	74 0a                	je     2550 <GetLastMouseClick+0x27>
+    2546:	b8 00 00 00 00       	mov    eax,0x0
+    254b:	e9 8a 00 00 00       	jmp    25da <GetLastMouseClick+0xb1>
+    2550:	48 83 7c 24 30 00    	cmp    QWORD PTR [rsp+0x30],0x0
+    2556:	74 7d                	je     25d5 <GetLastMouseClick+0xac>
+    2558:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    255d:	48 8b 0d 3c 42 00 00 	mov    rcx,QWORD PTR [rip+0x423c]        # 67a0 <g_last_click>
+    2564:	48 8b 1d 3d 42 00 00 	mov    rbx,QWORD PTR [rip+0x423d]        # 67a8 <g_last_click+0x8>
+    256b:	48 89 08             	mov    QWORD PTR [rax],rcx
+    256e:	48 89 58 08          	mov    QWORD PTR [rax+0x8],rbx
+    2572:	48 8b 0d 37 42 00 00 	mov    rcx,QWORD PTR [rip+0x4237]        # 67b0 <g_last_click+0x10>
+    2579:	48 8b 1d 38 42 00 00 	mov    rbx,QWORD PTR [rip+0x4238]        # 67b8 <g_last_click+0x18>
+    2580:	48 89 48 10          	mov    QWORD PTR [rax+0x10],rcx
+    2584:	48 89 58 18          	mov    QWORD PTR [rax+0x18],rbx
+    2588:	48 8b 0d 31 42 00 00 	mov    rcx,QWORD PTR [rip+0x4231]        # 67c0 <g_last_click+0x20>
+    258f:	48 8b 1d 32 42 00 00 	mov    rbx,QWORD PTR [rip+0x4232]        # 67c8 <g_last_click+0x28>
+    2596:	48 89 48 20          	mov    QWORD PTR [rax+0x20],rcx
+    259a:	48 89 58 28          	mov    QWORD PTR [rax+0x28],rbx
+    259e:	48 8b 0d 2b 42 00 00 	mov    rcx,QWORD PTR [rip+0x422b]        # 67d0 <g_last_click+0x30>
+    25a5:	48 8b 1d 2c 42 00 00 	mov    rbx,QWORD PTR [rip+0x422c]        # 67d8 <g_last_click+0x38>
+    25ac:	48 89 48 30          	mov    QWORD PTR [rax+0x30],rcx
+    25b0:	48 89 58 38          	mov    QWORD PTR [rax+0x38],rbx
+    25b4:	48 8b 0d 25 42 00 00 	mov    rcx,QWORD PTR [rip+0x4225]        # 67e0 <g_last_click+0x40>
+    25bb:	48 8b 1d 26 42 00 00 	mov    rbx,QWORD PTR [rip+0x4226]        # 67e8 <g_last_click+0x48>
+    25c2:	48 89 48 40          	mov    QWORD PTR [rax+0x40],rcx
+    25c6:	48 89 58 48          	mov    QWORD PTR [rax+0x48],rbx
+    25ca:	48 8b 15 1f 42 00 00 	mov    rdx,QWORD PTR [rip+0x421f]        # 67f0 <g_last_click+0x50>
+    25d1:	48 89 50 50          	mov    QWORD PTR [rax+0x50],rdx
+    25d5:	b8 01 00 00 00       	mov    eax,0x1
+    25da:	48 83 c4 20          	add    rsp,0x20
+    25de:	5b                   	pop    rbx
+    25df:	c3                   	ret
+
+00000000000025e0 <GetMouseHoldTime>:
+    25e0:	48 83 ec 38          	sub    rsp,0x38
+    25e4:	88 4c 24 40          	mov    BYTE PTR [rsp+0x40],cl
+    25e8:	e8 f0 fa ff ff       	call   20dd <MousePoll>
+    25ed:	c7 44 24 2c 00 00 00 	mov    DWORD PTR [rsp+0x2c],0x0
+    25f4:	00 
+    25f5:	eb 73                	jmp    266a <GetMouseHoldTime+0x8a>
+    25f7:	0f b6 54 24 40       	movzx  edx,BYTE PTR [rsp+0x40]
+    25fc:	8b 44 24 2c          	mov    eax,DWORD PTR [rsp+0x2c]
+    2600:	89 c1                	mov    ecx,eax
+    2602:	d3 ea                	shr    edx,cl
+    2604:	89 d0                	mov    eax,edx
+    2606:	83 e0 01             	and    eax,0x1
+    2609:	85 c0                	test   eax,eax
+    260b:	74 58                	je     2665 <GetMouseHoldTime+0x85>
+    260d:	0f b6 05 b8 2a 00 00 	movzx  eax,BYTE PTR [rip+0x2ab8]        # 50cc <g_buttons>
+    2614:	0f b6 d0             	movzx  edx,al
+    2617:	8b 44 24 2c          	mov    eax,DWORD PTR [rsp+0x2c]
+    261b:	89 c1                	mov    ecx,eax
+    261d:	d3 ea                	shr    edx,cl
+    261f:	89 d0                	mov    eax,edx
+    2621:	83 e0 01             	and    eax,0x1
+    2624:	85 c0                	test   eax,eax
+    2626:	74 36                	je     265e <GetMouseHoldTime+0x7e>
+    2628:	e8 cb 01 00 00       	call   27f8 <HPETIsPresent>
+    262d:	84 c0                	test   al,al
+    262f:	74 07                	je     2638 <GetMouseHoldTime+0x58>
+    2631:	e8 ca 01 00 00       	call   2800 <HPETNow>
+    2636:	eb 0a                	jmp    2642 <GetMouseHoldTime+0x62>
+    2638:	b9 00 00 00 00       	mov    ecx,0x0
+    263d:	e8 ce 01 00 00       	call   2810 <PITInternalCount>
+    2642:	8b 54 24 2c          	mov    edx,DWORD PTR [rsp+0x2c]
+    2646:	48 8d 0c d5 00 00 00 	lea    rcx,[rdx*8+0x0]
+    264d:	00 
+    264e:	48 8d 15 8b 2a 00 00 	lea    rdx,[rip+0x2a8b]        # 50e0 <g_since>
+    2655:	48 8b 14 11          	mov    rdx,QWORD PTR [rcx+rdx*1]
+    2659:	48 29 d0             	sub    rax,rdx
+    265c:	eb 18                	jmp    2676 <GetMouseHoldTime+0x96>
+    265e:	b8 00 00 00 00       	mov    eax,0x0
+    2663:	eb 11                	jmp    2676 <GetMouseHoldTime+0x96>
+    2665:	83 44 24 2c 01       	add    DWORD PTR [rsp+0x2c],0x1
+    266a:	83 7c 24 2c 04       	cmp    DWORD PTR [rsp+0x2c],0x4
+    266f:	76 86                	jbe    25f7 <GetMouseHoldTime+0x17>
+    2671:	b8 00 00 00 00       	mov    eax,0x0
+    2676:	48 83 c4 38          	add    rsp,0x38
+    267a:	c3                   	ret
+
+000000000000267b <WaitMouseEvent>:
+    267b:	48 83 ec 38          	sub    rsp,0x38
+    267f:	48 89 4c 24 40       	mov    QWORD PTR [rsp+0x40],rcx
+    2684:	48 89 54 24 48       	mov    QWORD PTR [rsp+0x48],rdx
+    2689:	e8 6a 01 00 00       	call   27f8 <HPETIsPresent>
+    268e:	84 c0                	test   al,al
+    2690:	74 0c                	je     269e <WaitMouseEvent+0x23>
+    2692:	e8 69 01 00 00       	call   2800 <HPETNow>
+    2697:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+    269c:	eb 0f                	jmp    26ad <WaitMouseEvent+0x32>
+    269e:	b9 00 00 00 00       	mov    ecx,0x0
+    26a3:	e8 68 01 00 00       	call   2810 <PITInternalCount>
+    26a8:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+    26ad:	e8 2b fa ff ff       	call   20dd <MousePoll>
+    26b2:	8b 05 6c 40 00 00    	mov    eax,DWORD PTR [rip+0x406c]        # 6724 <g_qcount>
+    26b8:	85 c0                	test   eax,eax
+    26ba:	0f 84 a9 00 00 00    	je     2769 <WaitMouseEvent+0xee>
+    26c0:	48 83 7c 24 40 00    	cmp    QWORD PTR [rsp+0x40],0x0
+    26c6:	74 79                	je     2741 <WaitMouseEvent+0xc6>
+    26c8:	8b 15 52 40 00 00    	mov    edx,DWORD PTR [rip+0x4052]        # 6720 <g_qhead>
+    26ce:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    26d3:	89 d2                	mov    edx,edx
+    26d5:	48 6b d2 58          	imul   rdx,rdx,0x58
+    26d9:	48 8d 0d 40 2a 00 00 	lea    rcx,[rip+0x2a40]        # 5120 <g_queue>
+    26e0:	4c 8b 04 0a          	mov    r8,QWORD PTR [rdx+rcx*1]
+    26e4:	4c 8b 4c 0a 08       	mov    r9,QWORD PTR [rdx+rcx*1+0x8]
+    26e9:	4c 89 00             	mov    QWORD PTR [rax],r8
+    26ec:	4c 89 48 08          	mov    QWORD PTR [rax+0x8],r9
+    26f0:	4c 8b 44 0a 10       	mov    r8,QWORD PTR [rdx+rcx*1+0x10]
+    26f5:	4c 8b 4c 0a 18       	mov    r9,QWORD PTR [rdx+rcx*1+0x18]
+    26fa:	4c 89 40 10          	mov    QWORD PTR [rax+0x10],r8
+    26fe:	4c 89 48 18          	mov    QWORD PTR [rax+0x18],r9
+    2702:	4c 8b 44 0a 20       	mov    r8,QWORD PTR [rdx+rcx*1+0x20]
+    2707:	4c 8b 4c 0a 28       	mov    r9,QWORD PTR [rdx+rcx*1+0x28]
+    270c:	4c 89 40 20          	mov    QWORD PTR [rax+0x20],r8
+    2710:	4c 89 48 28          	mov    QWORD PTR [rax+0x28],r9
+    2714:	4c 8b 44 0a 30       	mov    r8,QWORD PTR [rdx+rcx*1+0x30]
+    2719:	4c 8b 4c 0a 38       	mov    r9,QWORD PTR [rdx+rcx*1+0x38]
+    271e:	4c 89 40 30          	mov    QWORD PTR [rax+0x30],r8
+    2722:	4c 89 48 38          	mov    QWORD PTR [rax+0x38],r9
+    2726:	4c 8b 44 0a 40       	mov    r8,QWORD PTR [rdx+rcx*1+0x40]
+    272b:	4c 8b 4c 0a 48       	mov    r9,QWORD PTR [rdx+rcx*1+0x48]
+    2730:	4c 89 40 40          	mov    QWORD PTR [rax+0x40],r8
+    2734:	4c 89 48 48          	mov    QWORD PTR [rax+0x48],r9
+    2738:	48 8b 54 0a 50       	mov    rdx,QWORD PTR [rdx+rcx*1+0x50]
+    273d:	48 89 50 50          	mov    QWORD PTR [rax+0x50],rdx
+    2741:	8b 05 d9 3f 00 00    	mov    eax,DWORD PTR [rip+0x3fd9]        # 6720 <g_qhead>
+    2747:	83 c0 01             	add    eax,0x1
+    274a:	83 e0 3f             	and    eax,0x3f
+    274d:	89 05 cd 3f 00 00    	mov    DWORD PTR [rip+0x3fcd],eax        # 6720 <g_qhead>
+    2753:	8b 05 cb 3f 00 00    	mov    eax,DWORD PTR [rip+0x3fcb]        # 6724 <g_qcount>
+    2759:	83 e8 01             	sub    eax,0x1
+    275c:	89 05 c2 3f 00 00    	mov    DWORD PTR [rip+0x3fc2],eax        # 6724 <g_qcount>
+    2762:	b8 01 00 00 00       	mov    eax,0x1
+    2767:	eb 6c                	jmp    27d5 <WaitMouseEvent+0x15a>
+    2769:	e8 16 f9 ff ff       	call   2084 <MouseCount>
+    276e:	85 c0                	test   eax,eax
+    2770:	75 07                	jne    2779 <WaitMouseEvent+0xfe>
+    2772:	b8 00 00 00 00       	mov    eax,0x0
+    2777:	eb 5c                	jmp    27d5 <WaitMouseEvent+0x15a>
+    2779:	48 83 7c 24 48 00    	cmp    QWORD PTR [rsp+0x48],0x0
+    277f:	74 2d                	je     27ae <WaitMouseEvent+0x133>
+    2781:	e8 72 00 00 00       	call   27f8 <HPETIsPresent>
+    2786:	84 c0                	test   al,al
+    2788:	74 07                	je     2791 <WaitMouseEvent+0x116>
+    278a:	e8 71 00 00 00       	call   2800 <HPETNow>
+    278f:	eb 0a                	jmp    279b <WaitMouseEvent+0x120>
+    2791:	b9 00 00 00 00       	mov    ecx,0x0
+    2796:	e8 75 00 00 00       	call   2810 <PITInternalCount>
+    279b:	48 2b 44 24 28       	sub    rax,QWORD PTR [rsp+0x28]
+    27a0:	48 3b 44 24 48       	cmp    rax,QWORD PTR [rsp+0x48]
+    27a5:	72 07                	jb     27ae <WaitMouseEvent+0x133>
+    27a7:	b8 00 00 00 00       	mov    eax,0x0
+    27ac:	eb 27                	jmp    27d5 <WaitMouseEvent+0x15a>
+    27ae:	e8 45 00 00 00       	call   27f8 <HPETIsPresent>
+    27b3:	84 c0                	test   al,al
+    27b5:	74 0f                	je     27c6 <WaitMouseEvent+0x14b>
+    27b7:	b9 40 0d 03 00       	mov    ecx,0x30d40
+    27bc:	e8 2f 00 00 00       	call   27f0 <HPETDelayNS>
+    27c1:	e9 e7 fe ff ff       	jmp    26ad <WaitMouseEvent+0x32>
+    27c6:	b9 40 0d 03 00       	mov    ecx,0x30d40
+    27cb:	e8 48 00 00 00       	call   2818 <SleepNS>
+    27d0:	e9 d8 fe ff ff       	jmp    26ad <WaitMouseEvent+0x32>
+    27d5:	48 83 c4 38          	add    rsp,0x38
+    27d9:	c3                   	ret
+    27da:	90                   	nop
+    27db:	90                   	nop
+    27dc:	90                   	nop
+    27dd:	90                   	nop
+    27de:	90                   	nop
+    27df:	90                   	nop
+
+00000000000027e0 <AllocatePages>:
+    27e0:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8100 <__IAT_start__>
+    27e6:	90                   	nop
+    27e7:	90                   	nop
+
+00000000000027e8 <FreePages>:
+    27e8:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8108 <__imp_FreePages>
+    27ee:	90                   	nop
+    27ef:	90                   	nop
+
+00000000000027f0 <HPETDelayNS>:
+    27f0:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8110 <__imp_HPETDelayNS>
+    27f6:	90                   	nop
+    27f7:	90                   	nop
+
+00000000000027f8 <HPETIsPresent>:
+    27f8:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8118 <__imp_HPETIsPresent>
+    27fe:	90                   	nop
+    27ff:	90                   	nop
+
+0000000000002800 <HPETNow>:
+    2800:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8120 <__imp_HPETNow>
+    2806:	90                   	nop
+    2807:	90                   	nop
+
+0000000000002808 <MapPhysical>:
+    2808:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8128 <__imp_MapPhysical>
+    280e:	90                   	nop
+    280f:	90                   	nop
+
+0000000000002810 <PITInternalCount>:
+    2810:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8130 <__imp_PITInternalCount>
+    2816:	90                   	nop
+    2817:	90                   	nop
+
+0000000000002818 <SleepNS>:
+    2818:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8138 <__imp_SleepNS>
+    281e:	90                   	nop
+    281f:	90                   	nop
+
+0000000000002820 <_DebugPrintf>:
+    2820:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8140 <__imp__DebugPrintf>
+    2826:	90                   	nop
+    2827:	90                   	nop
+
+0000000000002828 <mcalloc>:
+    2828:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8148 <__imp_mcalloc>
+    282e:	90                   	nop
+    282f:	90                   	nop
+
+0000000000002830 <memcpy>:
+    2830:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8150 <__imp_memcpy>
+    2836:	90                   	nop
+    2837:	90                   	nop
+
+0000000000002838 <memset>:
+    2838:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8158 <__imp_memset>
+    283e:	90                   	nop
+    283f:	90                   	nop
+
+0000000000002840 <mfree>:
+    2840:	ff 25 1a 59 00 00    	jmp    QWORD PTR [rip+0x591a]        # 8160 <__imp_mfree>
+    2846:	90                   	nop
+    2847:	90                   	nop
+
+0000000000002848 <xhci_configure_endpoint>:
+    2848:	ff 25 22 59 00 00    	jmp    QWORD PTR [rip+0x5922]        # 8170 <__imp_xhci_configure_endpoint>
+    284e:	90                   	nop
+    284f:	90                   	nop
+
+0000000000002850 <xhci_control_transfer>:
+    2850:	ff 25 22 59 00 00    	jmp    QWORD PTR [rip+0x5922]        # 8178 <__imp_xhci_control_transfer>
+    2856:	90                   	nop
+    2857:	90                   	nop
+
+0000000000002858 <xhci_get_descriptor>:
+    2858:	ff 25 22 59 00 00    	jmp    QWORD PTR [rip+0x5922]        # 8180 <__imp_xhci_get_descriptor>
+    285e:	90                   	nop
+    285f:	90                   	nop
+
+0000000000002860 <xhci_poll_events>:
+    2860:	ff 25 22 59 00 00    	jmp    QWORD PTR [rip+0x5922]        # 8188 <__imp_xhci_poll_events>
+    2866:	90                   	nop
+    2867:	90                   	nop
+
+0000000000002868 <xhci_recover_endpoint>:
+    2868:	ff 25 22 59 00 00    	jmp    QWORD PTR [rip+0x5922]        # 8190 <__imp_xhci_recover_endpoint>
+    286e:	90                   	nop
+    286f:	90                   	nop
+
+0000000000002870 <xhci_scan_ports>:
+    2870:	ff 25 22 59 00 00    	jmp    QWORD PTR [rip+0x5922]        # 8198 <__imp_xhci_scan_ports>
+    2876:	90                   	nop
+    2877:	90                   	nop
+
+0000000000002878 <xhci_set_configuration>:
+    2878:	ff 25 22 59 00 00    	jmp    QWORD PTR [rip+0x5922]        # 81a0 <__imp_xhci_set_configuration>
+    287e:	90                   	nop
+    287f:	90                   	nop
+
+0000000000002880 <xhci_submit>:
+    2880:	ff 25 22 59 00 00    	jmp    QWORD PTR [rip+0x5922]        # 81a8 <__imp_xhci_submit>
+    2886:	90                   	nop
+    2887:	90                   	nop
+
+0000000000002888 <xhci_take_completion>:
+    2888:	ff 25 22 59 00 00    	jmp    QWORD PTR [rip+0x5922]        # 81b0 <__imp_xhci_take_completion>
+    288e:	90                   	nop
+    288f:	90                   	nop

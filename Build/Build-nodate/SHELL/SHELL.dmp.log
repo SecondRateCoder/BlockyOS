@@ -1,0 +1,2781 @@
+
+C:/GitHub/BlockyOS/Build/Build-nodate/root-part/Shell.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001000 <GetCmd>:
+    1000:	48 83 ec 38          	sub    rsp,0x38
+    1004:	48 89 4c 24 40       	mov    QWORD PTR [rsp+0x40],rcx
+    1009:	48 c7 44 24 28 00 00 	mov    QWORD PTR [rsp+0x28],0x0
+    1010:	00 00 
+    1012:	eb 47                	jmp    105b <GetCmd+0x5b>
+    1014:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    1019:	48 69 c0 e8 00 00 00 	imul   rax,rax,0xe8
+    1020:	48 8d 15 79 32 00 00 	lea    rdx,[rip+0x3279]        # 42a0 <CommandList>
+    1027:	48 8b 04 10          	mov    rax,QWORD PTR [rax+rdx*1]
+    102b:	48 8b 54 24 40       	mov    rdx,QWORD PTR [rsp+0x40]
+    1030:	48 89 c1             	mov    rcx,rax
+    1033:	e8 d0 29 00 00       	call   3a08 <strcmp>
+    1038:	48 85 c0             	test   rax,rax
+    103b:	75 18                	jne    1055 <GetCmd+0x55>
+    103d:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    1042:	48 69 c0 e8 00 00 00 	imul   rax,rax,0xe8
+    1049:	48 8d 15 50 32 00 00 	lea    rdx,[rip+0x3250]        # 42a0 <CommandList>
+    1050:	48 01 d0             	add    rax,rdx
+    1053:	eb 19                	jmp    106e <GetCmd+0x6e>
+    1055:	48 83 44 24 28 01    	add    QWORD PTR [rsp+0x28],0x1
+    105b:	b8 09 00 00 00       	mov    eax,0x9
+    1060:	89 c0                	mov    eax,eax
+    1062:	48 39 44 24 28       	cmp    QWORD PTR [rsp+0x28],rax
+    1067:	72 ab                	jb     1014 <GetCmd+0x14>
+    1069:	b8 00 00 00 00       	mov    eax,0x0
+    106e:	48 83 c4 38          	add    rsp,0x38
+    1072:	c3                   	ret
+
+0000000000001073 <ResolveData>:
+    1073:	48 83 ec 48          	sub    rsp,0x48
+    1077:	48 89 4c 24 50       	mov    QWORD PTR [rsp+0x50],rcx
+    107c:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1081:	48 89 c1             	mov    rcx,rax
+    1084:	e8 87 29 00 00       	call   3a10 <strdup>
+    1089:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    108e:	e9 19 01 00 00       	jmp    11ac <ResolveData+0x139>
+    1093:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1098:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    109b:	3c 25                	cmp    al,0x25
+    109d:	0f 85 03 01 00 00    	jne    11a6 <ResolveData+0x133>
+    10a3:	48 8d 15 ea 46 00 00 	lea    rdx,[rip+0x46ea]        # 5794 <TotalCommands+0x610>
+    10aa:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    10af:	41 b8 03 00 00 00    	mov    r8d,0x3
+    10b5:	48 89 c1             	mov    rcx,rax
+    10b8:	e8 63 29 00 00       	call   3a20 <strncmp>
+    10bd:	48 85 c0             	test   rax,rax
+    10c0:	0f 85 e0 00 00 00    	jne    11a6 <ResolveData+0x133>
+    10c6:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    10cb:	48 83 c0 03          	add    rax,0x3
+    10cf:	48 89 44 24 20       	mov    QWORD PTR [rsp+0x20],rax
+    10d4:	48 8b 44 24 20       	mov    rax,QWORD PTR [rsp+0x20]
+    10d9:	48 83 c0 01          	add    rax,0x1
+    10dd:	48 89 44 24 30       	mov    QWORD PTR [rsp+0x30],rax
+    10e2:	48 8b 44 24 20       	mov    rax,QWORD PTR [rsp+0x20]
+    10e7:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    10ea:	3c 22                	cmp    al,0x22
+    10ec:	75 20                	jne    110e <ResolveData+0x9b>
+    10ee:	eb 06                	jmp    10f6 <ResolveData+0x83>
+    10f0:	48 83 44 24 30 01    	add    QWORD PTR [rsp+0x30],0x1
+    10f6:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    10fb:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    10fe:	84 c0                	test   al,al
+    1100:	74 0c                	je     110e <ResolveData+0x9b>
+    1102:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    1107:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    110a:	3c 22                	cmp    al,0x22
+    110c:	75 e2                	jne    10f0 <ResolveData+0x7d>
+    110e:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    1113:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1116:	3c 22                	cmp    al,0x22
+    1118:	0f 85 88 00 00 00    	jne    11a6 <ResolveData+0x133>
+    111e:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    1123:	c6 00 00             	mov    BYTE PTR [rax],0x0
+    1126:	48 c7 44 24 28 00 00 	mov    QWORD PTR [rsp+0x28],0x0
+    112d:	00 00 
+    112f:	eb 66                	jmp    1197 <ResolveData+0x124>
+    1131:	48 8b 0d c8 4e 00 00 	mov    rcx,QWORD PTR [rip+0x4ec8]        # 6000 <__bss_start__>
+    1138:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    113d:	48 89 d0             	mov    rax,rdx
+    1140:	48 01 c0             	add    rax,rax
+    1143:	48 01 d0             	add    rax,rdx
+    1146:	48 c1 e0 03          	shl    rax,0x3
+    114a:	48 01 c8             	add    rax,rcx
+    114d:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1150:	48 8b 54 24 20       	mov    rdx,QWORD PTR [rsp+0x20]
+    1155:	48 89 c1             	mov    rcx,rax
+    1158:	e8 ab 28 00 00       	call   3a08 <strcmp>
+    115d:	48 85 c0             	test   rax,rax
+    1160:	75 2f                	jne    1191 <ResolveData+0x11e>
+    1162:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1167:	48 89 c1             	mov    rcx,rax
+    116a:	e8 89 28 00 00       	call   39f8 <mfree>
+    116f:	48 8b 0d 8a 4e 00 00 	mov    rcx,QWORD PTR [rip+0x4e8a]        # 6000 <__bss_start__>
+    1176:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    117b:	48 89 d0             	mov    rax,rdx
+    117e:	48 01 c0             	add    rax,rax
+    1181:	48 01 d0             	add    rax,rdx
+    1184:	48 c1 e0 03          	shl    rax,0x3
+    1188:	48 01 c8             	add    rax,rcx
+    118b:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    118f:	eb 3d                	jmp    11ce <ResolveData+0x15b>
+    1191:	48 83 44 24 28 01    	add    QWORD PTR [rsp+0x28],0x1
+    1197:	8b 05 6b 4e 00 00    	mov    eax,DWORD PTR [rip+0x4e6b]        # 6008 <ObjectCount>
+    119d:	89 c0                	mov    eax,eax
+    119f:	48 39 44 24 28       	cmp    QWORD PTR [rsp+0x28],rax
+    11a4:	72 8b                	jb     1131 <ResolveData+0xbe>
+    11a6:	48 83 44 24 38 01    	add    QWORD PTR [rsp+0x38],0x1
+    11ac:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    11b1:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    11b4:	84 c0                	test   al,al
+    11b6:	0f 85 d7 fe ff ff    	jne    1093 <ResolveData+0x20>
+    11bc:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    11c1:	48 89 c1             	mov    rcx,rax
+    11c4:	e8 2f 28 00 00       	call   39f8 <mfree>
+    11c9:	b8 00 00 00 00       	mov    eax,0x0
+    11ce:	48 83 c4 48          	add    rsp,0x48
+    11d2:	c3                   	ret
+
+00000000000011d3 <ParseComamndString>:
+    11d3:	48 81 ec b8 00 00 00 	sub    rsp,0xb8
+    11da:	48 89 8c 24 c0 00 00 	mov    QWORD PTR [rsp+0xc0],rcx
+    11e1:	00 
+    11e2:	48 89 94 24 c8 00 00 	mov    QWORD PTR [rsp+0xc8],rdx
+    11e9:	00 
+    11ea:	48 8d 05 a7 45 00 00 	lea    rax,[rip+0x45a7]        # 5798 <TotalCommands+0x614>
+    11f1:	48 89 c1             	mov    rcx,rax
+    11f4:	e8 df 27 00 00       	call   39d8 <_DebugPrintf>
+    11f9:	48 8d 15 aa 45 00 00 	lea    rdx,[rip+0x45aa]        # 57aa <TotalCommands+0x626>
+    1200:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    1207:	00 
+    1208:	41 b8 01 00 00 00    	mov    r8d,0x1
+    120e:	48 89 c1             	mov    rcx,rax
+    1211:	e8 1a 28 00 00       	call   3a30 <strtok_i>
+    1216:	48 89 84 24 98 00 00 	mov    QWORD PTR [rsp+0x98],rax
+    121d:	00 
+    121e:	48 8b 84 24 98 00 00 	mov    rax,QWORD PTR [rsp+0x98]
+    1225:	00 
+    1226:	48 89 c1             	mov    rcx,rax
+    1229:	e8 0a 28 00 00       	call   3a38 <strtok_k>
+    122e:	48 89 84 24 90 00 00 	mov    QWORD PTR [rsp+0x90],rax
+    1235:	00 
+    1236:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    123d:	00 
+    123e:	48 8d 0d 68 45 00 00 	lea    rcx,[rip+0x4568]        # 57ad <TotalCommands+0x629>
+    1245:	48 89 c2             	mov    rdx,rax
+    1248:	e8 8b 27 00 00       	call   39d8 <_DebugPrintf>
+    124d:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    1254:	00 
+    1255:	48 89 c1             	mov    rcx,rax
+    1258:	e8 a3 fd ff ff       	call   1000 <GetCmd>
+    125d:	48 89 84 24 88 00 00 	mov    QWORD PTR [rsp+0x88],rax
+    1264:	00 
+    1265:	48 83 bc 24 88 00 00 	cmp    QWORD PTR [rsp+0x88],0x0
+    126c:	00 00 
+    126e:	75 5f                	jne    12cf <ParseComamndString+0xfc>
+    1270:	b8 ff ff ff ff       	mov    eax,0xffffffff
+    1275:	48 89 c2             	mov    rdx,rax
+    1278:	b9 ff ff 00 00       	mov    ecx,0xffff
+    127d:	e8 4e 27 00 00       	call   39d0 <GetTrueRandomRange64>
+    1282:	48 89 c2             	mov    rdx,rax
+    1285:	48 8d 0d 2c 45 00 00 	lea    rcx,[rip+0x452c]        # 57b8 <TotalCommands+0x634>
+    128c:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    1293:	00 
+    1294:	48 89 44 24 20       	mov    QWORD PTR [rsp+0x20],rax
+    1299:	49 89 c9             	mov    r9,rcx
+    129c:	41 b8 01 00 00 00    	mov    r8d,0x1
+    12a2:	b9 ff 00 00 00       	mov    ecx,0xff
+    12a7:	e8 9c 26 00 00       	call   3948 <ERRORPrintf>
+    12ac:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    12b3:	00 
+    12b4:	c7 00 ff 00 00 00    	mov    DWORD PTR [rax],0xff
+    12ba:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    12c1:	00 
+    12c2:	48 c7 40 08 00 00 00 	mov    QWORD PTR [rax+0x8],0x0
+    12c9:	00 
+    12ca:	e9 2a 04 00 00       	jmp    16f9 <ParseComamndString+0x526>
+    12cf:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    12d6:	00 
+    12d7:	0f b6 80 d8 00 00 00 	movzx  eax,BYTE PTR [rax+0xd8]
+    12de:	0f b6 c0             	movzx  eax,al
+    12e1:	ba 08 00 00 00       	mov    edx,0x8
+    12e6:	48 89 c1             	mov    rcx,rax
+    12e9:	e8 f2 26 00 00       	call   39e0 <mcalloc>
+    12ee:	48 89 84 24 80 00 00 	mov    QWORD PTR [rsp+0x80],rax
+    12f5:	00 
+    12f6:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    12fd:	00 
+    12fe:	0f b6 80 d8 00 00 00 	movzx  eax,BYTE PTR [rax+0xd8]
+    1305:	0f b6 c0             	movzx  eax,al
+    1308:	ba 01 00 00 00       	mov    edx,0x1
+    130d:	48 89 c1             	mov    rcx,rax
+    1310:	e8 cb 26 00 00       	call   39e0 <mcalloc>
+    1315:	48 89 44 24 78       	mov    QWORD PTR [rsp+0x78],rax
+    131a:	48 c7 84 24 a8 00 00 	mov    QWORD PTR [rsp+0xa8],0x0
+    1321:	00 00 00 00 00 
+    1326:	e9 4e 02 00 00       	jmp    1579 <ParseComamndString+0x3a6>
+    132b:	48 8b 84 24 98 00 00 	mov    rax,QWORD PTR [rsp+0x98]
+    1332:	00 
+    1333:	48 89 c1             	mov    rcx,rax
+    1336:	e8 fd 26 00 00       	call   3a38 <strtok_k>
+    133b:	48 89 44 24 70       	mov    QWORD PTR [rsp+0x70],rax
+    1340:	48 8b 8c 24 88 00 00 	mov    rcx,QWORD PTR [rsp+0x88]
+    1347:	00 
+    1348:	48 8b 94 24 a8 00 00 	mov    rdx,QWORD PTR [rsp+0xa8]
+    134f:	00 
+    1350:	48 89 d0             	mov    rax,rdx
+    1353:	48 01 c0             	add    rax,rax
+    1356:	48 01 d0             	add    rax,rdx
+    1359:	48 c1 e0 03          	shl    rax,0x3
+    135d:	48 01 c8             	add    rax,rcx
+    1360:	48 83 c0 18          	add    rax,0x18
+    1364:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1367:	48 8b 54 24 70       	mov    rdx,QWORD PTR [rsp+0x70]
+    136c:	48 89 c1             	mov    rcx,rax
+    136f:	e8 94 26 00 00       	call   3a08 <strcmp>
+    1374:	48 85 c0             	test   rax,rax
+    1377:	0f 85 f3 01 00 00    	jne    1570 <ParseComamndString+0x39d>
+    137d:	48 8b 54 24 78       	mov    rdx,QWORD PTR [rsp+0x78]
+    1382:	48 8b 84 24 a8 00 00 	mov    rax,QWORD PTR [rsp+0xa8]
+    1389:	00 
+    138a:	48 01 d0             	add    rax,rdx
+    138d:	c6 00 01             	mov    BYTE PTR [rax],0x1
+    1390:	48 8b 8c 24 88 00 00 	mov    rcx,QWORD PTR [rsp+0x88]
+    1397:	00 
+    1398:	48 8b 94 24 a8 00 00 	mov    rdx,QWORD PTR [rsp+0xa8]
+    139f:	00 
+    13a0:	48 89 d0             	mov    rax,rdx
+    13a3:	48 01 c0             	add    rax,rax
+    13a6:	48 01 d0             	add    rax,rdx
+    13a9:	48 c1 e0 03          	shl    rax,0x3
+    13ad:	48 01 c8             	add    rax,rcx
+    13b0:	48 83 c0 28          	add    rax,0x28
+    13b4:	8b 00                	mov    eax,DWORD PTR [rax]
+    13b6:	83 f8 03             	cmp    eax,0x3
+    13b9:	0f 84 14 01 00 00    	je     14d3 <ParseComamndString+0x300>
+    13bf:	83 f8 03             	cmp    eax,0x3
+    13c2:	0f 87 66 01 00 00    	ja     152e <ParseComamndString+0x35b>
+    13c8:	83 f8 02             	cmp    eax,0x2
+    13cb:	0f 84 db 00 00 00    	je     14ac <ParseComamndString+0x2d9>
+    13d1:	83 f8 02             	cmp    eax,0x2
+    13d4:	0f 87 54 01 00 00    	ja     152e <ParseComamndString+0x35b>
+    13da:	85 c0                	test   eax,eax
+    13dc:	74 0a                	je     13e8 <ParseComamndString+0x215>
+    13de:	83 f8 01             	cmp    eax,0x1
+    13e1:	74 63                	je     1446 <ParseComamndString+0x273>
+    13e3:	e9 46 01 00 00       	jmp    152e <ParseComamndString+0x35b>
+    13e8:	48 8b 84 24 98 00 00 	mov    rax,QWORD PTR [rsp+0x98]
+    13ef:	00 
+    13f0:	48 89 c1             	mov    rcx,rax
+    13f3:	e8 40 26 00 00       	call   3a38 <strtok_k>
+    13f8:	48 89 44 24 48       	mov    QWORD PTR [rsp+0x48],rax
+    13fd:	48 8b 44 24 48       	mov    rax,QWORD PTR [rsp+0x48]
+    1402:	48 89 c1             	mov    rcx,rax
+    1405:	e8 69 fc ff ff       	call   1073 <ResolveData>
+    140a:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    140f:	48 83 7c 24 40 00    	cmp    QWORD PTR [rsp+0x40],0x0
+    1415:	74 07                	je     141e <ParseComamndString+0x24b>
+    1417:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    141c:	eb 05                	jmp    1423 <ParseComamndString+0x250>
+    141e:	48 8b 44 24 48       	mov    rax,QWORD PTR [rsp+0x48]
+    1423:	48 8b 94 24 a8 00 00 	mov    rdx,QWORD PTR [rsp+0xa8]
+    142a:	00 
+    142b:	48 8d 0c d5 00 00 00 	lea    rcx,[rdx*8+0x0]
+    1432:	00 
+    1433:	48 8b 94 24 80 00 00 	mov    rdx,QWORD PTR [rsp+0x80]
+    143a:	00 
+    143b:	48 01 ca             	add    rdx,rcx
+    143e:	48 89 02             	mov    QWORD PTR [rdx],rax
+    1441:	e9 2a 01 00 00       	jmp    1570 <ParseComamndString+0x39d>
+    1446:	48 8b 84 24 98 00 00 	mov    rax,QWORD PTR [rsp+0x98]
+    144d:	00 
+    144e:	48 89 c1             	mov    rcx,rax
+    1451:	e8 e2 25 00 00       	call   3a38 <strtok_k>
+    1456:	48 89 44 24 58       	mov    QWORD PTR [rsp+0x58],rax
+    145b:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    1460:	48 89 c1             	mov    rcx,rax
+    1463:	e8 0b fc ff ff       	call   1073 <ResolveData>
+    1468:	48 89 44 24 50       	mov    QWORD PTR [rsp+0x50],rax
+    146d:	48 83 7c 24 50 00    	cmp    QWORD PTR [rsp+0x50],0x0
+    1473:	74 07                	je     147c <ParseComamndString+0x2a9>
+    1475:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    147a:	eb 05                	jmp    1481 <ParseComamndString+0x2ae>
+    147c:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    1481:	48 89 c1             	mov    rcx,rax
+    1484:	e8 b7 25 00 00       	call   3a40 <tolonglong>
+    1489:	48 8b 94 24 a8 00 00 	mov    rdx,QWORD PTR [rsp+0xa8]
+    1490:	00 
+    1491:	48 8d 0c d5 00 00 00 	lea    rcx,[rdx*8+0x0]
+    1498:	00 
+    1499:	48 8b 94 24 80 00 00 	mov    rdx,QWORD PTR [rsp+0x80]
+    14a0:	00 
+    14a1:	48 01 ca             	add    rdx,rcx
+    14a4:	48 89 02             	mov    QWORD PTR [rdx],rax
+    14a7:	e9 c4 00 00 00       	jmp    1570 <ParseComamndString+0x39d>
+    14ac:	48 8b 84 24 a8 00 00 	mov    rax,QWORD PTR [rsp+0xa8]
+    14b3:	00 
+    14b4:	48 8d 14 c5 00 00 00 	lea    rdx,[rax*8+0x0]
+    14bb:	00 
+    14bc:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    14c3:	00 
+    14c4:	48 01 d0             	add    rax,rdx
+    14c7:	48 c7 00 01 00 00 00 	mov    QWORD PTR [rax],0x1
+    14ce:	e9 9d 00 00 00       	jmp    1570 <ParseComamndString+0x39d>
+    14d3:	48 8b 84 24 98 00 00 	mov    rax,QWORD PTR [rsp+0x98]
+    14da:	00 
+    14db:	48 89 c1             	mov    rcx,rax
+    14de:	e8 45 25 00 00       	call   3a28 <strtok_ff>
+    14e3:	48 89 44 24 68       	mov    QWORD PTR [rsp+0x68],rax
+    14e8:	48 8b 44 24 68       	mov    rax,QWORD PTR [rsp+0x68]
+    14ed:	48 89 c1             	mov    rcx,rax
+    14f0:	e8 7e fb ff ff       	call   1073 <ResolveData>
+    14f5:	48 89 44 24 60       	mov    QWORD PTR [rsp+0x60],rax
+    14fa:	48 83 7c 24 60 00    	cmp    QWORD PTR [rsp+0x60],0x0
+    1500:	74 07                	je     1509 <ParseComamndString+0x336>
+    1502:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    1507:	eb 05                	jmp    150e <ParseComamndString+0x33b>
+    1509:	48 8b 44 24 68       	mov    rax,QWORD PTR [rsp+0x68]
+    150e:	48 8b 94 24 a8 00 00 	mov    rdx,QWORD PTR [rsp+0xa8]
+    1515:	00 
+    1516:	48 8d 0c d5 00 00 00 	lea    rcx,[rdx*8+0x0]
+    151d:	00 
+    151e:	48 8b 94 24 80 00 00 	mov    rdx,QWORD PTR [rsp+0x80]
+    1525:	00 
+    1526:	48 01 ca             	add    rdx,rcx
+    1529:	48 89 02             	mov    QWORD PTR [rdx],rax
+    152c:	eb 42                	jmp    1570 <ParseComamndString+0x39d>
+    152e:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1535:	00 
+    1536:	48 89 c1             	mov    rcx,rax
+    1539:	e8 ba 24 00 00       	call   39f8 <mfree>
+    153e:	48 8d 05 b1 42 00 00 	lea    rax,[rip+0x42b1]        # 57f6 <TotalCommands+0x672>
+    1545:	48 89 c1             	mov    rcx,rax
+    1548:	e8 8b 24 00 00       	call   39d8 <_DebugPrintf>
+    154d:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    1554:	00 
+    1555:	c7 00 ff 00 00 00    	mov    DWORD PTR [rax],0xff
+    155b:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    1562:	00 
+    1563:	48 c7 40 08 00 00 00 	mov    QWORD PTR [rax+0x8],0x0
+    156a:	00 
+    156b:	e9 89 01 00 00       	jmp    16f9 <ParseComamndString+0x526>
+    1570:	48 83 84 24 a8 00 00 	add    QWORD PTR [rsp+0xa8],0x1
+    1577:	00 01 
+    1579:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    1580:	00 
+    1581:	0f b6 80 d8 00 00 00 	movzx  eax,BYTE PTR [rax+0xd8]
+    1588:	0f b6 c0             	movzx  eax,al
+    158b:	48 39 84 24 a8 00 00 	cmp    QWORD PTR [rsp+0xa8],rax
+    1592:	00 
+    1593:	0f 82 92 fd ff ff    	jb     132b <ParseComamndString+0x158>
+    1599:	48 c7 84 24 a0 00 00 	mov    QWORD PTR [rsp+0xa0],0x0
+    15a0:	00 00 00 00 00 
+    15a5:	e9 c8 00 00 00       	jmp    1672 <ParseComamndString+0x49f>
+    15aa:	48 8b 8c 24 88 00 00 	mov    rcx,QWORD PTR [rsp+0x88]
+    15b1:	00 
+    15b2:	48 8b 94 24 a0 00 00 	mov    rdx,QWORD PTR [rsp+0xa0]
+    15b9:	00 
+    15ba:	48 89 d0             	mov    rax,rdx
+    15bd:	48 01 c0             	add    rax,rax
+    15c0:	48 01 d0             	add    rax,rdx
+    15c3:	48 c1 e0 03          	shl    rax,0x3
+    15c7:	48 01 c8             	add    rax,rcx
+    15ca:	48 83 c0 2c          	add    rax,0x2c
+    15ce:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    15d1:	84 c0                	test   al,al
+    15d3:	0f 84 90 00 00 00    	je     1669 <ParseComamndString+0x496>
+    15d9:	48 8b 54 24 78       	mov    rdx,QWORD PTR [rsp+0x78]
+    15de:	48 8b 84 24 a0 00 00 	mov    rax,QWORD PTR [rsp+0xa0]
+    15e5:	00 
+    15e6:	48 01 d0             	add    rax,rdx
+    15e9:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    15ec:	83 f0 01             	xor    eax,0x1
+    15ef:	84 c0                	test   al,al
+    15f1:	74 76                	je     1669 <ParseComamndString+0x496>
+    15f3:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    15fa:	00 
+    15fb:	48 89 c1             	mov    rcx,rax
+    15fe:	e8 f5 23 00 00       	call   39f8 <mfree>
+    1603:	48 8b 44 24 78       	mov    rax,QWORD PTR [rsp+0x78]
+    1608:	48 89 c1             	mov    rcx,rax
+    160b:	e8 e8 23 00 00       	call   39f8 <mfree>
+    1610:	48 8b 8c 24 88 00 00 	mov    rcx,QWORD PTR [rsp+0x88]
+    1617:	00 
+    1618:	48 8b 94 24 a0 00 00 	mov    rdx,QWORD PTR [rsp+0xa0]
+    161f:	00 
+    1620:	48 89 d0             	mov    rax,rdx
+    1623:	48 01 c0             	add    rax,rax
+    1626:	48 01 d0             	add    rax,rdx
+    1629:	48 c1 e0 03          	shl    rax,0x3
+    162d:	48 01 c8             	add    rax,rcx
+    1630:	48 83 c0 18          	add    rax,0x18
+    1634:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1637:	48 8d 0d d2 41 00 00 	lea    rcx,[rip+0x41d2]        # 5810 <TotalCommands+0x68c>
+    163e:	48 89 c2             	mov    rdx,rax
+    1641:	e8 92 23 00 00       	call   39d8 <_DebugPrintf>
+    1646:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    164d:	00 
+    164e:	c7 00 ff 00 00 00    	mov    DWORD PTR [rax],0xff
+    1654:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    165b:	00 
+    165c:	48 c7 40 08 00 00 00 	mov    QWORD PTR [rax+0x8],0x0
+    1663:	00 
+    1664:	e9 90 00 00 00       	jmp    16f9 <ParseComamndString+0x526>
+    1669:	48 83 84 24 a0 00 00 	add    QWORD PTR [rsp+0xa0],0x1
+    1670:	00 01 
+    1672:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    1679:	00 
+    167a:	0f b6 80 d8 00 00 00 	movzx  eax,BYTE PTR [rax+0xd8]
+    1681:	0f b6 c0             	movzx  eax,al
+    1684:	48 39 84 24 a0 00 00 	cmp    QWORD PTR [rsp+0xa0],rax
+    168b:	00 
+    168c:	0f 82 18 ff ff ff    	jb     15aa <ParseComamndString+0x3d7>
+    1692:	48 8b 44 24 78       	mov    rax,QWORD PTR [rsp+0x78]
+    1697:	48 89 c1             	mov    rcx,rax
+    169a:	e8 59 23 00 00       	call   39f8 <mfree>
+    169f:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    16a6:	00 
+    16a7:	4c 8b 88 e0 00 00 00 	mov    r9,QWORD PTR [rax+0xe0]
+    16ae:	48 8b 84 24 88 00 00 	mov    rax,QWORD PTR [rsp+0x88]
+    16b5:	00 
+    16b6:	48 8d 50 10          	lea    rdx,[rax+0x10]
+    16ba:	48 8d 44 24 30       	lea    rax,[rsp+0x30]
+    16bf:	48 8b 8c 24 80 00 00 	mov    rcx,QWORD PTR [rsp+0x80]
+    16c6:	00 
+    16c7:	49 89 c8             	mov    r8,rcx
+    16ca:	48 89 c1             	mov    rcx,rax
+    16cd:	41 ff d1             	call   r9
+    16d0:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    16d7:	00 
+    16d8:	48 89 c1             	mov    rcx,rax
+    16db:	e8 18 23 00 00       	call   39f8 <mfree>
+    16e0:	48 8b 8c 24 c0 00 00 	mov    rcx,QWORD PTR [rsp+0xc0]
+    16e7:	00 
+    16e8:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    16ed:	48 8b 54 24 38       	mov    rdx,QWORD PTR [rsp+0x38]
+    16f2:	48 89 01             	mov    QWORD PTR [rcx],rax
+    16f5:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    16f9:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    1700:	00 
+    1701:	48 81 c4 b8 00 00 00 	add    rsp,0xb8
+    1708:	c3                   	ret
+
+0000000000001709 <HelpShellF>:
+    1709:	48 83 ec 78          	sub    rsp,0x78
+    170d:	48 89 8c 24 80 00 00 	mov    QWORD PTR [rsp+0x80],rcx
+    1714:	00 
+    1715:	48 89 94 24 88 00 00 	mov    QWORD PTR [rsp+0x88],rdx
+    171c:	00 
+    171d:	4c 89 84 24 90 00 00 	mov    QWORD PTR [rsp+0x90],r8
+    1724:	00 
+    1725:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    172c:	00 
+    172d:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1730:	48 85 c0             	test   rax,rax
+    1733:	0f 84 d2 01 00 00    	je     190b <HelpShellF+0x202>
+    1739:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    1740:	00 
+    1741:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1744:	48 89 c1             	mov    rcx,rax
+    1747:	e8 b4 f8 ff ff       	call   1000 <GetCmd>
+    174c:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    1751:	48 83 7c 24 38 00    	cmp    QWORD PTR [rsp+0x38],0x0
+    1757:	75 26                	jne    177f <HelpShellF+0x76>
+    1759:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1760:	00 
+    1761:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    1767:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    176e:	00 
+    176f:	48 8d 15 ba 40 00 00 	lea    rdx,[rip+0x40ba]        # 5830 <TotalCommands+0x6ac>
+    1776:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    177a:	e9 83 03 00 00       	jmp    1b02 <HelpShellF+0x3f9>
+    177f:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1784:	0f b6 80 d8 00 00 00 	movzx  eax,BYTE PTR [rax+0xd8]
+    178b:	44 0f b6 c0          	movzx  r8d,al
+    178f:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1794:	48 8b 50 08          	mov    rdx,QWORD PTR [rax+0x8]
+    1798:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    179d:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    17a0:	48 8d 0d c8 40 00 00 	lea    rcx,[rip+0x40c8]        # 586f <TotalCommands+0x6eb>
+    17a7:	45 89 c1             	mov    r9d,r8d
+    17aa:	49 89 d0             	mov    r8,rdx
+    17ad:	48 89 c2             	mov    rdx,rax
+    17b0:	e8 23 22 00 00       	call   39d8 <_DebugPrintf>
+    17b5:	48 c7 44 24 68 00 00 	mov    QWORD PTR [rsp+0x68],0x0
+    17bc:	00 00 
+    17be:	e9 29 01 00 00       	jmp    18ec <HelpShellF+0x1e3>
+    17c3:	48 c7 44 24 60 00 00 	mov    QWORD PTR [rsp+0x60],0x0
+    17ca:	00 00 
+    17cc:	48 8b 4c 24 38       	mov    rcx,QWORD PTR [rsp+0x38]
+    17d1:	48 8b 54 24 68       	mov    rdx,QWORD PTR [rsp+0x68]
+    17d6:	48 89 d0             	mov    rax,rdx
+    17d9:	48 01 c0             	add    rax,rax
+    17dc:	48 01 d0             	add    rax,rdx
+    17df:	48 c1 e0 03          	shl    rax,0x3
+    17e3:	48 01 c8             	add    rax,rcx
+    17e6:	48 83 c0 28          	add    rax,0x28
+    17ea:	8b 00                	mov    eax,DWORD PTR [rax]
+    17ec:	83 f8 03             	cmp    eax,0x3
+    17ef:	74 44                	je     1835 <HelpShellF+0x12c>
+    17f1:	83 f8 03             	cmp    eax,0x3
+    17f4:	77 4d                	ja     1843 <HelpShellF+0x13a>
+    17f6:	83 f8 02             	cmp    eax,0x2
+    17f9:	74 2c                	je     1827 <HelpShellF+0x11e>
+    17fb:	83 f8 02             	cmp    eax,0x2
+    17fe:	77 43                	ja     1843 <HelpShellF+0x13a>
+    1800:	85 c0                	test   eax,eax
+    1802:	74 07                	je     180b <HelpShellF+0x102>
+    1804:	83 f8 01             	cmp    eax,0x1
+    1807:	74 10                	je     1819 <HelpShellF+0x110>
+    1809:	eb 38                	jmp    1843 <HelpShellF+0x13a>
+    180b:	48 8d 05 73 40 00 00 	lea    rax,[rip+0x4073]        # 5885 <TotalCommands+0x701>
+    1812:	48 89 44 24 60       	mov    QWORD PTR [rsp+0x60],rax
+    1817:	eb 37                	jmp    1850 <HelpShellF+0x147>
+    1819:	48 8d 05 6c 40 00 00 	lea    rax,[rip+0x406c]        # 588c <TotalCommands+0x708>
+    1820:	48 89 44 24 60       	mov    QWORD PTR [rsp+0x60],rax
+    1825:	eb 29                	jmp    1850 <HelpShellF+0x147>
+    1827:	48 8d 05 66 40 00 00 	lea    rax,[rip+0x4066]        # 5894 <TotalCommands+0x710>
+    182e:	48 89 44 24 60       	mov    QWORD PTR [rsp+0x60],rax
+    1833:	eb 1b                	jmp    1850 <HelpShellF+0x147>
+    1835:	48 8d 05 5f 40 00 00 	lea    rax,[rip+0x405f]        # 589b <TotalCommands+0x717>
+    183c:	48 89 44 24 60       	mov    QWORD PTR [rsp+0x60],rax
+    1841:	eb 0d                	jmp    1850 <HelpShellF+0x147>
+    1843:	48 8d 05 5b 40 00 00 	lea    rax,[rip+0x405b]        # 58a5 <TotalCommands+0x721>
+    184a:	48 89 44 24 60       	mov    QWORD PTR [rsp+0x60],rax
+    184f:	90                   	nop
+    1850:	48 8b 4c 24 38       	mov    rcx,QWORD PTR [rsp+0x38]
+    1855:	48 8b 54 24 68       	mov    rdx,QWORD PTR [rsp+0x68]
+    185a:	48 89 d0             	mov    rax,rdx
+    185d:	48 01 c0             	add    rax,rax
+    1860:	48 01 d0             	add    rax,rdx
+    1863:	48 c1 e0 03          	shl    rax,0x3
+    1867:	48 01 c8             	add    rax,rcx
+    186a:	48 83 c0 2c          	add    rax,0x2c
+    186e:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1871:	84 c0                	test   al,al
+    1873:	74 09                	je     187e <HelpShellF+0x175>
+    1875:	48 8d 15 31 40 00 00 	lea    rdx,[rip+0x4031]        # 58ad <TotalCommands+0x729>
+    187c:	eb 07                	jmp    1885 <HelpShellF+0x17c>
+    187e:	48 8d 15 2d 40 00 00 	lea    rdx,[rip+0x402d]        # 58b2 <TotalCommands+0x72e>
+    1885:	4c 8b 44 24 38       	mov    r8,QWORD PTR [rsp+0x38]
+    188a:	48 8b 4c 24 68       	mov    rcx,QWORD PTR [rsp+0x68]
+    188f:	48 89 c8             	mov    rax,rcx
+    1892:	48 01 c0             	add    rax,rax
+    1895:	48 01 c8             	add    rax,rcx
+    1898:	48 c1 e0 03          	shl    rax,0x3
+    189c:	4c 01 c0             	add    rax,r8
+    189f:	48 83 c0 20          	add    rax,0x20
+    18a3:	4c 8b 10             	mov    r10,QWORD PTR [rax]
+    18a6:	4c 8b 44 24 38       	mov    r8,QWORD PTR [rsp+0x38]
+    18ab:	48 8b 4c 24 68       	mov    rcx,QWORD PTR [rsp+0x68]
+    18b0:	48 89 c8             	mov    rax,rcx
+    18b3:	48 01 c0             	add    rax,rax
+    18b6:	48 01 c8             	add    rax,rcx
+    18b9:	48 c1 e0 03          	shl    rax,0x3
+    18bd:	4c 01 c0             	add    rax,r8
+    18c0:	48 83 c0 18          	add    rax,0x18
+    18c4:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    18c7:	4c 8b 44 24 60       	mov    r8,QWORD PTR [rsp+0x60]
+    18cc:	48 8d 0d e5 3f 00 00 	lea    rcx,[rip+0x3fe5]        # 58b8 <TotalCommands+0x734>
+    18d3:	48 89 54 24 20       	mov    QWORD PTR [rsp+0x20],rdx
+    18d8:	4d 89 c1             	mov    r9,r8
+    18db:	4d 89 d0             	mov    r8,r10
+    18de:	48 89 c2             	mov    rdx,rax
+    18e1:	e8 f2 20 00 00       	call   39d8 <_DebugPrintf>
+    18e6:	48 83 44 24 68 01    	add    QWORD PTR [rsp+0x68],0x1
+    18ec:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    18f1:	0f b6 80 d8 00 00 00 	movzx  eax,BYTE PTR [rax+0xd8]
+    18f8:	0f b6 c0             	movzx  eax,al
+    18fb:	48 39 44 24 68       	cmp    QWORD PTR [rsp+0x68],rax
+    1900:	0f 82 bd fe ff ff    	jb     17c3 <HelpShellF+0xba>
+    1906:	e9 f6 01 00 00       	jmp    1b01 <HelpShellF+0x3f8>
+    190b:	48 c7 44 24 58 00 00 	mov    QWORD PTR [rsp+0x58],0x0
+    1912:	00 00 
+    1914:	e9 d6 01 00 00       	jmp    1aef <HelpShellF+0x3e6>
+    1919:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    191e:	48 69 c0 e8 00 00 00 	imul   rax,rax,0xe8
+    1925:	48 8d 15 74 29 00 00 	lea    rdx,[rip+0x2974]        # 42a0 <CommandList>
+    192c:	48 01 d0             	add    rax,rdx
+    192f:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    1934:	48 83 7c 24 40 00    	cmp    QWORD PTR [rsp+0x40],0x0
+    193a:	75 26                	jne    1962 <HelpShellF+0x259>
+    193c:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1943:	00 
+    1944:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    194a:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1951:	00 
+    1952:	48 8d 15 d7 3e 00 00 	lea    rdx,[rip+0x3ed7]        # 5830 <TotalCommands+0x6ac>
+    1959:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    195d:	e9 a0 01 00 00       	jmp    1b02 <HelpShellF+0x3f9>
+    1962:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1967:	0f b6 80 d8 00 00 00 	movzx  eax,BYTE PTR [rax+0xd8]
+    196e:	44 0f b6 c0          	movzx  r8d,al
+    1972:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1977:	48 8b 50 08          	mov    rdx,QWORD PTR [rax+0x8]
+    197b:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1980:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1983:	48 8d 0d e5 3e 00 00 	lea    rcx,[rip+0x3ee5]        # 586f <TotalCommands+0x6eb>
+    198a:	45 89 c1             	mov    r9d,r8d
+    198d:	49 89 d0             	mov    r8,rdx
+    1990:	48 89 c2             	mov    rdx,rax
+    1993:	e8 40 20 00 00       	call   39d8 <_DebugPrintf>
+    1998:	48 c7 44 24 50 00 00 	mov    QWORD PTR [rsp+0x50],0x0
+    199f:	00 00 
+    19a1:	e9 29 01 00 00       	jmp    1acf <HelpShellF+0x3c6>
+    19a6:	48 c7 44 24 48 00 00 	mov    QWORD PTR [rsp+0x48],0x0
+    19ad:	00 00 
+    19af:	48 8b 4c 24 40       	mov    rcx,QWORD PTR [rsp+0x40]
+    19b4:	48 8b 54 24 50       	mov    rdx,QWORD PTR [rsp+0x50]
+    19b9:	48 89 d0             	mov    rax,rdx
+    19bc:	48 01 c0             	add    rax,rax
+    19bf:	48 01 d0             	add    rax,rdx
+    19c2:	48 c1 e0 03          	shl    rax,0x3
+    19c6:	48 01 c8             	add    rax,rcx
+    19c9:	48 83 c0 28          	add    rax,0x28
+    19cd:	8b 00                	mov    eax,DWORD PTR [rax]
+    19cf:	83 f8 03             	cmp    eax,0x3
+    19d2:	74 44                	je     1a18 <HelpShellF+0x30f>
+    19d4:	83 f8 03             	cmp    eax,0x3
+    19d7:	77 4d                	ja     1a26 <HelpShellF+0x31d>
+    19d9:	83 f8 02             	cmp    eax,0x2
+    19dc:	74 2c                	je     1a0a <HelpShellF+0x301>
+    19de:	83 f8 02             	cmp    eax,0x2
+    19e1:	77 43                	ja     1a26 <HelpShellF+0x31d>
+    19e3:	85 c0                	test   eax,eax
+    19e5:	74 07                	je     19ee <HelpShellF+0x2e5>
+    19e7:	83 f8 01             	cmp    eax,0x1
+    19ea:	74 10                	je     19fc <HelpShellF+0x2f3>
+    19ec:	eb 38                	jmp    1a26 <HelpShellF+0x31d>
+    19ee:	48 8d 05 90 3e 00 00 	lea    rax,[rip+0x3e90]        # 5885 <TotalCommands+0x701>
+    19f5:	48 89 44 24 48       	mov    QWORD PTR [rsp+0x48],rax
+    19fa:	eb 37                	jmp    1a33 <HelpShellF+0x32a>
+    19fc:	48 8d 05 89 3e 00 00 	lea    rax,[rip+0x3e89]        # 588c <TotalCommands+0x708>
+    1a03:	48 89 44 24 48       	mov    QWORD PTR [rsp+0x48],rax
+    1a08:	eb 29                	jmp    1a33 <HelpShellF+0x32a>
+    1a0a:	48 8d 05 83 3e 00 00 	lea    rax,[rip+0x3e83]        # 5894 <TotalCommands+0x710>
+    1a11:	48 89 44 24 48       	mov    QWORD PTR [rsp+0x48],rax
+    1a16:	eb 1b                	jmp    1a33 <HelpShellF+0x32a>
+    1a18:	48 8d 05 7c 3e 00 00 	lea    rax,[rip+0x3e7c]        # 589b <TotalCommands+0x717>
+    1a1f:	48 89 44 24 48       	mov    QWORD PTR [rsp+0x48],rax
+    1a24:	eb 0d                	jmp    1a33 <HelpShellF+0x32a>
+    1a26:	48 8d 05 78 3e 00 00 	lea    rax,[rip+0x3e78]        # 58a5 <TotalCommands+0x721>
+    1a2d:	48 89 44 24 48       	mov    QWORD PTR [rsp+0x48],rax
+    1a32:	90                   	nop
+    1a33:	48 8b 4c 24 40       	mov    rcx,QWORD PTR [rsp+0x40]
+    1a38:	48 8b 54 24 50       	mov    rdx,QWORD PTR [rsp+0x50]
+    1a3d:	48 89 d0             	mov    rax,rdx
+    1a40:	48 01 c0             	add    rax,rax
+    1a43:	48 01 d0             	add    rax,rdx
+    1a46:	48 c1 e0 03          	shl    rax,0x3
+    1a4a:	48 01 c8             	add    rax,rcx
+    1a4d:	48 83 c0 2c          	add    rax,0x2c
+    1a51:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1a54:	84 c0                	test   al,al
+    1a56:	74 09                	je     1a61 <HelpShellF+0x358>
+    1a58:	48 8d 15 4e 3e 00 00 	lea    rdx,[rip+0x3e4e]        # 58ad <TotalCommands+0x729>
+    1a5f:	eb 07                	jmp    1a68 <HelpShellF+0x35f>
+    1a61:	48 8d 15 4a 3e 00 00 	lea    rdx,[rip+0x3e4a]        # 58b2 <TotalCommands+0x72e>
+    1a68:	4c 8b 44 24 40       	mov    r8,QWORD PTR [rsp+0x40]
+    1a6d:	48 8b 4c 24 50       	mov    rcx,QWORD PTR [rsp+0x50]
+    1a72:	48 89 c8             	mov    rax,rcx
+    1a75:	48 01 c0             	add    rax,rax
+    1a78:	48 01 c8             	add    rax,rcx
+    1a7b:	48 c1 e0 03          	shl    rax,0x3
+    1a7f:	4c 01 c0             	add    rax,r8
+    1a82:	48 83 c0 20          	add    rax,0x20
+    1a86:	4c 8b 10             	mov    r10,QWORD PTR [rax]
+    1a89:	4c 8b 44 24 40       	mov    r8,QWORD PTR [rsp+0x40]
+    1a8e:	48 8b 4c 24 50       	mov    rcx,QWORD PTR [rsp+0x50]
+    1a93:	48 89 c8             	mov    rax,rcx
+    1a96:	48 01 c0             	add    rax,rax
+    1a99:	48 01 c8             	add    rax,rcx
+    1a9c:	48 c1 e0 03          	shl    rax,0x3
+    1aa0:	4c 01 c0             	add    rax,r8
+    1aa3:	48 83 c0 18          	add    rax,0x18
+    1aa7:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1aaa:	4c 8b 44 24 48       	mov    r8,QWORD PTR [rsp+0x48]
+    1aaf:	48 8d 0d 02 3e 00 00 	lea    rcx,[rip+0x3e02]        # 58b8 <TotalCommands+0x734>
+    1ab6:	48 89 54 24 20       	mov    QWORD PTR [rsp+0x20],rdx
+    1abb:	4d 89 c1             	mov    r9,r8
+    1abe:	4d 89 d0             	mov    r8,r10
+    1ac1:	48 89 c2             	mov    rdx,rax
+    1ac4:	e8 0f 1f 00 00       	call   39d8 <_DebugPrintf>
+    1ac9:	48 83 44 24 50 01    	add    QWORD PTR [rsp+0x50],0x1
+    1acf:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1ad4:	0f b6 80 d8 00 00 00 	movzx  eax,BYTE PTR [rax+0xd8]
+    1adb:	0f b6 c0             	movzx  eax,al
+    1ade:	48 39 44 24 50       	cmp    QWORD PTR [rsp+0x50],rax
+    1ae3:	0f 82 bd fe ff ff    	jb     19a6 <HelpShellF+0x29d>
+    1ae9:	48 83 44 24 58 01    	add    QWORD PTR [rsp+0x58],0x1
+    1aef:	b8 09 00 00 00       	mov    eax,0x9
+    1af4:	89 c0                	mov    eax,eax
+    1af6:	48 39 44 24 58       	cmp    QWORD PTR [rsp+0x58],rax
+    1afb:	0f 82 18 fe ff ff    	jb     1919 <HelpShellF+0x210>
+    1b01:	90                   	nop
+    1b02:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1b09:	00 
+    1b0a:	48 83 c4 78          	add    rsp,0x78
+    1b0e:	c3                   	ret
+
+0000000000001b0f <ExplicitObjectCreateShellF>:
+    1b0f:	53                   	push   rbx
+    1b10:	48 83 ec 60          	sub    rsp,0x60
+    1b14:	48 89 4c 24 70       	mov    QWORD PTR [rsp+0x70],rcx
+    1b19:	48 89 54 24 78       	mov    QWORD PTR [rsp+0x78],rdx
+    1b1e:	4c 89 84 24 80 00 00 	mov    QWORD PTR [rsp+0x80],r8
+    1b25:	00 
+    1b26:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1b2d:	00 
+    1b2e:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1b31:	48 89 44 24 58       	mov    QWORD PTR [rsp+0x58],rax
+    1b36:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1b3d:	00 
+    1b3e:	48 83 c0 08          	add    rax,0x8
+    1b42:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1b45:	48 89 44 24 50       	mov    QWORD PTR [rsp+0x50],rax
+    1b4a:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1b51:	00 
+    1b52:	48 83 c0 10          	add    rax,0x10
+    1b56:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1b59:	89 44 24 4c          	mov    DWORD PTR [rsp+0x4c],eax
+    1b5d:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1b64:	00 
+    1b65:	48 83 c0 18          	add    rax,0x18
+    1b69:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1b6c:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    1b71:	48 83 7c 24 58 00    	cmp    QWORD PTR [rsp+0x58],0x0
+    1b77:	74 17                	je     1b90 <ExplicitObjectCreateShellF+0x81>
+    1b79:	48 83 7c 24 50 00    	cmp    QWORD PTR [rsp+0x50],0x0
+    1b7f:	74 0f                	je     1b90 <ExplicitObjectCreateShellF+0x81>
+    1b81:	48 83 7c 24 40 00    	cmp    QWORD PTR [rsp+0x40],0x0
+    1b87:	74 07                	je     1b90 <ExplicitObjectCreateShellF+0x81>
+    1b89:	83 7c 24 4c 00       	cmp    DWORD PTR [rsp+0x4c],0x0
+    1b8e:	75 20                	jne    1bb0 <ExplicitObjectCreateShellF+0xa1>
+    1b90:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1b95:	c7 00 03 00 00 00    	mov    DWORD PTR [rax],0x3
+    1b9b:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1ba0:	48 8d 15 3c 3d 00 00 	lea    rdx,[rip+0x3d3c]        # 58e3 <TotalCommands+0x75f>
+    1ba7:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    1bab:	e9 ae 00 00 00       	jmp    1c5e <ExplicitObjectCreateShellF+0x14f>
+    1bb0:	8b 05 52 44 00 00    	mov    eax,DWORD PTR [rip+0x4452]        # 6008 <ObjectCount>
+    1bb6:	83 e0 07             	and    eax,0x7
+    1bb9:	85 c0                	test   eax,eax
+    1bbb:	75 31                	jne    1bee <ExplicitObjectCreateShellF+0xdf>
+    1bbd:	8b 05 45 44 00 00    	mov    eax,DWORD PTR [rip+0x4445]        # 6008 <ObjectCount>
+    1bc3:	83 c0 08             	add    eax,0x8
+    1bc6:	89 c2                	mov    edx,eax
+    1bc8:	48 89 d0             	mov    rax,rdx
+    1bcb:	48 01 c0             	add    rax,rax
+    1bce:	48 01 d0             	add    rax,rdx
+    1bd1:	48 c1 e0 03          	shl    rax,0x3
+    1bd5:	48 89 c2             	mov    rdx,rax
+    1bd8:	48 8b 05 21 44 00 00 	mov    rax,QWORD PTR [rip+0x4421]        # 6000 <__bss_start__>
+    1bdf:	48 89 c1             	mov    rcx,rax
+    1be2:	e8 19 1e 00 00       	call   3a00 <mrealloc>
+    1be7:	48 89 05 12 44 00 00 	mov    QWORD PTR [rip+0x4412],rax        # 6000 <__bss_start__>
+    1bee:	48 8b 15 0b 44 00 00 	mov    rdx,QWORD PTR [rip+0x440b]        # 6000 <__bss_start__>
+    1bf5:	8b 05 0d 44 00 00    	mov    eax,DWORD PTR [rip+0x440d]        # 6008 <ObjectCount>
+    1bfb:	89 c1                	mov    ecx,eax
+    1bfd:	48 89 c8             	mov    rax,rcx
+    1c00:	48 01 c0             	add    rax,rax
+    1c03:	48 01 c8             	add    rax,rcx
+    1c06:	48 c1 e0 03          	shl    rax,0x3
+    1c0a:	48 8d 1c 02          	lea    rbx,[rdx+rax*1]
+    1c0e:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1c13:	48 89 c1             	mov    rcx,rax
+    1c16:	e8 fd 1d 00 00       	call   3a18 <strlen>
+    1c1b:	48 89 c2             	mov    rdx,rax
+    1c1e:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1c23:	48 89 c1             	mov    rcx,rax
+    1c26:	e8 bd 1d 00 00       	call   39e8 <memacopy>
+    1c2b:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    1c30:	48 89 03             	mov    QWORD PTR [rbx],rax
+    1c33:	8b 44 24 4c          	mov    eax,DWORD PTR [rsp+0x4c]
+    1c37:	89 43 08             	mov    DWORD PTR [rbx+0x8],eax
+    1c3a:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1c3f:	48 89 43 0c          	mov    QWORD PTR [rbx+0xc],rax
+    1c43:	89 53 14             	mov    DWORD PTR [rbx+0x14],edx
+    1c46:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1c4b:	c7 00 00 00 00 00    	mov    DWORD PTR [rax],0x0
+    1c51:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1c56:	48 c7 40 08 00 00 00 	mov    QWORD PTR [rax+0x8],0x0
+    1c5d:	00 
+    1c5e:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1c63:	48 83 c4 60          	add    rsp,0x60
+    1c67:	5b                   	pop    rbx
+    1c68:	c3                   	ret
+
+0000000000001c69 <ObjectCreateShellF>:
+    1c69:	56                   	push   rsi
+    1c6a:	53                   	push   rbx
+    1c6b:	48 83 ec 58          	sub    rsp,0x58
+    1c6f:	48 89 4c 24 70       	mov    QWORD PTR [rsp+0x70],rcx
+    1c74:	48 89 54 24 78       	mov    QWORD PTR [rsp+0x78],rdx
+    1c79:	4c 89 84 24 80 00 00 	mov    QWORD PTR [rsp+0x80],r8
+    1c80:	00 
+    1c81:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1c88:	00 
+    1c89:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1c8c:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    1c91:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    1c98:	00 
+    1c99:	48 83 c0 08          	add    rax,0x8
+    1c9d:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1ca0:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    1ca5:	48 83 7c 24 40 00    	cmp    QWORD PTR [rsp+0x40],0x0
+    1cab:	74 08                	je     1cb5 <ObjectCreateShellF+0x4c>
+    1cad:	48 83 7c 24 38 00    	cmp    QWORD PTR [rsp+0x38],0x0
+    1cb3:	75 20                	jne    1cd5 <ObjectCreateShellF+0x6c>
+    1cb5:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1cba:	c7 00 03 00 00 00    	mov    DWORD PTR [rax],0x3
+    1cc0:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1cc5:	48 8d 15 17 3c 00 00 	lea    rdx,[rip+0x3c17]        # 58e3 <TotalCommands+0x75f>
+    1ccc:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    1cd0:	e9 32 01 00 00       	jmp    1e07 <ObjectCreateShellF+0x19e>
+    1cd5:	48 c7 44 24 48 00 00 	mov    QWORD PTR [rsp+0x48],0x0
+    1cdc:	00 00 
+    1cde:	eb 57                	jmp    1d37 <ObjectCreateShellF+0xce>
+    1ce0:	48 8b 0d 19 43 00 00 	mov    rcx,QWORD PTR [rip+0x4319]        # 6000 <__bss_start__>
+    1ce7:	48 8b 54 24 48       	mov    rdx,QWORD PTR [rsp+0x48]
+    1cec:	48 89 d0             	mov    rax,rdx
+    1cef:	48 01 c0             	add    rax,rax
+    1cf2:	48 01 d0             	add    rax,rdx
+    1cf5:	48 c1 e0 03          	shl    rax,0x3
+    1cf9:	48 01 c8             	add    rax,rcx
+    1cfc:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+    1cff:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1d04:	48 89 c1             	mov    rcx,rax
+    1d07:	e8 fc 1c 00 00       	call   3a08 <strcmp>
+    1d0c:	48 85 c0             	test   rax,rax
+    1d0f:	75 20                	jne    1d31 <ObjectCreateShellF+0xc8>
+    1d11:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1d16:	c7 00 04 00 00 00    	mov    DWORD PTR [rax],0x4
+    1d1c:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1d21:	48 8d 15 d0 3b 00 00 	lea    rdx,[rip+0x3bd0]        # 58f8 <TotalCommands+0x774>
+    1d28:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    1d2c:	e9 d6 00 00 00       	jmp    1e07 <ObjectCreateShellF+0x19e>
+    1d31:	48 83 44 24 48 01    	add    QWORD PTR [rsp+0x48],0x1
+    1d37:	8b 05 cb 42 00 00    	mov    eax,DWORD PTR [rip+0x42cb]        # 6008 <ObjectCount>
+    1d3d:	89 c0                	mov    eax,eax
+    1d3f:	48 39 44 24 48       	cmp    QWORD PTR [rsp+0x48],rax
+    1d44:	72 9a                	jb     1ce0 <ObjectCreateShellF+0x77>
+    1d46:	8b 05 bc 42 00 00    	mov    eax,DWORD PTR [rip+0x42bc]        # 6008 <ObjectCount>
+    1d4c:	83 e0 07             	and    eax,0x7
+    1d4f:	85 c0                	test   eax,eax
+    1d51:	75 31                	jne    1d84 <ObjectCreateShellF+0x11b>
+    1d53:	8b 05 af 42 00 00    	mov    eax,DWORD PTR [rip+0x42af]        # 6008 <ObjectCount>
+    1d59:	83 c0 08             	add    eax,0x8
+    1d5c:	89 c2                	mov    edx,eax
+    1d5e:	48 89 d0             	mov    rax,rdx
+    1d61:	48 01 c0             	add    rax,rax
+    1d64:	48 01 d0             	add    rax,rdx
+    1d67:	48 c1 e0 03          	shl    rax,0x3
+    1d6b:	48 89 c2             	mov    rdx,rax
+    1d6e:	48 8b 05 8b 42 00 00 	mov    rax,QWORD PTR [rip+0x428b]        # 6000 <__bss_start__>
+    1d75:	48 89 c1             	mov    rcx,rax
+    1d78:	e8 83 1c 00 00       	call   3a00 <mrealloc>
+    1d7d:	48 89 05 7c 42 00 00 	mov    QWORD PTR [rip+0x427c],rax        # 6000 <__bss_start__>
+    1d84:	48 8b 15 75 42 00 00 	mov    rdx,QWORD PTR [rip+0x4275]        # 6000 <__bss_start__>
+    1d8b:	8b 05 77 42 00 00    	mov    eax,DWORD PTR [rip+0x4277]        # 6008 <ObjectCount>
+    1d91:	89 c1                	mov    ecx,eax
+    1d93:	48 89 c8             	mov    rax,rcx
+    1d96:	48 01 c0             	add    rax,rax
+    1d99:	48 01 c8             	add    rax,rcx
+    1d9c:	48 c1 e0 03          	shl    rax,0x3
+    1da0:	48 8d 1c 02          	lea    rbx,[rdx+rax*1]
+    1da4:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1da9:	48 89 c1             	mov    rcx,rax
+    1dac:	e8 67 1c 00 00       	call   3a18 <strlen>
+    1db1:	48 89 c2             	mov    rdx,rax
+    1db4:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    1db9:	48 89 c1             	mov    rcx,rax
+    1dbc:	e8 27 1c 00 00       	call   39e8 <memacopy>
+    1dc1:	48 89 c6             	mov    rsi,rax
+    1dc4:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1dc9:	ba 01 00 00 00       	mov    edx,0x1
+    1dce:	48 89 c1             	mov    rcx,rax
+    1dd1:	e8 0a 1c 00 00       	call   39e0 <mcalloc>
+    1dd6:	48 89 c2             	mov    rdx,rax
+    1dd9:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1dde:	48 89 33             	mov    QWORD PTR [rbx],rsi
+    1de1:	c7 43 08 ff 00 00 00 	mov    DWORD PTR [rbx+0x8],0xff
+    1de8:	48 89 53 0c          	mov    QWORD PTR [rbx+0xc],rdx
+    1dec:	89 43 14             	mov    DWORD PTR [rbx+0x14],eax
+    1def:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1df4:	c7 00 00 00 00 00    	mov    DWORD PTR [rax],0x0
+    1dfa:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1dff:	48 c7 40 08 00 00 00 	mov    QWORD PTR [rax+0x8],0x0
+    1e06:	00 
+    1e07:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    1e0c:	48 83 c4 58          	add    rsp,0x58
+    1e10:	5b                   	pop    rbx
+    1e11:	5e                   	pop    rsi
+    1e12:	c3                   	ret
+
+0000000000001e13 <ObjectDeleteShellF>:
+    1e13:	48 83 ec 38          	sub    rsp,0x38
+    1e17:	48 89 4c 24 40       	mov    QWORD PTR [rsp+0x40],rcx
+    1e1c:	48 89 54 24 48       	mov    QWORD PTR [rsp+0x48],rdx
+    1e21:	4c 89 44 24 50       	mov    QWORD PTR [rsp+0x50],r8
+    1e26:	48 8b 44 24 50       	mov    rax,QWORD PTR [rsp+0x50]
+    1e2b:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    1e2e:	48 89 44 24 20       	mov    QWORD PTR [rsp+0x20],rax
+    1e33:	48 83 7c 24 20 00    	cmp    QWORD PTR [rsp+0x20],0x0
+    1e39:	75 20                	jne    1e5b <ObjectDeleteShellF+0x48>
+    1e3b:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1e40:	c7 00 02 00 00 00    	mov    DWORD PTR [rax],0x2
+    1e46:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1e4b:	48 8d 15 c8 3a 00 00 	lea    rdx,[rip+0x3ac8]        # 591a <TotalCommands+0x796>
+    1e52:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    1e56:	e9 30 03 00 00       	jmp    218b <ObjectDeleteShellF+0x378>
+    1e5b:	48 c7 44 24 28 00 00 	mov    QWORD PTR [rsp+0x28],0x0
+    1e62:	00 00 
+    1e64:	e9 f4 02 00 00       	jmp    215d <ObjectDeleteShellF+0x34a>
+    1e69:	48 8b 0d 90 41 00 00 	mov    rcx,QWORD PTR [rip+0x4190]        # 6000 <__bss_start__>
+    1e70:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    1e75:	48 89 d0             	mov    rax,rdx
+    1e78:	48 01 c0             	add    rax,rax
+    1e7b:	48 01 d0             	add    rax,rdx
+    1e7e:	48 c1 e0 03          	shl    rax,0x3
+    1e82:	48 01 c8             	add    rax,rcx
+    1e85:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    1e89:	48 39 44 24 20       	cmp    QWORD PTR [rsp+0x20],rax
+    1e8e:	0f 85 c3 02 00 00    	jne    2157 <ObjectDeleteShellF+0x344>
+    1e94:	48 8b 0d 65 41 00 00 	mov    rcx,QWORD PTR [rip+0x4165]        # 6000 <__bss_start__>
+    1e9b:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    1ea0:	48 89 d0             	mov    rax,rdx
+    1ea3:	48 01 c0             	add    rax,rax
+    1ea6:	48 01 d0             	add    rax,rdx
+    1ea9:	48 c1 e0 03          	shl    rax,0x3
+    1ead:	48 01 c8             	add    rax,rcx
+    1eb0:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    1eb3:	85 c0                	test   eax,eax
+    1eb5:	79 20                	jns    1ed7 <ObjectDeleteShellF+0xc4>
+    1eb7:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1ebc:	c7 00 04 00 00 00    	mov    DWORD PTR [rax],0x4
+    1ec2:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    1ec7:	48 8d 15 62 3a 00 00 	lea    rdx,[rip+0x3a62]        # 5930 <TotalCommands+0x7ac>
+    1ece:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    1ed2:	e9 7e 02 00 00       	jmp    2155 <ObjectDeleteShellF+0x342>
+    1ed7:	48 8b 0d 22 41 00 00 	mov    rcx,QWORD PTR [rip+0x4122]        # 6000 <__bss_start__>
+    1ede:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    1ee3:	48 89 d0             	mov    rax,rdx
+    1ee6:	48 01 c0             	add    rax,rax
+    1ee9:	48 01 d0             	add    rax,rdx
+    1eec:	48 c1 e0 03          	shl    rax,0x3
+    1ef0:	48 01 c8             	add    rax,rcx
+    1ef3:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    1ef6:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    1efb:	83 f8 06             	cmp    eax,0x6
+    1efe:	0f 84 53 01 00 00    	je     2057 <ObjectDeleteShellF+0x244>
+    1f04:	83 f8 06             	cmp    eax,0x6
+    1f07:	0f 87 94 01 00 00    	ja     20a1 <ObjectDeleteShellF+0x28e>
+    1f0d:	83 f8 05             	cmp    eax,0x5
+    1f10:	0f 84 6b 01 00 00    	je     2081 <ObjectDeleteShellF+0x26e>
+    1f16:	83 f8 05             	cmp    eax,0x5
+    1f19:	0f 87 82 01 00 00    	ja     20a1 <ObjectDeleteShellF+0x28e>
+    1f1f:	83 f8 04             	cmp    eax,0x4
+    1f22:	0f 84 05 01 00 00    	je     202d <ObjectDeleteShellF+0x21a>
+    1f28:	83 f8 04             	cmp    eax,0x4
+    1f2b:	0f 87 70 01 00 00    	ja     20a1 <ObjectDeleteShellF+0x28e>
+    1f31:	83 f8 03             	cmp    eax,0x3
+    1f34:	0f 84 c6 00 00 00    	je     2000 <ObjectDeleteShellF+0x1ed>
+    1f3a:	83 f8 03             	cmp    eax,0x3
+    1f3d:	0f 87 5e 01 00 00    	ja     20a1 <ObjectDeleteShellF+0x28e>
+    1f43:	83 f8 01             	cmp    eax,0x1
+    1f46:	74 0a                	je     1f52 <ObjectDeleteShellF+0x13f>
+    1f48:	83 f8 02             	cmp    eax,0x2
+    1f4b:	74 32                	je     1f7f <ObjectDeleteShellF+0x16c>
+    1f4d:	e9 4f 01 00 00       	jmp    20a1 <ObjectDeleteShellF+0x28e>
+    1f52:	48 8b 0d a7 40 00 00 	mov    rcx,QWORD PTR [rip+0x40a7]        # 6000 <__bss_start__>
+    1f59:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    1f5e:	48 89 d0             	mov    rax,rdx
+    1f61:	48 01 c0             	add    rax,rax
+    1f64:	48 01 d0             	add    rax,rdx
+    1f67:	48 c1 e0 03          	shl    rax,0x3
+    1f6b:	48 01 c8             	add    rax,rcx
+    1f6e:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    1f72:	48 89 c1             	mov    rcx,rax
+    1f75:	e8 46 1a 00 00       	call   39c0 <UnloadExecutable>
+    1f7a:	e9 42 01 00 00       	jmp    20c1 <ObjectDeleteShellF+0x2ae>
+    1f7f:	48 8b 0d 7a 40 00 00 	mov    rcx,QWORD PTR [rip+0x407a]        # 6000 <__bss_start__>
+    1f86:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    1f8b:	48 89 d0             	mov    rax,rdx
+    1f8e:	48 01 c0             	add    rax,rax
+    1f91:	48 01 d0             	add    rax,rdx
+    1f94:	48 c1 e0 03          	shl    rax,0x3
+    1f98:	48 01 c8             	add    rax,rcx
+    1f9b:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    1f9f:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    1fa2:	84 c0                	test   al,al
+    1fa4:	74 2e                	je     1fd4 <ObjectDeleteShellF+0x1c1>
+    1fa6:	48 8b 0d 53 40 00 00 	mov    rcx,QWORD PTR [rip+0x4053]        # 6000 <__bss_start__>
+    1fad:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    1fb2:	48 89 d0             	mov    rax,rdx
+    1fb5:	48 01 c0             	add    rax,rax
+    1fb8:	48 01 d0             	add    rax,rdx
+    1fbb:	48 c1 e0 03          	shl    rax,0x3
+    1fbf:	48 01 c8             	add    rax,rcx
+    1fc2:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    1fc6:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    1fca:	48 89 c1             	mov    rcx,rax
+    1fcd:	e8 ce 19 00 00       	call   39a0 <fuloaddir>
+    1fd2:	eb 2c                	jmp    2000 <ObjectDeleteShellF+0x1ed>
+    1fd4:	48 8b 0d 25 40 00 00 	mov    rcx,QWORD PTR [rip+0x4025]        # 6000 <__bss_start__>
+    1fdb:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    1fe0:	48 89 d0             	mov    rax,rdx
+    1fe3:	48 01 c0             	add    rax,rax
+    1fe6:	48 01 d0             	add    rax,rdx
+    1fe9:	48 c1 e0 03          	shl    rax,0x3
+    1fed:	48 01 c8             	add    rax,rcx
+    1ff0:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    1ff4:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    1ff8:	48 89 c1             	mov    rcx,rax
+    1ffb:	e8 a8 19 00 00       	call   39a8 <fuloadh>
+    2000:	48 8b 0d f9 3f 00 00 	mov    rcx,QWORD PTR [rip+0x3ff9]        # 6000 <__bss_start__>
+    2007:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    200c:	48 89 d0             	mov    rax,rdx
+    200f:	48 01 c0             	add    rax,rax
+    2012:	48 01 d0             	add    rax,rdx
+    2015:	48 c1 e0 03          	shl    rax,0x3
+    2019:	48 01 c8             	add    rax,rcx
+    201c:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    2020:	48 89 c1             	mov    rcx,rax
+    2023:	e8 80 19 00 00       	call   39a8 <fuloadh>
+    2028:	e9 94 00 00 00       	jmp    20c1 <ObjectDeleteShellF+0x2ae>
+    202d:	48 8b 0d cc 3f 00 00 	mov    rcx,QWORD PTR [rip+0x3fcc]        # 6000 <__bss_start__>
+    2034:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    2039:	48 89 d0             	mov    rax,rdx
+    203c:	48 01 c0             	add    rax,rax
+    203f:	48 01 d0             	add    rax,rdx
+    2042:	48 c1 e0 03          	shl    rax,0x3
+    2046:	48 01 c8             	add    rax,rcx
+    2049:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    204d:	48 89 c1             	mov    rcx,rax
+    2050:	e8 4b 19 00 00       	call   39a0 <fuloaddir>
+    2055:	eb 6a                	jmp    20c1 <ObjectDeleteShellF+0x2ae>
+    2057:	48 8b 0d a2 3f 00 00 	mov    rcx,QWORD PTR [rip+0x3fa2]        # 6000 <__bss_start__>
+    205e:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    2063:	48 89 d0             	mov    rax,rdx
+    2066:	48 01 c0             	add    rax,rax
+    2069:	48 01 d0             	add    rax,rdx
+    206c:	48 c1 e0 03          	shl    rax,0x3
+    2070:	48 01 c8             	add    rax,rcx
+    2073:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    2077:	48 89 c1             	mov    rcx,rax
+    207a:	e8 d1 18 00 00       	call   3950 <CloseRawHandle>
+    207f:	eb 40                	jmp    20c1 <ObjectDeleteShellF+0x2ae>
+    2081:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2086:	c7 00 05 00 00 00    	mov    DWORD PTR [rax],0x5
+    208c:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2091:	48 8d 15 c0 38 00 00 	lea    rdx,[rip+0x38c0]        # 5958 <TotalCommands+0x7d4>
+    2098:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    209c:	e9 b4 00 00 00       	jmp    2155 <ObjectDeleteShellF+0x342>
+    20a1:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    20a6:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    20ac:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    20b1:	48 8d 15 e8 38 00 00 	lea    rdx,[rip+0x38e8]        # 59a0 <TotalCommands+0x81c>
+    20b8:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    20bc:	e9 94 00 00 00       	jmp    2155 <ObjectDeleteShellF+0x342>
+    20c1:	8b 05 41 3f 00 00    	mov    eax,DWORD PTR [rip+0x3f41]        # 6008 <ObjectCount>
+    20c7:	89 c0                	mov    eax,eax
+    20c9:	48 2b 44 24 28       	sub    rax,QWORD PTR [rsp+0x28]
+    20ce:	48 8d 50 ff          	lea    rdx,[rax-0x1]
+    20d2:	48 89 d0             	mov    rax,rdx
+    20d5:	48 01 c0             	add    rax,rax
+    20d8:	48 01 d0             	add    rax,rdx
+    20db:	48 c1 e0 03          	shl    rax,0x3
+    20df:	49 89 c1             	mov    r9,rax
+    20e2:	48 8b 0d 17 3f 00 00 	mov    rcx,QWORD PTR [rip+0x3f17]        # 6000 <__bss_start__>
+    20e9:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+    20ee:	48 8d 50 01          	lea    rdx,[rax+0x1]
+    20f2:	48 89 d0             	mov    rax,rdx
+    20f5:	48 01 c0             	add    rax,rax
+    20f8:	48 01 d0             	add    rax,rdx
+    20fb:	48 c1 e0 03          	shl    rax,0x3
+    20ff:	48 01 c1             	add    rcx,rax
+    2102:	4c 8b 05 f7 3e 00 00 	mov    r8,QWORD PTR [rip+0x3ef7]        # 6000 <__bss_start__>
+    2109:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    210e:	48 89 d0             	mov    rax,rdx
+    2111:	48 01 c0             	add    rax,rax
+    2114:	48 01 d0             	add    rax,rdx
+    2117:	48 c1 e0 03          	shl    rax,0x3
+    211b:	4c 01 c0             	add    rax,r8
+    211e:	4d 89 c8             	mov    r8,r9
+    2121:	48 89 ca             	mov    rdx,rcx
+    2124:	48 89 c1             	mov    rcx,rax
+    2127:	e8 c4 18 00 00       	call   39f0 <memcpy>
+    212c:	8b 05 d6 3e 00 00    	mov    eax,DWORD PTR [rip+0x3ed6]        # 6008 <ObjectCount>
+    2132:	83 e8 01             	sub    eax,0x1
+    2135:	89 05 cd 3e 00 00    	mov    DWORD PTR [rip+0x3ecd],eax        # 6008 <ObjectCount>
+    213b:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2140:	c7 00 00 00 00 00    	mov    DWORD PTR [rax],0x0
+    2146:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    214b:	48 c7 40 08 00 00 00 	mov    QWORD PTR [rax+0x8],0x0
+    2152:	00 
+    2153:	eb 00                	jmp    2155 <ObjectDeleteShellF+0x342>
+    2155:	eb 34                	jmp    218b <ObjectDeleteShellF+0x378>
+    2157:	48 83 44 24 28 01    	add    QWORD PTR [rsp+0x28],0x1
+    215d:	8b 05 a5 3e 00 00    	mov    eax,DWORD PTR [rip+0x3ea5]        # 6008 <ObjectCount>
+    2163:	89 c0                	mov    eax,eax
+    2165:	48 39 44 24 28       	cmp    QWORD PTR [rsp+0x28],rax
+    216a:	0f 82 f9 fc ff ff    	jb     1e69 <ObjectDeleteShellF+0x56>
+    2170:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2175:	c7 00 04 00 00 00    	mov    DWORD PTR [rax],0x4
+    217b:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2180:	48 8d 15 51 38 00 00 	lea    rdx,[rip+0x3851]        # 59d8 <TotalCommands+0x854>
+    2187:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    218b:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2190:	48 83 c4 38          	add    rsp,0x38
+    2194:	c3                   	ret
+
+0000000000002195 <ObjEchoShellF>:
+    2195:	41 57                	push   r15
+    2197:	41 56                	push   r14
+    2199:	41 55                	push   r13
+    219b:	41 54                	push   r12
+    219d:	55                   	push   rbp
+    219e:	57                   	push   rdi
+    219f:	56                   	push   rsi
+    21a0:	53                   	push   rbx
+    21a1:	48 81 ec 18 01 00 00 	sub    rsp,0x118
+    21a8:	48 89 8c 24 60 01 00 	mov    QWORD PTR [rsp+0x160],rcx
+    21af:	00 
+    21b0:	48 89 94 24 68 01 00 	mov    QWORD PTR [rsp+0x168],rdx
+    21b7:	00 
+    21b8:	4c 89 84 24 70 01 00 	mov    QWORD PTR [rsp+0x170],r8
+    21bf:	00 
+    21c0:	48 8b 84 24 70 01 00 	mov    rax,QWORD PTR [rsp+0x170]
+    21c7:	00 
+    21c8:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    21cb:	48 89 84 24 f0 00 00 	mov    QWORD PTR [rsp+0xf0],rax
+    21d2:	00 
+    21d3:	48 8b 84 24 70 01 00 	mov    rax,QWORD PTR [rsp+0x170]
+    21da:	00 
+    21db:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    21df:	48 89 84 24 e8 00 00 	mov    QWORD PTR [rsp+0xe8],rax
+    21e6:	00 
+    21e7:	48 8b 84 24 70 01 00 	mov    rax,QWORD PTR [rsp+0x170]
+    21ee:	00 
+    21ef:	48 8b 40 10          	mov    rax,QWORD PTR [rax+0x10]
+    21f3:	48 89 84 24 e0 00 00 	mov    QWORD PTR [rsp+0xe0],rax
+    21fa:	00 
+    21fb:	48 8b 84 24 70 01 00 	mov    rax,QWORD PTR [rsp+0x170]
+    2202:	00 
+    2203:	48 83 c0 18          	add    rax,0x18
+    2207:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    220a:	ba 20 00 00 00       	mov    edx,0x20
+    220f:	48 39 d0             	cmp    rax,rdx
+    2212:	48 0f 47 c2          	cmova  rax,rdx
+    2216:	48 89 84 24 d8 00 00 	mov    QWORD PTR [rsp+0xd8],rax
+    221d:	00 
+    221e:	48 8b 84 24 70 01 00 	mov    rax,QWORD PTR [rsp+0x170]
+    2225:	00 
+    2226:	48 83 c0 20          	add    rax,0x20
+    222a:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    222d:	48 89 84 24 d0 00 00 	mov    QWORD PTR [rsp+0xd0],rax
+    2234:	00 
+    2235:	c6 84 24 0f 01 00 00 	mov    BYTE PTR [rsp+0x10f],0x0
+    223c:	00 
+    223d:	48 c7 84 24 00 01 00 	mov    QWORD PTR [rsp+0x100],0x0
+    2244:	00 00 00 00 00 
+    2249:	eb 40                	jmp    228b <ObjEchoShellF+0xf6>
+    224b:	48 8b 0d ae 3d 00 00 	mov    rcx,QWORD PTR [rip+0x3dae]        # 6000 <__bss_start__>
+    2252:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    2259:	00 
+    225a:	48 89 d0             	mov    rax,rdx
+    225d:	48 01 c0             	add    rax,rax
+    2260:	48 01 d0             	add    rax,rdx
+    2263:	48 c1 e0 03          	shl    rax,0x3
+    2267:	48 01 c8             	add    rax,rcx
+    226a:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    226e:	48 39 84 24 f0 00 00 	cmp    QWORD PTR [rsp+0xf0],rax
+    2275:	00 
+    2276:	75 0a                	jne    2282 <ObjEchoShellF+0xed>
+    2278:	c6 84 24 0f 01 00 00 	mov    BYTE PTR [rsp+0x10f],0x1
+    227f:	01 
+    2280:	eb 1b                	jmp    229d <ObjEchoShellF+0x108>
+    2282:	48 83 84 24 00 01 00 	add    QWORD PTR [rsp+0x100],0x1
+    2289:	00 01 
+    228b:	8b 05 77 3d 00 00    	mov    eax,DWORD PTR [rip+0x3d77]        # 6008 <ObjectCount>
+    2291:	89 c0                	mov    eax,eax
+    2293:	48 39 84 24 00 01 00 	cmp    QWORD PTR [rsp+0x100],rax
+    229a:	00 
+    229b:	72 ae                	jb     224b <ObjEchoShellF+0xb6>
+    229d:	0f b6 84 24 0f 01 00 	movzx  eax,BYTE PTR [rsp+0x10f]
+    22a4:	00 
+    22a5:	83 f0 01             	xor    eax,0x1
+    22a8:	84 c0                	test   al,al
+    22aa:	74 26                	je     22d2 <ObjEchoShellF+0x13d>
+    22ac:	48 8b 84 24 60 01 00 	mov    rax,QWORD PTR [rsp+0x160]
+    22b3:	00 
+    22b4:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    22ba:	48 8b 84 24 60 01 00 	mov    rax,QWORD PTR [rsp+0x160]
+    22c1:	00 
+    22c2:	48 8d 15 37 37 00 00 	lea    rdx,[rip+0x3737]        # 5a00 <TotalCommands+0x87c>
+    22c9:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    22cd:	e9 c7 05 00 00       	jmp    2899 <ObjEchoShellF+0x704>
+    22d2:	48 8b 0d 27 3d 00 00 	mov    rcx,QWORD PTR [rip+0x3d27]        # 6000 <__bss_start__>
+    22d9:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    22e0:	00 
+    22e1:	48 89 d0             	mov    rax,rdx
+    22e4:	48 01 c0             	add    rax,rax
+    22e7:	48 01 d0             	add    rax,rdx
+    22ea:	48 c1 e0 03          	shl    rax,0x3
+    22ee:	48 01 c8             	add    rax,rcx
+    22f1:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    22f4:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    22f9:	83 f8 06             	cmp    eax,0x6
+    22fc:	0f 84 1f 03 00 00    	je     2621 <ObjEchoShellF+0x48c>
+    2302:	83 f8 06             	cmp    eax,0x6
+    2305:	0f 87 68 05 00 00    	ja     2873 <ObjEchoShellF+0x6de>
+    230b:	83 f8 05             	cmp    eax,0x5
+    230e:	0f 84 3d 04 00 00    	je     2751 <ObjEchoShellF+0x5bc>
+    2314:	83 f8 05             	cmp    eax,0x5
+    2317:	0f 87 56 05 00 00    	ja     2873 <ObjEchoShellF+0x6de>
+    231d:	83 f8 04             	cmp    eax,0x4
+    2320:	0f 84 94 02 00 00    	je     25ba <ObjEchoShellF+0x425>
+    2326:	83 f8 04             	cmp    eax,0x4
+    2329:	0f 87 44 05 00 00    	ja     2873 <ObjEchoShellF+0x6de>
+    232f:	83 f8 03             	cmp    eax,0x3
+    2332:	0f 84 af 01 00 00    	je     24e7 <ObjEchoShellF+0x352>
+    2338:	83 f8 03             	cmp    eax,0x3
+    233b:	0f 87 32 05 00 00    	ja     2873 <ObjEchoShellF+0x6de>
+    2341:	83 f8 01             	cmp    eax,0x1
+    2344:	74 0a                	je     2350 <ObjEchoShellF+0x1bb>
+    2346:	83 f8 02             	cmp    eax,0x2
+    2349:	74 56                	je     23a1 <ObjEchoShellF+0x20c>
+    234b:	e9 23 05 00 00       	jmp    2873 <ObjEchoShellF+0x6de>
+    2350:	48 8b 94 24 e0 00 00 	mov    rdx,QWORD PTR [rsp+0xe0]
+    2357:	00 
+    2358:	48 8b 84 24 d8 00 00 	mov    rax,QWORD PTR [rsp+0xd8]
+    235f:	00 
+    2360:	48 39 c2             	cmp    rdx,rax
+    2363:	48 0f 43 c2          	cmovae rax,rdx
+    2367:	41 89 c0             	mov    r8d,eax
+    236a:	48 8b 0d 8f 3c 00 00 	mov    rcx,QWORD PTR [rip+0x3c8f]        # 6000 <__bss_start__>
+    2371:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    2378:	00 
+    2379:	48 89 d0             	mov    rax,rdx
+    237c:	48 01 c0             	add    rax,rax
+    237f:	48 01 d0             	add    rax,rdx
+    2382:	48 c1 e0 03          	shl    rax,0x3
+    2386:	48 01 c8             	add    rax,rcx
+    2389:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    238d:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    2391:	44 89 c2             	mov    edx,r8d
+    2394:	48 89 c1             	mov    rcx,rax
+    2397:	e8 14 16 00 00       	call   39b0 <PrintPeExecutableFormat>
+    239c:	e9 f6 04 00 00       	jmp    2897 <ObjEchoShellF+0x702>
+    23a1:	48 c7 84 24 f8 00 00 	mov    QWORD PTR [rsp+0xf8],0x0
+    23a8:	00 00 00 00 00 
+    23ad:	48 8b 0d 4c 3c 00 00 	mov    rcx,QWORD PTR [rip+0x3c4c]        # 6000 <__bss_start__>
+    23b4:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    23bb:	00 
+    23bc:	48 89 d0             	mov    rax,rdx
+    23bf:	48 01 c0             	add    rax,rax
+    23c2:	48 01 d0             	add    rax,rdx
+    23c5:	48 c1 e0 03          	shl    rax,0x3
+    23c9:	48 01 c8             	add    rax,rcx
+    23cc:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    23d0:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    23d3:	84 c0                	test   al,al
+    23d5:	74 39                	je     2410 <ObjEchoShellF+0x27b>
+    23d7:	48 8b 0d 22 3c 00 00 	mov    rcx,QWORD PTR [rip+0x3c22]        # 6000 <__bss_start__>
+    23de:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    23e5:	00 
+    23e6:	48 89 d0             	mov    rax,rdx
+    23e9:	48 01 c0             	add    rax,rax
+    23ec:	48 01 d0             	add    rax,rdx
+    23ef:	48 c1 e0 03          	shl    rax,0x3
+    23f3:	48 01 c8             	add    rax,rcx
+    23f6:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    23fa:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    23fe:	48 89 c1             	mov    rcx,rax
+    2401:	e8 6a 15 00 00       	call   3970 <_dreadinfo>
+    2406:	48 89 84 24 f8 00 00 	mov    QWORD PTR [rsp+0xf8],rax
+    240d:	00 
+    240e:	eb 37                	jmp    2447 <ObjEchoShellF+0x2b2>
+    2410:	48 8b 0d e9 3b 00 00 	mov    rcx,QWORD PTR [rip+0x3be9]        # 6000 <__bss_start__>
+    2417:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    241e:	00 
+    241f:	48 89 d0             	mov    rax,rdx
+    2422:	48 01 c0             	add    rax,rax
+    2425:	48 01 d0             	add    rax,rdx
+    2428:	48 c1 e0 03          	shl    rax,0x3
+    242c:	48 01 c8             	add    rax,rcx
+    242f:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    2433:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    2437:	48 89 c1             	mov    rcx,rax
+    243a:	e8 41 15 00 00       	call   3980 <_freadinfo>
+    243f:	48 89 84 24 f8 00 00 	mov    QWORD PTR [rsp+0xf8],rax
+    2446:	00 
+    2447:	48 83 bc 24 f8 00 00 	cmp    QWORD PTR [rsp+0xf8],0x0
+    244e:	00 00 
+    2450:	74 20                	je     2472 <ObjEchoShellF+0x2dd>
+    2452:	48 8b 84 24 f8 00 00 	mov    rax,QWORD PTR [rsp+0xf8]
+    2459:	00 
+    245a:	48 89 c1             	mov    rcx,rax
+    245d:	e8 06 15 00 00       	call   3968 <__fprint_info>
+    2462:	48 8b 84 24 f8 00 00 	mov    rax,QWORD PTR [rsp+0xf8]
+    2469:	00 
+    246a:	48 89 c1             	mov    rcx,rax
+    246d:	e8 56 15 00 00       	call   39c8 <FreePages>
+    2472:	48 8b 84 24 f0 00 00 	mov    rax,QWORD PTR [rsp+0xf0]
+    2479:	00 
+    247a:	48 89 84 24 88 00 00 	mov    QWORD PTR [rsp+0x88],rax
+    2481:	00 
+    2482:	48 8b 84 24 e8 00 00 	mov    rax,QWORD PTR [rsp+0xe8]
+    2489:	00 
+    248a:	48 89 84 24 90 00 00 	mov    QWORD PTR [rsp+0x90],rax
+    2491:	00 
+    2492:	48 8b 84 24 e0 00 00 	mov    rax,QWORD PTR [rsp+0xe0]
+    2499:	00 
+    249a:	48 89 84 24 98 00 00 	mov    QWORD PTR [rsp+0x98],rax
+    24a1:	00 
+    24a2:	48 8b 84 24 d8 00 00 	mov    rax,QWORD PTR [rsp+0xd8]
+    24a9:	00 
+    24aa:	48 89 84 24 a0 00 00 	mov    QWORD PTR [rsp+0xa0],rax
+    24b1:	00 
+    24b2:	48 8b 84 24 d0 00 00 	mov    rax,QWORD PTR [rsp+0xd0]
+    24b9:	00 
+    24ba:	48 89 84 24 a8 00 00 	mov    QWORD PTR [rsp+0xa8],rax
+    24c1:	00 
+    24c2:	48 8b 84 24 60 01 00 	mov    rax,QWORD PTR [rsp+0x160]
+    24c9:	00 
+    24ca:	48 8d 94 24 88 00 00 	lea    rdx,[rsp+0x88]
+    24d1:	00 
+    24d2:	49 89 d0             	mov    r8,rdx
+    24d5:	ba 00 00 00 00       	mov    edx,0x0
+    24da:	48 89 c1             	mov    rcx,rax
+    24dd:	e8 d2 0d 00 00       	call   32b4 <FEchoShellF>
+    24e2:	e9 b2 03 00 00       	jmp    2899 <ObjEchoShellF+0x704>
+    24e7:	48 8b 0d 12 3b 00 00 	mov    rcx,QWORD PTR [rip+0x3b12]        # 6000 <__bss_start__>
+    24ee:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    24f5:	00 
+    24f6:	48 89 d0             	mov    rax,rdx
+    24f9:	48 01 c0             	add    rax,rax
+    24fc:	48 01 d0             	add    rax,rdx
+    24ff:	48 c1 e0 03          	shl    rax,0x3
+    2503:	48 01 c8             	add    rax,rcx
+    2506:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    250a:	48 89 c1             	mov    rcx,rax
+    250d:	e8 6e 14 00 00       	call   3980 <_freadinfo>
+    2512:	48 89 84 24 b0 00 00 	mov    QWORD PTR [rsp+0xb0],rax
+    2519:	00 
+    251a:	48 83 bc 24 b0 00 00 	cmp    QWORD PTR [rsp+0xb0],0x0
+    2521:	00 00 
+    2523:	74 20                	je     2545 <ObjEchoShellF+0x3b0>
+    2525:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    252c:	00 
+    252d:	48 89 c1             	mov    rcx,rax
+    2530:	e8 33 14 00 00       	call   3968 <__fprint_info>
+    2535:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    253c:	00 
+    253d:	48 89 c1             	mov    rcx,rax
+    2540:	e8 83 14 00 00       	call   39c8 <FreePages>
+    2545:	48 8b 84 24 f0 00 00 	mov    rax,QWORD PTR [rsp+0xf0]
+    254c:	00 
+    254d:	48 89 84 24 88 00 00 	mov    QWORD PTR [rsp+0x88],rax
+    2554:	00 
+    2555:	48 8b 84 24 e8 00 00 	mov    rax,QWORD PTR [rsp+0xe8]
+    255c:	00 
+    255d:	48 89 84 24 90 00 00 	mov    QWORD PTR [rsp+0x90],rax
+    2564:	00 
+    2565:	48 8b 84 24 e0 00 00 	mov    rax,QWORD PTR [rsp+0xe0]
+    256c:	00 
+    256d:	48 89 84 24 98 00 00 	mov    QWORD PTR [rsp+0x98],rax
+    2574:	00 
+    2575:	48 8b 84 24 d8 00 00 	mov    rax,QWORD PTR [rsp+0xd8]
+    257c:	00 
+    257d:	48 89 84 24 a0 00 00 	mov    QWORD PTR [rsp+0xa0],rax
+    2584:	00 
+    2585:	48 8b 84 24 d0 00 00 	mov    rax,QWORD PTR [rsp+0xd0]
+    258c:	00 
+    258d:	48 89 84 24 a8 00 00 	mov    QWORD PTR [rsp+0xa8],rax
+    2594:	00 
+    2595:	48 8b 84 24 60 01 00 	mov    rax,QWORD PTR [rsp+0x160]
+    259c:	00 
+    259d:	48 8d 94 24 88 00 00 	lea    rdx,[rsp+0x88]
+    25a4:	00 
+    25a5:	49 89 d0             	mov    r8,rdx
+    25a8:	ba 00 00 00 00       	mov    edx,0x0
+    25ad:	48 89 c1             	mov    rcx,rax
+    25b0:	e8 ff 0c 00 00       	call   32b4 <FEchoShellF>
+    25b5:	e9 df 02 00 00       	jmp    2899 <ObjEchoShellF+0x704>
+    25ba:	48 8b 0d 3f 3a 00 00 	mov    rcx,QWORD PTR [rip+0x3a3f]        # 6000 <__bss_start__>
+    25c1:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    25c8:	00 
+    25c9:	48 89 d0             	mov    rax,rdx
+    25cc:	48 01 c0             	add    rax,rax
+    25cf:	48 01 d0             	add    rax,rdx
+    25d2:	48 c1 e0 03          	shl    rax,0x3
+    25d6:	48 01 c8             	add    rax,rcx
+    25d9:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    25dd:	48 89 c1             	mov    rcx,rax
+    25e0:	e8 8b 13 00 00       	call   3970 <_dreadinfo>
+    25e5:	48 89 84 24 b8 00 00 	mov    QWORD PTR [rsp+0xb8],rax
+    25ec:	00 
+    25ed:	48 83 bc 24 b8 00 00 	cmp    QWORD PTR [rsp+0xb8],0x0
+    25f4:	00 00 
+    25f6:	0f 84 9a 02 00 00    	je     2896 <ObjEchoShellF+0x701>
+    25fc:	48 8b 84 24 b8 00 00 	mov    rax,QWORD PTR [rsp+0xb8]
+    2603:	00 
+    2604:	48 89 c1             	mov    rcx,rax
+    2607:	e8 5c 13 00 00       	call   3968 <__fprint_info>
+    260c:	48 8b 84 24 b8 00 00 	mov    rax,QWORD PTR [rsp+0xb8]
+    2613:	00 
+    2614:	48 89 c1             	mov    rcx,rax
+    2617:	e8 ac 13 00 00       	call   39c8 <FreePages>
+    261c:	e9 75 02 00 00       	jmp    2896 <ObjEchoShellF+0x701>
+    2621:	48 8b 0d d8 39 00 00 	mov    rcx,QWORD PTR [rip+0x39d8]        # 6000 <__bss_start__>
+    2628:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    262f:	00 
+    2630:	48 89 d0             	mov    rax,rdx
+    2633:	48 01 c0             	add    rax,rax
+    2636:	48 01 d0             	add    rax,rdx
+    2639:	48 c1 e0 03          	shl    rax,0x3
+    263d:	48 01 c8             	add    rax,rcx
+    2640:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    2644:	48 89 84 24 c8 00 00 	mov    QWORD PTR [rsp+0xc8],rax
+    264b:	00 
+    264c:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    2653:	00 
+    2654:	4c 8b 68 28          	mov    r13,QWORD PTR [rax+0x28]
+    2658:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    265f:	00 
+    2660:	8b 40 24             	mov    eax,DWORD PTR [rax+0x24]
+    2663:	89 c0                	mov    eax,eax
+    2665:	48 89 44 24 70       	mov    QWORD PTR [rsp+0x70],rax
+    266a:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    2671:	00 
+    2672:	8b 40 20             	mov    eax,DWORD PTR [rax+0x20]
+    2675:	89 c3                	mov    ebx,eax
+    2677:	48 89 5c 24 78       	mov    QWORD PTR [rsp+0x78],rbx
+    267c:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    2683:	00 
+    2684:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    2688:	49 89 c7             	mov    r15,rax
+    268b:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    2692:	00 
+    2693:	4c 8b 60 10          	mov    r12,QWORD PTR [rax+0x10]
+    2697:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    269e:	00 
+    269f:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    26a3:	49 89 c6             	mov    r14,rax
+    26a6:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    26ad:	00 
+    26ae:	0f b6 40 01          	movzx  eax,BYTE PTR [rax+0x1]
+    26b2:	0f b6 e8             	movzx  ebp,al
+    26b5:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    26bc:	00 
+    26bd:	0f b6 40 02          	movzx  eax,BYTE PTR [rax+0x2]
+    26c1:	0f b6 f8             	movzx  edi,al
+    26c4:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    26cb:	00 
+    26cc:	0f b6 40 03          	movzx  eax,BYTE PTR [rax+0x3]
+    26d0:	0f b6 f0             	movzx  esi,al
+    26d3:	48 8b 84 24 c8 00 00 	mov    rax,QWORD PTR [rsp+0xc8]
+    26da:	00 
+    26db:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    26de:	0f b6 d8             	movzx  ebx,al
+    26e1:	b8 ff ff ff ff       	mov    eax,0xffffffff
+    26e6:	48 89 c2             	mov    rdx,rax
+    26e9:	b9 ff ff 00 00       	mov    ecx,0xffff
+    26ee:	e8 dd 12 00 00       	call   39d0 <GetTrueRandomRange64>
+    26f3:	48 8d 15 46 33 00 00 	lea    rdx,[rip+0x3346]        # 5a40 <TotalCommands+0x8bc>
+    26fa:	4c 89 6c 24 68       	mov    QWORD PTR [rsp+0x68],r13
+    26ff:	48 8b 4c 24 70       	mov    rcx,QWORD PTR [rsp+0x70]
+    2704:	48 89 4c 24 60       	mov    QWORD PTR [rsp+0x60],rcx
+    2709:	48 8b 4c 24 78       	mov    rcx,QWORD PTR [rsp+0x78]
+    270e:	48 89 4c 24 58       	mov    QWORD PTR [rsp+0x58],rcx
+    2713:	4c 89 7c 24 50       	mov    QWORD PTR [rsp+0x50],r15
+    2718:	4c 89 64 24 48       	mov    QWORD PTR [rsp+0x48],r12
+    271d:	4c 89 74 24 40       	mov    QWORD PTR [rsp+0x40],r14
+    2722:	48 89 6c 24 38       	mov    QWORD PTR [rsp+0x38],rbp
+    2727:	48 89 7c 24 30       	mov    QWORD PTR [rsp+0x30],rdi
+    272c:	48 89 74 24 28       	mov    QWORD PTR [rsp+0x28],rsi
+    2731:	48 89 5c 24 20       	mov    QWORD PTR [rsp+0x20],rbx
+    2736:	49 89 d1             	mov    r9,rdx
+    2739:	41 b8 01 00 00 00    	mov    r8d,0x1
+    273f:	48 89 c2             	mov    rdx,rax
+    2742:	b9 ff 00 00 00       	mov    ecx,0xff
+    2747:	e8 f4 11 00 00       	call   3940 <INFOPrintf>
+    274c:	e9 46 01 00 00       	jmp    2897 <ObjEchoShellF+0x702>
+    2751:	48 8b 0d a8 38 00 00 	mov    rcx,QWORD PTR [rip+0x38a8]        # 6000 <__bss_start__>
+    2758:	48 8b 94 24 00 01 00 	mov    rdx,QWORD PTR [rsp+0x100]
+    275f:	00 
+    2760:	48 89 d0             	mov    rax,rdx
+    2763:	48 01 c0             	add    rax,rax
+    2766:	48 01 d0             	add    rax,rdx
+    2769:	48 c1 e0 03          	shl    rax,0x3
+    276d:	48 01 c8             	add    rax,rcx
+    2770:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    2774:	48 89 84 24 c0 00 00 	mov    QWORD PTR [rsp+0xc0],rax
+    277b:	00 
+    277c:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    2783:	00 
+    2784:	4c 8b 60 50          	mov    r12,QWORD PTR [rax+0x50]
+    2788:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    278f:	00 
+    2790:	48 8b 68 48          	mov    rbp,QWORD PTR [rax+0x48]
+    2794:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    279b:	00 
+    279c:	48 8b 40 58          	mov    rax,QWORD PTR [rax+0x58]
+    27a0:	48 89 44 24 70       	mov    QWORD PTR [rsp+0x70],rax
+    27a5:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    27ac:	00 
+    27ad:	8b 40 38             	mov    eax,DWORD PTR [rax+0x38]
+    27b0:	89 c6                	mov    esi,eax
+    27b2:	48 89 74 24 78       	mov    QWORD PTR [rsp+0x78],rsi
+    27b7:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    27be:	00 
+    27bf:	48 8b 40 40          	mov    rax,QWORD PTR [rax+0x40]
+    27c3:	49 89 c7             	mov    r15,rax
+    27c6:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    27cd:	00 
+    27ce:	8b 40 30             	mov    eax,DWORD PTR [rax+0x30]
+    27d1:	41 89 c6             	mov    r14d,eax
+    27d4:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    27db:	00 
+    27dc:	48 8b 78 28          	mov    rdi,QWORD PTR [rax+0x28]
+    27e0:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    27e7:	00 
+    27e8:	48 8b 40 20          	mov    rax,QWORD PTR [rax+0x20]
+    27ec:	49 89 c5             	mov    r13,rax
+    27ef:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    27f6:	00 
+    27f7:	48 8b 70 08          	mov    rsi,QWORD PTR [rax+0x8]
+    27fb:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    2802:	00 
+    2803:	48 8b 18             	mov    rbx,QWORD PTR [rax]
+    2806:	b8 ff ff ff ff       	mov    eax,0xffffffff
+    280b:	48 89 c2             	mov    rdx,rax
+    280e:	b9 ff ff 00 00       	mov    ecx,0xffff
+    2813:	e8 b8 11 00 00       	call   39d0 <GetTrueRandomRange64>
+    2818:	48 8d 15 61 32 00 00 	lea    rdx,[rip+0x3261]        # 5a80 <TotalCommands+0x8fc>
+    281f:	4c 89 64 24 68       	mov    QWORD PTR [rsp+0x68],r12
+    2824:	48 89 6c 24 60       	mov    QWORD PTR [rsp+0x60],rbp
+    2829:	4c 8b 54 24 70       	mov    r10,QWORD PTR [rsp+0x70]
+    282e:	4c 89 54 24 58       	mov    QWORD PTR [rsp+0x58],r10
+    2833:	48 8b 4c 24 78       	mov    rcx,QWORD PTR [rsp+0x78]
+    2838:	48 89 4c 24 50       	mov    QWORD PTR [rsp+0x50],rcx
+    283d:	4c 89 7c 24 48       	mov    QWORD PTR [rsp+0x48],r15
+    2842:	4c 89 74 24 40       	mov    QWORD PTR [rsp+0x40],r14
+    2847:	48 89 7c 24 38       	mov    QWORD PTR [rsp+0x38],rdi
+    284c:	4c 89 6c 24 30       	mov    QWORD PTR [rsp+0x30],r13
+    2851:	48 89 74 24 28       	mov    QWORD PTR [rsp+0x28],rsi
+    2856:	48 89 5c 24 20       	mov    QWORD PTR [rsp+0x20],rbx
+    285b:	49 89 d1             	mov    r9,rdx
+    285e:	41 b8 01 00 00 00    	mov    r8d,0x1
+    2864:	48 89 c2             	mov    rdx,rax
+    2867:	b9 ff 00 00 00       	mov    ecx,0xff
+    286c:	e8 cf 10 00 00       	call   3940 <INFOPrintf>
+    2871:	eb 24                	jmp    2897 <ObjEchoShellF+0x702>
+    2873:	48 8b 84 24 60 01 00 	mov    rax,QWORD PTR [rsp+0x160]
+    287a:	00 
+    287b:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    2881:	48 8b 84 24 60 01 00 	mov    rax,QWORD PTR [rsp+0x160]
+    2888:	00 
+    2889:	48 8d 15 10 31 00 00 	lea    rdx,[rip+0x3110]        # 59a0 <TotalCommands+0x81c>
+    2890:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    2894:	eb 03                	jmp    2899 <ObjEchoShellF+0x704>
+    2896:	90                   	nop
+    2897:	eb 00                	jmp    2899 <ObjEchoShellF+0x704>
+    2899:	48 8b 84 24 60 01 00 	mov    rax,QWORD PTR [rsp+0x160]
+    28a0:	00 
+    28a1:	48 81 c4 18 01 00 00 	add    rsp,0x118
+    28a8:	5b                   	pop    rbx
+    28a9:	5e                   	pop    rsi
+    28aa:	5f                   	pop    rdi
+    28ab:	5d                   	pop    rbp
+    28ac:	41 5c                	pop    r12
+    28ae:	41 5d                	pop    r13
+    28b0:	41 5e                	pop    r14
+    28b2:	41 5f                	pop    r15
+    28b4:	c3                   	ret
+
+00000000000028b5 <ObjWritetoShellF>:
+    28b5:	48 83 ec 78          	sub    rsp,0x78
+    28b9:	48 89 8c 24 80 00 00 	mov    QWORD PTR [rsp+0x80],rcx
+    28c0:	00 
+    28c1:	48 89 94 24 88 00 00 	mov    QWORD PTR [rsp+0x88],rdx
+    28c8:	00 
+    28c9:	4c 89 84 24 90 00 00 	mov    QWORD PTR [rsp+0x90],r8
+    28d0:	00 
+    28d1:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    28d8:	00 
+    28d9:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    28dc:	48 89 44 24 58       	mov    QWORD PTR [rsp+0x58],rax
+    28e1:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    28e8:	00 
+    28e9:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    28ed:	48 89 44 24 50       	mov    QWORD PTR [rsp+0x50],rax
+    28f2:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    28f9:	00 
+    28fa:	48 8b 40 10          	mov    rax,QWORD PTR [rax+0x10]
+    28fe:	48 89 44 24 48       	mov    QWORD PTR [rsp+0x48],rax
+    2903:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    290a:	00 
+    290b:	48 83 c0 18          	add    rax,0x18
+    290f:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    2912:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    2917:	48 c7 44 24 38 00 00 	mov    QWORD PTR [rsp+0x38],0x0
+    291e:	00 00 
+    2920:	c7 44 24 6c 00 00 00 	mov    DWORD PTR [rsp+0x6c],0x0
+    2927:	00 
+    2928:	48 c7 44 24 60 00 00 	mov    QWORD PTR [rsp+0x60],0x0
+    292f:	00 00 
+    2931:	48 c7 44 24 60 00 00 	mov    QWORD PTR [rsp+0x60],0x0
+    2938:	00 00 
+    293a:	e9 3c 02 00 00       	jmp    2b7b <ObjWritetoShellF+0x2c6>
+    293f:	48 8b 0d ba 36 00 00 	mov    rcx,QWORD PTR [rip+0x36ba]        # 6000 <__bss_start__>
+    2946:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    294b:	48 89 d0             	mov    rax,rdx
+    294e:	48 01 c0             	add    rax,rax
+    2951:	48 01 d0             	add    rax,rdx
+    2954:	48 c1 e0 03          	shl    rax,0x3
+    2958:	48 01 c8             	add    rax,rcx
+    295b:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    295f:	48 39 44 24 40       	cmp    QWORD PTR [rsp+0x40],rax
+    2964:	0f 85 0b 02 00 00    	jne    2b75 <ObjWritetoShellF+0x2c0>
+    296a:	48 8b 0d 8f 36 00 00 	mov    rcx,QWORD PTR [rip+0x368f]        # 6000 <__bss_start__>
+    2971:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    2976:	48 89 d0             	mov    rax,rdx
+    2979:	48 01 c0             	add    rax,rax
+    297c:	48 01 d0             	add    rax,rdx
+    297f:	48 c1 e0 03          	shl    rax,0x3
+    2983:	48 01 c8             	add    rax,rcx
+    2986:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    2989:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    298e:	89 44 24 6c          	mov    DWORD PTR [rsp+0x6c],eax
+    2992:	83 7c 24 6c 06       	cmp    DWORD PTR [rsp+0x6c],0x6
+    2997:	0f 84 89 01 00 00    	je     2b26 <ObjWritetoShellF+0x271>
+    299d:	83 7c 24 6c 06       	cmp    DWORD PTR [rsp+0x6c],0x6
+    29a2:	0f 87 a7 01 00 00    	ja     2b4f <ObjWritetoShellF+0x29a>
+    29a8:	83 7c 24 6c 03       	cmp    DWORD PTR [rsp+0x6c],0x3
+    29ad:	0f 84 47 01 00 00    	je     2afa <ObjWritetoShellF+0x245>
+    29b3:	83 7c 24 6c 03       	cmp    DWORD PTR [rsp+0x6c],0x3
+    29b8:	0f 87 91 01 00 00    	ja     2b4f <ObjWritetoShellF+0x29a>
+    29be:	83 7c 24 6c 01       	cmp    DWORD PTR [rsp+0x6c],0x1
+    29c3:	74 10                	je     29d5 <ObjWritetoShellF+0x120>
+    29c5:	83 7c 24 6c 02       	cmp    DWORD PTR [rsp+0x6c],0x2
+    29ca:	0f 84 c2 00 00 00    	je     2a92 <ObjWritetoShellF+0x1dd>
+    29d0:	e9 7a 01 00 00       	jmp    2b4f <ObjWritetoShellF+0x29a>
+    29d5:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    29da:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    29de:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    29e2:	0f b7 00             	movzx  eax,WORD PTR [rax]
+    29e5:	66 3d 0b 01          	cmp    ax,0x10b
+    29e9:	75 14                	jne    29ff <ObjWritetoShellF+0x14a>
+    29eb:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    29f0:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    29f4:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    29f8:	8b 40 5c             	mov    eax,DWORD PTR [rax+0x5c]
+    29fb:	89 c0                	mov    eax,eax
+    29fd:	eb 12                	jmp    2a11 <ObjWritetoShellF+0x15c>
+    29ff:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2a04:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    2a08:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    2a0c:	8b 40 6c             	mov    eax,DWORD PTR [rax+0x6c]
+    2a0f:	89 c0                	mov    eax,eax
+    2a11:	48 39 44 24 50       	cmp    QWORD PTR [rsp+0x50],rax
+    2a16:	72 26                	jb     2a3e <ObjWritetoShellF+0x189>
+    2a18:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2a1f:	00 
+    2a20:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    2a26:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2a2d:	00 
+    2a2e:	48 8d 15 b6 30 00 00 	lea    rdx,[rip+0x30b6]        # 5aeb <TotalCommands+0x967>
+    2a35:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    2a39:	e9 32 01 00 00       	jmp    2b70 <ObjWritetoShellF+0x2bb>
+    2a3e:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2a43:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    2a47:	48 8b 48 28          	mov    rcx,QWORD PTR [rax+0x28]
+    2a4b:	48 8b 54 24 50       	mov    rdx,QWORD PTR [rsp+0x50]
+    2a50:	48 89 d0             	mov    rax,rdx
+    2a53:	48 c1 e0 02          	shl    rax,0x2
+    2a57:	48 01 d0             	add    rax,rdx
+    2a5a:	48 c1 e0 03          	shl    rax,0x3
+    2a5e:	48 01 c8             	add    rax,rcx
+    2a61:	48 89 c1             	mov    rcx,rax
+    2a64:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2a69:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    2a6d:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+    2a70:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2a75:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+    2a79:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    2a7d:	49 89 c8             	mov    r8,rcx
+    2a80:	48 89 c1             	mov    rcx,rax
+    2a83:	e8 30 0f 00 00       	call   39b8 <ReadSectionPe>
+    2a88:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    2a8d:	e9 e3 00 00 00       	jmp    2b75 <ObjWritetoShellF+0x2c0>
+    2a92:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2a97:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    2a9a:	84 c0                	test   al,al
+    2a9c:	74 26                	je     2ac4 <ObjWritetoShellF+0x20f>
+    2a9e:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2aa5:	00 
+    2aa6:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    2aac:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2ab3:	00 
+    2ab4:	48 8d 15 4c 30 00 00 	lea    rdx,[rip+0x304c]        # 5b07 <TotalCommands+0x983>
+    2abb:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    2abf:	e9 ac 00 00 00       	jmp    2b70 <ObjWritetoShellF+0x2bb>
+    2ac4:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2ac9:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    2acd:	48 8b 54 24 50       	mov    rdx,QWORD PTR [rsp+0x50]
+    2ad2:	48 89 c1             	mov    rcx,rax
+    2ad5:	e8 ae 0e 00 00       	call   3988 <_fseek>
+    2ada:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2adf:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    2ae3:	48 8d 4c 24 38       	lea    rcx,[rsp+0x38]
+    2ae8:	48 8b 54 24 48       	mov    rdx,QWORD PTR [rsp+0x48]
+    2aed:	49 89 c8             	mov    r8,rcx
+    2af0:	48 89 c1             	mov    rcx,rax
+    2af3:	e8 80 0e 00 00       	call   3978 <_fread>
+    2af8:	eb 7b                	jmp    2b75 <ObjWritetoShellF+0x2c0>
+    2afa:	48 8b 54 24 50       	mov    rdx,QWORD PTR [rsp+0x50]
+    2aff:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2b04:	48 89 c1             	mov    rcx,rax
+    2b07:	e8 7c 0e 00 00       	call   3988 <_fseek>
+    2b0c:	48 8d 4c 24 38       	lea    rcx,[rsp+0x38]
+    2b11:	48 8b 54 24 48       	mov    rdx,QWORD PTR [rsp+0x48]
+    2b16:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2b1b:	49 89 c8             	mov    r8,rcx
+    2b1e:	48 89 c1             	mov    rcx,rax
+    2b21:	e8 52 0e 00 00       	call   3978 <_fread>
+    2b26:	48 8b 4c 24 48       	mov    rcx,QWORD PTR [rsp+0x48]
+    2b2b:	48 8b 54 24 50       	mov    rdx,QWORD PTR [rsp+0x50]
+    2b30:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    2b35:	49 89 c9             	mov    r9,rcx
+    2b38:	49 89 d0             	mov    r8,rdx
+    2b3b:	48 89 c2             	mov    rdx,rax
+    2b3e:	b9 01 00 00 00       	mov    ecx,0x1
+    2b43:	e8 10 0e 00 00       	call   3958 <ReadRawHandleBlocks>
+    2b48:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    2b4d:	eb 26                	jmp    2b75 <ObjWritetoShellF+0x2c0>
+    2b4f:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2b56:	00 
+    2b57:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    2b5d:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2b64:	00 
+    2b65:	48 8d 15 b4 2f 00 00 	lea    rdx,[rip+0x2fb4]        # 5b20 <TotalCommands+0x99c>
+    2b6c:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    2b70:	e9 c2 02 00 00       	jmp    2e37 <ObjWritetoShellF+0x582>
+    2b75:	48 83 44 24 60 01    	add    QWORD PTR [rsp+0x60],0x1
+    2b7b:	8b 05 87 34 00 00    	mov    eax,DWORD PTR [rip+0x3487]        # 6008 <ObjectCount>
+    2b81:	89 c0                	mov    eax,eax
+    2b83:	48 39 44 24 60       	cmp    QWORD PTR [rsp+0x60],rax
+    2b88:	0f 82 b1 fd ff ff    	jb     293f <ObjWritetoShellF+0x8a>
+    2b8e:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    2b93:	48 85 c0             	test   rax,rax
+    2b96:	75 26                	jne    2bbe <ObjWritetoShellF+0x309>
+    2b98:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2b9f:	00 
+    2ba0:	c7 00 04 00 00 00    	mov    DWORD PTR [rax],0x4
+    2ba6:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2bad:	00 
+    2bae:	48 8d 15 a1 2f 00 00 	lea    rdx,[rip+0x2fa1]        # 5b56 <TotalCommands+0x9d2>
+    2bb5:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    2bb9:	e9 79 02 00 00       	jmp    2e37 <ObjWritetoShellF+0x582>
+    2bbe:	48 c7 44 24 60 00 00 	mov    QWORD PTR [rsp+0x60],0x0
+    2bc5:	00 00 
+    2bc7:	e9 a2 01 00 00       	jmp    2d6e <ObjWritetoShellF+0x4b9>
+    2bcc:	48 8b 0d 2d 34 00 00 	mov    rcx,QWORD PTR [rip+0x342d]        # 6000 <__bss_start__>
+    2bd3:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    2bd8:	48 89 d0             	mov    rax,rdx
+    2bdb:	48 01 c0             	add    rax,rax
+    2bde:	48 01 d0             	add    rax,rdx
+    2be1:	48 c1 e0 03          	shl    rax,0x3
+    2be5:	48 01 c8             	add    rax,rcx
+    2be8:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    2bec:	48 39 44 24 40       	cmp    QWORD PTR [rsp+0x40],rax
+    2bf1:	0f 85 71 01 00 00    	jne    2d68 <ObjWritetoShellF+0x4b3>
+    2bf7:	48 8b 0d 02 34 00 00 	mov    rcx,QWORD PTR [rip+0x3402]        # 6000 <__bss_start__>
+    2bfe:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    2c03:	48 89 d0             	mov    rax,rdx
+    2c06:	48 01 c0             	add    rax,rax
+    2c09:	48 01 d0             	add    rax,rdx
+    2c0c:	48 c1 e0 03          	shl    rax,0x3
+    2c10:	48 01 c8             	add    rax,rcx
+    2c13:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    2c16:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    2c1b:	89 44 24 6c          	mov    DWORD PTR [rsp+0x6c],eax
+    2c1f:	83 7c 24 6c 06       	cmp    DWORD PTR [rsp+0x6c],0x6
+    2c24:	0f 84 b5 00 00 00    	je     2cdf <ObjWritetoShellF+0x42a>
+    2c2a:	83 7c 24 6c 06       	cmp    DWORD PTR [rsp+0x6c],0x6
+    2c2f:	0f 87 d8 00 00 00    	ja     2d0d <ObjWritetoShellF+0x458>
+    2c35:	83 7c 24 6c 02       	cmp    DWORD PTR [rsp+0x6c],0x2
+    2c3a:	74 0c                	je     2c48 <ObjWritetoShellF+0x393>
+    2c3c:	83 7c 24 6c 03       	cmp    DWORD PTR [rsp+0x6c],0x3
+    2c41:	74 70                	je     2cb3 <ObjWritetoShellF+0x3fe>
+    2c43:	e9 c5 00 00 00       	jmp    2d0d <ObjWritetoShellF+0x458>
+    2c48:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2c4d:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    2c50:	84 c0                	test   al,al
+    2c52:	74 26                	je     2c7a <ObjWritetoShellF+0x3c5>
+    2c54:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2c5b:	00 
+    2c5c:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    2c62:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2c69:	00 
+    2c6a:	48 8d 15 96 2e 00 00 	lea    rdx,[rip+0x2e96]        # 5b07 <TotalCommands+0x983>
+    2c71:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    2c75:	e9 e9 00 00 00       	jmp    2d63 <ObjWritetoShellF+0x4ae>
+    2c7a:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2c7f:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    2c83:	48 8b 54 24 50       	mov    rdx,QWORD PTR [rsp+0x50]
+    2c88:	48 89 c1             	mov    rcx,rax
+    2c8b:	e8 f8 0c 00 00       	call   3988 <_fseek>
+    2c90:	48 8b 4c 24 38       	mov    rcx,QWORD PTR [rsp+0x38]
+    2c95:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2c9a:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    2c9e:	48 8b 54 24 48       	mov    rdx,QWORD PTR [rsp+0x48]
+    2ca3:	49 89 c8             	mov    r8,rcx
+    2ca6:	48 89 c1             	mov    rcx,rax
+    2ca9:	e8 e2 0c 00 00       	call   3990 <_fwrite>
+    2cae:	e9 b5 00 00 00       	jmp    2d68 <ObjWritetoShellF+0x4b3>
+    2cb3:	48 8b 54 24 50       	mov    rdx,QWORD PTR [rsp+0x50]
+    2cb8:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2cbd:	48 89 c1             	mov    rcx,rax
+    2cc0:	e8 c3 0c 00 00       	call   3988 <_fseek>
+    2cc5:	48 8b 4c 24 38       	mov    rcx,QWORD PTR [rsp+0x38]
+    2cca:	48 8b 54 24 48       	mov    rdx,QWORD PTR [rsp+0x48]
+    2ccf:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2cd4:	49 89 c8             	mov    r8,rcx
+    2cd7:	48 89 c1             	mov    rcx,rax
+    2cda:	e8 b1 0c 00 00       	call   3990 <_fwrite>
+    2cdf:	48 8b 54 24 38       	mov    rdx,QWORD PTR [rsp+0x38]
+    2ce4:	4c 8b 44 24 48       	mov    r8,QWORD PTR [rsp+0x48]
+    2ce9:	48 8b 4c 24 50       	mov    rcx,QWORD PTR [rsp+0x50]
+    2cee:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+    2cf3:	48 89 54 24 20       	mov    QWORD PTR [rsp+0x20],rdx
+    2cf8:	4d 89 c1             	mov    r9,r8
+    2cfb:	49 89 c8             	mov    r8,rcx
+    2cfe:	48 89 c2             	mov    rdx,rax
+    2d01:	b9 01 00 00 00       	mov    ecx,0x1
+    2d06:	e8 55 0c 00 00       	call   3960 <WriteRawHandleBlocks>
+    2d0b:	eb 5b                	jmp    2d68 <ObjWritetoShellF+0x4b3>
+    2d0d:	83 7c 24 6c 02       	cmp    DWORD PTR [rsp+0x6c],0x2
+    2d12:	77 09                	ja     2d1d <ObjWritetoShellF+0x468>
+    2d14:	83 7c 24 6c 00       	cmp    DWORD PTR [rsp+0x6c],0x0
+    2d19:	75 0b                	jne    2d26 <ObjWritetoShellF+0x471>
+    2d1b:	eb 25                	jmp    2d42 <ObjWritetoShellF+0x48d>
+    2d1d:	83 7c 24 6c 06       	cmp    DWORD PTR [rsp+0x6c],0x6
+    2d22:	74 11                	je     2d35 <ObjWritetoShellF+0x480>
+    2d24:	eb 1c                	jmp    2d42 <ObjWritetoShellF+0x48d>
+    2d26:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    2d2b:	48 89 c1             	mov    rcx,rax
+    2d2e:	e8 c5 0c 00 00       	call   39f8 <mfree>
+    2d33:	eb 0d                	jmp    2d42 <ObjWritetoShellF+0x48d>
+    2d35:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    2d3a:	48 89 c1             	mov    rcx,rax
+    2d3d:	e8 86 0c 00 00       	call   39c8 <FreePages>
+    2d42:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2d49:	00 
+    2d4a:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    2d50:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2d57:	00 
+    2d58:	48 8d 15 01 2e 00 00 	lea    rdx,[rip+0x2e01]        # 5b60 <TotalCommands+0x9dc>
+    2d5f:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    2d63:	e9 cf 00 00 00       	jmp    2e37 <ObjWritetoShellF+0x582>
+    2d68:	48 83 44 24 60 01    	add    QWORD PTR [rsp+0x60],0x1
+    2d6e:	8b 05 94 32 00 00    	mov    eax,DWORD PTR [rip+0x3294]        # 6008 <ObjectCount>
+    2d74:	89 c0                	mov    eax,eax
+    2d76:	48 39 44 24 60       	cmp    QWORD PTR [rsp+0x60],rax
+    2d7b:	0f 82 4b fe ff ff    	jb     2bcc <ObjWritetoShellF+0x317>
+    2d81:	83 7c 24 6c 02       	cmp    DWORD PTR [rsp+0x6c],0x2
+    2d86:	77 09                	ja     2d91 <ObjWritetoShellF+0x4dc>
+    2d88:	83 7c 24 6c 00       	cmp    DWORD PTR [rsp+0x6c],0x0
+    2d8d:	75 0b                	jne    2d9a <ObjWritetoShellF+0x4e5>
+    2d8f:	eb 25                	jmp    2db6 <ObjWritetoShellF+0x501>
+    2d91:	83 7c 24 6c 06       	cmp    DWORD PTR [rsp+0x6c],0x6
+    2d96:	74 11                	je     2da9 <ObjWritetoShellF+0x4f4>
+    2d98:	eb 1c                	jmp    2db6 <ObjWritetoShellF+0x501>
+    2d9a:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    2d9f:	48 89 c1             	mov    rcx,rax
+    2da2:	e8 51 0c 00 00       	call   39f8 <mfree>
+    2da7:	eb 0d                	jmp    2db6 <ObjWritetoShellF+0x501>
+    2da9:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    2dae:	48 89 c1             	mov    rcx,rax
+    2db1:	e8 12 0c 00 00       	call   39c8 <FreePages>
+    2db6:	48 8b 0d 43 32 00 00 	mov    rcx,QWORD PTR [rip+0x3243]        # 6000 <__bss_start__>
+    2dbd:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    2dc2:	48 89 d0             	mov    rax,rdx
+    2dc5:	48 01 c0             	add    rax,rax
+    2dc8:	48 01 d0             	add    rax,rdx
+    2dcb:	48 c1 e0 03          	shl    rax,0x3
+    2dcf:	48 01 c8             	add    rax,rcx
+    2dd2:	8b 40 14             	mov    eax,DWORD PTR [rax+0x14]
+    2dd5:	89 c0                	mov    eax,eax
+    2dd7:	48 3b 44 24 48       	cmp    rax,QWORD PTR [rsp+0x48]
+    2ddc:	72 38                	jb     2e16 <ObjWritetoShellF+0x561>
+    2dde:	48 8b 0d 1b 32 00 00 	mov    rcx,QWORD PTR [rip+0x321b]        # 6000 <__bss_start__>
+    2de5:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    2dea:	48 89 d0             	mov    rax,rdx
+    2ded:	48 01 c0             	add    rax,rax
+    2df0:	48 01 d0             	add    rax,rdx
+    2df3:	48 c1 e0 03          	shl    rax,0x3
+    2df7:	48 01 c8             	add    rax,rcx
+    2dfa:	8b 40 14             	mov    eax,DWORD PTR [rax+0x14]
+    2dfd:	89 c0                	mov    eax,eax
+    2dff:	48 39 44 24 48       	cmp    QWORD PTR [rsp+0x48],rax
+    2e04:	73 09                	jae    2e0f <ObjWritetoShellF+0x55a>
+    2e06:	48 8d 05 8b 2d 00 00 	lea    rax,[rip+0x2d8b]        # 5b98 <TotalCommands+0xa14>
+    2e0d:	eb 0e                	jmp    2e1d <ObjWritetoShellF+0x568>
+    2e0f:	b8 00 00 00 00       	mov    eax,0x0
+    2e14:	eb 07                	jmp    2e1d <ObjWritetoShellF+0x568>
+    2e16:	48 8d 05 a3 2d 00 00 	lea    rax,[rip+0x2da3]        # 5bc0 <TotalCommands+0xa3c>
+    2e1d:	48 8b 94 24 80 00 00 	mov    rdx,QWORD PTR [rsp+0x80]
+    2e24:	00 
+    2e25:	c7 02 00 00 00 00    	mov    DWORD PTR [rdx],0x0
+    2e2b:	48 8b 94 24 80 00 00 	mov    rdx,QWORD PTR [rsp+0x80]
+    2e32:	00 
+    2e33:	48 89 42 08          	mov    QWORD PTR [rdx+0x8],rax
+    2e37:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    2e3e:	00 
+    2e3f:	48 83 c4 78          	add    rsp,0x78
+    2e43:	c3                   	ret
+
+0000000000002e44 <FopenShellF>:
+    2e44:	48 81 ec a8 00 00 00 	sub    rsp,0xa8
+    2e4b:	48 89 8c 24 b0 00 00 	mov    QWORD PTR [rsp+0xb0],rcx
+    2e52:	00 
+    2e53:	48 89 94 24 b8 00 00 	mov    QWORD PTR [rsp+0xb8],rdx
+    2e5a:	00 
+    2e5b:	4c 89 84 24 c0 00 00 	mov    QWORD PTR [rsp+0xc0],r8
+    2e62:	00 
+    2e63:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    2e6a:	00 
+    2e6b:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    2e6e:	48 89 44 24 70       	mov    QWORD PTR [rsp+0x70],rax
+    2e73:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    2e7a:	00 
+    2e7b:	48 83 c0 08          	add    rax,0x8
+    2e7f:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    2e82:	48 89 44 24 68       	mov    QWORD PTR [rsp+0x68],rax
+    2e87:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    2e8e:	00 
+    2e8f:	48 83 c0 10          	add    rax,0x10
+    2e93:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    2e96:	48 89 44 24 60       	mov    QWORD PTR [rsp+0x60],rax
+    2e9b:	48 83 7c 24 70 00    	cmp    QWORD PTR [rsp+0x70],0x0
+    2ea1:	74 08                	je     2eab <FopenShellF+0x67>
+    2ea3:	48 83 7c 24 60 00    	cmp    QWORD PTR [rsp+0x60],0x0
+    2ea9:	75 26                	jne    2ed1 <FopenShellF+0x8d>
+    2eab:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    2eb2:	00 
+    2eb3:	c7 00 02 00 00 00    	mov    DWORD PTR [rax],0x2
+    2eb9:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    2ec0:	00 
+    2ec1:	48 8d 15 1b 2a 00 00 	lea    rdx,[rip+0x2a1b]        # 58e3 <TotalCommands+0x75f>
+    2ec8:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    2ecc:	e9 69 02 00 00       	jmp    313a <FopenShellF+0x2f6>
+    2ed1:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    2ed8:	00 
+    2ed9:	48 83 c0 18          	add    rax,0x18
+    2edd:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    2ee0:	89 84 24 9c 00 00 00 	mov    DWORD PTR [rsp+0x9c],eax
+    2ee7:	48 8b 84 24 c0 00 00 	mov    rax,QWORD PTR [rsp+0xc0]
+    2eee:	00 
+    2eef:	48 83 c0 20          	add    rax,0x20
+    2ef3:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    2ef6:	89 84 24 98 00 00 00 	mov    DWORD PTR [rsp+0x98],eax
+    2efd:	48 c7 84 24 90 00 00 	mov    QWORD PTR [rsp+0x90],0x0
+    2f04:	00 00 00 00 00 
+    2f09:	48 c7 84 24 88 00 00 	mov    QWORD PTR [rsp+0x88],0x0
+    2f10:	00 00 00 00 00 
+    2f15:	48 c7 84 24 80 00 00 	mov    QWORD PTR [rsp+0x80],0x0
+    2f1c:	00 00 00 00 00 
+    2f21:	eb 76                	jmp    2f99 <FopenShellF+0x155>
+    2f23:	48 8b 0d d6 30 00 00 	mov    rcx,QWORD PTR [rip+0x30d6]        # 6000 <__bss_start__>
+    2f2a:	48 8b 94 24 80 00 00 	mov    rdx,QWORD PTR [rsp+0x80]
+    2f31:	00 
+    2f32:	48 89 d0             	mov    rax,rdx
+    2f35:	48 01 c0             	add    rax,rax
+    2f38:	48 01 d0             	add    rax,rdx
+    2f3b:	48 c1 e0 03          	shl    rax,0x3
+    2f3f:	48 01 c8             	add    rax,rcx
+    2f42:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    2f45:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    2f4a:	83 f8 06             	cmp    eax,0x6
+    2f4d:	75 41                	jne    2f90 <FopenShellF+0x14c>
+    2f4f:	83 bc 24 9c 00 00 00 	cmp    DWORD PTR [rsp+0x9c],0x0
+    2f56:	00 
+    2f57:	74 0a                	je     2f63 <FopenShellF+0x11f>
+    2f59:	83 ac 24 9c 00 00 00 	sub    DWORD PTR [rsp+0x9c],0x1
+    2f60:	01 
+    2f61:	eb 2d                	jmp    2f90 <FopenShellF+0x14c>
+    2f63:	48 8b 0d 96 30 00 00 	mov    rcx,QWORD PTR [rip+0x3096]        # 6000 <__bss_start__>
+    2f6a:	48 8b 94 24 80 00 00 	mov    rdx,QWORD PTR [rsp+0x80]
+    2f71:	00 
+    2f72:	48 89 d0             	mov    rax,rdx
+    2f75:	48 01 c0             	add    rax,rax
+    2f78:	48 01 d0             	add    rax,rdx
+    2f7b:	48 c1 e0 03          	shl    rax,0x3
+    2f7f:	48 01 c8             	add    rax,rcx
+    2f82:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    2f86:	48 89 84 24 90 00 00 	mov    QWORD PTR [rsp+0x90],rax
+    2f8d:	00 
+    2f8e:	eb 1f                	jmp    2faf <FopenShellF+0x16b>
+    2f90:	48 83 84 24 80 00 00 	add    QWORD PTR [rsp+0x80],0x1
+    2f97:	00 01 
+    2f99:	8b 05 69 30 00 00    	mov    eax,DWORD PTR [rip+0x3069]        # 6008 <ObjectCount>
+    2f9f:	89 c0                	mov    eax,eax
+    2fa1:	48 39 84 24 80 00 00 	cmp    QWORD PTR [rsp+0x80],rax
+    2fa8:	00 
+    2fa9:	0f 82 74 ff ff ff    	jb     2f23 <FopenShellF+0xdf>
+    2faf:	48 c7 44 24 78 00 00 	mov    QWORD PTR [rsp+0x78],0x0
+    2fb6:	00 00 
+    2fb8:	eb 6d                	jmp    3027 <FopenShellF+0x1e3>
+    2fba:	48 8b 0d 3f 30 00 00 	mov    rcx,QWORD PTR [rip+0x303f]        # 6000 <__bss_start__>
+    2fc1:	48 8b 54 24 78       	mov    rdx,QWORD PTR [rsp+0x78]
+    2fc6:	48 89 d0             	mov    rax,rdx
+    2fc9:	48 01 c0             	add    rax,rax
+    2fcc:	48 01 d0             	add    rax,rdx
+    2fcf:	48 c1 e0 03          	shl    rax,0x3
+    2fd3:	48 01 c8             	add    rax,rcx
+    2fd6:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    2fd9:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    2fde:	83 f8 05             	cmp    eax,0x5
+    2fe1:	75 3e                	jne    3021 <FopenShellF+0x1dd>
+    2fe3:	83 bc 24 98 00 00 00 	cmp    DWORD PTR [rsp+0x98],0x0
+    2fea:	00 
+    2feb:	74 0a                	je     2ff7 <FopenShellF+0x1b3>
+    2fed:	83 ac 24 98 00 00 00 	sub    DWORD PTR [rsp+0x98],0x1
+    2ff4:	01 
+    2ff5:	eb 2a                	jmp    3021 <FopenShellF+0x1dd>
+    2ff7:	48 8b 0d 02 30 00 00 	mov    rcx,QWORD PTR [rip+0x3002]        # 6000 <__bss_start__>
+    2ffe:	48 8b 54 24 78       	mov    rdx,QWORD PTR [rsp+0x78]
+    3003:	48 89 d0             	mov    rax,rdx
+    3006:	48 01 c0             	add    rax,rax
+    3009:	48 01 d0             	add    rax,rdx
+    300c:	48 c1 e0 03          	shl    rax,0x3
+    3010:	48 01 c8             	add    rax,rcx
+    3013:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    3017:	48 89 84 24 88 00 00 	mov    QWORD PTR [rsp+0x88],rax
+    301e:	00 
+    301f:	eb 15                	jmp    3036 <FopenShellF+0x1f2>
+    3021:	48 83 44 24 78 01    	add    QWORD PTR [rsp+0x78],0x1
+    3027:	8b 05 db 2f 00 00    	mov    eax,DWORD PTR [rip+0x2fdb]        # 6008 <ObjectCount>
+    302d:	89 c0                	mov    eax,eax
+    302f:	48 39 44 24 78       	cmp    QWORD PTR [rsp+0x78],rax
+    3034:	72 84                	jb     2fba <FopenShellF+0x176>
+    3036:	48 83 bc 24 90 00 00 	cmp    QWORD PTR [rsp+0x90],0x0
+    303d:	00 00 
+    303f:	75 26                	jne    3067 <FopenShellF+0x223>
+    3041:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    3048:	00 
+    3049:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    304f:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    3056:	00 
+    3057:	48 8d 15 9a 2b 00 00 	lea    rdx,[rip+0x2b9a]        # 5bf8 <TotalCommands+0xa74>
+    305e:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    3062:	e9 d3 00 00 00       	jmp    313a <FopenShellF+0x2f6>
+    3067:	48 83 bc 24 88 00 00 	cmp    QWORD PTR [rsp+0x88],0x0
+    306e:	00 00 
+    3070:	75 26                	jne    3098 <FopenShellF+0x254>
+    3072:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    3079:	00 
+    307a:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    3080:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    3087:	00 
+    3088:	48 8d 15 89 2b 00 00 	lea    rdx,[rip+0x2b89]        # 5c18 <TotalCommands+0xa94>
+    308f:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    3093:	e9 a2 00 00 00       	jmp    313a <FopenShellF+0x2f6>
+    3098:	4c 8b 44 24 60       	mov    r8,QWORD PTR [rsp+0x60]
+    309d:	48 8b 4c 24 70       	mov    rcx,QWORD PTR [rsp+0x70]
+    30a2:	48 8b 94 24 88 00 00 	mov    rdx,QWORD PTR [rsp+0x88]
+    30a9:	00 
+    30aa:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    30b1:	00 
+    30b2:	4d 89 c1             	mov    r9,r8
+    30b5:	49 89 c8             	mov    r8,rcx
+    30b8:	48 89 c1             	mov    rcx,rax
+    30bb:	e8 d8 08 00 00       	call   3998 <floadh>
+    30c0:	48 89 44 24 58       	mov    QWORD PTR [rsp+0x58],rax
+    30c5:	48 83 7c 24 68 00    	cmp    QWORD PTR [rsp+0x68],0x0
+    30cb:	74 42                	je     310f <FopenShellF+0x2cb>
+    30cd:	48 c7 44 24 38 28 00 	mov    QWORD PTR [rsp+0x38],0x28
+    30d4:	00 00 
+    30d6:	48 8b 44 24 68       	mov    rax,QWORD PTR [rsp+0x68]
+    30db:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    30e0:	48 c7 44 24 48 03 00 	mov    QWORD PTR [rsp+0x48],0x3
+    30e7:	00 00 
+    30e9:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    30ee:	48 89 44 24 50       	mov    QWORD PTR [rsp+0x50],rax
+    30f3:	48 8d 44 24 20       	lea    rax,[rsp+0x20]
+    30f8:	48 8d 54 24 38       	lea    rdx,[rsp+0x38]
+    30fd:	49 89 d0             	mov    r8,rdx
+    3100:	ba 00 00 00 00       	mov    edx,0x0
+    3105:	48 89 c1             	mov    rcx,rax
+    3108:	e8 02 ea ff ff       	call   1b0f <ExplicitObjectCreateShellF>
+    310d:	eb 0d                	jmp    311c <FopenShellF+0x2d8>
+    310f:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    3114:	48 89 c1             	mov    rcx,rax
+    3117:	e8 8c 08 00 00       	call   39a8 <fuloadh>
+    311c:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    3123:	00 
+    3124:	c7 00 00 00 00 00    	mov    DWORD PTR [rax],0x0
+    312a:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    3131:	00 
+    3132:	48 c7 40 08 00 00 00 	mov    QWORD PTR [rax+0x8],0x0
+    3139:	00 
+    313a:	48 8b 84 24 b0 00 00 	mov    rax,QWORD PTR [rsp+0xb0]
+    3141:	00 
+    3142:	48 81 c4 a8 00 00 00 	add    rsp,0xa8
+    3149:	c3                   	ret
+
+000000000000314a <FCloseShellF>:
+    314a:	48 83 ec 58          	sub    rsp,0x58
+    314e:	48 89 4c 24 60       	mov    QWORD PTR [rsp+0x60],rcx
+    3153:	48 89 54 24 68       	mov    QWORD PTR [rsp+0x68],rdx
+    3158:	4c 89 44 24 70       	mov    QWORD PTR [rsp+0x70],r8
+    315d:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    3162:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    3165:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    316a:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    316f:	48 89 44 24 30       	mov    QWORD PTR [rsp+0x30],rax
+    3174:	48 83 7c 24 38 00    	cmp    QWORD PTR [rsp+0x38],0x0
+    317a:	75 20                	jne    319c <FCloseShellF+0x52>
+    317c:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    3181:	c7 00 02 00 00 00    	mov    DWORD PTR [rax],0x2
+    3187:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    318c:	48 8d 15 a7 2a 00 00 	lea    rdx,[rip+0x2aa7]        # 5c3a <TotalCommands+0xab6>
+    3193:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    3197:	e9 0e 01 00 00       	jmp    32aa <FCloseShellF+0x160>
+    319c:	c6 44 24 4f 00       	mov    BYTE PTR [rsp+0x4f],0x0
+    31a1:	48 c7 44 24 40 00 00 	mov    QWORD PTR [rsp+0x40],0x0
+    31a8:	00 00 
+    31aa:	e9 86 00 00 00       	jmp    3235 <FCloseShellF+0xeb>
+    31af:	48 8b 0d 4a 2e 00 00 	mov    rcx,QWORD PTR [rip+0x2e4a]        # 6000 <__bss_start__>
+    31b6:	48 8b 54 24 40       	mov    rdx,QWORD PTR [rsp+0x40]
+    31bb:	48 89 d0             	mov    rax,rdx
+    31be:	48 01 c0             	add    rax,rax
+    31c1:	48 01 d0             	add    rax,rdx
+    31c4:	48 c1 e0 03          	shl    rax,0x3
+    31c8:	48 01 c8             	add    rax,rcx
+    31cb:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    31cf:	48 39 44 24 38       	cmp    QWORD PTR [rsp+0x38],rax
+    31d4:	75 59                	jne    322f <FCloseShellF+0xe5>
+    31d6:	48 8b 0d 23 2e 00 00 	mov    rcx,QWORD PTR [rip+0x2e23]        # 6000 <__bss_start__>
+    31dd:	48 8b 54 24 40       	mov    rdx,QWORD PTR [rsp+0x40]
+    31e2:	48 89 d0             	mov    rax,rdx
+    31e5:	48 01 c0             	add    rax,rax
+    31e8:	48 01 d0             	add    rax,rdx
+    31eb:	48 c1 e0 03          	shl    rax,0x3
+    31ef:	48 01 c8             	add    rax,rcx
+    31f2:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    31f5:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    31fa:	83 f8 02             	cmp    eax,0x2
+    31fd:	74 29                	je     3228 <FCloseShellF+0xde>
+    31ff:	48 8b 0d fa 2d 00 00 	mov    rcx,QWORD PTR [rip+0x2dfa]        # 6000 <__bss_start__>
+    3206:	48 8b 54 24 40       	mov    rdx,QWORD PTR [rsp+0x40]
+    320b:	48 89 d0             	mov    rax,rdx
+    320e:	48 01 c0             	add    rax,rax
+    3211:	48 01 d0             	add    rax,rdx
+    3214:	48 c1 e0 03          	shl    rax,0x3
+    3218:	48 01 c8             	add    rax,rcx
+    321b:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    321e:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    3223:	83 f8 03             	cmp    eax,0x3
+    3226:	75 07                	jne    322f <FCloseShellF+0xe5>
+    3228:	c6 44 24 4f 01       	mov    BYTE PTR [rsp+0x4f],0x1
+    322d:	eb 19                	jmp    3248 <FCloseShellF+0xfe>
+    322f:	48 83 44 24 40 01    	add    QWORD PTR [rsp+0x40],0x1
+    3235:	8b 05 cd 2d 00 00    	mov    eax,DWORD PTR [rip+0x2dcd]        # 6008 <ObjectCount>
+    323b:	89 c0                	mov    eax,eax
+    323d:	48 39 44 24 40       	cmp    QWORD PTR [rsp+0x40],rax
+    3242:	0f 82 67 ff ff ff    	jb     31af <FCloseShellF+0x65>
+    3248:	80 7c 24 4f 00       	cmp    BYTE PTR [rsp+0x4f],0x0
+    324d:	74 40                	je     328f <FCloseShellF+0x145>
+    324f:	48 8b 0d aa 2d 00 00 	mov    rcx,QWORD PTR [rip+0x2daa]        # 6000 <__bss_start__>
+    3256:	48 8b 54 24 40       	mov    rdx,QWORD PTR [rsp+0x40]
+    325b:	48 89 d0             	mov    rax,rdx
+    325e:	48 01 c0             	add    rax,rax
+    3261:	48 01 d0             	add    rax,rdx
+    3264:	48 c1 e0 03          	shl    rax,0x3
+    3268:	48 01 c8             	add    rax,rcx
+    326b:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    326e:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+    3273:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    3278:	48 8d 54 24 28       	lea    rdx,[rsp+0x28]
+    327d:	49 89 d0             	mov    r8,rdx
+    3280:	ba 00 00 00 00       	mov    edx,0x0
+    3285:	48 89 c1             	mov    rcx,rax
+    3288:	e8 86 eb ff ff       	call   1e13 <ObjectDeleteShellF>
+    328d:	eb 1b                	jmp    32aa <FCloseShellF+0x160>
+    328f:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    3294:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    329a:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    329f:	48 8d 15 aa 29 00 00 	lea    rdx,[rip+0x29aa]        # 5c50 <TotalCommands+0xacc>
+    32a6:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    32aa:	48 8b 44 24 60       	mov    rax,QWORD PTR [rsp+0x60]
+    32af:	48 83 c4 58          	add    rsp,0x58
+    32b3:	c3                   	ret
+
+00000000000032b4 <FEchoShellF>:
+    32b4:	53                   	push   rbx
+    32b5:	48 83 c4 80          	add    rsp,0xffffffffffffff80
+    32b9:	48 89 8c 24 90 00 00 	mov    QWORD PTR [rsp+0x90],rcx
+    32c0:	00 
+    32c1:	48 89 94 24 98 00 00 	mov    QWORD PTR [rsp+0x98],rdx
+    32c8:	00 
+    32c9:	4c 89 84 24 a0 00 00 	mov    QWORD PTR [rsp+0xa0],r8
+    32d0:	00 
+    32d1:	48 8b 84 24 a0 00 00 	mov    rax,QWORD PTR [rsp+0xa0]
+    32d8:	00 
+    32d9:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    32dc:	48 89 44 24 78       	mov    QWORD PTR [rsp+0x78],rax
+    32e1:	48 8b 44 24 78       	mov    rax,QWORD PTR [rsp+0x78]
+    32e6:	48 89 44 24 58       	mov    QWORD PTR [rsp+0x58],rax
+    32eb:	48 8b 84 24 a0 00 00 	mov    rax,QWORD PTR [rsp+0xa0]
+    32f2:	00 
+    32f3:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    32f7:	48 89 44 24 50       	mov    QWORD PTR [rsp+0x50],rax
+    32fc:	48 8b 84 24 a0 00 00 	mov    rax,QWORD PTR [rsp+0xa0]
+    3303:	00 
+    3304:	48 8b 40 10          	mov    rax,QWORD PTR [rax+0x10]
+    3308:	48 89 44 24 70       	mov    QWORD PTR [rsp+0x70],rax
+    330d:	48 8b 84 24 a0 00 00 	mov    rax,QWORD PTR [rsp+0xa0]
+    3314:	00 
+    3315:	48 83 c0 18          	add    rax,0x18
+    3319:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    331c:	ba 20 00 00 00       	mov    edx,0x20
+    3321:	48 39 d0             	cmp    rax,rdx
+    3324:	48 0f 47 c2          	cmova  rax,rdx
+    3328:	48 89 44 24 48       	mov    QWORD PTR [rsp+0x48],rax
+    332d:	48 8b 84 24 a0 00 00 	mov    rax,QWORD PTR [rsp+0xa0]
+    3334:	00 
+    3335:	48 83 c0 20          	add    rax,0x20
+    3339:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    333c:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    3341:	48 83 7c 24 58 00    	cmp    QWORD PTR [rsp+0x58],0x0
+    3347:	74 08                	je     3351 <FEchoShellF+0x9d>
+    3349:	48 83 7c 24 70 00    	cmp    QWORD PTR [rsp+0x70],0x0
+    334f:	75 26                	jne    3377 <FEchoShellF+0xc3>
+    3351:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    3358:	00 
+    3359:	c7 00 02 00 00 00    	mov    DWORD PTR [rax],0x2
+    335f:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    3366:	00 
+    3367:	48 8d 15 1f 29 00 00 	lea    rdx,[rip+0x291f]        # 5c8d <TotalCommands+0xb09>
+    336e:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    3372:	e9 55 02 00 00       	jmp    35cc <FEchoShellF+0x318>
+    3377:	c6 44 24 6f 00       	mov    BYTE PTR [rsp+0x6f],0x0
+    337c:	c6 44 24 6e 00       	mov    BYTE PTR [rsp+0x6e],0x0
+    3381:	48 c7 44 24 60 00 00 	mov    QWORD PTR [rsp+0x60],0x0
+    3388:	00 00 
+    338a:	e9 92 00 00 00       	jmp    3421 <FEchoShellF+0x16d>
+    338f:	48 8b 0d 6a 2c 00 00 	mov    rcx,QWORD PTR [rip+0x2c6a]        # 6000 <__bss_start__>
+    3396:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    339b:	48 89 d0             	mov    rax,rdx
+    339e:	48 01 c0             	add    rax,rax
+    33a1:	48 01 d0             	add    rax,rdx
+    33a4:	48 c1 e0 03          	shl    rax,0x3
+    33a8:	48 01 c8             	add    rax,rcx
+    33ab:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    33af:	48 39 44 24 78       	cmp    QWORD PTR [rsp+0x78],rax
+    33b4:	75 65                	jne    341b <FEchoShellF+0x167>
+    33b6:	48 8b 0d 43 2c 00 00 	mov    rcx,QWORD PTR [rip+0x2c43]        # 6000 <__bss_start__>
+    33bd:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    33c2:	48 89 d0             	mov    rax,rdx
+    33c5:	48 01 c0             	add    rax,rax
+    33c8:	48 01 d0             	add    rax,rdx
+    33cb:	48 c1 e0 03          	shl    rax,0x3
+    33cf:	48 01 c8             	add    rax,rcx
+    33d2:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    33d5:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    33da:	83 f8 02             	cmp    eax,0x2
+    33dd:	0f 94 c0             	sete   al
+    33e0:	88 44 24 6e          	mov    BYTE PTR [rsp+0x6e],al
+    33e4:	80 7c 24 6e 00       	cmp    BYTE PTR [rsp+0x6e],0x0
+    33e9:	75 29                	jne    3414 <FEchoShellF+0x160>
+    33eb:	48 8b 0d 0e 2c 00 00 	mov    rcx,QWORD PTR [rip+0x2c0e]        # 6000 <__bss_start__>
+    33f2:	48 8b 54 24 60       	mov    rdx,QWORD PTR [rsp+0x60]
+    33f7:	48 89 d0             	mov    rax,rdx
+    33fa:	48 01 c0             	add    rax,rax
+    33fd:	48 01 d0             	add    rax,rdx
+    3400:	48 c1 e0 03          	shl    rax,0x3
+    3404:	48 01 c8             	add    rax,rcx
+    3407:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    340a:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    340f:	83 f8 03             	cmp    eax,0x3
+    3412:	75 07                	jne    341b <FEchoShellF+0x167>
+    3414:	c6 44 24 6f 01       	mov    BYTE PTR [rsp+0x6f],0x1
+    3419:	eb 19                	jmp    3434 <FEchoShellF+0x180>
+    341b:	48 83 44 24 60 01    	add    QWORD PTR [rsp+0x60],0x1
+    3421:	8b 05 e1 2b 00 00    	mov    eax,DWORD PTR [rip+0x2be1]        # 6008 <ObjectCount>
+    3427:	89 c0                	mov    eax,eax
+    3429:	48 39 44 24 60       	cmp    QWORD PTR [rsp+0x60],rax
+    342e:	0f 82 5b ff ff ff    	jb     338f <FEchoShellF+0xdb>
+    3434:	0f b6 44 24 6f       	movzx  eax,BYTE PTR [rsp+0x6f]
+    3439:	83 f0 01             	xor    eax,0x1
+    343c:	84 c0                	test   al,al
+    343e:	74 26                	je     3466 <FEchoShellF+0x1b2>
+    3440:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    3447:	00 
+    3448:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    344e:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    3455:	00 
+    3456:	48 8d 15 44 28 00 00 	lea    rdx,[rip+0x2844]        # 5ca1 <TotalCommands+0xb1d>
+    345d:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    3461:	e9 66 01 00 00       	jmp    35cc <FEchoShellF+0x318>
+    3466:	80 7c 24 6f 00       	cmp    BYTE PTR [rsp+0x6f],0x0
+    346b:	74 47                	je     34b4 <FEchoShellF+0x200>
+    346d:	80 7c 24 6e 00       	cmp    BYTE PTR [rsp+0x6e],0x0
+    3472:	74 40                	je     34b4 <FEchoShellF+0x200>
+    3474:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    3479:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    347c:	84 c0                	test   al,al
+    347e:	74 26                	je     34a6 <FEchoShellF+0x1f2>
+    3480:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    3487:	00 
+    3488:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    348e:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    3495:	00 
+    3496:	48 8d 15 18 28 00 00 	lea    rdx,[rip+0x2818]        # 5cb5 <TotalCommands+0xb31>
+    349d:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    34a1:	e9 26 01 00 00       	jmp    35cc <FEchoShellF+0x318>
+    34a6:	48 8b 44 24 58       	mov    rax,QWORD PTR [rsp+0x58]
+    34ab:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    34af:	48 89 44 24 78       	mov    QWORD PTR [rsp+0x78],rax
+    34b4:	48 c7 44 24 38 00 00 	mov    QWORD PTR [rsp+0x38],0x0
+    34bb:	00 00 
+    34bd:	48 8b 54 24 50       	mov    rdx,QWORD PTR [rsp+0x50]
+    34c2:	48 8b 44 24 78       	mov    rax,QWORD PTR [rsp+0x78]
+    34c7:	48 89 c1             	mov    rcx,rax
+    34ca:	e8 b9 04 00 00       	call   3988 <_fseek>
+    34cf:	48 8d 4c 24 38       	lea    rcx,[rsp+0x38]
+    34d4:	48 8b 54 24 70       	mov    rdx,QWORD PTR [rsp+0x70]
+    34d9:	48 8b 44 24 78       	mov    rax,QWORD PTR [rsp+0x78]
+    34de:	49 89 c8             	mov    r8,rcx
+    34e1:	48 89 c1             	mov    rcx,rax
+    34e4:	e8 8f 04 00 00       	call   3978 <_fread>
+    34e9:	48 89 44 24 70       	mov    QWORD PTR [rsp+0x70],rax
+    34ee:	e9 af 00 00 00       	jmp    35a2 <FEchoShellF+0x2ee>
+    34f3:	48 8b 44 24 70       	mov    rax,QWORD PTR [rsp+0x70]
+    34f8:	ba 00 00 00 00       	mov    edx,0x0
+    34fd:	48 f7 74 24 48       	div    QWORD PTR [rsp+0x48]
+    3502:	48 89 d0             	mov    rax,rdx
+    3505:	48 85 c0             	test   rax,rax
+    3508:	75 37                	jne    3541 <FEchoShellF+0x28d>
+    350a:	b8 ff ff ff ff       	mov    eax,0xffffffff
+    350f:	48 89 c2             	mov    rdx,rax
+    3512:	b9 ff ff 00 00       	mov    ecx,0xffff
+    3517:	e8 b4 04 00 00       	call   39d0 <GetTrueRandomRange64>
+    351c:	48 8d 15 a7 27 00 00 	lea    rdx,[rip+0x27a7]        # 5cca <TotalCommands+0xb46>
+    3523:	c7 44 24 20 00 00 00 	mov    DWORD PTR [rsp+0x20],0x0
+    352a:	00 
+    352b:	49 89 d1             	mov    r9,rdx
+    352e:	41 b8 01 00 00 00    	mov    r8d,0x1
+    3534:	48 89 c2             	mov    rdx,rax
+    3537:	b9 ff 00 00 00       	mov    ecx,0xff
+    353c:	e8 ff 03 00 00       	call   3940 <INFOPrintf>
+    3541:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    3546:	48 8b 18             	mov    rbx,QWORD PTR [rax]
+    3549:	b8 ff ff ff ff       	mov    eax,0xffffffff
+    354e:	48 89 c2             	mov    rdx,rax
+    3551:	b9 ff ff 00 00       	mov    ecx,0xffff
+    3556:	e8 75 04 00 00       	call   39d0 <GetTrueRandomRange64>
+    355b:	48 8b 54 24 40       	mov    rdx,QWORD PTR [rsp+0x40]
+    3560:	48 89 5c 24 20       	mov    QWORD PTR [rsp+0x20],rbx
+    3565:	49 89 d1             	mov    r9,rdx
+    3568:	41 b8 01 00 00 00    	mov    r8d,0x1
+    356e:	48 89 c2             	mov    rdx,rax
+    3571:	b9 ff 00 00 00       	mov    ecx,0xff
+    3576:	e8 c5 03 00 00       	call   3940 <INFOPrintf>
+    357b:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    3580:	48 83 c0 08          	add    rax,0x8
+    3584:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    3589:	48 83 7c 24 70 07    	cmp    QWORD PTR [rsp+0x70],0x7
+    358f:	77 0b                	ja     359c <FEchoShellF+0x2e8>
+    3591:	48 c7 44 24 70 00 00 	mov    QWORD PTR [rsp+0x70],0x0
+    3598:	00 00 
+    359a:	eb 06                	jmp    35a2 <FEchoShellF+0x2ee>
+    359c:	48 83 6c 24 70 08    	sub    QWORD PTR [rsp+0x70],0x8
+    35a2:	48 83 7c 24 70 07    	cmp    QWORD PTR [rsp+0x70],0x7
+    35a8:	0f 87 45 ff ff ff    	ja     34f3 <FEchoShellF+0x23f>
+    35ae:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    35b5:	00 
+    35b6:	c7 00 00 00 00 00    	mov    DWORD PTR [rax],0x0
+    35bc:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    35c3:	00 
+    35c4:	48 c7 40 08 00 00 00 	mov    QWORD PTR [rax+0x8],0x0
+    35cb:	00 
+    35cc:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    35d3:	00 
+    35d4:	48 83 ec 80          	sub    rsp,0xffffffffffffff80
+    35d8:	5b                   	pop    rbx
+    35d9:	c3                   	ret
+
+00000000000035da <FReadtoShellF>:
+    35da:	48 83 ec 78          	sub    rsp,0x78
+    35de:	48 89 8c 24 80 00 00 	mov    QWORD PTR [rsp+0x80],rcx
+    35e5:	00 
+    35e6:	48 89 94 24 88 00 00 	mov    QWORD PTR [rsp+0x88],rdx
+    35ed:	00 
+    35ee:	4c 89 84 24 90 00 00 	mov    QWORD PTR [rsp+0x90],r8
+    35f5:	00 
+    35f6:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    35fd:	00 
+    35fe:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    3601:	48 89 44 24 68       	mov    QWORD PTR [rsp+0x68],rax
+    3606:	48 8b 44 24 68       	mov    rax,QWORD PTR [rsp+0x68]
+    360b:	48 89 44 24 48       	mov    QWORD PTR [rsp+0x48],rax
+    3610:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    3617:	00 
+    3618:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    361c:	48 89 44 24 40       	mov    QWORD PTR [rsp+0x40],rax
+    3621:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    3628:	00 
+    3629:	48 8b 40 10          	mov    rax,QWORD PTR [rax+0x10]
+    362d:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    3632:	48 8b 84 24 90 00 00 	mov    rax,QWORD PTR [rsp+0x90]
+    3639:	00 
+    363a:	48 83 c0 18          	add    rax,0x18
+    363e:	48 8b 00             	mov    rax,QWORD PTR [rax]
+    3641:	48 89 44 24 30       	mov    QWORD PTR [rsp+0x30],rax
+    3646:	c6 44 24 67 00       	mov    BYTE PTR [rsp+0x67],0x0
+    364b:	c6 44 24 66 00       	mov    BYTE PTR [rsp+0x66],0x0
+    3650:	48 c7 44 24 58 00 00 	mov    QWORD PTR [rsp+0x58],0x0
+    3657:	00 00 
+    3659:	e9 92 00 00 00       	jmp    36f0 <FReadtoShellF+0x116>
+    365e:	48 8b 0d 9b 29 00 00 	mov    rcx,QWORD PTR [rip+0x299b]        # 6000 <__bss_start__>
+    3665:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    366a:	48 89 d0             	mov    rax,rdx
+    366d:	48 01 c0             	add    rax,rax
+    3670:	48 01 d0             	add    rax,rdx
+    3673:	48 c1 e0 03          	shl    rax,0x3
+    3677:	48 01 c8             	add    rax,rcx
+    367a:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    367e:	48 39 44 24 68       	cmp    QWORD PTR [rsp+0x68],rax
+    3683:	75 65                	jne    36ea <FReadtoShellF+0x110>
+    3685:	48 8b 0d 74 29 00 00 	mov    rcx,QWORD PTR [rip+0x2974]        # 6000 <__bss_start__>
+    368c:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    3691:	48 89 d0             	mov    rax,rdx
+    3694:	48 01 c0             	add    rax,rax
+    3697:	48 01 d0             	add    rax,rdx
+    369a:	48 c1 e0 03          	shl    rax,0x3
+    369e:	48 01 c8             	add    rax,rcx
+    36a1:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    36a4:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    36a9:	83 f8 02             	cmp    eax,0x2
+    36ac:	0f 94 c0             	sete   al
+    36af:	88 44 24 66          	mov    BYTE PTR [rsp+0x66],al
+    36b3:	80 7c 24 66 00       	cmp    BYTE PTR [rsp+0x66],0x0
+    36b8:	75 29                	jne    36e3 <FReadtoShellF+0x109>
+    36ba:	48 8b 0d 3f 29 00 00 	mov    rcx,QWORD PTR [rip+0x293f]        # 6000 <__bss_start__>
+    36c1:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    36c6:	48 89 d0             	mov    rax,rdx
+    36c9:	48 01 c0             	add    rax,rax
+    36cc:	48 01 d0             	add    rax,rdx
+    36cf:	48 c1 e0 03          	shl    rax,0x3
+    36d3:	48 01 c8             	add    rax,rcx
+    36d6:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    36d9:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    36de:	83 f8 03             	cmp    eax,0x3
+    36e1:	75 07                	jne    36ea <FReadtoShellF+0x110>
+    36e3:	c6 44 24 67 01       	mov    BYTE PTR [rsp+0x67],0x1
+    36e8:	eb 19                	jmp    3703 <FReadtoShellF+0x129>
+    36ea:	48 83 44 24 58 01    	add    QWORD PTR [rsp+0x58],0x1
+    36f0:	8b 05 12 29 00 00    	mov    eax,DWORD PTR [rip+0x2912]        # 6008 <ObjectCount>
+    36f6:	89 c0                	mov    eax,eax
+    36f8:	48 39 44 24 58       	cmp    QWORD PTR [rsp+0x58],rax
+    36fd:	0f 82 5b ff ff ff    	jb     365e <FReadtoShellF+0x84>
+    3703:	0f b6 44 24 67       	movzx  eax,BYTE PTR [rsp+0x67]
+    3708:	83 f0 01             	xor    eax,0x1
+    370b:	84 c0                	test   al,al
+    370d:	74 26                	je     3735 <FReadtoShellF+0x15b>
+    370f:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    3716:	00 
+    3717:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    371d:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    3724:	00 
+    3725:	48 8d 15 75 25 00 00 	lea    rdx,[rip+0x2575]        # 5ca1 <TotalCommands+0xb1d>
+    372c:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    3730:	e9 fe 01 00 00       	jmp    3933 <FReadtoShellF+0x359>
+    3735:	80 7c 24 67 00       	cmp    BYTE PTR [rsp+0x67],0x0
+    373a:	74 47                	je     3783 <FReadtoShellF+0x1a9>
+    373c:	80 7c 24 66 00       	cmp    BYTE PTR [rsp+0x66],0x0
+    3741:	74 40                	je     3783 <FReadtoShellF+0x1a9>
+    3743:	48 8b 44 24 48       	mov    rax,QWORD PTR [rsp+0x48]
+    3748:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+    374b:	84 c0                	test   al,al
+    374d:	74 26                	je     3775 <FReadtoShellF+0x19b>
+    374f:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    3756:	00 
+    3757:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    375d:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    3764:	00 
+    3765:	48 8d 15 49 25 00 00 	lea    rdx,[rip+0x2549]        # 5cb5 <TotalCommands+0xb31>
+    376c:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    3770:	e9 be 01 00 00       	jmp    3933 <FReadtoShellF+0x359>
+    3775:	48 8b 44 24 48       	mov    rax,QWORD PTR [rsp+0x48]
+    377a:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+    377e:	48 89 44 24 68       	mov    QWORD PTR [rsp+0x68],rax
+    3783:	c6 44 24 57 00       	mov    BYTE PTR [rsp+0x57],0x0
+    3788:	48 c7 44 24 58 00 00 	mov    QWORD PTR [rsp+0x58],0x0
+    378f:	00 00 
+    3791:	eb 5f                	jmp    37f2 <FReadtoShellF+0x218>
+    3793:	48 8b 0d 66 28 00 00 	mov    rcx,QWORD PTR [rip+0x2866]        # 6000 <__bss_start__>
+    379a:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    379f:	48 89 d0             	mov    rax,rdx
+    37a2:	48 01 c0             	add    rax,rax
+    37a5:	48 01 d0             	add    rax,rdx
+    37a8:	48 c1 e0 03          	shl    rax,0x3
+    37ac:	48 01 c8             	add    rax,rcx
+    37af:	48 8b 40 0c          	mov    rax,QWORD PTR [rax+0xc]
+    37b3:	48 39 44 24 30       	cmp    QWORD PTR [rsp+0x30],rax
+    37b8:	75 32                	jne    37ec <FReadtoShellF+0x212>
+    37ba:	48 8b 0d 3f 28 00 00 	mov    rcx,QWORD PTR [rip+0x283f]        # 6000 <__bss_start__>
+    37c1:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    37c6:	48 89 d0             	mov    rax,rdx
+    37c9:	48 01 c0             	add    rax,rax
+    37cc:	48 01 d0             	add    rax,rdx
+    37cf:	48 c1 e0 03          	shl    rax,0x3
+    37d3:	48 01 c8             	add    rax,rcx
+    37d6:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+    37d9:	25 ff ff ff 7f       	and    eax,0x7fffffff
+    37de:	3d ff 00 00 00       	cmp    eax,0xff
+    37e3:	75 07                	jne    37ec <FReadtoShellF+0x212>
+    37e5:	c6 44 24 57 01       	mov    BYTE PTR [rsp+0x57],0x1
+    37ea:	eb 15                	jmp    3801 <FReadtoShellF+0x227>
+    37ec:	48 83 44 24 58 01    	add    QWORD PTR [rsp+0x58],0x1
+    37f2:	8b 05 10 28 00 00    	mov    eax,DWORD PTR [rip+0x2810]        # 6008 <ObjectCount>
+    37f8:	89 c0                	mov    eax,eax
+    37fa:	48 39 44 24 58       	cmp    QWORD PTR [rsp+0x58],rax
+    37ff:	72 92                	jb     3793 <FReadtoShellF+0x1b9>
+    3801:	0f b6 44 24 57       	movzx  eax,BYTE PTR [rsp+0x57]
+    3806:	83 f0 01             	xor    eax,0x1
+    3809:	84 c0                	test   al,al
+    380b:	74 26                	je     3833 <FReadtoShellF+0x259>
+    380d:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    3814:	00 
+    3815:	c7 00 01 00 00 00    	mov    DWORD PTR [rax],0x1
+    381b:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    3822:	00 
+    3823:	48 8d 15 a2 24 00 00 	lea    rdx,[rip+0x24a2]        # 5ccc <TotalCommands+0xb48>
+    382a:	48 89 50 08          	mov    QWORD PTR [rax+0x8],rdx
+    382e:	e9 00 01 00 00       	jmp    3933 <FReadtoShellF+0x359>
+    3833:	48 c7 44 24 28 00 00 	mov    QWORD PTR [rsp+0x28],0x0
+    383a:	00 00 
+    383c:	48 8b 54 24 40       	mov    rdx,QWORD PTR [rsp+0x40]
+    3841:	48 8b 44 24 68       	mov    rax,QWORD PTR [rsp+0x68]
+    3846:	48 89 c1             	mov    rcx,rax
+    3849:	e8 3a 01 00 00       	call   3988 <_fseek>
+    384e:	48 8d 4c 24 28       	lea    rcx,[rsp+0x28]
+    3853:	48 8b 54 24 38       	mov    rdx,QWORD PTR [rsp+0x38]
+    3858:	48 8b 44 24 68       	mov    rax,QWORD PTR [rsp+0x68]
+    385d:	49 89 c8             	mov    r8,rcx
+    3860:	48 89 c1             	mov    rcx,rax
+    3863:	e8 10 01 00 00       	call   3978 <_fread>
+    3868:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+    386d:	48 8b 0d 8c 27 00 00 	mov    rcx,QWORD PTR [rip+0x278c]        # 6000 <__bss_start__>
+    3874:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    3879:	48 89 d0             	mov    rax,rdx
+    387c:	48 01 c0             	add    rax,rax
+    387f:	48 01 d0             	add    rax,rdx
+    3882:	48 c1 e0 03          	shl    rax,0x3
+    3886:	48 01 c8             	add    rax,rcx
+    3889:	8b 40 14             	mov    eax,DWORD PTR [rax+0x14]
+    388c:	89 c2                	mov    edx,eax
+    388e:	48 8b 44 24 38       	mov    rax,QWORD PTR [rsp+0x38]
+    3893:	48 39 c2             	cmp    rdx,rax
+    3896:	48 0f 46 c2          	cmovbe rax,rdx
+    389a:	48 89 c1             	mov    rcx,rax
+    389d:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+    38a2:	48 8b 44 24 30       	mov    rax,QWORD PTR [rsp+0x30]
+    38a7:	49 89 c8             	mov    r8,rcx
+    38aa:	48 89 c1             	mov    rcx,rax
+    38ad:	e8 3e 01 00 00       	call   39f0 <memcpy>
+    38b2:	48 8b 0d 47 27 00 00 	mov    rcx,QWORD PTR [rip+0x2747]        # 6000 <__bss_start__>
+    38b9:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    38be:	48 89 d0             	mov    rax,rdx
+    38c1:	48 01 c0             	add    rax,rax
+    38c4:	48 01 d0             	add    rax,rdx
+    38c7:	48 c1 e0 03          	shl    rax,0x3
+    38cb:	48 01 c8             	add    rax,rcx
+    38ce:	8b 40 14             	mov    eax,DWORD PTR [rax+0x14]
+    38d1:	89 c0                	mov    eax,eax
+    38d3:	48 3b 44 24 38       	cmp    rax,QWORD PTR [rsp+0x38]
+    38d8:	72 38                	jb     3912 <FReadtoShellF+0x338>
+    38da:	48 8b 0d 1f 27 00 00 	mov    rcx,QWORD PTR [rip+0x271f]        # 6000 <__bss_start__>
+    38e1:	48 8b 54 24 58       	mov    rdx,QWORD PTR [rsp+0x58]
+    38e6:	48 89 d0             	mov    rax,rdx
+    38e9:	48 01 c0             	add    rax,rax
+    38ec:	48 01 d0             	add    rax,rdx
+    38ef:	48 c1 e0 03          	shl    rax,0x3
+    38f3:	48 01 c8             	add    rax,rcx
+    38f6:	8b 40 14             	mov    eax,DWORD PTR [rax+0x14]
+    38f9:	89 c0                	mov    eax,eax
+    38fb:	48 39 44 24 38       	cmp    QWORD PTR [rsp+0x38],rax
+    3900:	73 09                	jae    390b <FReadtoShellF+0x331>
+    3902:	48 8d 05 8f 22 00 00 	lea    rax,[rip+0x228f]        # 5b98 <TotalCommands+0xa14>
+    3909:	eb 0e                	jmp    3919 <FReadtoShellF+0x33f>
+    390b:	b8 00 00 00 00       	mov    eax,0x0
+    3910:	eb 07                	jmp    3919 <FReadtoShellF+0x33f>
+    3912:	48 8d 05 a7 22 00 00 	lea    rax,[rip+0x22a7]        # 5bc0 <TotalCommands+0xa3c>
+    3919:	48 8b 94 24 80 00 00 	mov    rdx,QWORD PTR [rsp+0x80]
+    3920:	00 
+    3921:	c7 02 00 00 00 00    	mov    DWORD PTR [rdx],0x0
+    3927:	48 8b 94 24 80 00 00 	mov    rdx,QWORD PTR [rsp+0x80]
+    392e:	00 
+    392f:	48 89 42 08          	mov    QWORD PTR [rdx+0x8],rax
+    3933:	48 8b 84 24 80 00 00 	mov    rax,QWORD PTR [rsp+0x80]
+    393a:	00 
+    393b:	48 83 c4 78          	add    rsp,0x78
+    393f:	c3                   	ret
+
+0000000000003940 <INFOPrintf>:
+    3940:	ff 25 52 48 00 00    	jmp    QWORD PTR [rip+0x4852]        # 8198 <__imp_INFOPrintf>
+    3946:	90                   	nop
+    3947:	90                   	nop
+
+0000000000003948 <ERRORPrintf>:
+    3948:	ff 25 42 48 00 00    	jmp    QWORD PTR [rip+0x4842]        # 8190 <__IAT_start__>
+    394e:	90                   	nop
+    394f:	90                   	nop
+
+0000000000003950 <CloseRawHandle>:
+    3950:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8250 <__imp_CloseRawHandle>
+    3956:	90                   	nop
+    3957:	90                   	nop
+
+0000000000003958 <ReadRawHandleBlocks>:
+    3958:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8258 <__imp_ReadRawHandleBlocks>
+    395e:	90                   	nop
+    395f:	90                   	nop
+
+0000000000003960 <WriteRawHandleBlocks>:
+    3960:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8260 <__imp_WriteRawHandleBlocks>
+    3966:	90                   	nop
+    3967:	90                   	nop
+
+0000000000003968 <__fprint_info>:
+    3968:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8268 <__imp___fprint_info>
+    396e:	90                   	nop
+    396f:	90                   	nop
+
+0000000000003970 <_dreadinfo>:
+    3970:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8270 <__imp__dreadinfo>
+    3976:	90                   	nop
+    3977:	90                   	nop
+
+0000000000003978 <_fread>:
+    3978:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8278 <__imp__fread>
+    397e:	90                   	nop
+    397f:	90                   	nop
+
+0000000000003980 <_freadinfo>:
+    3980:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8280 <__imp__freadinfo>
+    3986:	90                   	nop
+    3987:	90                   	nop
+
+0000000000003988 <_fseek>:
+    3988:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8288 <__imp__fseek>
+    398e:	90                   	nop
+    398f:	90                   	nop
+
+0000000000003990 <_fwrite>:
+    3990:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8290 <__imp__fwrite>
+    3996:	90                   	nop
+    3997:	90                   	nop
+
+0000000000003998 <floadh>:
+    3998:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 8298 <__imp_floadh>
+    399e:	90                   	nop
+    399f:	90                   	nop
+
+00000000000039a0 <fuloaddir>:
+    39a0:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 82a0 <__imp_fuloaddir>
+    39a6:	90                   	nop
+    39a7:	90                   	nop
+
+00000000000039a8 <fuloadh>:
+    39a8:	ff 25 fa 48 00 00    	jmp    QWORD PTR [rip+0x48fa]        # 82a8 <__imp_fuloadh>
+    39ae:	90                   	nop
+    39af:	90                   	nop
+
+00000000000039b0 <PrintPeExecutableFormat>:
+    39b0:	ff 25 7a 48 00 00    	jmp    QWORD PTR [rip+0x487a]        # 8230 <__imp_PrintPeExecutableFormat>
+    39b6:	90                   	nop
+    39b7:	90                   	nop
+
+00000000000039b8 <ReadSectionPe>:
+    39b8:	ff 25 7a 48 00 00    	jmp    QWORD PTR [rip+0x487a]        # 8238 <__imp_ReadSectionPe>
+    39be:	90                   	nop
+    39bf:	90                   	nop
+
+00000000000039c0 <UnloadExecutable>:
+    39c0:	ff 25 7a 48 00 00    	jmp    QWORD PTR [rip+0x487a]        # 8240 <__imp_UnloadExecutable>
+    39c6:	90                   	nop
+    39c7:	90                   	nop
+
+00000000000039c8 <FreePages>:
+    39c8:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81a8 <__imp_FreePages>
+    39ce:	90                   	nop
+    39cf:	90                   	nop
+
+00000000000039d0 <GetTrueRandomRange64>:
+    39d0:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81b0 <__imp_GetTrueRandomRange64>
+    39d6:	90                   	nop
+    39d7:	90                   	nop
+
+00000000000039d8 <_DebugPrintf>:
+    39d8:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81b8 <__imp__DebugPrintf>
+    39de:	90                   	nop
+    39df:	90                   	nop
+
+00000000000039e0 <mcalloc>:
+    39e0:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81c0 <__imp_mcalloc>
+    39e6:	90                   	nop
+    39e7:	90                   	nop
+
+00000000000039e8 <memacopy>:
+    39e8:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81c8 <__imp_memacopy>
+    39ee:	90                   	nop
+    39ef:	90                   	nop
+
+00000000000039f0 <memcpy>:
+    39f0:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81d0 <__imp_memcpy>
+    39f6:	90                   	nop
+    39f7:	90                   	nop
+
+00000000000039f8 <mfree>:
+    39f8:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81d8 <__imp_mfree>
+    39fe:	90                   	nop
+    39ff:	90                   	nop
+
+0000000000003a00 <mrealloc>:
+    3a00:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81e0 <__imp_mrealloc>
+    3a06:	90                   	nop
+    3a07:	90                   	nop
+
+0000000000003a08 <strcmp>:
+    3a08:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81e8 <__imp_strcmp>
+    3a0e:	90                   	nop
+    3a0f:	90                   	nop
+
+0000000000003a10 <strdup>:
+    3a10:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81f0 <__imp_strdup>
+    3a16:	90                   	nop
+    3a17:	90                   	nop
+
+0000000000003a18 <strlen>:
+    3a18:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 81f8 <__imp_strlen>
+    3a1e:	90                   	nop
+    3a1f:	90                   	nop
+
+0000000000003a20 <strncmp>:
+    3a20:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 8200 <__imp_strncmp>
+    3a26:	90                   	nop
+    3a27:	90                   	nop
+
+0000000000003a28 <strtok_ff>:
+    3a28:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 8208 <__imp_strtok_ff>
+    3a2e:	90                   	nop
+    3a2f:	90                   	nop
+
+0000000000003a30 <strtok_i>:
+    3a30:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 8210 <__imp_strtok_i>
+    3a36:	90                   	nop
+    3a37:	90                   	nop
+
+0000000000003a38 <strtok_k>:
+    3a38:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 8218 <__imp_strtok_k>
+    3a3e:	90                   	nop
+    3a3f:	90                   	nop
+
+0000000000003a40 <tolonglong>:
+    3a40:	ff 25 da 47 00 00    	jmp    QWORD PTR [rip+0x47da]        # 8220 <__imp_tolonglong>
+    3a46:	90                   	nop
+    3a47:	90                   	nop

@@ -1,0 +1,68 @@
+Initializing CGCC.MAKE build process...
+Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\drivers\hid\hid.c - up to date; source=2026-12-15T01:09:01.0558066Z, stored=12/15/2026 01:09:01
+Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\drivers\mouse\mouse.c - up to date; source=2026-12-16T04:09:27.8157658Z, stored=12/16/2026 04:09:27
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibXHCI.dll - up to date; source=2026-12-16T07:33:22.7303180Z, stored=12/16/2026 07:33:22
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-16T07:33:15.6142433Z, stored=12/16/2026 07:33:15
+Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\drivers\mouse\mouse.def - up to date; source=2026-12-16T04:15:16.6036590Z, stored=12/16/2026 04:15:16
+gcc compile/cache/elf.c.hid.o compile/cache/elf.c.mouse.o Build/Build-nodate/root-part/services/LibXHCI.dll Build/Build-nodate/root-part/LibCrt.dll src/kernel/services/USB/drivers/mouse/mouse.def -Wl,-nostdlib -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=dyn -Wl,-Bsymbolic -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMouse.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\USB\Mouse.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMouse.dll
+Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMouse.dll
+C:\GitHub\BlockyOS\Build\Build-nodate\USB\Mouse.dmp.log
+
+[SHELL]	FSFRAT.MAKE
+[SHELL]	FSFRAT.MOUNT
+[SHELL]	e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 2048 -lb 32 -v 1:0
+[SHELL OUT]:	
+[SHELL OUT]:	FSFRAT DRIVER
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	create -la fc -p SYSD/USB/ -n i.1.2.1.dll
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001396f6b674b:fc	000001396f6b6751:SYSD/USB/	000001396f6b675e:i.1.2.1.dll	
+[SHELL OUT]:	[	SYSD/USB/i.1.2.1.dll]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/USB/i.1.2.1.dll -a MOUSEA -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMouse.dll -ia %MOUSEA% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.CLOSE
+[SHELL]	close -a %MOUSEA%
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.MAKE
+[SHELL]	create -la fc -p SYSD/USB/ -n LibMouse.dll
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	000001396f6b670b:fc	000001396f6b6711:SYSD/USB/	000001396f6b671e:LibMouse.dll	
+[SHELL OUT]:	[	SYSD/USB/LibMouse.dll]
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.OPEN
+[SHELL]	open -p SYSD/USB/LibMouse.dll -a MOUSE -la f
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.WRITE
+[SHELL]	fwrite -pp C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibMouse.dll -ia %MOUSE% -p 0 -n 0
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""
+[SHELL]	FSFRAT.CLOSE
+[SHELL]	close -a %MOUSE%
+[SHELL OUT]:	
+[SHELL OUT]:	>> 
+[SHELL OUT]:	>> 
+[SHELL OUT]:	[0]: ""

@@ -1,0 +1,440 @@
+
+Intitialising GNU-EFI
+ Image Base: 0x7E85D000
+Post GNU-EFI Init
+Opening Socket    Driver: 0  nARGS: 36
+[C:/GitHub/BlockyOS/src/Boot/UEFI/drivers/.disk/fs/frat.c:176]  >>  FS Found at [133120]:
+	Version-Code: [0:1]
+	Configured Block-Size: 1024
+	Configured Cluster-Size: 40960
+	Configured # of Log-Sectors: 10
+	Configured Log-Size: 140
+[C:/GitHub/BlockyOS/src/Boot/UEFI/drivers/.disk/fs/frat.c:195]  >>  Found Formatted Partition: 133120:2230271 -> 2097151
+root:	{.root: {.CBS: 1024, .CCS: 40960, .CLS: 10, .Ext: {.EN: 0, .Tab: -1, .Min: 4294967295, .Total: 0}, .Sig: "FRAT_FILESYSTEM", .Ver: 2123369268, .Loc: 133120}}
+
+
+Hash:	[4397709807136810278:123480111967653]
+Mounting File [SYSD/kboot.exe] with "f"
+Hash:	[4397709807136810278:123480111967653]
+Opening File SYSD/kboot.exe[4397709807136810278:123480111967653]
+Opened Binary File SYSD/kboot.exe
+VSize:	172032
+Allocated Executable SYSD/kboot.exe at Address 0x7E833000
+Hash:	[6307196192980050150:256073431676645]
+Mounting File [SYSD/LibCrt.dll] with "f"
+Hash:	[6307196192980050150:256073431676645]
+Opening File SYSD/LibCrt.dll[6307196192980050150:256073431676645]
+Opened Binary File SYSD/LibCrt.dll
+VSize:	589824
+Allocated Executable SYSD/LibCrt.dll at Address 0x7DBF6000
+Reloc Malformed
+Processed 8 Relocations
+Un-Mounting File [6307196192980050150:256073431676645]
+Binary [LibCrt.dll]:  [0x7DBF6000:0x7DBF6000]  0  3
+
+Processing Import 0
+Hash:	[-1985036738368939691:16665893227066]
+Mounting File [SYSD/LibExec.dll] with "f"
+Hash:	[-1985036738368939691:16665893227066]
+Opening File SYSD/LibExec.dll[-1985036738368939691:16665893227066]
+Opened Binary File SYSD/LibExec.dll
+VSize:	65536
+Allocated Executable SYSD/LibExec.dll at Address 0x7E823000
+Processing Import 0
+Hash:	[-7134510513485326878:30157078505633]
+Mounting File [SYSD/LibIO.dll] with "f"
+Hash:	[-7134510513485326878:30157078505633]
+Opening File SYSD/LibIO.dll[-7134510513485326878:30157078505633]
+Opened Binary File SYSD/LibIO.dll
+Binary has no Reloc Section
+VSize:	77824
+Allocated Executable SYSD/LibIO.dll at Address 0x7DBE3000
+Processing Import 0
+Hash:	[6581538084631782213:189605784412712]
+Mounting File [SYSD/LibMedia.dll] with "f"
+Hash:	[6581538084631782213:189605784412712]
+Opening File SYSD/LibMedia.dll[6581538084631782213:189605784412712]
+Opened Binary File SYSD/LibMedia.dll
+VSize:	40960
+Allocated Executable SYSD/LibMedia.dll at Address 0x7DBD9000
+Processing Import 0
+Reloc Malformed
+Processed 2 Relocations
+Un-Mounting File [6581538084631782213:189605784412712]
+Binary [LibMedia.dll]:  [0x7DBD9000:0x7DBD9000]  0  3
+
+Processing Import 1
+No Relocations
+Un-Mounting File [-7134510513485326878:30157078505633]
+Binary [LibIO.dll]:  [0x7DBE3000:0x7DBE3000]  1  4
+
+Processing Import 1
+Processing Import 2
+Reloc Malformed
+Processed 2 Relocations
+Un-Mounting File [-1985036738368939691:16665893227066]
+Binary [LibExec.dll]:  [0x7E823000:0x7E823000]  1  4
+
+Processing Import 1
+Processing Import 2
+Processing Import 3
+Hash:	[4483198922182177695:81747465246743]
+Mounting File [SYSD/LibXHCI.dll] with "f"
+Hash:	[4483198922182177695:81747465246743]
+Opening File SYSD/LibXHCI.dll[4483198922182177695:81747465246743]
+Opened Binary File SYSD/LibXHCI.dll
+Binary has no Reloc Section
+VSize:	49152
+Allocated Executable SYSD/LibXHCI.dll at Address 0x7DBC9000
+Processing Import 0
+Processing Import 1
+No Relocations
+Un-Mounting File [4483198922182177695:81747465246743]
+Binary [LibXHCI.dll]:  [0x7DBC9000:0x7DBC9000]  0  4
+
+Processing Import 4
+Reloc Malformed
+Processed 5 Relocations
+Un-Mounting File [4397709807136810278:123480111967653]
+Binary [kboot.exe]:  [0x7E833000:0x7E83D0E0]  3  4
+
+Video Memory: 0x80000000		PixelspScanLine: 1280	Width: 1280	Height: 800
+
+
+BootIn:	{
+	BCode: 1, BName: , LoadedExec: 0x7e8f4f98
+	UEFICfgTable: 0x7e8d0000, UEFICfgTableLength: 10
+	MDVer: 1, MDBfrSize: 5328, MDMapKey: 4199, MDTable: 0x7e8ce018, MDStructSize: 48, TotalMemorySize: 6442450944
+	Stack: 0x77f5d000, StackSize: 67108864
+	Video: 0x80000000	{
+		HRes: 1280, VRes: 800
+		BitMask:	{0:0:0:0}
+		PxPScanLine: 1280, PxFmt: 1
+	}
+}
+Candidate: 0x7fe9d000, TotalPages: 6
+Candidate: 0x7ee00000, TotalPages: 8
+Candidate: 0x7ea1c000, TotalPages: 996
+Initialising Internal Allocation State
+D:0x7ea1c000, I:0x7ea1d000, SD:0x7ed1d000, TD:35, TSD:57856, CSDP:0, TSDP:1, DP:0b1000000001100000000010000000001000000000, Max:1572864
+RSDP @0x7fb7e000:	{Signature: [RSD PTR ], Checksum: ok, OEM: [BOCHS ], Revision: 0, RSDT: 0x7fb7d000}
+RSDT @0x7fb7d000:	{RSDT, Length: 60, Rev: 1, Checksum: ok, OEM: [BOCHS ], Table: [BXPC    ], OEMRev: 1, Creator: [    ], CreatorRev: 16777235}
+	6 entries (4-byte pointers)
+	[0] @0x7fb79000	{FACP, Length: 244, Rev: 3, Checksum: ok, OEM: [BOCHS ], Table: [BXPC    ], OEMRev: 1, Creator: [BXPC], CreatorRev: 1}
+		{FACS: 0x7fbdd000, DSDT: 0x7fb7a000, SCI IRQ: 9, SMI port: 0x0, PM1a CNT: 0x604, PM timer: 0x608 (len 4, 24-bit), Flags: 0x84a5}
+		IAPC_BOOT_ARCH 0x2	{LegacyDevices: 0, 8042: 1, NoVGA: 0, NoMSI: 0, NoPCIeASPM: 0, NoCMOSRTC: 0}
+		X_FACS: 0x0, X_DSDT: 0x7fb7a000
+	[1] @0x7fb78000	{APIC, Length: 128, Rev: 3, Checksum: ok, OEM: [BOCHS ], Table: [BXPC    ], OEMRev: 1, Creator: [BXPC], CreatorRev: 1}
+		LocalAPIC: 0xfee00000, Flags: 0x1 (dual 8259 present)
+			ProcessorLocalAPIC	{UID: 0, APICID: 0, Flags: 0x1 enabled}
+			ProcessorLocalAPIC	{UID: 1, APICID: 1, Flags: 0x1 enabled}
+			IOAPIC			{ID: 0, Address: 0xfec00000, GSIBase: 0}
+			IntSourceOverride	{Bus: 0, IRQ: 0 -> GSI: 2, bus-default, bus-default}
+			IntSourceOverride	{Bus: 0, IRQ: 5 -> GSI: 5, active-high, level}
+			IntSourceOverride	{Bus: 0, IRQ: 9 -> GSI: 9, active-high, level}
+			IntSourceOverride	{Bus: 0, IRQ: 10 -> GSI: 10, active-high, level}
+			IntSourceOverride	{Bus: 0, IRQ: 11 -> GSI: 11, active-high, level}
+			LocalAPICNMI		{UID: 0xff, LINT: 1, Flags: 0x0}
+	[2] @0x7fb77000	{HPET, Length: 56, Rev: 1, Checksum: ok, OEM: [BOCHS ], Table: [BXPC    ], OEMRev: 1, Creator: [BXPC], CreatorRev: 1}
+		{Address: 0xfed00000 (space 0), Number: 0, Comparators: 3, 64-bit counter: 1, LegacyReplacement: 1, MinTick: 0, PageProtection: 0}
+	[3] @0x7fb76000	{MCFG, Length: 60, Rev: 1, Checksum: ok, OEM: [BOCHS ], Table: [BXPC    ], OEMRev: 1, Creator: [BXPC], CreatorRev: 1}
+		1 ECAM region(s)
+			[0]	{Base: 0xe0000000, Segment: 0, Buses: 0-255}
+	[4] @0x7fb75000	{WAET, Length: 40, Rev: 1, Checksum: ok, OEM: [BOCHS ], Table: [BXPC    ], OEMRev: 1, Creator: [BXPC], CreatorRev: 1}
+	[5] @0x7fb74000	{BGRT, Length: 56, Rev: 1, Checksum: ok, OEM: [INTEL ], Table: [EDK2    ], OEMRev: 2, Creator: [    ], CreatorRev: 16777235}
+		{Version: 1, Status: 0x1, ImageType: 0, Image: 0x7e8d7018, Offset: (543, 371)}
+Initialising LAPIC
+InitLocalAPIC begin ACPI=0x7fb7e000 vector=0xff enable=1
+GetCPULAPICBase ACPI=0x7fb7e000
+SearchACPITable: checking RSDT at 0x7fb7d000 for APIC
+SearchACPITable: found APIC at 0x7fb78000
+GetCPULAPICBase MADT=0x7fb78000
+GetCPULAPICBase CPU=0 MADT-rev=3 length=128 base=0xfee00000
+GetCPULAPICBase LAPIC record id=0 flags=0x1 match=1
+GetCPULAPICBase LAPIC record id=1 flags=0x1 match=0
+GetCPULAPICBase result enabled=1 base=0xfee00000
+NM Alloc: 1 Pages	P[0:0:1]
+InitLocalAPIC base=0x8000000000 root=RSDT
+InitLocalAPIC SVR readback=0x1ff
+Vector: 32
+Vector: 33
+Vector: 34
+Vector: 35
+Vector: 36
+Vector: 37
+Allocating IST	IST: 0, Segment: 8, Priv: 0
+Setting ISR Callback	[32]: {IST: 0, StackHeader: 0x0, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dc14853}	P[0:0:8]	Returning
+Setting ISR Callback	[33]: {IST: 0, StackHeader: 0x0, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dc1488a}	Returning
+Setting ISR Callback	[34]: {IST: 0, StackHeader: 0x0, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dc148c1}	Returning
+Setting ISR Callback	[35]: {IST: 0, StackHeader: 0x0, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dc148f8}	Returning
+Setting ISR Callback	[36]: {IST: 0, StackHeader: 0x0, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dc1492f}	Returning
+Setting ISR Callback	[37]: {IST: 0, StackHeader: 0x0, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dc14a65}	Returning
+Initialising IOAPIC
+NM Alloc: 1 Pages	P[0:0:1]
+IOAPIC Address: 0x8000009000
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 0}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 0}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 0}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 1}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 1}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 1}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 2}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 2}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 2}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 3}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 3}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 3}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 4}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 4}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 4}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 5}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 5}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 5}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 6}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 6}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 6}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 7}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 7}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 7}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 8}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 8}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 8}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 9}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 9}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 9}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 10}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 10}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 10}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 11}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 11}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 11}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 12}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 12}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 12}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 13}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 13}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 13}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 14}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 14}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 14}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 15}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 15}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 15}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 16}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 16}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 16}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 17}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 17}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 17}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 18}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 18}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 18}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 19}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 19}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 19}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 20}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 20}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 20}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 21}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 21}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 21}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 22}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 22}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 22}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 23}
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 23}
+IOAPIC Interrupt Register Write:	{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 23}
+SearchACPITable: checking RSDT at 0x7fb7d000 for HPET
+SearchACPITable: found HPET at 0x7fb77000
+Initialising HPET
+NM Alloc: 1 Pages	P[0:0:1]
+HPET: base 0xfed00000 period 10000000 fs (100000000 Hz), timers 3, 64-bit counter 1, legacy cap 1
+Allocating IST	IST: 1, Segment: 8, Priv: 0
+Vector: 38
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 23}
+Setting ISR Callback	[38]: {IST: 1, StackHeader: 0x0, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dc1757d}	P[0:0:8]	Returning
+IOAPIC Interrupt Register Read:		{Delivery: 1, DestAPIC: 0, DestMode: 0, IntDisable: 1, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 23}
+IOAPIC Interrupt Register Write:	{Delivery: 0, DestAPIC: 0, DestMode: 0, IntDisable: 0, PinPolarity: 0, RemoteIRR: 0, Trigger: 0, Vector: 38}
+Initialising LAPIC Timer
+Allocating Interrupt
+Allocating IST	IST: 2, Segment: 8, Priv: 0
+Vector: 39
+PoolAlloc	P[0:0:1]	P[0:0:17]
+PoolAlloc	P[0:0:17]
+PoolAlloc	P[0:0:17]
+PoolAlloc	P[0:0:17]
+Setting ISR Callback	[39]: {IST: 2, StackHeader: 0x8000014008, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dc159ca}	P[0:0:8]	Returning#InvOP
+Initialising VMA
+NM Alloc: 1000 Pages	P[0:1:488]
+Initialised RVMA:	{VM: 0x8000060000, VMPhys: 0x80000000, MTags: 0x0, Mode: {HRes: 1280, VRes: 800, PxPScanLine: 1280, PxFmt: 1, BitMask: {0:0:0:0}}}
+Adding Timer Event 0x7dbda07f
+LAPICT Stack Hdr: 0x8000014008
+Added Timer Event 0x8000014040:	{CB: 0x7dbda07f, Ctx: 0x0, Ctd: 0, InfL: 1, IFq: 1, IL: 4294967295, Nxt: 0, HPET? : 0, Sig: 0x0(0), Fq: 1, L: 4294967295}	VMA Out: 1
+Allocating Media Memory of 1280:800 Dimensions at 32:32	P[0:1:424]
+Video (0x8000014078)Allocation[0]: {Base: 0x8000448000, BackBuffer: 0x0, Mutex: 0x0, Dimensions: {32-1248:32-768}, Ready: 0}
+Video Context:	{Ctx: 0x8000448000, Dimensions: {1248:768}, Stdout: 0x7dbde0a0, GContext: 0x7e83e7e0, NGContext: 127}
+
+Initialising PCIe Mapping
+SearchACPITable: checking RSDT at 0x7fb7d000 for MCFG
+SearchACPITable: found MCFG at 0x7fb76000
+MCFG has 1 Entries
+[0]:	{B: 0xe0000000, Seg: 0, Bus: [0-255]}
+NM Alloc: 65536 Pages	P[0:128:0]
+Querying {1:6:1}
+{0:2:0:0}:	{VID: 32902, DID: 10530, Cmd: 0b111, Sts: 0b10000, DS: {RID: 2, PIF: 1, SC: 6, CC: 1} CLS: 0, LT: 0, HT: {T: 0, MF: 0}, BIST: 0b0}	Single-Function Device
+Searching for PCI Device:	{1:6:1}
+Getting AHCI Controller
+MS BAR:		0x81213000
+NM Alloc: 2 Pages	P[0:0:2]
+PCIMSICapability
+PCISATADataIndexConfiguration
+Allocating IST	IST: 3, Segment: 8, Priv: 0
+Vector: 40
+Setting ISR Callback	[40]: {IST: 3, StackHeader: 0x80000141d0, Priviledge: 0, Segment: 8, Trap(?): 0, Callback: 0x7dbe41ee}	P[0:0:8]	Returning
+Processing 6 Ports	P[0:0:1]	P[0:0:1]
+Port Type 0x101	P[0:15:534]
+Descriptor Full
+Reallocating SubDescriptor Tables
+D:0x7ea1c000, I:0x7ea1d000, SD:0x257b000, TD:35, TSD:75776, CSDP:0, TSDP:1, DP:0b1000000001100000000010000000001000000000, Max:1572864
+Reallocated SD Table
+[_GetPageCoordinateDetails]Invalid Page	4:0b1100
+Port[0]:	{CL:[0:4669440], FIS: [0:38288384], IS: 0b0, IE: 4257218815, CSTs: 0b1100000000010111, TFD: 0b100110000, Sig: 0x101(ATA), Sts: 0x113, Ctrl: 0x300, Err: 0x0, Actv: 0x0, CIS: 0x0, Ntf: 0x0, FISBSC:  0x0: Vndr: {0:0:0:0}}	P[0:0:32]
+IDENTIFY to 0x801281c000	P[0:0:1].
+GPT Exists? true	P[0:0:1].	P[0:0:1]	P[0:0:1].	P[0:0:1].	Partition:	{0x20800:0x2207ff}	P[0:0:1].	P[0:0:3]	P[0:0:10].
+
+root:	{.root: {.CBS: 400, .CCS: a000, NCI: 2048, .CLS: a, .Ext: {.EN: 0, .Tab: 0xffffffffffffffff, .Min: ffffffff, .Total: 0}, .Sig: "FRAT_FILESYSTEM ", .Ver: 801284101c, .Loc: 0x20800}}
+
+HASH:	{cf0a508390cd7d9c:a82e84f842d7}
+file(0x8000014860): {.fcode: {cf0a508390cd7d9c:a82e84f842d7}, .attr: 0b100, .path: "SYSD/Shell.exe", .progress: 0x400, .root: 0x80000147f0}
+Opened Binary File SYSD/Shell.exe 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x400 2
+Seek:	0x43c	P[0:0:1].
+FREAD: 0x43c of 4	P[0:0:1]
+Offset:	0x80 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x400 2
+Seek:	0x480	P[0:0:1]..
+FREAD: 0x480 of 24	P[0:0:1]. 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x400 2
+Seek:	0x498	P[0:0:1]
+FREAD: 0x498 of 2	P[0:0:1]. 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x400 2
+Seek:	0x480	P[0:0:1]..
+FREAD: 0x480 of 544	P[0:0:1] 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x8000000400 2
+Seek:	0x6400	P[0:0:1].
+FREAD: 0x6400 of 4096	P[0:0:1]	P[0:0:1].	P[0:0:1].	P[0:0:1]. 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x8000000400 2
+Seek:	0x7400	P[0:0:1]..
+FREAD: 0x7400 of 4096	P[0:0:1].	P[0:0:1].	P[0:0:1].	P[0:0:1].	P[0:0:1] 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x8000000400 2
+Seek:	0x8400	P[0:0:1]
+FREAD: 0x8400 of 4096	P[0:0:1].	P[0:0:1].	P[0:0:1].	P[0:0:1]	P[0:0:10]
+Allocated Executable SYSD/Shell.exe at Address 0x8012867000:40960	Loading Sections:	7123 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x8000000400 2
+Seek:	0x1400	P[0:0:1]..
+FREAD: 0x1400 of 12288	P[0:0:1].	P[0:0:1].	P[0:0:1]	P[0:0:1]	P[0:0:1].	P[0:0:1].	P[0:0:1].	P[0:0:1].	P[0:0:1].	P[0:0:1].	P[0:0:1].	P[0:0:1]4
+	[0:.text]: {.b: 0x8012868000, .l: 0x8012869a48}123 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x8000000400 2
+Seek:	0x4400	P[0:0:1].
+FREAD: 0x4400 of 4096	P[0:0:1].	P[0:0:1]	P[0:0:1]	P[0:0:1].4
+	[1:.data]: {.b: 0x801286b000, .l: 0x8012867ae0}123 0 1:	0x8000014860:0x80000147f0:0x8012841000:0x8000000400 2
+Seek:	0x5400	P[0:0:1]..
+FREAD: 0x5400 of 4096	P[0:0:1].	P[0:0:1]	P[0:0:1].	P[0:0:1].4
+	[2:.rdata]: {.b: 0x801286c000, .l: 0x8012867d50}
+Skipping:	.edata
+Processing Imports:	4
+	Import[0]	IAT:	0x801286f190
+Searching Binary:	LibMedia.dll	Binary:	0x7e81df18:LibMedia.dll
+Import	0x7e81df18:LibMedia.dll
+Processing Import 0
+Import[0x8000015e2a:ERRORPrintf]:		0x7dbdb264
+Import[0x8000015e3a:INFOPrintf]:		0x7dbdb191
+	Import[1]	IAT:	0x801286f1a8
+Searching Binary:	LibCrt.dll	Binary:	0x7e8b2f98:LibCrt.dll
+Import	0x7e8b2f98:LibCrt.dll
+Processing Import 1
+Import[0x8000015e4a:FreePages]:		0x7dc08990
+Import[0x8000015e56:GetTrueRandomRange64]:		0x7dbf8510
+Import[0x8000015e6e:_DebugPrintf]:		0x7dbf7738
+Import[0x8000015e7e:mcalloc]:		0x7dc0a38b
+Import[0x8000015e8a:memacopy]:		0x7dbfb51d
+Import[0x8000015e96:memcpy]:		0x7dbfb1ce
+Import[0x8000015ea2:mfree]:		0x7dc0aac3
+Import[0x8000015eaa:mrealloc]:		0x7dc0a240
+Import[0x8000015eb6:strcmp]:		0x7dbfb7b5
+Import[0x8000015ec2:strdup]:		0x7dbfb8fb
+Import[0x8000015ece:strlen]:		0x7dbfb6a0
+Import[0x8000015eda:strncmp]:		0x7dbfb781
+Import[0x8000015ee6:strtok_ff]:		0x7dbfc386
+Import[0x8000015ef2:strtok_i]:		0x7dbfbf2d
+Import[0x8000015efe:strtok_k]:		0x7dbfc117
+Import[0x8000015f0a:tolonglong]:		0x7dbfbc17
+	Import[2]	IAT:	0x801286f230
+Searching Binary:	LibExec.dll	Binary:	0x7e8a4f98:LibExec.dll
+Import	0x7e8a4f98:LibExec.dll
+Processing Import 2
+Import[0x8000015f1a:PrintPeExecutableFormat]:		0x7e829eae
+Import[0x8000015f36:ReadSectionPe]:		0x7e826321
+Import[0x8000015f46:UnloadExecutable]:		0x7e825ca8
+	Import[3]	IAT:	0x801286f250
+Searching Binary:	LibIO.dll	Binary:	0x7e89bf18:LibIO.dll
+Import	0x7e89bf18:LibIO.dll
+Processing Import 3
+Import[0x8000015f5a:CloseRawHandle]:		0x7dbeacef
+Import[0x8000015f6e:ReadRawHandleBlocks]:		0x7dbead7a
+Import[0x8000015f86:WriteRawHandleBlocks]:		0x7dbeaf20
+Import[0x8000015f9e:__fprint_info]:		0x7dbf02f1
+Import[0x8000015fae:_dreadinfo]:		0x7dbee3f1
+Import[0x8000015fbe:_fread]:		0x7dbeef69
+Import[0x8000015fca:_freadinfo]:		0x7dbee424
+Import[0x8000015fda:_fseek]:		0x7dbee535
+Import[0x8000015fe6:_fwrite]:		0x7dbeeba1
+Import[0x8000015ff2:floadh]:		0x7dbedae0
+Import[0x8000015ffe:fuloaddir]:		0x7dbedefe
+Import[0x800001600a:fuloadh]:		0x7dbedea9
+	[5:.idata]: {.b: 0x801286f000, .l: 0x801286755c}
+Skipping:	.reloc
+Processing Relocations:	2
+Reloc Malformed
+Processed 2 Relocations
+BIN[Shell.exe]:  [0x8012867000:0x80128681d3]	0	4
+Unloading Handle:	0x8000014860:SYSD/Shell.exe	Unloading Root	0x80000147f0.
+{.name: kboot.exe, .base: 0x7e833000, .entry: 0x7e83d0e0, .nsections: 4, .ndep: 4}
+	{.name: LibCrt.dll, .base: 0x7dbf6000, .entry: 0x7dbf6000, .nsections: 3, .ndep: 0}
+	{.name: LibExec.dll, .base: 0x7e823000, .entry: 0x7e823000, .nsections: 4, .ndep: 1}
+		{.name: LibIO.dll, .base: 0x7dbe3000, .entry: 0x7dbe3000, .nsections: 4, .ndep: 1}
+			{.name: LibMedia.dll, .base: 0x7dbd9000, .entry: 0x7dbd9000, .nsections: 3, .ndep: 0}
+	{.name: LibXHCI.dll, .base: 0x7dbc9000, .entry: 0x7dbc9000, .nsections: 4, .ndep: 0}
+	{.name: Shell.exe, .base: 0x8012867000, .entry: 0x80128681d3, .nsections: 4, .ndep: 0}
+{0:5:0:0}:	{VID: 6966, DID: 13, Cmd: 0b111, Sts: 0b10000, DS: {RID: 1, PIF: 48, SC: 3, CC: 12} CLS: 0, LT: 0, HT: {T: 0, MF: 0}, BIST: 0b0}	Single-Function Device
+MS BAR:		0x800004000
+NM Alloc: 65536 Pages	P[0:128:0]
+XHCI Virtual:	0x8012888000
+CAP:	{.Len: 64, .Ver: 0x0, .HCSPARAM1: 0b1000000000000001000001000000, .HCSPARAM2: 0b1111, .HCSPARAM3: 0b0, .HCCPARAM1: 0b10000111000000000001, .DBOFF: 0b10000000000000, .RTSOFF: 0b1000000000000, .HCCPARAM2: 0b0}
+Cap(0x2):	{.CAPID: 512, .SPEC: 4, .NEXT: 134221888}
+Cap(0x2):	{.CAPID: 768, .SPEC: 0, .NEXT: 134221888}	P[0:0:1]	P[0:0:1]	P[0:0:1]	P[0:0:1]	Test Cmd
+XHCI Init Status:	0
+MAX Ports:	8	P[0:0:1]	P[0:0:1]
+XHCI port 0: no device (PORTSC=0x202a0)
+XHCI port 1: no device (PORTSC=0x202a0)
+XHCI port 2: no device (PORTSC=0x202a0)
+XHCI port 3: no device (PORTSC=0x202a0)
+XHCI port 3: Attached Device	P[0:0:1]	P[0:0:1]	P[0:0:1]	P[0:0:1]	P[0:0:1]	P[0:0:1]
+	{.l: 18, .t: 0x1, .usbbcd: 200, .class: 0, .sclass: 0, .prot: 0, .maxpcksize: 64, .vid: 627, .pid: 1, .devbcd: 0, .manI: 1, .prdctI: 4, .serialI: 11, .cfgn: 1}	P[0:0:1]	P[0:0:1]
+			STR:	{.l: 10, .t: 3, .s: QEMU}	P[0:0:1]	P[0:0:1]
+			STR:	{.l: 36, .t: 3, .s: QEMU USB Keyboard}	P[0:0:1]	P[0:0:1]
+			STR:	{.l: 42, .t: 3, .s: 68284-0000:00:05.0-1}	P[0:0:1]
+		CFG:	{.l: 9, .t: 2, .wt: 34, .nInt: 1, .iCfg: 1, .bmAtr: 0b1000, .mPwr: 0b10100000}	P[0:0:1]	P[0:0:1]
+			STR:	{.l: 10, .t: 3, .s: QEMU}	P[0:0:1]	P[0:0:1]
+		INT:	{.l: 9, .t: 4, .nInt: 0, .alt: 0, .class: 1, .sclass: 3, .prtcl: 1, .iInt: 1}	P[0:0:1]	P[0:0:1]
+			STR:	{.l: 10, .t: 3, .s: QEMU}
+PATH:	SYSD/USB/i.1.3.1.dll
+HASH:	{9a08218c21c32202:24d5ff0c427d}	P[0:0:1]	P[0:0:1]
+file(0x800001bbc8): {.fcode: {9a08218c21c32202:24d5ff0c427d}, .attr: 0b100, .path: "SYSD/USB/i.1.3.1.dll", .progress: 0x400, .root: 0x80000147f0}
+Opened Binary File SYSD/USB/i.1.3.1.dll 0 1:	0x800001bbc8:0x80000147f0:0x8012841000:0xffffffff00000400 2
+Seek:	0x43c	P[0:0:1]..
+FREAD: 0x43c of 4	P[0:0:1].
+Offset:	0x80 0 1:	0x800001bbc8:0x80000147f0:0x8012841000:0x400 2
+Seek:	0x480	P[0:0:1]..
+FREAD: 0x480 of 24	P[0:0:1] 0 1:	0x800001bbc8:0x80000147f0:0x8012841000:0x400 2
+Seek:	0x498	P[0:0:1]..
+FREAD: 0x498 of 2	P[0:0:1] 0 1:	0x800001bbc8:0x80000147f0:0x8012841000:0x400 2
+Seek:	0x480	P[0:0:1]..
+FREAD: 0x480 of 504	P[0:0:1] 0 1:	0x800001bbc8:0x80000147f0:0x8012841000:0x8000000400 2
+Seek:	0x5400	P[0:0:1]..
+FREAD: 0x5400 of 4096	P[0:0:1]	P[0:0:1]	P[0:0:1].	P[0:0:1]. 0 1:	0x800001bbc8:0x80000147f0:0x8012841000:0x8000000400 2
+Seek:	0x6400	P[0:0:1]..
+FREAD: 0x6400 of 4096	P[0:0:1].	P[0:0:1]	P[0:0:1]	P[0:0:1]
+Binary has no Reloc Section	P[0:0:9]
+Allocated Executable SYSD/USB/i.1.3.1.dll at Address 0x8022a2d000:36864	Loading Sections:	6
