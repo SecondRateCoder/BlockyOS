@@ -1,14 +1,24 @@
 
+<<<<<<< Updated upstream
 [349:    :11:    :3:    :7:    :33:    :28]
+=======
+[348:    :11:    :2:    :16:    :48:    :51]
+>>>>>>> Stashed changes
 >> 
 e.disk -pp C:/GitHub/BlockyOS/Build/Build-nodate/disk.img -pt ROOT -bs 2048 -lb 32 -v 1:0 
 [0]: ""
 >> 
 
 >> 
+<<<<<<< Updated upstream
 create -la fc -p SYSD/ -n Shell.exe 
 000002314d815e8b:fc	000002314d815e91:SYSD/	000002314d815e9a:Shell.exe	
 [	SYSD/Shell.exe]
+=======
+create -la fc -p SYSD/ -n kboot.exe 
+000001b1e3c65e7b:fc	000001b1e3c65e81:SYSD/	000001b1e3c65e8a:kboot.exe	
+[	SYSD/kboot.exe]
+>>>>>>> Stashed changes
 [0]: ""
 >> 
 

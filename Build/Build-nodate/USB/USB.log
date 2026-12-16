@@ -1,9 +1,17 @@
 Initializing CGCC.MAKE build process...
+<<<<<<< Updated upstream
 Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\xhci\xhci.c - up to date; source=2026-12-16T05:01:44.4766837Z, stored=12/16/2026 05:01:44
 Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\xhci\xhci_driver.c - up to date; source=2026-12-16T05:00:44.1778965Z, stored=12/16/2026 05:00:44
 Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-16T07:33:15.6142433Z, stored=12/16/2026 07:33:15
 Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibIO.dll - up to date; source=2026-12-16T07:33:20.6400946Z, stored=12/16/2026 07:33:20
 Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll - up to date; source=2026-12-16T07:33:19.7493385Z, stored=12/16/2026 07:33:19
+=======
+Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\xhci\xhci.c - up to date; source=2026-12-15T01:53:34.9588540Z, stored=12/15/2026 01:53:34
+Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\xhci\xhci_driver.c - up to date; source=2026-12-15T02:22:56.9554401Z, stored=12/15/2026 02:22:56
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\LibCrt.dll - up to date; source=2026-12-15T16:48:39.9600944Z, stored=12/15/2026 16:48:39
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibIO.dll - up to date; source=2026-12-15T16:48:44.2981891Z, stored=12/15/2026 16:48:44
+Skipping C:\GitHub\BlockyOS\Build\Build-nodate\root-part\services\LibMedia.dll - up to date; source=2026-12-15T16:48:45.4313610Z, stored=12/15/2026 16:48:45
+>>>>>>> Stashed changes
 Skipping C:\GitHub\BlockyOS\src\kernel\services\USB\USB.def - up to date; source=2026-12-13T20:45:09.0412066Z, stored=12/13/2026 20:45:09
 gcc compile/cache/elf.c.xhci.o compile/cache/elf.c.xhci_driver.o Build/Build-nodate/root-part/LibCrt.dll Build/Build-nodate/root-part/services/LibIO.dll Build/Build-nodate/root-part/services/LibMedia.dll src/kernel/services/USB/USB.def -Wl,-nostdlib -Wl,--section-alignment,4096 -Wl,--file-alignment,4096 -Wl,--image-base,0x0 -Wl,-shared -Wl,-flinker-output=dyn -Wl,-Bsymbolic -Wl,--out-implib,C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibXHCI.dll.a -Wl,-Map,C:\GitHub\BlockyOS\Build\Build-nodate\USB\USB.map -fdiagnostics-color=always -fno-diagnostics-show-highlight-colors -nostartfiles -nodefaultlibs -fno-asynchronous-unwind-tables -fno-unwind-tables -o C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibXHCI.dll
 Build finished successfully -> C:/GitHub/BlockyOS/Build/Build-nodate/root-part/services/LibXHCI.dll
@@ -20,7 +28,11 @@ C:\GitHub\BlockyOS\Build\Build-nodate\USB\USB.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
+<<<<<<< Updated upstream
 [SHELL OUT]:	0000018ec1ee5e8b:fc	0000018ec1ee5e91:SYSD/	0000018ec1ee5e9a:LibXHCI.dll	
+=======
+[SHELL OUT]:	00000282fe665e7b:fc	00000282fe665e81:SYSD/	00000282fe665e8a:LibXHCI.dll	
+>>>>>>> Stashed changes
 [SHELL OUT]:	[	SYSD/LibXHCI.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN

@@ -49,7 +49,11 @@ static bool ResolveExport(LoadedPeExecutable *Import, bool OrdinalImport, uint64
 	if(!exportRVA || (exportRVA >= exportDirectory.RVA &&
 		exportRVA - exportDirectory.RVA < exportDirectory.Size)){_DebugPrintf("\tNo Export Directory");	return false;}
 	*Address = (uint64_t)Import->Base + exportRVA;
+<<<<<<< Updated upstream
 	_DebugPrintf("\nImport[0x%0z:%s]:\t\t0x%0z", Ordinal, Name, *Address);
+=======
+	_DebugPrintf("\nImport[0x%0z:%s]:\t0x%0z", Ordinal, Name, *Address);
+>>>>>>> Stashed changes
 	return true;
 }
 

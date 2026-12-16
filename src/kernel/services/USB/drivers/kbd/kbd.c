@@ -173,9 +173,13 @@ static bool kbd_attach(xhci_ctrl_t *c, xhci_dev_t *d){
 }
 
 USBStatus_e KeyboardInit(xhci_ctrl_t *c){
+<<<<<<< Updated upstream
 	// _DebugPrintf("\nInitialising Keyboard:\t0x%0z:0x%0z", 
 	// 	*(uint64_t *)((uint64_t)_DebugPrintf + 0x591a + 8), 
 	// 	*(uint64_t *)((uint64_t)xhci_scan_ports + 0x5922 + 8));
+=======
+	_DebugPrintf("\nInitialising Keyboard:\t0x%0z", xhci_scan_ports);
+>>>>>>> Stashed changes
 	if(!c){return USBStatusInvalidArgument;}
 	g_ctrl = c;		xhci_scan_ports(c);
 	_DebugPrintf("\t%z:%z", (uint64_t)c->max_ports, (uint64_t)g_nkbd);

@@ -20,6 +20,10 @@ void LoadKbdDynImport(LoadedPeExecutable *ImportExe){
 	GetKeyHoldTimeFPTR = (GetKeyHoldTime_f)GetExport(ImportExe, STR(GetKeyHoldTime));
 	UpdatePageTable(ImportExe->Base, ImportExe->This->Fmt.Opt.Pe32->mMagic == Pe32? 
 		ImportExe->This->Fmt.Opt.Pe32->mSizeOfImage: ImportExe->This->Fmt.Opt.Pe32Plus->mSizeOfImage, 
+<<<<<<< Updated upstream
 		ReadWritable | UserMode | ExecuteEnable | GlobalEnable, 0x00);
+=======
+		ReadOnly | SupervisorMode | ExecuteEnable | GlobalEnable, 0x00);
+>>>>>>> Stashed changes
 	return;
 }

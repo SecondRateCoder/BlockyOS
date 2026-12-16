@@ -17,7 +17,11 @@ C:\GitHub\BlockyOS\Build\Build-nodate\CoreBootstrap\CoreBootstrap.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
+<<<<<<< Updated upstream
 [SHELL OUT]:	000001c5c301664b:fc	000001c5c3016651:SYSD/	000001c5c301665a:CoreBootstrap.dll	
+=======
+[SHELL OUT]:	00000242905e62bb:fc	00000242905e62c1:SYSD/	00000242905e62ca:CoreBootstrap.dll	
+>>>>>>> Stashed changes
 [SHELL OUT]:	[	SYSD/CoreBootstrap.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN

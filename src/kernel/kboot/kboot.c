@@ -171,6 +171,20 @@ __attribute__((force_align_arg_pointer)) __noreturn void __sysvabi __main(__boot
 	{	LoadedPeExecutable **tmpbfr = (LoadedPeExecutable **)mcalloc(__roundupt(bootin->BootMisc.This->NDependencies, 2), sizeof(LoadedPeExecutable *));
 		memcpy(tmpbfr, bootin->BootMisc.This->Dependencies, __roundupt(bootin->BootMisc.This->NDependencies, 2) * sizeof(LoadedPeExecutable *));
 		bootin->BootMisc.This->Dependencies = tmpbfr;
+<<<<<<< Updated upstream
+=======
+	}	LoadedPeExecutable *driver = BindExecutable(re, root, false, 8, fpath, bootin->BootMisc.This);
+	PrintExecutable(bootin->BootMisc.This, 0);
+	KSchedulerID_t this = 0;
+	AddKShedulableProgram(bootin->BootMisc.This, 1, &this);
+	StartKScheduler(0);
+	
+	if(driver){
+		LoadKbdDynImport(driver);
+		_DebugPrintf("\nKeyboardInit:\t0x%0z", xhci_scan_ports);
+		KeyboardInitFPTR(&xhci);
+		_DebugPrintf("\tPost");
+>>>>>>> Stashed changes
 	}
 
 	LoadedPeExecutable *shellexe = BindExecutable(re, root, false, 8, "SYSD/Shell.exe", bootin->BootMisc.This);

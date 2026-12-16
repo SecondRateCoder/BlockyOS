@@ -57,7 +57,11 @@ C:\GitHub\BlockyOS\Build\Build-nodate\libcrt\libcrt.dmp.log
 [SHELL OUT]:	
 [SHELL OUT]:	>> 
 [SHELL OUT]:	>> 
+<<<<<<< Updated upstream
 [SHELL OUT]:	000001f2632a5e8b:fc	000001f2632a5e91:SYSD/	000001f2632a5e9a:LibCrt.dll	
+=======
+[SHELL OUT]:	000001b726d15e7b:fc	000001b726d15e81:SYSD/	000001b726d15e8a:LibCrt.dll	
+>>>>>>> Stashed changes
 [SHELL OUT]:	[	SYSD/LibCrt.dll]
 [SHELL OUT]:	[0]: ""
 [SHELL]	FSFRAT.OPEN

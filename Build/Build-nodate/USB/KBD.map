@@ -1,7 +1,5 @@
 
-Discarded input sections
-
- .reloc         0x0000000000000000        0x0 dll stuff
+There are no discarded input sections
 
 Memory Configuration
 
@@ -43,6 +41,7 @@ LOAD src/kernel/services/USB/drivers/kbd/kbd.def
                 0x00000000000010a9                hid_arm
                 0x00000000000010f4                hid_release
                 0x0000000000001134                hid_attach
+<<<<<<< Updated upstream
  .text          0x0000000000001810      0xfa0 compile/cache/elf.c.kbd.o
                 0x00000000000020cb                KeyboardInit
                 0x0000000000002221                KeyboardCount
@@ -96,12 +95,71 @@ LOAD src/kernel/services/USB/drivers/kbd/kbd.def
                 0x0000000000002850                xhci_submit
  .text          0x0000000000002858        0x8 LibXHCI_dll_d000024.o
                 0x0000000000002858                xhci_take_completion
+=======
+ .text          0x0000000000001820      0xfc0 compile/cache/elf.c.kbd.o
+                0x00000000000020db                KeyboardInit
+                0x0000000000002256                KeyboardCount
+                0x00000000000022ae                KeyboardPoll
+                0x000000000000252c                KeyboardFlush
+                0x0000000000002551                GetPressedKey
+                0x000000000000267b                IsKeyPressed
+                0x00000000000026b3                GetKeyHoldTime
+                0x0000000000002721                WaitTillKeyPress
+ .text          0x00000000000027e0        0x8 LibCrt_dll_d000001.o
+                0x00000000000027e0                AllocatePages
+ .text          0x00000000000027e8        0x8 LibCrt_dll_d000002.o
+                0x00000000000027e8                FreePages
+ .text          0x00000000000027f0        0x8 LibCrt_dll_d000003.o
+                0x00000000000027f0                HPETDelayNS
+ .text          0x00000000000027f8        0x8 LibCrt_dll_d000004.o
+                0x00000000000027f8                HPETIsPresent
+ .text          0x0000000000002800        0x8 LibCrt_dll_d000005.o
+                0x0000000000002800                HPETNow
+ .text          0x0000000000002808        0x8 LibCrt_dll_d000006.o
+                0x0000000000002808                MapPhysical
+ .text          0x0000000000002810        0x8 LibCrt_dll_d000007.o
+                0x0000000000002810                PITInternalCount
+ .text          0x0000000000002818        0x8 LibCrt_dll_d000008.o
+                0x0000000000002818                SleepNS
+ .text          0x0000000000002820        0x8 LibCrt_dll_d000009.o
+                0x0000000000002820                _DebugPrintf
+ .text          0x0000000000002828        0x8 LibCrt_dll_d000010.o
+                0x0000000000002828                mcalloc
+ .text          0x0000000000002830        0x8 LibCrt_dll_d000011.o
+                0x0000000000002830                memcpy
+ .text          0x0000000000002838        0x8 LibCrt_dll_d000012.o
+                0x0000000000002838                memset
+ .text          0x0000000000002840        0x8 LibCrt_dll_d000013.o
+                0x0000000000002840                mfree
+ .text          0x0000000000002848        0x8 LibXHCI_dll_d000016.o
+                0x0000000000002848                xhci_configure_endpoint
+ .text          0x0000000000002850        0x8 LibXHCI_dll_d000017.o
+                0x0000000000002850                xhci_control_transfer
+ .text          0x0000000000002858        0x8 LibXHCI_dll_d000018.o
+                0x0000000000002858                xhci_get_descriptor
+ .text          0x0000000000002860        0x8 LibXHCI_dll_d000019.o
+                0x0000000000002860                xhci_poll_events
+ .text          0x0000000000002868        0x8 LibXHCI_dll_d000020.o
+                0x0000000000002868                xhci_recover_endpoint
+ .text          0x0000000000002870        0x8 LibXHCI_dll_d000021.o
+                0x0000000000002870                xhci_scan_ports
+ .text          0x0000000000002878        0x8 LibXHCI_dll_d000022.o
+                0x0000000000002878                xhci_set_configuration
+ .text          0x0000000000002880        0x8 LibXHCI_dll_d000023.o
+                0x0000000000002880                xhci_submit
+ .text          0x0000000000002888        0x8 LibXHCI_dll_d000024.o
+                0x0000000000002888                xhci_take_completion
+>>>>>>> Stashed changes
  *(SORT_BY_NAME(.text$*))
  *(.text.*)
  *(.gnu.linkonce.t.*)
  *(.glue_7t)
  *(.glue_7)
+<<<<<<< Updated upstream
                 0x0000000000002860                . = ALIGN (0x8)
+=======
+                0x0000000000002890                . = ALIGN (0x8)
+>>>>>>> Stashed changes
  *(SORT_NONE(.fini))
  *(.gcc_exc)
                 [!provide]                        PROVIDE (etext = .)
@@ -121,6 +179,7 @@ LOAD src/kernel/services/USB/drivers/kbd/kbd.def
 .rdata          0x0000000000004000     0x1000
  *(.rdata)
  .rdata         0x0000000000004000      0x1e0 compile/cache/elf.c.hid.o
+<<<<<<< Updated upstream
  .rdata         0x00000000000041e0      0x280 compile/cache/elf.c.kbd.o
  *(SORT_BY_NAME(.rdata$*))
  .rdata$zzz     0x0000000000004460       0x30 compile/cache/elf.c.hid.o
@@ -179,6 +238,69 @@ LOAD src/kernel/services/USB/drivers/kbd/kbd.def
                 0x00000000000044c0                __RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
                 0x00000000000044c0                ___RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
                 0x00000000000044c0                __RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
+=======
+ .rdata         0x00000000000041e0      0x2c0 compile/cache/elf.c.kbd.o
+ *(SORT_BY_NAME(.rdata$*))
+ .rdata$.refptr.xhci_scan_ports
+                0x00000000000044a0       0x10 compile/cache/elf.c.kbd.o
+                0x00000000000044a0                .refptr.xhci_scan_ports
+ .rdata$zzz     0x00000000000044b0       0x30 compile/cache/elf.c.hid.o
+ .rdata$zzz     0x00000000000044e0       0x30 compile/cache/elf.c.kbd.o
+                0x0000000000004510                . = ALIGN (0x4)
+                0x0000000000004510                __rt_psrelocs_start = .
+ *(.rdata_runtime_pseudo_reloc)
+                0x0000000000004510                __rt_psrelocs_end = .
+                0x0000000000004510                . = ALIGN (0x8)
+                0x0000000000004510                __DELAY_IMPORT_DIRECTORY_start__ = .
+ SORT_BY_NAME(*)(.didat$2)
+ SORT_BY_NAME(*)(.didat$3)
+                0x0000000000004510                __DELAY_IMPORT_DIRECTORY_end__ = .
+                0x0000000000004510                . = (. + (__DELAY_IMPORT_DIRECTORY_end__ - __DELAY_IMPORT_DIRECTORY_start__)?0x20:0x0)
+                0x0000000000004510                . = ALIGN (0x8)
+ SORT_BY_NAME(*)(.didat$4)
+ SORT_BY_NAME(*)(.didat$6)
+ SORT_BY_NAME(*)(.didat$7)
+                0x0000000000004510                . = ALIGN (0x8)
+                0x0000000000004510                ___CTOR_LIST__ = .
+                0x0000000000004510                __CTOR_LIST__ = .
+                0x0000000000004510        0x4 LONG 0xffffffffffffffff
+                0x0000000000004514        0x4 LONG 0xffffffffffffffff
+ *(.ctors)
+ *(.ctor)
+ *(SORT_BY_NAME(.ctors.*))
+                0x0000000000004518        0x4 LONG 0x0
+                0x000000000000451c        0x4 LONG 0x0
+                0x0000000000004520                ___DTOR_LIST__ = .
+                0x0000000000004520                __DTOR_LIST__ = .
+                0x0000000000004520        0x4 LONG 0xffffffffffffffff
+                0x0000000000004524        0x4 LONG 0xffffffffffffffff
+ *(.dtors)
+ *(.dtor)
+ *(SORT_BY_NAME(.dtors.*))
+                0x0000000000004528        0x4 LONG 0x0
+                0x000000000000452c        0x4 LONG 0x0
+                0x0000000000004530                ___crt_xc_start__ = .
+ *(SORT_BY_NAME(.CRT$XC*))
+                0x0000000000004530                ___crt_xc_end__ = .
+                0x0000000000004530                ___crt_xi_start__ = .
+ *(SORT_BY_NAME(.CRT$XI*))
+                0x0000000000004530                ___crt_xi_end__ = .
+                0x0000000000004530                ___crt_xl_start__ = .
+ *(SORT_BY_NAME(.CRT$XL*))
+                0x0000000000004530                ___crt_xp_start__ = .
+ *(SORT_BY_NAME(.CRT$XP*))
+                0x0000000000004530                ___crt_xp_end__ = .
+                0x0000000000004530                ___crt_xt_start__ = .
+ *(SORT_BY_NAME(.CRT$XT*))
+                0x0000000000004530                ___crt_xt_end__ = .
+                0x0000000000004530                ___crt_xd_start__ = .
+ *(SORT_BY_NAME(.CRT$XD*))
+                0x0000000000004530                ___crt_xd_end__ = .
+                0x0000000000004510                ___RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
+                0x0000000000004510                __RUNTIME_PSEUDO_RELOC_LIST_END__ = __rt_psrelocs_end
+                0x0000000000004510                ___RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
+                0x0000000000004510                __RUNTIME_PSEUDO_RELOC_LIST__ = __rt_psrelocs_start
+>>>>>>> Stashed changes
 
 .eh_frame
  *(.eh_frame*)
@@ -374,9 +496,9 @@ LOAD src/kernel/services/USB/drivers/kbd/kbd.def
  *(.rsrc)
  *(.rsrc$*)
 
-.reloc          0x0000000000009000        0x0
+.reloc          0x0000000000009000     0x1000
  *(.reloc)
- .reloc         0x0000000000009000        0x0 dll stuff
+ .reloc         0x0000000000009000        0xc dll stuff
 
 .stab
  *(.stab)
